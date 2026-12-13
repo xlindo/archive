@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI × EDA 日报｜2026-11-08 · 归档</title>
+<link rel="stylesheet" href="/archive/style.css">
+<script src="/archive/theme.js"></script>
+</head>
+<body><div class="shell">
+<header>
+  <a href="https://xlindo.com/">返回 xlindo.com</a>
+  
+  <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+    <span class="theme-icon sun" aria-hidden="true">☀︎</span>
+  </button>
+</header>
+<main>
+
+
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#要点">要点</a></li>
+    <li><a href="#产业动态">产业动态</a>
+      <ul>
+        <li><a href="#在-azure-cobalt-200-上跑-eda-负载微软自报-130415补报原始发布-2026-11-05">在 Azure Cobalt 200 上跑 EDA 负载：微软自报 1.30×–4.15×（补报，原始发布 2026-11-05）</a></li>
+        <li><a href="#其他动态">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#学术研究">学术研究</a>
+      <ul>
+        <li><a href="#pcbrouteagentllm-智能体离成为-pcb-布线工程师还有多远补报v1-2026-11-05">PCBRouteAgent：LLM 智能体离成为 PCB 布线工程师还有多远？（补报，v1 2026-11-05）</a></li>
+        <li><a href="#其他动态-1">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#开源生态">开源生态</a>
+      <ul>
+        <li><a href="#正式发布">正式发布</a></li>
+        <li><a href="#重点更新">重点更新</a></li>
+        <li><a href="#其他合并">其他合并</a></li>
+        <li><a href="#持续关注">持续关注</a></li>
+      </ul>
+    </li>
+    <li><a href="#产品与开发者">产品与开发者</a>
+      <ul>
+        <li><a href="#其他动态-2">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#社区热议">社区热议</a>
+      <ul>
+        <li><a href="#coevo-简讯共进化框架联合优化正确性与-ppa二手摘要">COEVO 简讯：共进化框架联合优化正确性与 PPA（二手摘要）</a></li>
+        <li><a href="#其他动态-3">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#本期小结">本期小结</a></li>
+    <li><a href="#历史回顾ai-驱动的封装chiplet-与-3d-ic-设计自动化约-20152026">历史回顾：AI 驱动的封装、Chiplet 与 3D IC 设计自动化（约 2015–2026）</a>
+      <ul>
+        <li><a href="#核心结论">核心结论</a></li>
+        <li><a href="#背景">背景</a></li>
+        <li><a href="#时间线">时间线</a></li>
+        <li><a href="#方法对比">方法对比</a></li>
+        <li><a href="#商业落地现状">商业落地现状</a></li>
+        <li><a href="#开源与实践路线">开源与实践路线</a></li>
+        <li><a href="#工程判断与待追踪问题">工程判断与待追踪问题</a></li>
+        <li><a href="#说明">说明</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </details>
+</aside>
+
+<article>
+  <a href="/archive/channels/ai/">返回 AI</a>
+  <div class="meta">
+  
+    <a class="channel" href="/archive/channels/ai/">AI</a>
+  
+  <time datetime="2026-11-08">2026-11-08</time>
+</div>
+
+  <h1>AI × EDA 日报｜2026-11-08</h1>
+  
+  <ul class="tag-list" aria-label="文章标签">
+    <li><a href="/archive/tags/ai--eda/">AI × EDA</a></li><li><a href="/archive/tags/%E6%97%A5%E6%8A%A5/">日报</a></li>
+  </ul>
+
+
+  <p>覆盖时段：2026-11-07 09:00 至 2026-11-08 09:00（北京时间）</p>
+<h2 id="要点">要点</h2>
+<ol>
+<li><strong>开源</strong>：周六共 25 项重点合并与 13 条简讯，无新版本发布。OpenROAD 9 项、ORFS 2 项、Icarus Verilog 5 项、Verilator 5 项（含 1 项直接提交）、Slang 4 项直接提交；OpenROAD Web GUI 两处安全修复同日落地。</li>
+<li><strong>学术补报</strong>：PCBRouteAgent（arXiv:2611.08175，v1 2026-11-05）用多模态 LLM agent 做 PCB 布线，PCBWorld-Bench 三档真实子集 clean-pass 率较最强基线高 13.9、36、10 个百分点，但最难档仅 40%。研究对象是板级 PCB 布线，非芯片级 EDA，数字为作者报告。</li>
+<li><strong>产业补报</strong>：Microsoft Azure Cobalt 200 跑 EDA 负载（原始发布 2026-11-05）：Xcelium 4.15×、VCS 2.58×、PrimeTime 2.03×、Spectre +38%、Calibre DRC 1.30×（相对 Cobalt 100）。全部为微软内部测试、按每逻辑核归一化、x86 对照组匿名，属算力侧进展，不改变 EDA 工具本身。</li>
+<li><strong>当日产业、学术、产品、社区无新增正式条目</strong>：周日厂商无发布，arXiv 周末无公告批次，最新可见仍为 11 月 6 日（周五）批次；v1 为 2026-11-06 的论文待 11 月 9 日（周一）公告批次补查。未经证实的消息包括：Musk 称 Terafab 研究 fab 可把芯片开发周期「从一年压缩到一个月」（会议发言愿景，无官方稿）；Google Cloud A5X（Vera Rubin）据称 11 月 6 日 GA（仅二手汇总，无独立官方稿）；ChipNexus NEX v5.55/v5.67（官方博客无日期，无法确认时间归属）；COEVO 简讯（ICCAD &lsquo;26 论文，v1 2026-04-16、v3 2026-11-03）。</li>
+<li><strong>历史回顾</strong>：AI 驱动的封装、Chiplet 与 3D IC 设计自动化（约 2015–2026）——从 HBM/DARPA CHIPS 到 UCIe 3.0，从热感知 3D 布局到 Siemens Fuse 的 agentic 电热协同工作流；核心判断：接口与数据格式先行，AI 做探索与编排、签核仍归求解器。</li>
+</ol>
+<hr>
+<h2 id="产业动态">产业动态</h2>
+<p>本期没有重大更新。Cadence、Synopsys、Siemens EDA、NVIDIA、Google/DeepMind、Ansys、Keysight、Altera 官方新闻中心均无新的 AI EDA 发布；本期出现的「11-06/11-07」时间戳多为转载或更新时间（Cadence Maestro 转载、Synopsys–EuroCDP 股市复述、Cadence 收购 Hexagon 旧闻、ChipStack Level-5 旧闻、Siemens 3D IC 10-21 旧闻、Ansys HPC 旧闻），原始落款均在本期覆盖时段之外，不重复收录。</p>
+<h3 id="在-azure-cobalt-200-上跑-eda-负载微软自报-130415补报原始发布-2026-11-05">在 Azure Cobalt 200 上跑 EDA 负载：微软自报 1.30×–4.15×（补报，原始发布 2026-11-05）</h3>
+<p>微软官方博客称，在其硅设计环境中，Cobalt 200（Arm Neoverse CSS V3，128 核）上评估的 EDA 负载相对 Cobalt 100 取得 1.30×–4.15× 性能：Cadence Xcelium RTL 仿真 4.15×、Synopsys VCS 2.58×、Synopsys PrimeTime 静态时序 2.03×、Cadence Spectre 模拟仿真 +38%、Siemens Calibre DRC 墙钟时间低约 23%（1.30×）。Cobalt 100 上无需修改即可运行的工具在 Cobalt 200 评估中同样直接运行；Cadence、Synopsys、Siemens EDA 高管均有引言背书。该文原始发布于 2026-11-05，此前仅见二手聚合页，本期以官方原文为准补报。</p>
+<p>证据提醒：全部为微软内部测试用例，微软自述「仅适用于被评估的工作负载、软件版本、VM 配置、并发水平和测试条件」；吞吐量按每逻辑核归一化（非整机排名）；x86 对照组匿名（x86-A/x86-B，未具名型号）；未给出完整工具版本、设计输入与可复现数据。</p>
+<p><strong>为什么重要</strong>：对把 EDA 回归与签核搬上云的团队，这是目前最具体的 Arm 云实例 EDA 性能参照——RTL 仿真与静态时序的提升幅度最大，物理验证的提升最小；但数字只在微软内部用例上成立，不能直接折算为自家流程的加速比。</p>
+<p>来源：<a href="https://azure.microsoft.com/en-us/blog/designing-azure-silicon-on-azure-silicon-eda-workloads-on-cobalt-200/">https://azure.microsoft.com/en-us/blog/designing-azure-silicon-on-azure-silicon-eda-workloads-on-cobalt-200/</a></p>
+<h3 id="其他动态">其他动态</h3>
+<ul>
+<li><strong>Musk 称 Terafab 研究 fab 可把芯片开发周期「从一年压缩到一个月</strong>」（Benzinga 经 TradingView 报道 2026-11-07，发言为 11 月 6 日 Baron 投资会议）：Musk 首次用「一年→一个月」表述 Terafab 奥斯汀研究 fab 的迭代目标，并称该 fab 将逻辑、存储、封装、光刻集中在一处。仅为会议发言口头愿景，无 Tesla/SpaceX 官方新闻稿；「一年→一个月」无基线定义（何种芯片、从哪一步算起均未说明）；测试芯片 2027 年 5–6 月、量产 2028 年 Q3–Q4 的时间表早在 10 月财报电话会上已披露，并非新信息。未经证实。<a href="https://www.tradingview.com/news/benzinga">https://www.tradingview.com/news/benzinga</a>:03011afd3094b:0-elon-musk-touts-terafab-s-ambitious-goal-to-cut-chip-development-time-from-a-year-to-a-month-if-you-want-to-iterate-fast/</li>
+<li><strong>Google Cloud A5X（NVIDIA Vera Rubin NVL72）据称 11 月 6 日 GA</strong>（二手汇总 JBzNews 等报道 2026-11-07）：多家二手源一致称 A5X 裸金属实例（每机 4 颗 Rubin GPU、1,152 GB HBM4、2 颗 Vera CPU 共 176 核）于 11 月 6 日进入 GA，但 GA 不等于可按需购买，须联系 Google 预留未来容量块。原始依据是 10 月 21 日 NVIDIA/Google Cloud 联合公告的更新版（当时只说 GA 在 11 月、无确切日期），未定位到 11 月 6 日的独立官方发布；属 AI 云基础设施，与 EDA 工具本身只有间接关系。未经证实。<a href="https://jbiznews.com/google-opens-nvidia-vera-rubin-powered-a5x-cloud-systems-to-customers/">https://jbiznews.com/google-opens-nvidia-vera-rubin-powered-a5x-cloud-systems-to-customers/</a></li>
+<li><strong>NVIDIA Vera CPU 博客</strong>（2026-11-05）：内容为 agent 通用基础设施（100 MW 数据中心场景下单颗 Vera 称比最快 x86 多 1.6× agents/watt、比最能效 x86 快 2× agent speed；Perplexity/Daytona 自述），与 EDA 流程无直接关系，未收录为产业条目；与 Cobalt 的区别在于 Cobalt 是具名 EDA 工具的直接负载数据。<a href="https://blogs.nvidia.com/blog/vera-cpu-highest-throughput-fastest-agents/">https://blogs.nvidia.com/blog/vera-cpu-highest-throughput-fastest-agents/</a></li>
+<li><strong>Keysight electronica 2026</strong>（11 月 10 日至 13 日）：Agentic AI 方案仍未提前命名，官方预告仅称「新推出的 Agentic AI 方案」，所指为 10 月 6 日发布的 ADS 2027 MCP 服务器。</li>
+<li><strong>Synopsys Autopilot</strong>：距「2026 年底 GA」无官宣或延期，最新官方口径仍为 9 月 28 日新闻稿。</li>
+<li><strong>Mistral × NVIDIA</strong>：公开 EDA/agent 评测基准仍为计划，未见仓库、数据集或评测任务发布。</li>
+<li><strong>ChipNexus NEX Analog Agent</strong>：客户仍匿名，无具名客户与成功率数字。</li>
+<li><strong>华大九天–奇捷科技</strong>：股权转让协议签署与交割无新进展（截至 11 月 1 日公告「协议尚未签署」）。</li>
+<li><strong>Synopsys 以色列研讨会</strong>（11 月 4 日）：会后第 4 天仍无官方回顾。</li>
+<li><strong>Anthropic IPO 路演说法</strong>：仍无一手披露，EDGAR 最新仍为 S-1/A 11 月 2 日。</li>
+<li><strong>GDPx 芯片设计分领域分数</strong>：无更新，原始发布为 11 月 2 日。</li>
+</ul>
+<hr>
+<h2 id="学术研究">学术研究</h2>
+<p>本期 arXiv 无新公告批次：<a href="http://cs.AR">cs.AR</a>、<a href="http://cs.ET">cs.ET</a>、<a href="http://cs.PL">cs.PL</a>、<a href="http://cs.AI">cs.AI</a>、cs.LG、cs.DC、<a href="http://eess.SY">eess.SY</a>、eess.SP 八个分类的最新批次仍为 2026 年 11 月 6 日（周五），与周末不公告的惯例一致。以下数字均为作者报告，未经独立复现。</p>
+<h3 id="pcbrouteagentllm-智能体离成为-pcb-布线工程师还有多远补报v1-2026-11-05">PCBRouteAgent：LLM 智能体离成为 PCB 布线工程师还有多远？（补报，v1 2026-11-05）</h3>
+<p>PCBRouteAgent 是多模态 PCB 布线智能体：全局布线规划器结合板图图像与电气/几何信息定拓扑、顺序、走廊与换层，详细布线执行器经 KiCad 原生布线引擎实现并做有界局部恢复，未解决的失败以结构化反馈返回以便修订向导。在 247 块合成与真实 PCB 组成的 PCBWorld-Bench 上，D2/D3-A/D3-B/D3-C 四档 clean-pass 率分别为 100%、94.9%、100%、40%，三档真实子集较最强基线分别高 13.9、36、10 个百分点。该文 v1 为 2026-11-05，在 11 月 6 日批次首次可见，本期补报。</p>
+<p>证据提醒：数字为作者自报，未见独立复现；研究对象是 PCB 板级布线，非芯片级 EDA（无 RTL、布局布线、时序、寄生等芯片流程）。</p>
+<p><strong>为什么重要</strong>：把「全局策略 + 局部执行 + 结构化反馈」的 agent 分工从芯片布局布线延伸到板级布线，且以开源 KiCad 引擎为执行器、可复现性较好；但最难档 40% 的 clean-pass 率说明复杂板仍远未可靠，agent 布线目前只是人类工程师的草稿助手而非替代。</p>
+<p><a href="https://arxiv.org/abs/2611.08175">https://arxiv.org/abs/2611.08175</a></p>
+<p>覆盖缺口：v1 为 2026-11-06 的论文尚未公告，将在 11 月 9 日（周一）公告批次中首次出现，下期按 v1 日期补查；标题与摘要均不含 EDA 关键词短语的论文无法被短语检索与标题扫描捕获，属方法固有限制。</p>
+<h3 id="其他动态-1">其他动态</h3>
+<ul>
+<li><strong>CAMP</strong>（arXiv:2611.07707，v1 11 月 5 日）：3D 存内计算上 LLM 的映射与放置，「placement」指 LLM 权重在存内计算阵列中的映射，属体系结构、非 EDA 布局布线，未收录。</li>
+<li><strong>AWS 云 FPGA 的 Vitis HLS 工具链</strong>（arXiv:2611.06829，v1 11 月 4 日）：工程流程/教程类文章，非研究性进展，未收录。</li>
+<li><a href="http://cs.AI/cs.LG">cs.AI/cs.LG</a> 两批次中 ZeroRAG、Selective Retrieval Routing、Redacting Personal Data 等命中均为网络/通用含义的「Routing/Designs」，非 EDA。</li>
+</ul>
+<hr>
+<h2 id="开源生态">开源生态</h2>
+<p>以下除正式发布外均为已合并、尚未随版本发布的变更；性能数字为作者报告。本期共 25 项重点合并与 13 条简讯，另有 26 条文档、CI、测试与内部重构类变更收进「其他合并」。边界说明：ORFS #4770 合并于 2026 年 11 月 7 日 00:00 UTC，属上一期覆盖时段，不重复收录。</p>
+<h3 id="正式发布">正式发布</h3>
+<p>本期无正式发布。</p>
+<h3 id="重点更新">重点更新</h3>
+<p><strong>OpenROAD（9 项，均为 11 月 7 日合并）</strong></p>
+<ul>
+<li>布局入口返回 PlaceResult，含最终迭代 HPWL/overflow 与逐迭代 trace（#12117）：布局入口现在返回结构化结果，Python/Tcl 绑定与调用端随之更新；以 API 方式调用 OpenROAD 布局的 agent/流程可直接拿到数值结果与逐迭代轨迹，不再靠解析日志。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12117">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12117</a></li>
+<li><code>timing__fmax</code> 只统计真实时钟、排除虚拟时钟（#12146）：修复 ORFS 中 asap7/ibex 的 fmax 被虚拟 I/O 时钟拉低的报告问题，fmax 度量更可信。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12146">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12146</a></li>
+<li>详细布线去掉冗余 GC 网络重建（#12116）：详细布线器（DRT）在每次迭代重建全局布线（GC）网络时去掉冗余步骤；ISPD18/19 基准上 worker 初始化 CPU −30%、布线总 CPU −4%，对大规模设计是直接的运行时收益。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12116">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12116</a></li>
+<li>rsz 不对恒定/不透明输出单元做引脚交换，修 <code>repair_timing</code> 崩溃（#12158）：修复在 ihp-sg13g2 i2c-gpio-expander 设计上触发的实际崩溃，与 ORFS #4801 联动。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12158">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12158</a></li>
+<li>时序修复延时估计与并行评估改进（#12027）：<code>repair_timing</code> 平均加速 1.2×，对大设计时序闭合的周转时间有直接收益。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12027">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12027</a></li>
+<li>DRT 用备选包围框复核 LEF58_ENCLOSURE（#12103）：消除合法通孔被误判为违规的假阳性，减少工程师在假违例上浪费的调试时间。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12103">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12103</a></li>
+<li>Web GUI 全部响应加安全头 CSP/X-Frame-Options（#12141）：安全修复 F-06，堵上点击劫持与资源注入面；与 #11739 同属 Web GUI 安全加固。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12141">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12141</a></li>
+<li>综合引入 L-IR 核心类型（#12066）：综合流程引入 L-IR（Logic Intermediate Representation）核心类型，为新的综合中间表示系列打下基础，未来综合优化与映射将逐步迁移到 L-IR 上。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12066">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12066</a></li>
+<li>Web GUI 要求访问令牌（#11739）：Web GUI 要求每会话随机 128-bit 访问令牌，否则拒绝请求。此前任意能连上 GUI 端口者可远程执行 Tcl，等同于远程代码执行；在共享服务器/容器上跑 OpenROAD GUI 的用户应立即升级。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/11739">https://github.com/The-OpenROAD-Project/OpenROAD/pull/11739</a></li>
+</ul>
+<p><strong>OpenROAD-flow-scripts（2 项，均为 11 月 7 日合并）</strong></p>
+<ul>
+<li>综合不再把逻辑映射到硬化模块，修 ihp-sg13g2 i2c-gpio-expander 失败（#4801）：与 OpenROAD #12158 联动（后者修了同设计的 <code>repair_timing</code> 崩溃），该设计回归重新通过。<a href="https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/pull/4801">https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/pull/4801</a></li>
+<li>asap7 KLayout DRC 修正 V5.M6.AUX.2/V7.M8.AUX.2 边方向（#4799）：消除合法通孔被误报为 DRC 违例的假阳性，与 OpenROAD #12103 的同类修复呼应。<a href="https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/pull/4799">https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/pull/4799</a></li>
+</ul>
+<p><strong>Icarus Verilog（5 项，均为 11 月 7 日合并）</strong></p>
+<ul>
+<li>SDF 绑定本地标量比较与有序合取条件（#1718）：SDF（标准时延格式）标注绑定支持本地标量比较与有序合取条件，时序反标覆盖更完整、标注语义更贴近标准。<a href="https://github.com/steveicarus/iverilog/pull/1718">https://github.com/steveicarus/iverilog/pull/1718</a></li>
+<li>vvp 经 VPI 迭代暴露已有的 INTERCONNECT 路径（#1717）：PLI/VPI 侧可枚举互连路径，便于时序/互连相关的仿真后处理。<a href="https://github.com/steveicarus/iverilog/pull/1717">https://github.com/steveicarus/iverilog/pull/1717</a></li>
+<li>修 <code>%t</code> 在 <code>$timeformat</code> 负宽度下的堆溢出（#1695）：ASan 发现的安全修复，恶意或异常测试向量不再能触发堆溢出。<a href="https://github.com/steveicarus/iverilog/pull/1695">https://github.com/steveicarus/iverilog/pull/1695</a></li>
+<li>vvp 以独立事件重触发标量 SDF INTERCONNECT 脉冲（#1716）：SDF 反标后的脉冲语义更准确，时序仿真结果更可信。<a href="https://github.com/steveicarus/iverilog/pull/1716">https://github.com/steveicarus/iverilog/pull/1716</a></li>
+<li>vvp 保留标量模块路径脉冲取消后的重触发语义（#1714）：与 #1716 同属 SDF/模块路径脉冲语义收敛，时序仿真更贴近 Verilog 标准。<a href="https://github.com/steveicarus/iverilog/pull/1714">https://github.com/steveicarus/iverilog/pull/1714</a></li>
+</ul>
+<p><strong>Verilator（5 项，11 月 7 日合并/提交）</strong></p>
+<ul>
+<li>覆盖率区分 generate 循环各次迭代（#9076）：参数化/生成式设计的覆盖率度量更精细，覆盖缺口定位更准。<a href="https://github.com/verilator/verilator/pull/9076">https://github.com/verilator/verilator/pull/9076</a></li>
+<li>修反向宽位 unpacked 数组拷贝结果被丢弃（#9075）：语义正确性修复，影响宽位数组拷贝的仿真结果。<a href="https://github.com/verilator/verilator/pull/9075">https://github.com/verilator/verilator/pull/9075</a></li>
+<li>修复合复位下 FSM 覆盖率（#9073）：带复合复位（composite reset）的状态机覆盖率不再漏计/误计。<a href="https://github.com/verilator/verilator/pull/9073">https://github.com/verilator/verilator/pull/9073</a></li>
+<li>修继承自参数化基类的接口实现被误判缺失（#9049）：IEEE 1800-2023 §8.26 相关，SystemVerilog 语义覆盖收敛，减少合法代码的误报错。<a href="https://github.com/verilator/verilator/pull/9049">https://github.com/verilator/verilator/pull/9049</a></li>
+<li>修 <code>--timing</code> 下常量网络变化敏感性（直接提交 61ff774）：时序模式下常量网络（constant net）的触发语义更准确。<a href="https://github.com/verilator/verilator/commit/61ff774">https://github.com/verilator/verilator/commit/61ff774</a></li>
+</ul>
+<p><strong>Slang（4 项直接提交，作者 Mike Popoloski，11 月 7 日）</strong></p>
+<ul>
+<li>程序参数可按层级访问（0c9e02b）：SystemVerilog 程序（program）参数支持按层级路径访问。<a href="https://github.com/MikePopoloski/slang/commit/0c9e02b">https://github.com/MikePopoloski/slang/commit/0c9e02b</a></li>
+<li>作用域内自引用改为报错而非断言（9d898d0）：从内部断言（assertion）改为用户可见的报错，诊断更友好。<a href="https://github.com/MikePopoloski/slang/commit/9d898d0">https://github.com/MikePopoloski/slang/commit/9d898d0</a></li>
+<li>修 ref 端口多驱动检查漏检重叠（dd1d26a）：修复 ref 端口多驱动检查漏检重叠驱动的问题。<a href="https://github.com/MikePopoloski/slang/commit/dd1d26a">https://github.com/MikePopoloski/slang/commit/dd1d26a</a></li>
+<li>常量函数中条件表达式声明的模式变量不再被误判未声明（447043b）。<a href="https://github.com/MikePopoloski/slang/commit/447043b">https://github.com/MikePopoloski/slang/commit/447043b</a></li>
+</ul>
+<h3 id="其他合并">其他合并</h3>
+<p>简讯 13 条（11 月 7 日合并/提交，Verilator 直接提交 05f260d 为 11 月 8 日）：OpenROAD #12107；Verilator #9048、#9072；Slang 直接提交 6fbb158、0ba9dfc、16e7043、1af7315、9bc4f33、89f79ab；ABC 直接提交 a4b6215、eba7535（实验性）；Verilator 直接提交 05f260d、cd99c77。另有 26 条文档、CI、测试与内部重构类变更：OpenROAD #12157（CI）、#12156（依赖升级）；ORFS #4803、#4795；CIRCT #11512（纯重构）；Icarus 直接提交 f22275c（测试）；Verilator 直接提交 20 条（文档/CI/测试清理 3 条 + Geza Lore #6280 内部重构系列 17 条）。</p>
+<h3 id="持续关注">持续关注</h3>
+<p>18 个仓库本期无合并与提交：OpenSTA、LibreLane、Yosys、Verible、cocotb、nextpnr、KLayout、Surelog、Chisel、LiteX、Amaranth、Chipyard、sby、iEDA、AiEDA、OpenFASOC、skywater-pdk、gf180mcu-pdk。OpenRAM 旧地址 <code>github.com/OpenRAM/OpenRAM</code> 返回 404，仓库已迁至 <code>github.com/VLSIDA/OpenRAM</code>，新地址本期亦无动态。</p>
+<hr>
+<h2 id="产品与开发者">产品与开发者</h2>
+<p>本期无新增正式产品条目。</p>
+<h3 id="其他动态-2">其他动态</h3>
+<ul>
+<li><strong>ChipNexus NEX v5.67 与 v5.55</strong>（官方博客两篇，均无发布日期，公开页面均无日期字段，无法确认时间归属）：v5.67 新增第三方 MCP 服务器支持、技能变一级命令、后台任务管理；v5.55 新增自定义技能、无限会话、EDA 环境感知。无法判断任一版本是否落在覆盖时段内；v5.55 的「EDA 环境感知」与「无限会话」细节未在博客正文外核实。<a href="https://blog.chipnexus.ai/posts/nex-v5.67/">https://blog.chipnexus.ai/posts/nex-v5.67/</a> 、<a href="https://blog.chipnexus.ai/posts/nex-v5.55/">https://blog.chipnexus.ai/posts/nex-v5.55/</a></li>
+<li><strong>eda-ops</strong>：仓库 HEAD 仍为 v0.3.0 提交 <code>58c4f6dc0ee3b5d8100728ceada3a20ea24d9b1a</code>（2026-11-06），其后无新提交，该仓库从未打 tag；形式验证误报率仍未披露。</li>
+<li><strong>ARTL veriRCA</strong>：官网原始发布页仍未出现，仅见 Undercode 聚合页（11 月 6 日）与 LinkedIn 原帖（约 10 月 13 日）。</li>
+<li><strong>QuartusIQ</strong>：白皮书分项数字无新增官方一手来源。</li>
+<li><strong>STM32Cube for Agentic AI</strong>：无后续。</li>
+<li>以下为覆盖时段之外的旧闻，本期未重复收录：Flexcompute 光栅耦合器逆向设计博客（原文 2026-10-26，HN 转帖 11 月 6 日不产生新事件）；Cadence Maestro（11 月 2 日）、Siemens×NVIDIA 3D IC（11 月 2 日）、STM32Cube for Agentic AI（11 月 4 日）、Synopsys×OpenAI GPT-Synopsys（实际 9 月 30 日，聚合页「Updated November 8」是更新时间戳）、ChipAgents IC-star（10 月 27 日）、ChipNexus NEX Analog Agent（10 月 27 日）、Nelix Silicon Lab（11 月 2 日上线）、AMIQ DVT AI Assistant（11 月 2 日）、Keysight electronica 预告（11 月 2 日）、EuroCDP（11 月 4 日）、HN 希腊半导体战略（政策类）、Show HN Sentient（通用编码 agent）、GenDB-V（数据库引擎形式化验证，主题外）、UART Verilog 旧博文转帖。</li>
+<li>Product Hunt 站内搜索仅返回空壳导航，实时榜单未经验证；Nelix 平台页未单独打开验证。</li>
+</ul>
+<hr>
+<h2 id="社区热议">社区热议</h2>
+<h3 id="coevo-简讯共进化框架联合优化正确性与-ppa二手摘要">COEVO 简讯：共进化框架联合优化正确性与 PPA（二手摘要）</h3>
+<p>AlphaSignal 简讯《COEVO Beats Every Rival…》（2026-11-07）介绍 ICCAD &lsquo;26 论文 COEVO：共进化框架把正确性作为连续优化维度联合优化 PPA；作者报告 GPT-5.4-mini 下 VerilogEval 2.0 Pass@1 97.5%、RTLLM 2.0 94.5%，49 个可综合 RTLLM 设计中 43 个最优 PPA。</p>
+<p>证据提醒：该简讯为二手摘要且全文在付费墙后；底层论文 arXiv:2604.15001 的 v1 为 2026-04-16、v3 为 2026-11-03，均在覆盖时段之外，本期无新事件，仅记观察。数字为作者报告，未经独立复现。</p>
+<p><a href="https://www.alphasignal.ai/p/coevo-beats-every-rival">https://www.alphasignal.ai/p/coevo-beats-every-rival</a></p>
+<h3 id="其他动态-3">其他动态</h3>
+<ul>
+<li><strong>HN 转帖 Flexcompute 光栅耦合器逆向设计</strong>（HN 2026-11-06，原文 2026-10-26）：光子学主题边缘，2 分 0 评论，无新动态。</li>
+<li><strong>Anthropic IPO 路演芯片说法</strong>：维持「未经证实」——CellCog 追踪页 11 月 7 日更新称无新 filing；S-1/A 中 &ldquo;chip design&rdquo; 仅出现两次，均在风险因素；FT 11 月 6 日报道仅称按计划 11 月上市，未提芯片设计。</li>
+<li><strong>First Silicon</strong>：无后续讨论，原 HN 帖仍 1 分 0 评论。</li>
+<li>以下为覆盖时段之外的旧闻，本期未重复收录：Medium DMA 手记（约 11 月 1–2 日；与 10 月 25 期同类高质量手记）；SemiWiki Siemens 3D IC 文（11 月 2 日）；SemiEngineering《Beyond The Chip》（11 月 4 日，制造侧）；SE Startup Funding Q3 2026（ChipAgents $60M Series A2 等为季度汇总）；HN 希腊半导体战略、Claude Code 密码泄露帖（148 分，主题外）、Anthropic IPO 估值帖（主题外）、Brane FPGA 模型文（约 11 月 1 日）、<a href="http://dev.to">dev.to</a> Verilog 文（10 月 14 日）、EEVblog FPGA/AI（主帖 8 月 19 日）、ICCAD &lsquo;26 邀请论文（9 月）、Kimi K3 芯片批判（约 107 天前）、Hardware FYI Substack（64 天前）、X 芯片自学 thread（无可确认日期）、HN 2010 年旧论文转帖。</li>
+<li>X 登录墙不可达、Reddit 域策略阻止，社区覆盖以 HN 与公开页面为主，X 与 Reddit 未经验证。</li>
+<li>背景提示：ICCAD 2026 于 11 月 8 日至 12 日在 San Jose 开幕，COEVO 等多篇 AI×EDA 论文将在会上发表，属会期事件。</li>
+</ul>
+<hr>
+<h2 id="本期小结">本期小结</h2>
+<p>本期最值得工程团队注意的是三件事。其一，OpenROAD Web GUI 的两处安全修复值得立即升级：#11739 堵上了「任意能连上 GUI 端口者可远程执行 Tcl」的远程代码执行口（此前在共享服务器或容器上跑 OpenROAD GUI 等同于把 Tcl 解释器暴露给内网），#12141 再补上 CSP/X-Frame-Options；两者同日合入，说明 Web GUI 安全正在被系统性加固。其二，Azure Cobalt 200 的 EDA 负载数字是云上回归的参考，但必须按厂商自述口径读：RTL 仿真 4.15× 与 PrimeTime 2.03× 的提升幅度大，但数字按每逻辑核归一化、来自微软内部用例、x86 对照组匿名，不能直接折算为自家流程的加速比；其工程意义在于「云上 EDA 回归基础设施」这一层，不改变 EDA 工具或 agent 工作流本身。其三，PCBRouteAgent 的最难档 clean-pass 仅 40%：agent 布线在简单板上已接近可用（D2/D3-A 100%/94.9%），但在最难档仍远未可靠——与芯片级 agent 布局布线的现状一致，「能跑通演示」与「能可靠交付」之间仍有距离。周日覆盖时段的产业/学术空窗是结构性的（arXiv 周末不公告、厂商周末不发布），开源是周末主力；下周看点：electronica（11 月 10 日至 13 日）、11 月 9 日（周一）的 arXiv 公告批次（v1 为 11 月 6 日的论文补查）、ICCAD 2026（11 月 8 日至 12 日，San Jose 开幕）。</p>
+<hr>
+<h2 id="历史回顾ai-驱动的封装chiplet-与-3d-ic-设计自动化约-20152026">历史回顾：AI 驱动的封装、Chiplet 与 3D IC 设计自动化（约 2015–2026）</h2>
+<p>日报覆盖当日进展；本节每日深挖一个历史主题，补齐 2026 年 10 月 21 日日报开始之前的 AI × EDA 技术脉络。</p>
+<h3 id="核心结论">核心结论</h3>
+<ol>
+<li><strong>封装从「后端收尾」变为「架构一等公民」。</strong> 驱动力不是某一种算法，而是三件事同时发生：存储与计算被迫分开造（HBM、3D V-Cache）、单芯片的良率与成本天花板到了（Chiplet 成为默认架构选项）、互连标准与数据格式终于有了共同语言（UCIe、BoW、AIB、3Dblox）。2015 年之前封装是「把芯片装进盒子」；2026 年封装是「系统架构的一部分」，设计自动化必须跟着从二维平面走向「芯片 + 互连 + 封装 + 热 + 电源」的联合优化。</li>
+<li><strong>真正改变工作流的不是 AI 模型，而是三件基础设施同时到位。</strong> 开放的互连标准（UCIe、BoW、AIB）、统一的数据格式（3Dblox，2022 年随 TSMC 3DFabric Alliance 推出）与统一的 EDA 平台（Synopsys 3DIC Compiler 2020、Cadence Integrity 3D-IC 2021、Siemens Innovator3D IC 2024/2025）。没有这三件，AI 只能在孤岛里做局部优化；有了这三件，AI 才能在「一个系统」上做搜索、预测与编排。<strong>这是本期最重要的一条判断：封装自动化的瓶颈长期是标准与数据，不是算法。</strong></li>
+<li><strong>3D 的瓶颈是热、电、测、修，不是「堆得上去」。</strong> 3D 堆叠把「平面上的拥塞」变成「垂直方向的热流、供电与测试可达性」问题。公开的、经得起检验的进展集中在热感知布局、供电网络协同设计与 3D 测试（IEEE 1838）上；「AI 直接生成 3D 布局」至今没有可复现的、经同行评议的强证据。</li>
+<li><strong>AI 的真实角色是「代理与搜索」，不是「替代签核」。</strong> 在封装/Chiplet 领域，AI 做的事是：在巨大的设计空间里搜索（Floorplet、RLPlanner、Chiplet-Gym）、用代理模型替代昂贵的仿真（RapidChiplet 的代理相对周期级仿真加速 427×–137,682×）、以及编排多个求解器（Siemens Fuse 的 agentic 工作流）。最终的签核（DRC/LVS、热仿真、时序）仍然由确定性工具完成。<strong>任何宣称「AI 已能自动完成 3D IC 设计」的说法，截至本期均无厂商官方或同行评议证据。</strong></li>
+<li><strong>开放生态仍不完整，互操作性是真实的争议点。</strong> UCIe 官方称其规范「定义了物理层、协议层与软件模型，支持不同厂商 Chiplet 互操作」，但 2025 年 11 月的行业分析仍在问「UCIe 能否真正实现 Chiplet 的即插即用」（《UCIe and the Chiplet Interoperability Question》）。开源工具链（RapidChiplet、Floorplet、RLPlanner、Chiplet-Gym）提供的是单点工具，不是「开源 3DIC Compiler」；OpenROAD 是否有原生的 3D-IC/Chiplet 流程，目前尚无公开确认，见「说明」。</li>
+</ol>
+<h3 id="背景">背景</h3>
+<p>封装在 2015 年之前是「后端收尾」：芯片设计完成后，把裸片（die）装进封装体、连上引脚、做测试。设计自动化的主战场在芯片内部（综合、布局布线、时序），封装只是「把芯片装进盒子」。这条分工在 2015 年之后被三件事打破：</p>
+<table>
+	<thead>
+			<tr>
+					<th>驱动力</th>
+					<th>传统做法</th>
+					<th>失败代价 / 瓶颈</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>存储与计算分开造</strong></td>
+					<td>HBM 把 DRAM 堆叠在逻辑芯片旁（AMD Fiji，2015 年 6 月首发）</td>
+					<td>互连带宽与功耗成为系统瓶颈；封装内互连（interposer）成为一等设计对象</td>
+			</tr>
+			<tr>
+					<td><strong>单芯片良率与成本天花板</strong></td>
+					<td>越做越大的单芯片（monolithic）</td>
+					<td>大芯片良率低、成本高；Chiplet（小芯片拼系统）成为默认架构选项</td>
+			</tr>
+			<tr>
+					<td><strong>互连标准与数据格式缺失</strong></td>
+					<td>各家自有接口（Intel EMIB、AMD Infinity Fabric 等）</td>
+					<td>Chiplet 无法跨厂商互换；设计数据无法在工具间流转</td>
+			</tr>
+	</tbody>
+</table>
+<p>传统路线的共同瓶颈有三：（a）<strong>接口不统一</strong>——Chiplet 之间的互连是各家私有协议，跨厂商组合需要定制桥接；（b）<strong>设计数据不统一</strong>——芯片、封装、热、电源各用各的格式，联合优化靠人工搬运数据；（c）<strong>3D 的物理约束是新的</strong>——热流、供电、测试可达性在二维平面上不存在，传统 EDA 工具没有现成的求解器。</p>
+<p>AI 路线的承诺是「在更大的设计空间里搜索」：Chiplet 的划分、摆放、互连拓扑、热管理构成一个组合爆炸的设计空间，人工只能试少数几种方案，AI（强化学习、进化算法、代理模型）可以系统性地探索。但这条承诺从一开始就附带一个结构性代价：<strong>搜索需要准确的评估函数，而封装/3D 的评估（热仿真、时序、供电）本身就很贵</strong>，代理模型的误差会直接传导到搜索结果。理解本线历史，关键就是看每一代方法如何处理「评估贵、搜索空间大、签核不可妥协」这三个约束。</p>
+<h3 id="时间线">时间线</h3>
+<p><strong>2013–2015 年｜HBM 标准化与首发：封装成为架构。</strong> 来源：JEDEC HBM 标准（JESD235，2013 年 10 月发布）；AMD Fiji GPU（2015 年 6 月首发，首款搭载 HBM 的商用 GPU）；HBM2（JESD235A，2016 年 1 月）。当时声称：HBM 把 DRAM 堆叠在逻辑芯片旁，通过硅中介层（interposer）以极宽总线连接，带宽与能效远超 GDDR。后来共识：HBM 成为 AI 加速器的标准配置（NVIDIA H100/B200、AMD MI300 均用 HBM3/HBM3E）；<strong>封装内互连从此成为系统架构的一等设计对象</strong>，而不是「后端收尾」。HBM4 标准日期目前仅见二手转引，尚无 JEDEC 官方确认。</p>
+<p><strong>2016–2017 年｜DARPA CHIPS：Chiplet 成为国家级议题。</strong> 来源：DARPA CHIPS（Common Heterogeneous Integration and Intellectual Property Reuse Strategies）项目，BAA 2016 年 9 月发布，2017 年 8 月 kickoff（HPCWire 2017-08-29；TechCrunch 2017-08-26）。当时声称：用标准化接口与可复用 IP，让不同厂商的 Chiplet 像乐高一样拼成系统，降低定制芯片的成本与门槛。后来共识：CHIPS 成为 Chiplet 领域的奠基性项目，其接口标准化思路直接影响了后来的 AIB 开放与 UCIe 的成立；但 CHIPS 本身是研究项目，<strong>不是产品标准</strong>，其接口未成为商业主流。</p>
+<p><strong>2018 年｜AIB 开放与 Intel Foveros：两条技术路线同时出现。</strong> 来源：Intel AIB（Advanced Interface Bus）2018 年 7 月免 royalty 开放（Intel 官网）；Intel Foveros 3D 封装技术 2018 年 12 月发布（Intel 官网；Wikipedia “Foveros”）。当时声称：AIB 开放让任何厂商都能用 Intel 的 Chiplet 互连接口；Foveros 用 3D 堆叠把逻辑芯片垂直集成，Lakefield（2019 年 6 月发布）是首款 Foveros 产品。后来共识：AIB 的开放是 UCIe 出现前最重要的互操作努力，但 AIB 最终被 UCIe 吸收/取代；Foveros 的量产结果（Lakefield 的市场表现）尚无公开梳理。<strong>两条路线（开放接口 vs 垂直堆叠）在 2018 年同时出现，预示了后来「标准先行、3D 跟进」的格局。</strong></p>
+<p><strong>2019 年｜AMD Zen 2 / EPYC Rome：Chiplet 成为主流架构。</strong> 来源：AMD EPYC Rome（2019 年 8 月 7 日发布）：8 个 7nm CCD（Core Complex Die）+ 1 个 14nm I/O Die，64 核。Zen 2 架构用 Infinity Fabric 连接 CCD 与 I/O Die。当时声称：Chiplet 架构让 AMD 在成本与良率上超越单芯片设计，同时保持性能。后来共识：<strong>这是 Chiplet 从「研究概念」变成「主流商用架构」的转折点</strong>。EPYC Rome 的成功证明了「小芯片拼大系统」在数据中心是可行的，此后 AMD、Intel、NVIDIA 均转向 Chiplet 架构。AMD 的 Infinity Fabric 是私有接口，<strong>不是开放标准</strong>——这正是 UCIe 要解决的问题。</p>
+<p><strong>2020 年｜Synopsys 3DIC Compiler：第一个统一的 3D IC 设计平台。</strong> 来源：Synopsys 3DIC Compiler，2020 年 4 月 28 日发布（Synopsys 官网；《3DIC Compiler》产品页）。厂商自称「业界首个统一的 3D IC 设计平台」，支持从架构探索到签核的完整流程。当时声称：把芯片、封装、互连的设计数据统一在一个平台上，支持 3D 堆叠的协同设计。后来共识：3DIC Compiler 成为 Synopsys 3D IC 产品线的核心，与后来的 3Dblox 数据格式（2022）共同构成 Synopsys 的 3D IC 方案。<strong>「统一平台」是 2020 年代 3D IC EDA 的主旋律</strong>，Cadence 与 Siemens 随后跟进。</p>
+<p><strong>2021 年｜AMD 3D V-Cache 与 Cadence Integrity 3D-IC：3D 堆叠进入消费级与 EDA 工具。</strong> 来源：AMD 3D V-Cache，2021 年 Computex 预览，Ryzen 7 5800X3D 2022 年 4 月 20 日上市（AMD 官网；Wikipedia “3D V-Cache”）；Cadence Integrity 3D-IC，2021 年 10 月 6 日发布（Cadence 官网）。当时声称：3D V-Cache 用 TSV 把 64MB L3 缓存垂直堆叠在 CCD 上，游戏性能提升约 15%（AMD 官方数据）；Integrity 3D-IC 是 Cadence 的统一 3D IC 设计平台。后来共识：3D V-Cache 证明了 3D 堆叠在消费级产品上的商业可行性；Integrity 3D-IC 与 3DIC Compiler、Innovator3D 共同构成三大厂的 3D IC 平台三足鼎立。Cadence Integrity 的 AI 能力细节目前尚无公开确认。</p>
+<p><strong>2022 年｜UCIe 1.0、BoW 与 TSMC 3DFabric：标准与生态同时落地。</strong> 来源：UCIe 1.0 规范，2022 年 3 月 2 日发布（UCIe Consortium 官网；Intel 官网）；BoW（Bunch of Wires）规范，2022 年 7 月 19 日发布（OCP 官网）；TSMC 3DFabric Alliance 与 3Dblox 数据格式，2022 年 10 月推出（TSMC 官网；Synopsys 官网）。当时声称：UCIe 定义了 Chiplet 之间的物理层、协议层与软件模型，支持不同厂商 Chiplet 互操作；BoW 提供低成本的并行互连接口；3Dblox 统一 3D IC 的设计数据格式。后来共识：UCIe 成为 Chiplet 互连的事实标准（2024 年 8 月 6 日发布 2.0 版，加入 3D 封装与可管理性；2025 年 8 月 5 日发布 3.0 版，速率提升至 48/64 GT/s，BusinessWire 2025-08-05）；BoW 与 UCIe 形成互补（BoW 侧重低成本并行接口，UCIe 侧重高速串行接口）；3Dblox 成为 3D IC 设计数据交换的通用格式。<strong>2022 年是「标准年」——UCIe、BoW、3Dblox 三件基础设施同年落地，为 AI 在封装/Chiplet 上的应用铺平了道路。</strong></p>
+<p><strong>2024–2026 年｜UCIe 2.0/3.0、Siemens Innovator3D 与 Fuse：AI 编排进入 3D IC。</strong> 来源：UCIe 2.0（2024-08-06）；UCIe 3.0（2025-08-05，48/64 GT/s）；Siemens Innovator3D IC 2610（2026-10-26，Siemens 博客 Published 2026-10-26；支持 3Dblox 3.0；Integrator 支持 5,000 万引脚级容量）；Siemens × NVIDIA Fuse 3D IC 电热协同（2026-10-21，厂商声称 50×/95%，未经独立复核）。当时声称：Innovator3D IC 2610 是 Siemens 的 3D IC 设计平台新版，支持 3Dblox 3.0 与更大规模设计；Fuse 是 Siemens 与 NVIDIA 合作的 agentic AI 工作流，用 AI 编排多个求解器做 3D IC 的电热协同设计，厂商声称相对传统流程加速 50×、准确率 95%。后来共识（截至 2026-11-08）：Innovator3D IC 的推出时间口径不一（2024-09 vs 2025-06-24 vs 2510「首个版本」），尚未完全厘清；Fuse 的数字为厂商声称，<strong>未见独立第三方复核</strong>，不应作为通用加速比引用。<strong>2024–2026 年的增量是「AI 编排」——不是 AI 替代求解器，而是 AI 协调多个求解器（热、电、时序）在 3D 设计空间里协同搜索。</strong></p>
+<h3 id="方法对比">方法对比</h3>
+<table>
+	<thead>
+			<tr>
+					<th>代际</th>
+					<th>代表方法</th>
+					<th>输入表示</th>
+					<th>模型</th>
+					<th>创新机制</th>
+					<th>典型评估指标</th>
+					<th>局限</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>第 1 代：解析 / 启发式（2007–2015）</strong></td>
+					<td>T3Place（DAC 2007，3D 布局）；热感知 3D 布局系列</td>
+					<td>网表 + 热模型</td>
+					<td>解析优化、模拟退火、启发式</td>
+					<td>热感知目标函数；TSV 数量约束</td>
+					<td>线长、峰值温度、TSV 数</td>
+					<td>目标函数需人工设计；搜索空间大时收敛慢；无学习能力</td>
+			</tr>
+			<tr>
+					<td><strong>第 2 代：学习驱动的 Chiplet Floorplan / DSE（2023–2024）</strong></td>
+					<td>Floorplet（IEEE TCAD 2024）；RLPlanner（DATE 2024）；RapidChiplet（arXiv 2023，2025-03 更新）；Chiplet-Gym（2024）</td>
+					<td>Chiplet 图 + 互连矩阵 + 热/功耗约束</td>
+					<td>强化学习、进化算法、代理模型（surrogate）</td>
+					<td>RL 搜索 floorplan；代理模型替代昂贵仿真；Gym 环境标准化</td>
+					<td>PPA、温度、成本、搜索效率</td>
+					<td>代理模型误差传导；评估函数仍依赖仿真；跨设计迁移弱</td>
+			</tr>
+			<tr>
+					<td><strong>第 3 代：Agent 编排 + 多求解器协同（2026）</strong></td>
+					<td>Siemens Fuse（2026-10-21）</td>
+					<td>3D 设计数据（3Dblox）+ 多物理约束</td>
+					<td>LLM agent 编排多个求解器</td>
+					<td>Agent 分解任务、调用热/电/时序求解器、迭代收敛</td>
+					<td>厂商声称 50×/95%（未经独立复核）</td>
+					<td>数字为厂商声称；无公开基准；agent 的可靠性未验证</td>
+			</tr>
+	</tbody>
+</table>
+<p>代表性研究的评估细节（以下数字均为作者报告，未经独立复现）：</p>
+<ul>
+<li><strong>Floorplet（IEEE TCAD 2024）</strong>：Chiplet floorplan 的学习驱动方法，用强化学习搜索 Chiplet 摆放，目标是 PPA 与热的联合优化。其具体数字尚无逐项公开梳理。</li>
+<li><strong>RLPlanner（DATE 2024）</strong>：用强化学习做 Chiplet floorplan，支持多目标优化。其具体数字尚无逐项公开梳理。</li>
+<li><strong>RapidChiplet（arXiv 2023，2025-03 更新）</strong>：开源 Chiplet 设计空间探索框架，代码公开：<a href="https://github.com/spcl/rapidchiplet">https://github.com/spcl/rapidchiplet</a> 。论文自报：代理模型相对周期级仿真加速 427×–137,682×、平均误差约 2.57%。<strong>加速比为论文自报，代理模型的误差（2.57%）是在特定基准上的数字，不同设计上的误差可能更大。</strong></li>
+<li><strong>Chiplet-Gym（2024）</strong>：标准化的 Chiplet 设计环境（Gym 接口），让不同 RL 方法可在同一环境上比较。其代码可用性与基准细节尚无逐项公开梳理。</li>
+<li><strong>ASPDAC 2025 综述《The Survey of Chiplet-based Integrated Architecture: An EDA perspective</strong>》（DOI 10.1145/3658617.3703134，arXiv:2411.04410）：确立研究域的文献梳理，系统梳理 Chiplet 架构的 EDA 挑战（接口、floorplan、热、测试、良率）。<strong>该综述无统一基准</strong>，其价值是「把领域讲清楚」，不是「给出可比数字」。</li>
+</ul>
+<h3 id="商业落地现状">商业落地现状</h3>
+<table>
+	<thead>
+			<tr>
+					<th>工具</th>
+					<th>厂商</th>
+					<th>历史重要版本/时间线</th>
+					<th>当前可证实状态（截至 2026-11-08）</th>
+					<th>适用场景与限制</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>3DIC Compiler</strong></td>
+					<td>Synopsys</td>
+					<td>2020-04-28 发布，厂商自称「业界首个统一 3D IC 设计平台」；2022 年支持 3Dblox 数据格式</td>
+					<td>仍是 Synopsys 3D IC 产品线核心；与 Fusion Compiler、PrimeTime、IC Validator 集成做 3D 签核</td>
+					<td>从架构探索到签核的完整 3D IC 流程；需 Synopsys 全套工具链；AI 能力细节未确认</td>
+			</tr>
+			<tr>
+					<td><strong>Integrity 3D-IC</strong></td>
+					<td>Cadence</td>
+					<td>2021-10-06 发布；与 Innovus、Tempus、Voltus 集成</td>
+					<td>仍是 Cadence 3D IC 平台核心；支持 3Dblox 与 UCIe 设计</td>
+					<td>3D 系统规划、floorplan、签核；AI 能力细节未确认（公开材料中未查到以「AI 驱动 3D floorplan」为卖点的独立功能命名）</td>
+			</tr>
+			<tr>
+					<td><strong>Innovator3D IC</strong></td>
+					<td>Siemens EDA</td>
+					<td>推出时间口径不一（2024-09 vs 2025-06-24 vs 2510「首个版本」）；2610 版 2026-10-26 发布（Siemens 博客：支持 3Dblox 3.0；Integrator 支持 5,000 万引脚级容量）</td>
+					<td>2610 为当前最新可证实版本；与 Calibre、Tessent 集成</td>
+					<td>大规模 3D 系统设计（5,000 万引脚级容量）；推出时间口径需进一步厘清</td>
+			</tr>
+			<tr>
+					<td><strong>Fuse 3D IC（Siemens × NVIDIA）</strong></td>
+					<td>Siemens EDA × NVIDIA</td>
+					<td>2026-10-21 发布（厂商声称 50×/95%）</td>
+					<td>agentic AI 工作流：用 LLM agent 编排热、电、时序求解器做 3D IC 电热协同设计</td>
+					<td>3D IC 电热协同优化；<strong>数字为厂商声称，未经独立复核</strong>；无公开基准，不宜作为通用加速比引用</td>
+			</tr>
+			<tr>
+					<td><strong>3Dblox（数据格式）</strong></td>
+					<td>TSMC 牵头，Synopsys/Cadence/Siemens 均支持</td>
+					<td>2022-10 随 TSMC 3DFabric Alliance 推出；3.0 版 2026 年（Innovator3D IC 2610 支持 3Dblox 3.0）</td>
+					<td>已成为 3D IC 设计数据交换的通用格式；三大厂平台均支持</td>
+					<td>跨工具 3D 设计数据交换；格式本身不做优化，优化靠上层工具</td>
+			</tr>
+			<tr>
+					<td><strong>UCIe（互连标准）</strong></td>
+					<td>UCIe Consortium（Intel、AMD、Arm、Google、Meta、Microsoft、NVIDIA、Qualcomm、Samsung、TSMC 等）</td>
+					<td>1.0（2022-03-02）；2.0（2024-08-06，加入 3D 与可管理性）；3.0（2025-08-05，48/64 GT/s）</td>
+					<td>事实标准地位已确立；但 2025 年 11 月行业分析仍在问「UCIe 能否真正实现 Chiplet 即插即用」</td>
+					<td>跨厂商 Chiplet 互连；<strong>互操作性的真实程度存争议</strong>，需看具体实现与测试结果，不宜把「符合 UCIe」直接等同于「即插即用」</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>商业部分的总体判断</strong>：三大厂在 3D IC 的落点高度一致——<strong>不在「AI 替代设计」上做文章，而在「统一平台 + 标准接口 + 多求解器协同」上做文章</strong>。这是合理的：3D IC 的签核（热、供电、时序、DRC/LVS）必须 100% 确定，任何概率性预测都不能替代签核判定。2025–2026 年的增量是 Fuse 这类「AI 编排层」的出现，而非 3D 求解器本身的 AI 化。任何宣称「AI 已能自动完成 3D IC 设计」的说法，截至本期均无厂商官方或同行评议证据。</p>
+<p><strong>互操作性争议：UCIe 的「即插即用」之问。</strong> UCIe 官方称其规范「定义了物理层、协议层与软件模型，支持不同厂商 Chiplet 互操作」。但 2025 年 11 月的行业分析《UCIe and the Chiplet Interoperability Question》指出：规范合规不等于实际互操作——不同厂商的物理实现（Bump 间距、信号完整性、电源管理）在细节上仍有差异，需要实际的互操作测试（如 UCIe Consortium 的合规测试）来验证。<strong>截至本期，公开的跨厂商 UCIe 互操作成功案例仍有限</strong>，这是 Chiplet 生态从「标准发布」走向「生态成熟」必须跨过的门槛。追踪重点：UCIe Consortium 的合规测试进展、首个跨厂商量产 Chiplet 系统的公开案例。</p>
+<h3 id="开源与实践路线">开源与实践路线</h3>
+<ul>
+<li><strong>RapidChiplet（设计空间探索框架）</strong>：论文 <a href="https://arxiv.org/abs/2305.19364">https://arxiv.org/abs/2305.19364</a> （2023，2025-03 更新）；代码 <a href="https://github.com/spcl/rapidchiplet">https://github.com/spcl/rapidchiplet</a> 。代理模型相对周期级仿真加速 427×–137,682×、平均误差约 2.57%（论文自报）。</li>
+<li><strong>Floorplet（Chiplet floorplan）</strong>：IEEE TCAD 2024。代码可用性尚未逐项确认。</li>
+<li><strong>RLPlanner（Chiplet floorplan）</strong>：DATE 2024。代码可用性尚未逐项确认。</li>
+<li><strong>Chiplet-Gym（标准化环境）</strong>：2024。代码可用性尚未逐项确认。</li>
+<li><strong>ASPDAC 2025 综述</strong>：DOI 10.1145/3658617.3703134，arXiv:2411.04410。确立研究域的文献梳理，无统一基准。</li>
+<li><strong>UCIe 规范</strong>：<a href="https://www.uciexpress.org/">https://www.uciexpress.org/</a> （1.0/2.0/3.0 规范文本，3.0 速率 48/64 GT/s，BusinessWire 2025-08-05）。</li>
+<li><strong>3Dblox</strong>：TSMC 3DFabric Alliance，2022-10 推出；3.0 版 2026 年。</li>
+</ul>
+<p>建议的最小验证实验（建议，不等于已运行）：</p>
+<p><strong>实验 A：RapidChiplet + BookSim2 的 Chiplet DSE 小闭环</strong></p>
+<ol>
+<li>克隆 RapidChiplet 仓库，按其教程跑一个小规模 Chiplet 系统（如 4 个 Chiplet 的简单拓扑）的设计空间探索。</li>
+<li>用 BookSim2 做周期级仿真作为真值，对比 RapidChiplet 代理模型的预测误差。</li>
+<li><strong>判断成败的指标</strong>：代理模型在未见过拓扑上的平均误差（论文自报约 2.57%，看能否复现）；探索找到的 Pareto 前沿是否优于随机搜索。<strong>成功标准</strong>：平均误差 &lt;5% 且 Pareto 前沿优于随机搜索，否则判定为「代理模型在新拓扑上不可靠」。</li>
+<li>成本：约半天量级；无需 GPU，CPU 可跑。</li>
+</ol>
+<p><strong>实验 B：UCIe 3.0 规范阅读 + 互操作性核查</strong></p>
+<ol>
+<li>阅读 UCIe 3.0 规范的物理层与协议层章节，记录其对 Bump 间距、信号完整性、电源管理的具体要求。</li>
+<li>检索公开的跨厂商 UCIe 互操作测试案例，记录已验证的厂商组合与未验证的组合。</li>
+<li><strong>判断成败的指标</strong>：能否列出一张「已验证互操作 vs 未验证」的对照表；UCIe 规范中哪些要求是「必须」（mandatory）、哪些是「可选」（optional）——可选部分正是互操作风险的来源。</li>
+</ol>
+<h3 id="工程判断与待追踪问题">工程判断与待追踪问题</h3>
+<p><strong>工程判断：</strong></p>
+<ol>
+<li><strong>标准与数据先行，算法跟进。</strong> 本线 10 年的最大教训是：2015–2022 年 Chiplet 的进展慢，不是因为算法不够好，而是因为接口与数据格式不统一；2022 年 UCIe/BoW/3Dblox 同年落地后，AI 才有了「一个系统」可以优化。做选型时，先问「设计数据能不能在工具间流转、Chiplet 能不能跨厂商互换」，再问模型结构。</li>
+<li><strong>热是 3D 的第一约束，不是事后检查项。</strong> 3D 堆叠把热流从「平面散热」变成「垂直穿过多层硅」，峰值温度直接决定良率与可靠性。任何 3D floorplan 方法如果不把热作为一等目标，其结果在工程上不可用。Fuse 的「电热协同」正是抓住了这一点。</li>
+<li><strong>代理模型的误差会传导到搜索结果。</strong> RapidChiplet 的代理加速 427×–137,682× 很诱人，但 2.57% 的平均误差是在特定基准上的数字；在新拓扑、新工艺上，误差可能更大。用代理模型做搜索时，必须定期用真仿真校准，否则搜索会在代理模型的误差里「过拟合」。</li>
+<li><strong>「即插即用」要打引号。</strong> UCIe 合规不等于实际互操作，跨厂商 Chiplet 系统的公开成功案例仍有限。在选型 Chiplet 方案时，要求供应商提供具体的互操作测试证据，而不是只看「符合 UCIe」的声明。</li>
+<li><strong>AI 的角色是编排，不是替代。</strong> Fuse 的 agentic 工作流是目前最可信的 AI 在 3D IC 上的落点：LLM agent 分解任务、调用确定性求解器、迭代收敛——签核仍归求解器。任何把「AI 直接生成 3D 布局」作为卖点的方案，截至本期均无可复现证据。</li>
+</ol>
+<p><strong>待追踪问题：</strong></p>
+<ul>
+<li>Q1：Siemens Innovator3D IC 的推出时间口径（2024-09 vs 2025-06-24 vs 2510「首个版本」）能否厘清？各版本的功能差异是什么？</li>
+<li>Q2：Cadence Integrity 3D-IC 的 AI 能力细节（是否有以「AI 驱动 3D floorplan」为卖点的独立功能）能否在公开材料中确认？</li>
+<li>Q3：OpenROAD 是否有原生的 3D-IC/Chiplet 设计流程？若无，开源 3D IC 工具链的缺口有多大？</li>
+<li>Q4：HBM4 标准的正式发布日期与关键参数（带宽、堆叠层数）能否以 JEDEC 官方来源确认？</li>
+<li>Q5：Lakefield（Intel Foveros 首款产品）的量产结果与市场表现如何？Foveros 在 Intel 后续产品（如 Meteor Lake）中的实际应用情况？</li>
+<li>Q6：BoW 规范的版本沿革（1.0/1.1/2.0）能否逐版核对？BoW 与 UCIe 在实际产品中的分工是否已明确？</li>
+<li>Q7：Floorplet、RLPlanner、Chiplet-Gym 的代码是否公开可用？各工具的最新维护状态如何？</li>
+<li>Q8：Fuse 3D IC 的 50×/95% 厂商声称是否有独立第三方复核或客户案例？Siemens 是否发布了 Fuse 的技术白皮书？</li>
+<li>Q9：UCIe Consortium 的合规测试进展如何？首个跨厂商量产 Chiplet 系统的公开案例何时出现？</li>
+</ul>
+<h3 id="说明">说明</h3>
+<ul>
+<li>本回顾覆盖约 2013–2026 年。来源以英文厂商官网、Consortium 官网、arXiv/会议论文为主：2013–2015 年的 HBM 标准化与 AMD Fiji 首发以 JEDEC 官网与 AMD 官网为准；2016–2017 年的 DARPA CHIPS 以 HPCWire 与 TechCrunch 报道为准；2018 年的 AIB 开放与 Foveros 发布以 Intel 官网为准；2019 年的 EPYC Rome 以 AMD 官网为准；2020–2021 年的 3DIC Compiler 与 Integrity 3D-IC 以厂商官网为准；2022 年的 UCIe 1.0、BoW、3DFabric 以 Consortium/OCP/TSMC 官网为准；2024–2026 年的 UCIe 2.0/3.0、Innovator3D IC 2610、Fuse 以 BusinessWire、Siemens 博客与 Siemens 新闻稿为准。中文、日文的封装/Chiplet 工作未系统梳理，可能遗漏。</li>
+<li>「当前可证实状态」以 2026-11-08 的公开信息为准；厂商产品页（如 3DIC Compiler、Integrity 3D-IC）未逐一全文核对版本号，具体版本号未确认。</li>
+<li>尚未确认的缺口：Innovator3D 推出时间口径不一（2024-09 vs 2025-06-24 vs 2510「首个版本」，三个来源口径不一致，Q1 追踪）；Cadence Integrity AI 能力细节未确认（公开材料中未查到以「AI 驱动 3D floorplan」为卖点的独立功能命名，不代表不存在，仅代表公开材料未覆盖，Q2 追踪）；OpenROAD 是否有原生 3D-IC/Chiplet 流程未确认（公开材料未发现，Q3 追踪）；HBM4 标准日期仅见二手转引，未以 JEDEC 官方来源确认（Q4 追踪）；Lakefield/Foveros 量产结果未确认（Foveros 首款产品 Lakefield 的市场表现与后续应用情况尚无公开梳理，Q5 追踪）；BoW 版本沿革未逐版核对（BoW 1.0/1.1/2.0 的版本差异尚无逐版梳理，Q6 追踪）；Floorplet/RLPlanner 代码可用性未逐项确认（两工具的代码是否公开可用、最新维护状态如何，尚无逐项确认，Q7 追踪）；Fuse 数字为厂商声称（50×/95% 未见独立第三方复核，不应作为通用加速比引用，Q8 追踪）。</li>
+<li>文中百分比与加速倍数（约 15%、427×–137,682×/2.57%、50×/95% 等）均为原作者或厂商报告的数字，未经独立复现；Floorplet、RLPlanner 的具体数字以论文摘要与公开报道为准，未逐表核对（IEEE 全文未付费获取）。第 6 节的建议实验尚未运行，建议实验不等于已运行实验；未联系厂商核实产品功能与定价。</li>
+</ul>
+
+  
+</article>
+</main>
+</div></body>
+</html>

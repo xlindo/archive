@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI × EDA 日报｜2026-11-22 · 归档</title>
+<link rel="stylesheet" href="/archive/style.css">
+<script src="/archive/theme.js"></script>
+</head>
+<body><div class="shell">
+<header>
+  <a href="https://xlindo.com/">返回 xlindo.com</a>
+  
+  <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+    <span class="theme-icon sun" aria-hidden="true">☀︎</span>
+  </button>
+</header>
+<main>
+
+
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#要点">要点</a></li>
+    <li><a href="#产业动态">产业动态</a>
+      <ul>
+        <li><a href="#anthropic-424b4-全文核查招股书未披露芯片设计内容">Anthropic 424B4 全文核查：招股书未披露芯片设计内容</a></li>
+        <li><a href="#moores-lab-口径之谜基本解开">Moores Lab 口径之谜基本解开</a></li>
+        <li><a href="#其他动态">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#学术研究">学术研究</a></li>
+    <li><a href="#开源生态">开源生态</a>
+      <ul>
+        <li><a href="#重点更新">重点更新</a></li>
+        <li><a href="#其他动态-1">其他动态</a></li>
+        <li><a href="#持续关注">持续关注</a></li>
+      </ul>
+    </li>
+    <li><a href="#产品与开发者">产品与开发者</a>
+      <ul>
+        <li><a href="#chipagentsthe-current-open-rtl-benchmarks-are-finished开源-rtl-基准审计">ChipAgents《The Current Open RTL Benchmarks Are Finished》：开源 RTL 基准审计</a></li>
+        <li><a href="#其他动态-2">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#社区热议">社区热议</a>
+      <ul>
+        <li><a href="#frostbiteai-从零发现设计并验证的新-cpu-架构architect-labs">Frostbite：AI 从零发现、设计并验证的新 CPU 架构（Architect Labs）</a></li>
+        <li><a href="#其他动态-3">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#本期小结">本期小结</a></li>
+    <li><a href="#历史回顾生成式模型在芯片版图生成中的应用从自回归到扩散模型约-20192026">历史回顾：生成式模型在芯片版图生成中的应用——从自回归到扩散模型（约 2019–2026）</a>
+      <ul>
+        <li><a href="#核心结论">核心结论</a></li>
+        <li><a href="#背景传统路线与生成式方法的分界">背景：传统路线与生成式方法的分界</a></li>
+        <li><a href="#时间线">时间线</a></li>
+        <li><a href="#方法对比">方法对比</a></li>
+        <li><a href="#商业落地现状">商业落地现状</a></li>
+        <li><a href="#开源与实践路线">开源与实践路线</a></li>
+        <li><a href="#工程判断与待追踪问题">工程判断与待追踪问题</a></li>
+        <li><a href="#说明">说明</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </details>
+</aside>
+
+<article>
+  <a href="/archive/channels/ai/">返回 AI</a>
+  <div class="meta">
+  
+    <a class="channel" href="/archive/channels/ai/">AI</a>
+  
+  <time datetime="2026-11-22">2026-11-22</time>
+</div>
+
+  <h1>AI × EDA 日报｜2026-11-22</h1>
+  
+  <ul class="tag-list" aria-label="文章标签">
+    <li><a href="/archive/tags/ai--eda/">AI × EDA</a></li><li><a href="/archive/tags/%E6%97%A5%E6%8A%A5/">日报</a></li>
+  </ul>
+
+
+  <p>覆盖时段：2026-11-21 09:00 至 2026-11-22 09:00（北京时间）</p>
+<h2 id="要点">要点</h2>
+<ol>
+<li><strong>Frostbite：AI 从零发现、设计并验证的新 CPU 架构</strong>：Architect Labs 宣布基于 interaction nets 的通用 CPU 与全新 ISA，agent 群自主迭代编译器、ISA、架构、微架构、RTL、验证直至最终 GDS；自研形式化规约语言 ASL，规约最终降为 800k+ 行 Lean；四轮搜索共试 58 个想法、保留 37 个；7nm 综合 800 MHz、最终 GDS 500 MHz；25 个工作负载几何均值 4.59x perf/W、平均 8.77x perf/area。全部为前硅自报，基线是未具名双发射顺序核，RTL/ISA 尚未公开；HN 帖 667 分、353 条评论。博客发表于 2026-11-18，HN 讨论于 2026-11-20。</li>
+<li><strong>学术与产业的周末空窗</strong>：周一（11 月 23 日）的新一批 arXiv 论文尚未公布，v1 日期为 2026-11-20 的论文将在下期收录；Cadence、Synopsys、Siemens EDA、NVIDIA 等厂商周末无新发布。</li>
+<li><strong>开源合并活跃、无新版本发布</strong>：OpenROAD 9 项（GPL 布局发散修复三连与 Web GUI 安全修复）、KLayout 7 项（DRC/LVS/Spice 修复批，0.30.14 在途）、Surelog 解析器四连、Slang 三项新能力、LibreLane dev 分支恢复动态；UHDM v1.90 的发布时间为 2026-11-22T01:56:32Z，在本期覆盖时段之后，将在下期收录。</li>
+<li><strong>两项长期跟进闭合</strong>：Anthropic 424B4 全文关键词核查完成——招股书未披露芯片设计内容（&ldquo;chip design&rdquo;/&ldquo;custom silicon&rdquo; 均无命中），11 月 3 日路演说法未进入具有法律效力的招股书；Moores Lab 口径之谜基本解开（首页百分比为每样本最佳成绩，排行榜 13 行、首页 33 entries/209 dims）。</li>
+<li><strong>ChipAgents 发布开源 RTL 基准审计</strong>：653 个任务仅 15% 的 spec 与测试一致，修复后模型通过率上升 14–23 个百分点；该文只有&quot;2026 年 11 月&quot;的月份精度，具体发表日未确认。</li>
+</ol>
+<hr>
+<h2 id="产业动态">产业动态</h2>
+<p>本期主要厂商均无官方新发布，属周末空窗。Cadence、Synopsys、Siemens EDA、NVIDIA、Google/DeepMind、Ansys、Keysight、Flexcompute、ChipAgents、ChipNexus、HyperS2C、Moores Lab、AidaChip 均无新的一手披露。以下两项为长期跟进的闭合结论，其余为状态更新。</p>
+<h3 id="anthropic-424b4-全文核查招股书未披露芯片设计内容">Anthropic 424B4 全文核查：招股书未披露芯片设计内容</h3>
+<p>Anthropic 的 424B4 招股书落款 2026-11-18、2026-11-19 提交。全文关键词检索结果：&ldquo;chip&rdquo; 仅 2 处命中，均为 &ldquo;multi-chip compute architecture&rdquo;（指跨 AWS 等多厂商芯片的算力架构，非设计芯片）；&ldquo;chip design&rdquo; 0 命中、&ldquo;custom silicon&rdquo; 0 命中、&ldquo;silicon&rdquo; 0 命中、&ldquo;semiconductor&rdquo; 仅 1 处（与电力、互联网并列的历史性泛指）。&ldquo;Claude is Accelerating Our Ability to Close the Loop&rdquo; 一节称 Claude 参与后续模型的研究、训练、测试，未提及任何硬件/芯片设计工作。</p>
+<p>需要留意的是证据范围：结论基于招股书文本的关键词检索，未逐行通读全部约 350 页正文与财务附表，但 Prospectus Summary、Business、Growth Strategy 等关键章节均已覆盖。11 月 3 日路演中&quot;Claude 设计芯片&quot;的说法仍只是路演说法，未进入具有法律效力的招股书。旁证方面，2026-11-20 的 LinkedIn 分析称最终招股书中与定制芯片最接近的是约 $161B 的 TPU 设备租赁付款（经 Broadcom 与融资方），那是算力采购支出，不是芯片设计能力披露。</p>
+<p><strong>为什么重要</strong>：路演叙事与法定披露之间的落差，本身就是判断&quot;AI 设计芯片&quot;商业叙事可信度的一条标尺。</p>
+<p>来源：<a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm</a></p>
+<h3 id="moores-lab-口径之谜基本解开">Moores Lab 口径之谜基本解开</h3>
+<p>2026-11-22 00:59 UTC 的页面状态：排行榜仍为 13 行，前五名分数为 94.1/88.0/86.7/86.6/83.9；首页显示 5 samples、6 dimensions/entry、33 entries、6 engineers、209 dimensions rated、406,038,717 tokens processed。首页 5 个百分比（按页面顺序 86.7%、75.7%、94.1%、88.0%、72.9%）对应每样本最佳成绩：AXI4-Lite to APB3 Bridge 94.1%、Weighted Round Robin Arbiter 88.0%、AXI4 NIC Fabric 86.7%、Multi-Channel DMA Controller 75.7%、Serial Data Receiver 72.9%，与排行榜各样本最高分逐一对应。也就是说，首页数字不是总榜前五。</p>
+<p>仍有一处残留矛盾：此前曾记录到&quot;38 entries / 245 dims&quot;，与 11 月 18 日、22 日两次&quot;33 / 209&quot;的页面状态对不上，原因未完全解释；首页文案称 entries 为归档（&ldquo;whatever the queue has since done with them&rdquo;），可能存在条目移除或重评。38 不再作为当前值，后续观察是否回升。</p>
+<p>来源：<a href="https://benchmark.mooreslab.ai/leaderboard">https://benchmark.mooreslab.ai/leaderboard</a> ；<a href="https://benchmark.mooreslab.ai/">https://benchmark.mooreslab.ai/</a></p>
+<h3 id="其他动态">其他动态</h3>
+<ul>
+<li><strong>AidaChip 后续</strong>：SemiWiki CEO 访谈发表于 2026-11-19T20:00:15Z（北京时间 11 月 20 日 04:00），更新于 2026-11-20T05:09:50Z，属 11 月 20 日已报发布事件的配套内容。访谈新增细节：试点为&quot;3+ real chip projects heading to tapeout&quot;（口径较此前&quot;三个试点 beta&quot;更具体）；20 余次客户发现访谈中约 7/10 的时间花在对齐上；Wilson 2024 年数据称约 70% 的返工源于规格变更导致的设计错误。Electronics Weekly 原文仍未定位（TheSemiconHub 转载页确认 EW 为原始来源、发表于 2026-11-20，但只链向 EW 配图）；AidaChip 官方新闻稿仍未找到。<a href="https://semiwiki.com/ceo-interviews/376621-ceo-interview-with-khaled-alashmouny-of-aidachip/">https://semiwiki.com/ceo-interviews/376621-ceo-interview-with-khaled-alashmouny-of-aidachip/</a></li>
+<li><strong>Mistral × NVIDIA</strong>：公开基准/数据集仍未发布；现有材料只有 10 月 21 日合作宣布的复述（明确写&quot;已承诺、未定日期、无结果&quot;），无新证据。</li>
+<li><strong>Synopsys Autopilot</strong>：GA 仍未宣布，官方口径仍为&quot;计划 2026 年底&quot;（9 月 28 日官方稿：50+ engagements）。厂商声称验证闭合最高 50×、覆盖率 +20%、生产力 +30%，均未经独立验证。</li>
+<li><strong>Cadence Maestro</strong>：early access 仍无客户反馈；现有材料只有 10 月 26 日发布稿的复述（约十余个 engagement，Socionext 与 Silicon Labs 被点名&quot;计划采用 Maestro&quot;，无实测结果）。30% 质量提升 / 5× token 效率为 Cadence 内部初期评估、对比模型未具名，属厂商声称。</li>
+<li><strong>ChipNexus NEX Analog Agent</strong>：仍无部署客户与成功率披露；最新仍为 10 月 27 日官方稿（未具名头部半导体客户、5 个拓扑、10+ GHz、三工艺、每节点 1–2 小时）。ChipNexus 博客《Built for Silicon. Three Years in the Making.》无日期，提及的企业合作无时间锚点。</li>
+<li><strong>HyperS2C HyperHybrid</strong>：后续无进展；只有 11 月 13 日发布会与 11 月 15/16 日报道的转载，无官方发布稿、工具可用性、客户采用或对比数据。</li>
+<li><strong>ICCAD 2026 获奖名单</strong>：会议已于 2026-11-08–12 结束，官方获奖名单仍未公布，官网未定位到独立 awards 名单页。唯一证据仍为 Deming Chen 的 LinkedIn 开幕日帖（约 11 月 9 日）：McCalla 最佳论文奖与十年回顾最具影响力论文奖已颁，另提及 Robert Wille、X. Sharon Hu、Jingtong Hu、Tsung-Wei Huang、Zhiru Zhang 为其他获奖者，但未给出获奖论文名。</li>
+<li>其余厂商动态均为既往已报事件的转载与主题外内容，无新进展：Siemens 收购 Breker（11 月 17 日已报）、Lauterbach（11 月 10 日已报）；Synopsys EuroCDP（官方稿 2026-11-04）、Synopsys × AMD MI455X（2026-07-23）、GPT-Synopsys（9 月 30 日）、Autopilot/AgentEngineer（9 月 28 日）；Cadence ChipStack RTL Generation Agent（9 月 22 日）、ChipStack Level-5（Computex 6 月）、AuraStack × Nokia/M2000（10 月 21 日已报）、Maestro（10 月 26 日已报）、Q3 财报（10 月 26 日已报）；NVIDIA 供应链协议（11 月 17 日）、Vera Rubin/Feynman GTC 2026（旧事件）、CES 2027 Vera CPU 获奖（未来奖项，非 EDA）、NVIDIA × Microsoft（通用 agent/PC 算力，主题外）、OpenShell 捐赠 CNCF（11 月 10 日）、NVIDIA × Siemens GPU 加速 EDA（CES 2026 旧稿）；OpenAI AMD 14% PPA（11 月 18 日已报；14% 为单块峰值、厂商声称，无分块明细表，11 月 21 日的二手复述均为重复）；<a href="http://emergent.sh">emergent.sh</a>&ldquo;vibecoding 33×&ldquo;文（11 月 20 日已报内容的聚合改写；该站此前对收音机板 AM/FM 的转述已被证实失实，勿引用）；AidaChip 的 Wisevoter/TheSemiconHub/SemiWiki 材料（11 月 19/20 日，已报事件的配套与转载）；HyperS2C PulseAugur 页面更新时间戳为聚合器重抓时间，底层仍为 11 月 13/15 日已报事件；Zacks 11 月 19 日 Cadence/Synopsys 行业展望（分析师前瞻，重述 Maestro 与 Q3）；Keysight ADS agentic AI（官方稿实为 2025-12-16 标注/10 月 6 日发布）、Keysight 6G ISAC、PCIe 7.0 测试（主题外）；Siemens HyperLynx Agentic Toolkit（官方博客 11 月 9 日、官方稿 11 月 11 日）、Siemens 机器人夹爪增材制造（11 月 16 日，主题外）、Siemens × NVIDIA 3D IC（10 月 21 日已报）；Google/DeepMind BTTF 波形调试 agent（arXiv 10 月 13 日；11 月 15/17 日二手报道）、AlphaChip 争议回应论文（11 月 12 日左右）；Ansys 2026 R1（2026-03-11）；&ldquo;Jensen Huang 11-12 卸任、Colette Kress 任临时 CEO&quot;的说法（Asia Daily 11 月 21 日文）来自单一低权威聚合源、未核实且属公司人事主题，不采信。</li>
+</ul>
+<hr>
+<h2 id="学术研究">学术研究</h2>
+<p>本期无新论文收录。周六、周日 arXiv 无新公告，最新一批为 2026-11-20（周五）公布的论文；周一（11 月 23 日）的新一批尚未公布，v1 日期为 2026-11-20 的论文将在下期收录。已有论文的新版本方面，本期亦无新增。</p>
+<p>此前观察中的论文（2611.25380、2611.26003、2611.26450、2611.25636、2611.24381、2611.24733、2611.23806、2611.24880）本期无新证据；LOCA（2611.25324，v1 为 2026-11-19T00:58:40Z）已在往期处理，本期不重复收录。</p>
+<hr>
+<h2 id="开源生态">开源生态</h2>
+<p>本期共 33 项合并与 5 项简讯，无新版本发布；以下除注明外均为已合并、尚未随版本发布的变更。UHDM v1.90 的发布时间为 2026-11-22T01:56:32Z，在本期覆盖时段之后，将在下期收录；KLayout 0.30.14 处于发版准备中，尚未发布。</p>
+<h3 id="重点更新">重点更新</h3>
+<p><strong>OpenROAD（9 项）</strong></p>
+<ul>
+<li>#12411 <code>gpl: ignore single-pin nets when spreading stacked cells</code>（合并于 2026-11-22T00:40:07Z）。</li>
+<li>#12408 <code>gpl: spread movable cells that start at the same location</code>（2026-11-21T22:39:55Z，放置发散 GPL-0305 修复）。</li>
+<li>#12380 <code>dbSta: link_hier_module adds a module to a loaded hierarchical design</code>（22:36:57Z，新增能力，修复 STA-0201 阻塞）。</li>
+<li>#11943 <code>web: a script view for gui:: commands with no Qt window</code>（18:52:26Z，新增能力，+1648/-156；创建于 2026-10-22）。</li>
+<li>#12392 <code>rsz: Fix RecoverPower failed move rollback</code>（06:29:25Z）。</li>
+<li>#12290 <code>Web GUI: a slack histogram bar lists the endpoints it counted</code>（06:19:20Z）。</li>
+<li>#12227 <code>Web GUI: launch the browser without a shell</code>（06:07:06Z，安全修复：URL 经 shell 可注入执行）。</li>
+<li>#12297 <code>gpl: decide incremental phase 2 and report reverts from the saved snapshot</code>（04:42:54Z）。</li>
+<li>#12407 <code>fsv: fix the sign of sky130.itf's resistive etch</code>（03:12:42Z）。</li>
+</ul>
+<p><strong>LibreLane（1 项，合并进 dev 分支）</strong></p>
+<ul>
+<li>#1067 <code>yosys.*synthesis: fix area calculation + more</code>（合并于 2026-11-21T14:37:31Z，新增 SYNTH_STAT_STDCELLS_ONLY，面积计入 macro；dev 分支提交 4cf0162）。默认分支本期无提交，dev 分支恢复动态。</li>
+</ul>
+<p><strong>ABC（2 项）</strong></p>
+<ul>
+<li>#606 <code>Keep the first word-level Verilog parse error</code>（07:49:52Z）。</li>
+<li>直接提交 023899a <code>Improvements to imc</code>（提交于 07:36:51Z）。</li>
+</ul>
+<p><strong>Verilator（5 项）</strong></p>
+<ul>
+<li>#9318 <code>Guard method receivers in wait triggers</code>（16:05:00Z）。</li>
+<li>#9301 <code>Fix missing MULTIDRIVEN and SELRANGE lint (#3909) (#8107)</code>（14:52:02Z）。</li>
+<li>#9310 <code>Avoid repeated DFG sink scans during variable removal</code>（12:41:25Z，性能：消除 O(N²) 扫描）。</li>
+<li>#9293 <code>Resolve SVA NFA links in dependency order</code>（01:36:42Z，性能，无功能变化）。</li>
+<li>#9296 <code>Fix escaped identifiers in emitted Verilog</code>（01:06:34Z，+963/-126，21 个文件）。</li>
+</ul>
+<p><strong>Slang（3 项）</strong></p>
+<ul>
+<li>#2136 <code>Report a pure virtual method called through super or a superclass scope</code>（12:59:13Z，新诊断 -Wqualified-pure-virtual-call）。</li>
+<li>#2135 <code>Add --macro-prefix-map for the file names __FILE__ expands to</code>（12:56:22Z）。</li>
+<li>#2128 <code>Driver: Add preprocessor line directive output</code>（12:45:54Z，新能力 &ndash;preprocess-lines；+595/-35）。</li>
+</ul>
+<p><strong>Icarus Verilog（2 项）</strong></p>
+<ul>
+<li>#1856 <code>Allow extern method return type - parameterized class #1855</code>（合并于 2026-11-22T00:11:42Z）。</li>
+<li>#1854 <code>design_dump: stop endless recursion printing a cyclic class type</code>（2026-11-21T23:33:55Z）。</li>
+</ul>
+<p><strong>Surelog（4 项）</strong></p>
+<ul>
+<li>#4279 <code>Parser: answer cast / call lookahead by matching brackets</code>（20:04:27Z）。</li>
+<li>#4278 <code>Parser: answer the conditional operator's ? from the precedence</code>（19:01:42Z）。</li>
+<li>#4276 <code>Multi-process mode: parse each file once</code>（16:10:14Z，性能：-mp 下每文件原解析两次）。</li>
+<li>#4275 <code>Parser: answer the dangling-else decisions from the next token</code>（05:12:05Z）。</li>
+</ul>
+<p><strong>KLayout（7 项）</strong></p>
+<ul>
+<li>#2556 <code>Bugfix/issue 2553</code>（15:01:28Z，DRC 错误标记落在 clip 区外；+368/-142，41 个文件）。</li>
+<li>#2559 <code>Fixing issue #2540 (Spice reader compatibility topics)</code>（13:45:43Z）。</li>
+<li>#2557 <code>Fixing buf #2554 (binary serialization of ICplxTrans)</code>（13:44:27Z）。</li>
+<li>#2558 <code>Fixing issue #2551</code>（13:44:12Z）。</li>
+<li>#2543 <code>Bugfix/issue 2542</code>（13:43:18Z）。</li>
+<li>#2539 <code>Bugfix/issue 2536</code>（15:01:47Z；底层问题 2536：<code>Texts#not_interacting</code> 在 flat 模式下遇空 Region 应返回全部 texts 却返回空）。</li>
+<li>#2545 <code>Bugfix/issue 2541</code>（13:43:54Z；底层问题 2541：LVS 多边形 net 合并后 <code>shapes_of_terminal</code> 与 LVS 数据库只保留一个终端多边形）。</li>
+</ul>
+<h3 id="其他动态-1">其他动态</h3>
+<ul>
+<li>ORFS #4705 <code>Tighten gf12/coyote clock period</code>（合并于 2026-11-21T17:26:45Z；时钟 4.0ns→2.4ns，WNS +0.671→-0.043，TNS 0→-2.167；属基准配置收紧，非工具能力变化）。</li>
+<li>ABC 直接提交 b33bd54 <code>Misc changes</code>（提交于 07:45:45Z）。</li>
+<li>UHDM #1185 <code>Bump version to 1.90</code>（合并于 2026-11-22T00:58:54Z；配套 Surelog 1.90；v1.90 发布于 2026-11-22T01:56:32Z，在本期覆盖时段之后，下期收录）。</li>
+<li>Surelog #4277 <code>Parser: drop the &amp;&amp; chain from the conditional operator</code>（18:25:14Z，+6/-6 语法清理）。</li>
+<li>Slang 直接提交 64 条：61 条 13:11–13:12Z 的 SV 一致性小修，另有 c7df013（15:23:47Z）、03cfe8d（14:48:53Z，警告回归修复）、a8449ec（13:26:33Z）与 f1bf96f Cleanup。</li>
+<li>构建、CI 与文档类小变更：OpenROAD #12409、#12356、#11582（bazel/构建配置）；ORFS #4872、#4870、#4869、#4868、#4867、#4866、#4865（删无用脚本/目标/CI）；LibreLane #1074（chore: update pdk hashes）；Verilator 直接提交 005ee50 <code>CI: Improve Claude review job</code>（16:07:07Z）；Surelog #4280（README 文档）；Icarus 直接提交 e95aa26 Cppcheck cleanup（23:11:02Z）；KLayout 直接提交 8 条（b98a9e6 Regenerating stubs、36d427f Preparations for 0.30.14、56d2e27 Resolving a merge issue、12519a7、a9839d9、76d94b3、7fd0cda、e187dd5，其中数条为旧分支 cherry-pick；0.30.14 尚未发布）。</li>
+<li>上一覆盖时段（UTC 2026-11-20T01:00–2026-11-21T01:00）的补充记录：Icarus 5 条直接提交（ad2a63b 文档、2250e1a 脉冲时序诊断、a60b3ae 回退 ivtest、b11df5d 合并提交、239c179 合并 upstream master，均为标量时序系列配套整理）；Slang 直接提交 57478f2 <code>Update version and changelog for 12.2 release</code>（2026-11-20T16:24:34Z）。该时段内的发布（slang v12.2、UHDM v1.89 / Surelog v1.89）均已在往期收录。</li>
+<li>本期无合并与提交的仓库：OpenSTA、Yosys、CIRCT、Verible、cocotb、nextpnr、Chisel、Amaranth、LiteX、Chipyard、skywater-pdk、foss-asic-tools、iEDA、AiEDA、OpenFASOC、OpenRAM、OpenDB、OpenRCX、sby，以及 f4pga 组织全部 10 个库（prjxray、f4pga-arch-defs、prjuray、ideas、prjxray-db、symbiflow-xc7z-automatic-tester、prjuray-db、f4pga-website、actions、.github）。</li>
+</ul>
+<h3 id="持续关注">持续关注</h3>
+<ul>
+<li><strong>Verilator 合并后测试失败仍未修复</strong>：#9210（<code>Support '// coverage off/on' and '// pragma coverage off/on' comments</code>）与 #9219（coverage toggle 宽度）合并后 master 测试失败，本期 5 个合并 PR 均未提及 #9210/#9219，尚无可认定的修复。</li>
+<li><strong>CIRCT ESIRuntime-0.9.0 的发布可见性异常</strong>：该发布在 Atom feed 中列出（updated 2026-11-17T20:11:59Z，源自 PR #11606），发布页可正常打开，发布事实成立；但 REST 接口按 tag 查询仍返回 404，属接口可见性异常。</li>
+</ul>
+<hr>
+<h2 id="产品与开发者">产品与开发者</h2>
+<p>本期无确认发表于本覆盖时段内的新产品发布；最接近的一项是 ChipAgents 的开源 RTL 基准审计，其具体发表日只有月份精度，未能确认。</p>
+<h3 id="chipagentsthe-current-open-rtl-benchmarks-are-finished开源-rtl-基准审计">ChipAgents《The Current Open RTL Benchmarks Are Finished》：开源 RTL 基准审计</h3>
+<p>ChipAgents 审计了 5 个开源 RTL 基准共 653 个任务（CVDP 非 agent/agent/heavy、RTLLM v2.1、ChipBench），把 spec、参考 RTL 与隐藏测试翻译成 Lean 4 做形式互查。作者报告：仅 15% 任务的 spec 与测试一致；用 QA agent 修复 spec/测试并经专家逐项复核后，4 个模型通过率上升 14–23 个百分点（Claude Opus 5.5 从 77%→96%，Kimi K3.1 Pro 从 69%→92%）；审计还揭示污染问题——Opus 在 160 个 spec 欠定任务中答对 75 个，多靠回忆开源设计/习题。作者为 Surya Gunukula、Jerry Yicheng Wang、Kexun Zhang。以下数字均为作者报告。</p>
+<p>需要留意的是日期精度：文中提及 &ldquo;OpenAI had developers review its tasks&rdquo;，故晚于 OpenAI 11 月 18 日的报告，但页面与索引均只有&quot;2026 年 11 月&quot;的月份精度，具体发表日无法确认；若后续确认发表日在本覆盖时段内，将按新发布收录。</p>
+<p><strong>为什么重要</strong>：它从基准一侧印证，当前 RTL 生成基准的分数水分不小——任何&quot;通过率&quot;数字都应先问 spec 与测试是否一致。</p>
+<p>来源：<a href="https://chipagents.ai/research/open-rtl-benchmarks">https://chipagents.ai/research/open-rtl-benchmarks</a></p>
+<h3 id="其他动态-2">其他动态</h3>
+<ul>
+<li><strong>IC Studio</strong>：最新 release 仍为 v0.2.11（发布于 2026-11-19T22:46:12Z），v0.2.12 不存在。本期有 4 条提交：<code>adaeccb</code> 03:55:29Z &ldquo;feat(pixel): FDTI device model, 2x2 Bayer FDTI cell, QE calibration, superellipse microlens&rdquo;；<code>c29b3d2</code> 08:39:50Z &ldquo;feat(pcell): bayer_fdti as a PCell Designer master with 45° diffusion corners&rdquo;；<code>1ec1fb1</code> 11:50:01Z &ldquo;feat(pixel): bayer_fdti_ctx, a 2x2 Bayer FDTI cell with 45° corner transfer gates&rdquo;；<code>c027885</code> 14:05:06Z &ldquo;feat(pcell): diagonal stretches; bayer_fdti_ctx as a PCell with transfer gate width and length&rdquo;。属 v0.2.11 像素电路线的延续开发，未打包发布。<a href="https://github.com/geniuskey/ic-studio">https://github.com/geniuskey/ic-studio</a></li>
+<li><strong>Gerberus</strong>：tags 仍只有 v0.1.0（annotated tag，tagger 日期 2026-11-16T19:09:31Z），本期有 9 条功能提交：#66 08:10:14Z 读 tscircuit 板（Circuit JSON/.tsx）；#67 08:49:53Z 报告去噪 + <code>--allow RULE</code>；#68 15:39:19Z 移除 tscircuit 支持；#69 19:12:51Z 串联馈电阻只降其负载；#70 19:47:02Z traces 热焊盘/立碑/基准点装配检查；#71 19:36:11Z 新 HTML 报告 + logo；#72 19:56:23Z 报告过滤开关/深色模式；#73 20:47:22Z rustc 风格简洁 findings；#74 20:58:35Z Google Rust 风格指南命名结构体/枚举/let-else。发版方面，<code>.github/workflows/</code> 现仅含 <code>ci.yml</code>，release pipeline 仍未恢复；另有异常：GitHub API 的 releases 列表本期返回空，但 v0.1.0 的发布页仍可打开且标题为 &ldquo;Release v0.1.0&rdquo;，该 release 对象是否被删除或转草稿无法确认。<a href="https://github.com/roccoagain/gerberus">https://github.com/roccoagain/gerberus</a></li>
+<li><strong>KiCad Visible Autorouter</strong>：HN 帖 50587745 发表于 2026-11-21T10:11:48Z（2 分、0 评论）；仓库创建于 11 月 8 日（30 stars，最后 push 11-12T20:42:55Z）。这是 KiCad 内的多遍自动布线插件（工具栏按钮/命令行，可视化拥塞&quot;记忆&quot;热图），README 全文 21,518 字符中无 AI/ML/LLM/agent 相关内容；本期无新版本与代码提交，属板级工具。<a href="https://github.com/imsaiguy/autorouter">https://github.com/imsaiguy/autorouter</a></li>
+<li><strong>Moores Lab 站点状态</strong>：主站的 /leaderboard、/benchmark、/benchmarks、/challenge、/ranking、/results 等路径均返回 404（网站已改版，404 页自述 &ldquo;structure changes&rdquo;）；首页只有 MooreIP/MooreSoC 产品与无日期新闻，无计数器字段。排行榜实际地址为 <a href="https://benchmark.mooreslab.ai/">https://benchmark.mooreslab.ai/</a> （平台于 11 月 9 日宣布），页面标题为 &ldquo;MooresLab Verification Collateral Benchmark&rdquo;，榜单数据由前端渲染；榜单口径结论见产业动态。</li>
+<li><strong>AidaChip 产品页</strong>：<a href="https://aidachip.com/">https://aidachip.com/</a> 已包含 AIDA-Agents 与 Multiplayer 表述（与 11 月 20 日已报发布一致），本期无带日期的新内容。</li>
+<li><strong>Prism（Navier）</strong>：Product Hunt 页发布于 2026-11-02T13:52:39-08:00，更新于 2026-11-20T11:01:34-08:00，本期无版本号或功能变化；且为通用硬件工程 agent（CAD/物理求解器/机械·热），非硅片 EDA。<a href="https://www.producthunt.com/products/prism-40">https://www.producthunt.com/products/prism-40</a></li>
+<li><strong>Archgen Newton</strong>：仍无官方带日期发布稿；<a href="https://www.archgenlabs.com/">https://www.archgenlabs.com/</a> 首页仍为 Newton agent 与&quot;HRT × Partcl 挑战 IBM 宏布局基准第 1&rdquo;（11 月 12 日发布主张），无新日期内容。注意勿与 Archetype AI 11 月 18 日的 &ldquo;Newton Agents&rdquo; 混淆。</li>
+<li><strong>ChipAgents 开源仓库 xsw632/ChipAgent</strong>：仓库 updated_at 为 2026-11-21T03:11:53Z，但默认分支本期提交为 0，最新提交仍为 2026-10-10 的 <code>6c01561</code>，无 releases；updated_at 的变化原因无法确认，不计为进展。</li>
+<li><strong>CELUS / Circuit Mind</strong>：<a href="https://www.celus.io/">https://www.celus.io/</a> 与 <a href="https://circuitmind.io/">https://circuitmind.io/</a> 首页均无 11 月日期内容（CELUS newsroom 路径已 404），无新品证据。</li>
+<li><strong>vibe-ic v1.46.52–v1.46.64</strong>：本期 13 个自动发布微版本，release 说明仍为一句话 commit 标题、无发布说明，与 11 月 19/20 日为同一自动流水线模式。相对最实质的标题：v1.46.64 &ldquo;Glitch repair loop: repair victims that fail the receiver&rsquo;s Liberty level&rdquo;、v1.46.60 &ldquo;Small-delay-defect row: native SDF fault simulation&rdquo;、v1.46.61 &ldquo;No-scan fault grading…&quot;、v1.46.62 &ldquo;Glitch row: tier-1 bound is the charge-sharing bound&rdquo;。若该流水线日后附上实质发布说明，应重新评估其分量。</li>
+<li>其余开发者动态无新进展：eda-ops（HEAD 仍为 11 月 6 日，无 release）；plainproof（HEAD 仍为 11 月 1 日，数学证明插件，主题外）；ChipNexus 博客（最新仍为 NEX v5.85，11 月 3 日）；ARTL（博客最新 10 月 25 日）；Cadence ChipStack AI Super Agent（搜索重新浮现的是 2026-02-10 旧闻）；LexiCAD（Product Hunt 11 月 16 日上线，机械 CAD 零件生成，主题外）；Cognichip ACI（9 月）、GOWIN FabricPilot（11 月 16 日）、&ldquo;Vibecoding an inference chip&rdquo;（11 月 20 日已报，本期无后续）；ABE Desktop 仍无可定位的更新（GitHub 同名仓库身份未确认）。HN 上的 Fable 5.2 CS 1.6 bot 赛事（50588236）、&ldquo;Open-Source FPGA&quot;设想长文（50595097）、Aurora Silicon 赞助帖（50585365，Aurora 为 Linux-on-Apple-Silicon 项目）、Jensen Huang/Economist 商业评论（50591835）、FT 芯片走私调查（50594191）、Cursor 与中国开源模型政策新闻（50594171）、OpenRouter/MiniMax 隐私事件（50585962/50591694）、MRAM 科普（50587750）、LibreWakeWord（50591253）、CSET EUV 光刻史报告（50587484，2024 年报告）、Oxide Root of Trust 随笔（50588144，11 月 5 日文章）、METR Q4 2026 能力更新（50584825，通用 AI 评估）均与芯片设计无关或无 EDA 内容。</li>
+</ul>
+<hr>
+<h2 id="社区热议">社区热议</h2>
+<h3 id="frostbiteai-从零发现设计并验证的新-cpu-架构architect-labs">Frostbite：AI 从零发现、设计并验证的新 CPU 架构（Architect Labs）</h3>
+<p>Architect Labs 于 2026-11-18 发表博客，宣布 Frostbite：一款基于 interaction nets 的通用 CPU 与全新 ISA。厂商声称 agent 群自主迭代了编译器、ISA、架构、微架构、RTL、验证直至最终 GDS；自研形式化规约语言 ASL，规约最终降为 800k+ 行 Lean；四轮搜索加消融共试 58 个想法、保留 37 个；7nm 综合 800 MHz、最终 GDS 500 MHz；一个 quad（2×2 tiles）加 4 个 L3 节点共 0.792 mm²；25 个工作负载几何均值 4.59x perf/W（搜索集 6.02x、15 个 held-out 3.83x）、平均 8.77x perf/area，对照为未具名的双发射顺序 superscalar 核（TCPU，0.895 mm²）。厂商承诺后续发布 RTL 与 ISA、FPGA 游乐场、SPEC/PARSEC 对 OoO CPU 的对比。HN 帖 50572503 发表于 2026-11-20T10:01:41Z；截至 2026-11-22 约 01:05 UTC，该帖 667 分、353 条评论，本覆盖时段内新增评论 34 条，含实质批评：kragen 质疑基线选择与并行性口径、csense 论芯片设计经济学、wtetzner 建议将 INET 融入现有 CPU、mdnahas 论依赖检测的前提。</p>
+<p>证据提醒：全部性能数字均为厂商自报且为前硅结果（仅综合加 GDS，无硅片、无独立复现）；基线是未具名双发射顺序核（博客注明&quot;因法律原因不披露具体型号&rdquo;），不是现代乱序核；工作负载规模小（SPLASH-2 内核缩小 64 倍）；RTL/ISA 尚未公开。HN 专家质疑其新颖性（interaction nets/数据流先行工作包括 WaveScalar、80 年代动态数据流、CGRA）与&quot;AI 发现&quot;的表述（人类提供了洞见，AI 做的是综合）；另有 HN 50580443（&ldquo;The place the frostbite CPU came from&rdquo;，2026-11-20T19:25:08Z，8 分 2 评论）链接 X 帖质疑先行工作出处，属同一事件。</p>
+<p><strong>为什么重要</strong>：这是迄今&quot;AI 从零发现新架构并走完验证到 GDS&quot;的最完整公开宣称，把&quot;AI 设计芯片&quot;的讨论从 RTL 生成推向&quot;架构发现 + 全流程验证&rdquo;。判断其价值的唯一标准，是后续 RTL/ISA 与 SPEC/PARSEC 对 OoO CPU 的对比是否如期发布。</p>
+<p>来源：<a href="https://architectlabs.com/blog/frostbite">https://architectlabs.com/blog/frostbite</a> ；<a href="https://news.ycombinator.com/item?id=50572503">https://news.ycombinator.com/item?id=50572503</a></p>
+<h3 id="其他动态-3">其他动态</h3>
+<ul>
+<li><strong>OpenAI 芯片设计报告 HN 原帖（50549493）</strong>：现 225 分（此前 224 分），评论树 170 条，本覆盖时段内新增评论 0 条，热度停滞，无新实质讨论。其二手复述继续扩散（Pixlboard、aitecharchive、digitalapplied 11 月 21 日、<a href="http://collected.ga">collected.ga</a>、strongmocha、mogazmasr、longbridge 等），均复述 11 月 18 日官方帖、无新数据；注意 Pixlboard 把发布时间误写为&quot;November 20–21&rdquo;，与官方 11 月 18 日不符，不得引用其日期。</li>
+<li><strong>Vibecoding 推理芯片 HN 帖（50579297）</strong>：现 173 分（此前 110 分），评论 72 条；本覆盖时段内新增评论约 30–33 条，内容多为 FPGA vs ASIC 经济性、API 定价/补贴、LUT 晶体管数等外围争论，无新的项目数据；仅一条涉 Verilog 的说法（UncleOxidant 称 Qwen3.8-Flash-Next 精通 Verilog/SystemVerilog）无证据。</li>
+<li><strong>AidaChip 社区反应</strong>：SemiWiki CEO 访谈发表日期已确认为 2026-11-19T20:00:15Z，访谈称&quot;3+ real chip projects heading to tapeout&rdquo;、beta 开放；X 侧无新的可核实原帖，二手引用仅见 Lisa Su / Greg Brockman 11 月 18 日表态（已报）。</li>
+<li><strong>Frostbite 二次报道</strong>：Notebookcheck（2026-11-20T13:08+01:00）、thefactum（2026-11-20T14:05:17Z）、inferwire（2026-11-20）、rostra（2026-11-20T13:25:11Z）、letsdatascience、zeniteq、<a href="http://explainx.ai">explainx.ai</a>、<a href="http://dev.to">dev.to</a>、TLDR 均复述官方博客，无独立数据；X 侧经 AGI Hunt 二手汇总可见 IgorCarron（11 月 19 日 06:02 UTC）、davidcrawshaw（11 月 20 日 01:20 UTC+08）、ArtificialOther（11 月 20 日 21:53 UTC+08）等帖及一条 11 月 20 日的先行工作批评帖，均未打开原帖核实。</li>
+<li><strong>Backplane</strong>：Show HN 50528196（2026-11-17T14:41:02Z，5 分 1 评论）是 KiCad 分叉的 agentic 硬件开发环境，本身与主题相关，但发表于 11 月 17 日；聚合器文章 thenextgentechinsider 发表于 2026-11-20T00:34:21Z。本期仅作记录。</li>
+<li>其余社区内容无新的 AI×EDA 进展：HN 50595097&quot;Open-Source FPGA&quot;设想帖（2026-11-22T00:41:59Z，1 分 1 评论，无 AI 成分）；HN 50587745 KiCad Visible Autorouter（确定性多遍布线器，见产品与开发者）；HN 50584825 METR 通用 AI R&amp;D 能力评估（无芯片/EDA 内容）；HN 50588236 Fable 5.2 游戏 bot 赛事；HN 50584526 Elixir HLS（无 AI 成分）；HN 50574160 EuroCDP（仍 1 分 0 评论，内容无法核实）；HN 50560122 PCBJam（仍 3 分 0 评论）；HN 50571172 Adom 收音机（仍 1 分 2 评论）；GazeWire《AI Agents in Semiconductor Design》（2026-11-21T20:39:52Z）为 Semiconductor Engineering 11 月 18 日专家座谈的二次改写；Vinjo《Can AI Now Design PCBs That Just Work?》日期不可信（页内称 2026-11-21，URL slug 日期为 2026-09-06），内容为复述 11 月 18 日 OpenAI 报告与 EEBench 69.3%，无新数据；Maxlab《Can AI design a PCB?》（2026 年 11 月，无精确日期）为通用科普；<a href="http://Spezia.ai">Spezia.ai</a> 硬件 AI 周榜（Updated Nov 21）为聚合榜单；<a href="http://marisstella.app">marisstella.app</a> 的 verified-dse 三篇 11 月 21 日帖（OpenROAD 重建/改名致布线漂移 2% 等）为经典 DSE 方法学（Yosys/ABC/OpenROAD + SKY130 盲测），无 AI/LLM/agent 成分；YouTube 视频&quot;AI Is Redesigning the Chips That Run AI&quot;（Ohmhytte，2026-11-19T07:12:55Z）为 11 月 18 日 OpenAI 报告的二次解说；HN 其余帖子（50574068 Anthropic IPO、50581046 Intel 18A 良率、50583861/50571151/50574934 对华芯片销售、50573085 TSMC × Wired 科普视频、50587750 MRAM 科普、50591229 AMD PSP 漏洞、50589025/50592379 AI agent 安全、50585962/50591694 OpenRouter/MiniMax 隐私事件、50587121 LLVM 换 license、50585893 AI 编译器 bootstrap、50594166 AI 重写 OpenCode）均主题外或已报；SemiWiki / SemiEngineering / EEJournal 本期无新的 AI×EDA 原创文章（SemiWiki 首页除 AidaChip 访谈外为 Ceva × Mobilint 物理 AI 等非 EDA 内容）；<a href="http://usecases.sh">usecases.sh</a> 的 BLDC 例（Reddit 原帖 11 月 16 日）不重复收录。</li>
+</ul>
+<p>本期覆盖的缺口一句话交代：Reddit 与 X 的原帖未能直接打开核实，相关结论以公开索引与二手汇总为限；EuroCDP 文档页仍无法核实；Product Hunt 站内榜单未直接查到，结论限于搜索引擎可见信息。</p>
+<hr>
+<h2 id="本期小结">本期小结</h2>
+<p>本期最值得注意的是 Frostbite 把&quot;AI 设计芯片&quot;的讨论从 RTL 生成推向&quot;架构发现 + 全流程验证&quot;：interaction nets 架构、ASL 形式化规约（800k+ 行 Lean）、四轮搜索 58 个想法保留 37 个。但对照基线是未具名顺序核、工作负载缩小 64 倍、RTL 未公开，仍是&quot;宣布加前硅自报&quot;，不是&quot;证实&quot;。与 11 月 20 日的 Vibecoding 手记对照：一个讲&quot;agent 能把已知架构做到硬件实测速度&quot;，一个讲&quot;agent 能发现新架构&quot;——后者的证据门槛应更高。</p>
+<p>生成式版图与 Frostbite 恰成呼应（见历史回顾）：生成式方法最硬的约束是数据主权与 PDK 封闭性；Frostbite 绕开这一约束的方式是&quot;从零发现架构&quot;而非&quot;从既有版图学习&quot;——两条路线对&quot;数据从哪来&quot;的回答完全不同。ChipDiffusion 靠合成数据、DiffPattern 随规则集重训、Duke 靠基础模型迁移，三种绕法各有代价。</p>
+<p>开源侧是稳态高频小步：33 项合并中无颠覆性发布，但 KLayout 一次性 7 项修复（含 LVS 终端多边形保留）、OpenROAD GPL 布局发散修复三连、Surelog 解析器四连、Slang 三项新能力，共同构成前端与版图工具链的持续打磨；Verilator #9210/#9219 合并后 master 测试失败仍无可认定修复，是开源侧悬而未决的回归信号。</p>
+<p>产业侧，Anthropic 招股书未披露芯片设计内容，说明 11 月 3 日路演&quot;Claude 设计芯片&quot;的说法未进入具有法律效力的文件；ChipAgents 的 RTL 基准审计（仅 15% 任务 spec 与测试一致）从另一侧印证：当前 RTL 生成基准的分数水分不小，任何&quot;通过率&quot;数字都应先问 spec 与测试是否一致。</p>
+<hr>
+<h2 id="历史回顾生成式模型在芯片版图生成中的应用从自回归到扩散模型约-20192026">历史回顾：生成式模型在芯片版图生成中的应用——从自回归到扩散模型（约 2019–2026）</h2>
+<p>日报覆盖当日进展；本节每日深挖一个历史主题，补齐 2026 年 10 月 21 日日报开始之前的 AI × EDA 技术脉络。</p>
+<p>本节只写&quot;生成式&quot;一侧，即以生成模型直接产生版图/布局为目标的方法：模拟版图生成只在与生成式方法交叉处引用，LLM 只写版图几何/布局生成一侧。SGLayout 与 ReLay 均为 2026-11-19 的最新节点，在本节作为时间线终点引用。历史范围以 2019 年 LayoutGAN/DeePattern 为起点，上溯至 2018 年 IBM 专利，下限为 2026-11-22。</p>
+<h3 id="核心结论">核心结论</h3>
+<ol>
+<li><strong>生成式版图是一条&quot;三线并行&quot;的历史，不是单线演进。</strong> 三条线各有自己的问题定义与合法性标准：(A) 图形版图生成（文档/UI/场景布局，LayoutGAN→扩散）；(B) 芯片版图图案生成（DFM 用图案库，DeePattern→DiffPattern）；(C) 芯片布局生成（宏布局/模拟版图，WellGAN/GeniusRoute→Flora/GraphPlanner→扩散布局→LLM 参数化版图）。三线共享生成模型范式，但&quot;什么是合法输出&quot;完全不同，不可混用彼此的数字。</li>
+<li><strong>范式更替的真实顺序是：自回归/VAE（2019–2021）→ GAN（2019–2020）→ 扩散（2023 起成为主流）→ LLM 代码生成（2024–2026）。</strong> 扩散胜出的关键不是&quot;更像&quot;，而是它能与白盒合法化（DiffPattern 的非线性求解、DiffPlace 的流形约束）组合，把&quot;像不像&quot;的问题转化为&quot;合不合法&quot;的问题。</li>
+<li><strong>所有&quot;100% 合法&quot;&ldquo;零重叠&quot;的数字都有严格的口径边界。</strong> DiffPattern 的 100% 合法率是在其自有规则集加白盒求解器下的结果；ChipDiffusion 的&quot;合法&quot;只定义为无重叠加不出边界；SGLayout 的 76.79% 是在其 112 个 GDSFactory 参数化任务上的通过率。没有任何一个工作声称通过了签核级 DRC/LVS 全流程。</li>
+<li><strong>商用产品化仍是空白。</strong> 截至 2026-11-22 的公开检索，三大 EDA 厂商均未把&quot;生成式模型直接产生版图&quot;作为已发布产品功能；生成式 AI 在商用产品里出现在调试/分析/助手与 RL 优化层。学术界的生成式版图仍处于&quot;论文基准强、签核链弱&quot;阶段。</li>
+<li><strong>最硬的约束不是模型，而是数据主权与 PDK 封闭性。</strong> ChipDiffusion 被迫用合成数据训练（真实网表皆为专有），DiffPattern 的模型随规则集变化须重训，Duke 的 sub-3nm 工作靠预训练图像基础模型加少样本微调绕过数据稀缺。谁能拿到合法、大规模、带签核真值的版图数据，谁才有下一代模型。</li>
+</ol>
+<h3 id="背景传统路线与生成式方法的分界">背景：传统路线与生成式方法的分界</h3>
+<p><strong>问题定义</strong>。&ldquo;生成式版图&quot;指以生成模型直接产生版图/布局为目标的方法：输入可以是网表、标签集、自然语言或噪声，输出是几何（多边形拓扑、宏坐标、器件版图或可执行版图代码）。与之相对的是传统路线：</p>
+<ul>
+<li><strong>解析式/优化式布局</strong>：把布局写成连续优化问题（ePlace/RePlAce、DREAMPlace），求解器保证合法性，模型不参与生成；</li>
+<li><strong>启发式/模板式版图</strong>：模拟版图的模板与参数化单元（BAG、LAYGEN），&ldquo;生成&quot;来自人工编码的模板而非学到分布；</li>
+<li><strong>规则式图案库</strong>：DFM 图案库早期靠工业工具迁移旧工艺图案或 Monte Carlo 随机生成（DeePattern 论文明确以此为基线），多样性与真实性都有限。</li>
+</ul>
+<p><strong>为什么需要生成式方法。</strong> 三个动因：(1) DFM 研究需要海量、多样、合法的版图图案，真实设计周期太长造不出库；(2) 布局优化是组合问题，RL 的序贯决策有复合误差、每新电路须重训，生成模型可一次性并行采样全部位置并零样本迁移；(3) 模拟版图高度定制，模板覆盖不了长尾，LLM 代码生成提供了&quot;参数化版图即程序&quot;的新接口。</p>
+<p><strong>与 RL 路线的根本区别。</strong> RL 把布局当作马尔可夫决策过程逐步落子；生成式方法把布局当作一个待采样的联合分布，一次性或迭代去噪得到全部坐标。凡以&quot;学分布、采样布局&quot;为核心的方法属本节；以&quot;学策略、搜索优化&quot;为核心的方法属 RL 布局路线。</p>
+<h3 id="时间线">时间线</h3>
+<p><strong>A 线：图形版图生成的方法论源头（为芯片线提供范式，不属芯片本身）</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>年份</th>
+					<th>节点</th>
+					<th>内容与核实</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>2019-01-21</td>
+					<td><strong>LayoutGAN</strong>（ICLR 2019）</td>
+					<td>Li 等，首个用 GAN 直接生成结构化版图（元素类别+几何参数）的工作，提出可微线框渲染判别器。当时声称：GAN 可直接产出结构化版图；后来共识：其价值在开创&quot;版图即生成对象&quot;的范式，官方实现仅含 MNIST sanity test（第三方复现报告指出布局生成部分无官方代码），具体数字未成为公共基线。arXiv:1901.06767；期刊扩展版 TPAMI 2020（DOI 10.1109/TPAMI.2019.2963663）。<a href="https://arxiv.org/abs/1901.06767">https://arxiv.org/abs/1901.06767</a></td>
+			</tr>
+			<tr>
+					<td>2019-07-24</td>
+					<td><strong>LayoutVAE</strong>（ICCV 2019）</td>
+					<td>Jyothi 等，VAE 框架：CountVAE 预测每类元素数量 + BBoxVAE 自回归预测包围盒；COCO 上计数准确率 78.38%、包围盒 mIoU 89.87%（作者报告）。<a href="https://arxiv.org/abs/1907.10719">https://arxiv.org/abs/1907.10719</a></td>
+			</tr>
+			<tr>
+					<td>2020-06-25 / ICCV 2021</td>
+					<td><strong>LayoutTransformer</strong></td>
+					<td>Gupta 等，自回归 Transformer 逐元素生成版图；COCO 边界框 NLL 2.28，优于 LayoutVAE 的 3.29（作者报告）。<a href="https://arxiv.org/abs/2006.14615">https://arxiv.org/abs/2006.14615</a></td>
+			</tr>
+			<tr>
+					<td>2023-03-14</td>
+					<td><strong>LayoutDM</strong>（CVPR 2023）</td>
+					<td>Inoue 等，离散扩散模型做可控版图生成，模态-wise 扩散 + 推理时掩码/logit 调整注入约束；RICO 的 C→S+P 任务 FID 3.55、Max IoU 0.277，优于 LayoutGAN++（FID 6.84）与 LayoutTrans（FID 5.57）（作者报告）。<a href="https://arxiv.org/abs/2303.08137">https://arxiv.org/abs/2303.08137</a></td>
+			</tr>
+			<tr>
+					<td>2023-03-21</td>
+					<td><strong>LayoutDiffusion</strong>（ICCV 2023）</td>
+					<td>Zhang 等（微软亚洲研究院），离散扩散 + 块状转移矩阵 + 分段线性噪声调度；RICO 上 FID 2.490，相对此前 SOTA 的 20.198 大幅下降（作者报告）。项目页 <a href="https://layoutdiffusion.github.io">https://layoutdiffusion.github.io</a> ；<a href="https://arxiv.org/abs/2303.11589">https://arxiv.org/abs/2303.11589</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>注意：CVPR 2023 有两篇同名 LayoutDM：Inoue 等的离散扩散版（上表）与 Chai 等（中国科大）的 Transformer-DDPM 版（&ldquo;LayoutDM: Transformer-Based Diffusion Model for Layout Generation&rdquo;，CVPR 2023 poster）。引用时须以作者区分，Chai 版的 arXiv 编号未核对。</p>
+<p><strong>B 线：芯片版图图案生成（DFM 图案库）</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>年份</th>
+					<th>节点</th>
+					<th>内容与核实</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>2018-06-12（申请）/ 2020-06-30（授权）</td>
+					<td><strong>IBM 专利 US10699055B2</strong></td>
+					<td>Jing Sha 等，&ldquo;Generative adversarial networks for generating physical design layout patterns&rdquo;：用 GAN 生成二维合成版图图案阵列以扩充制造性评估用图案库。芯片侧 GAN 的最早专利动作。<a href="https://patents.google.com/patent/US10699055B2/en">https://patents.google.com/patent/US10699055B2/en</a></td>
+			</tr>
+			<tr>
+					<td>2019-06</td>
+					<td><strong>DeePattern</strong>（DAC 2019）</td>
+					<td>Yang 等（CUHK + Cadence），首个芯片版图图案生成的生成式工作：变换卷积自编码器（TCAE）学习 squish 拓扑的向量化实例，7nm EUV 实验称可生成比工业图案生成器更多样且 DRC-clean 的图案库；以 DCGAN 为基线对照。<a href="http://www.cse.cuhk.edu.hk/~byu/papers/C86-DAC2019-DeePattern.pdf">http://www.cse.cuhk.edu.hk/~byu/papers/C86-DAC2019-DeePattern.pdf</a></td>
+			</tr>
+			<tr>
+					<td>2020-11</td>
+					<td><strong>CUP</strong>（ICCAD 2020）</td>
+					<td>Zhang 等（CUHK + Synopsys），变分卷积自编码器（VCAE）生成拓扑 + LegalGAN 做设计规则合法化；DiffPattern 的对照表显示其 VCAE+LegalGAN 在 10 万生成图案中 84,510 个合法（该表为 DiffPattern 论文的实验口径）。<a href="https://zxpjustin.github.io/archive/CUP_paper.pdf">https://zxpjustin.github.io/archive/CUP_paper.pdf</a></td>
+			</tr>
+			<tr>
+					<td>2022-10-30</td>
+					<td><strong>LayouTransformer</strong>（ICCAD 2022）</td>
+					<td>Wen 等（华为诺亚 + CUHK），把图案生成重构为序列建模：多边形编码为顶点/边 token 序列，Transformer 自回归生成；DiffPattern 对照表中其合法图案 89,726/10 万、多样性 10.527（DiffPattern 论文口径）。DOI 10.1145/3508352.3549350；<a href="http://www.cse.cuhk.edu.hk/~byu/papers/C146-ICCAD2022-LayouTransformer.pdf">http://www.cse.cuhk.edu.hk/~byu/papers/C146-ICCAD2022-LayouTransformer.pdf</a></td>
+			</tr>
+			<tr>
+					<td>2023-03-23</td>
+					<td><strong>DiffPattern</strong>（DAC 2023）</td>
+					<td>Wang 等（CUHK + 清华），离散扩散模型生成拓扑（Deep Squish Pattern 无损表示）+ 白盒非线性系统做图案合法化评估；<strong>合法率 100%、多样性 10.815</strong>（10 万生成图案全部合法；对照：CAE 仅 19 个合法、VCAE 2,126 个、LayouTransformer 89,726 个）。当时声称的 100% 是在其规则集加白盒求解器下的结果；后来共识：其确立的&quot;扩散提议拓扑、白盒裁决合法性&quot;模式成为本线的方法论标杆，而非&quot;模型自带合法性&rdquo;。arXiv:2303.13060；<a href="https://www.cse.cuhk.edu.hk/~byu/papers/C166-DAC2023-DiffPattern.pdf">https://www.cse.cuhk.edu.hk/~byu/papers/C166-DAC2023-DiffPattern.pdf</a></td>
+			</tr>
+			<tr>
+					<td>2025-05-07</td>
+					<td><strong>DiffPattern-Flex</strong>（arXiv）</td>
+					<td>Wang 等，DiffPattern 的效率化版本：保持离散扩散 + Deep Squish 表示，合法性改用 KLayout 做 DRC 验证（论文明言以 KLayout 按第 II-C 节规则核查合法性）。arXiv:2505.04173；<a href="https://arxiv.org/abs/2505.04173">https://arxiv.org/abs/2505.04173</a></td>
+			</tr>
+			<tr>
+					<td>2025-10（ICCAD 2025）</td>
+					<td><strong>Duke：面向 sub-3nm DFM 的扩散增强图案生成</strong></td>
+					<td>Zhou 等（杜克大学），把复杂版图合成重构为模板引导的修复（inpainting）序列，利用预训练图像基础模型 + 少样本微调，<strong>声称</strong>首次在 sub-3nm 节点按完整签核规则集产出合法版图且多样性更优。DOI 10.1109/ICCAD66269.2025.11240639；<a href="https://scholars.duke.edu/individual/pub1704899">https://scholars.duke.edu/individual/pub1704899</a></td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>C 线：芯片布局/布线生成（宏布局与模拟版图）</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>年份</th>
+					<th>节点</th>
+					<th>内容与核实</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>2019-06</td>
+					<td><strong>WellGAN</strong>（DAC 2019）</td>
+					<td>Biying Xu 等（UT Austin，MAGICAL 体系内），GAN 引导的模拟/混合信号版图阱生成。DOI 10.1145/3316781.3317930</td>
+			</tr>
+			<tr>
+					<td>2019-11</td>
+					<td><strong>GeniusRoute</strong>（ICCAD 2019）</td>
+					<td>Zhu 等（UT Austin，MAGICAL 体系内），用生成式神经网络做模拟布线的新范式。出处为 MAGICAL 官方 slides 引用（&rdquo;[Zhu et al., ICCAD, 2019]&quot;）；<a href="https://slidetodoc.com/effective-analogmixedsignal-circuit-placement-considering-system-signal-flow/">https://slidetodoc.com/effective-analogmixedsignal-circuit-placement-considering-system-signal-flow/</a></td>
+			</tr>
+			<tr>
+					<td>2021-04（CICC 2021）</td>
+					<td><strong>MAGICAL 1.0</strong></td>
+					<td>Chen 等，首个全自动 AMS 版图合成框架的硅验证：40nm 1GS/s ΔΣ ADC，实测性能与手工版图相当，版图合成约 90 秒。框架本身是解析/启发式/ML 混合流程，WellGAN 与 GeniusRoute 是其中的生成式组件——MAGICAL 整体不属纯生成式方法，此处只取其生成式延伸。<a href="https://par.nsf.gov/servlets/purl/10271639">https://par.nsf.gov/servlets/purl/10271639</a></td>
+			</tr>
+			<tr>
+					<td>2022-07-10</td>
+					<td><strong>Flora</strong>（DAC 2022）</td>
+					<td>Yiting Liu 等（复旦），图注意力 floorplanner：学习网表连通性→线长的映射，一次推理产生 floorplan；与两个 SOTA 混合尺寸布局器集成后改进结果。DOI 10.1145/3489517.3530484</td>
+			</tr>
+			<tr>
+					<td>2022-08-17</td>
+					<td><strong>GraphPlanner</strong>（TODAES 2022）</td>
+					<td>Yiting Liu 等，变分图卷积 floorplanner（&ldquo;variational graph-convolutional&rdquo;）。DOI 10.1145/3555804</td>
+			</tr>
+			<tr>
+					<td>2022-09-16</td>
+					<td><strong>PRNet</strong>（NeurIPS 2022）</td>
+					<td>策略梯度宏布局 + <strong>一次性条件生成式布线网络</strong>（输入尺寸自适应生成器 + 双判别器），自称首个不依赖传统启发式求解器的联合布局布线神经管线。布线一侧属生成式，布局一侧属 RL；本节只取其生成式布线部分。<a href="https://Neurips.cc/virtual/2022/poster/54263">https://Neurips.cc/virtual/2022/poster/54263</a></td>
+			</tr>
+			<tr>
+					<td>2024-07-17 / ICML 2025</td>
+					<td><strong>Chip Placement with Diffusion Models</strong>（代码库名 ChipDiffusion）</td>
+					<td>Lee 等（UC Berkeley），扩散模型做宏布局：GNN+注意力去噪网络、Rent&rsquo;s Rule 合成数据预训练（32 CPU 一天产 10 万个约 200 对象的合成电路）、引导采样替代 RL 优化；<strong>全程未用真实电路数据训练，零样本迁移到 IBM（ICCAD'04）与 ISPD 2005 基准</strong>；作者报告在 macro-only 设置下相对既往学习型宏布局方法平均 HPWL 降低超 50%、RUDY 拥塞降低超 35%。<a href="https://arxiv.org/abs/2407.12282">https://arxiv.org/abs/2407.12282</a> ；代码 <a href="https://github.com/vint-1/chipdiffusion">https://github.com/vint-1/chipdiffusion</a></td>
+			</tr>
+			<tr>
+					<td>2025-09-09（v1）/ 2026-04-07（v2）</td>
+					<td><strong>DiffPlace</strong></td>
+					<td>Kien Le Trung、Truong-Son Hy（阿拉巴马大学伯明翰），条件扩散做 VLSI 布局：能量引导采样优化多目标 + 约束流形扩散保证合法性，<strong>多数场景零重叠</strong>；v2 标注为 IEEE Transactions on Artificial Intelligence 刊载版本。代码 <a href="https://github.com/HySonLab/DiffPlace/">https://github.com/HySonLab/DiffPlace/</a> ；<a href="https://arxiv.org/abs/2510.15897">https://arxiv.org/abs/2510.15897</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>关于 Flora/GraphPlanner 的定性：ChipDiffusion 一文把二者并列为&quot;以 VAE 生成布局&quot;的先行工作，并指出其模型常产出重叠结果、Flora 的合成数据缺乏尺寸变化且只连最近邻，限制了泛化。就原始摘要看，Flora 是图注意力回归式 floorplanner，GraphPlanner 是变分图卷积方法；&ldquo;VAE 生成&quot;的归类引自 ChipDiffusion 一文的 related work，本节不作独立断言。</p>
+<p><strong>D 线：LLM 驱动的版图生成</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>年份</th>
+					<th>节点</th>
+					<th>内容与核实</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>2024-06-27（v1）/ 2025-01-13（v3）</td>
+					<td><strong>LayoutCopilot</strong></td>
+					<td>刘秉阳等（北大），首个 LLM 驱动的交互式模拟版图框架（作者自称）：多智能体把自然语言指令转可执行脚本命令，并据高层设计意图给出建议；处理的是<strong>交互式编辑</strong>（改现有版图），不是从零生成。arXiv:2406.18873；<a href="https://arxiv.org/abs/2406.18873">https://arxiv.org/abs/2406.18873</a></td>
+			</tr>
+			<tr>
+					<td>2026-11-19</td>
+					<td><strong>ReLay</strong>（arXiv；ICCAD 2026）</td>
+					<td>双向版图-代码翻译与库演化：从已有版图反推生成器程序，实现跨 PDK 移植与参数化尺寸调整；复现程序中反复出现的构造被提升为库函数，库随版图积累而演化；同时发布首个版图-代码基准：27 个电路族、3 个开源 PDK 的 1,050 幅手绘版图；学到的库函数占 held-out 版图 53–66% 的版图构建调用。arXiv:2611.25328；<a href="https://arxiv.org/abs/2611.25328">https://arxiv.org/abs/2611.25328</a></td>
+			</tr>
+			<tr>
+					<td>2026-11-19</td>
+					<td><strong>SGLayout</strong>（ICCAD 2026）</td>
+					<td>Chen 等（CUHK），模式引导的闭环精炼框架：LLM 写 GDSFactory 参数化版图代码，执行后以结构化 schema 建立代码空间↔几何空间的双向链接，意图合规（结构检查+视觉语言评估）与规则合规（DRC）双维评估、违例反向投影到精确代码目标做外科式修复；<strong>112 个 GDSFactory 参数化版图任务上通过率 76.79%，最强基线 50.89%</strong>（作者报告）；基准开源 <a href="https://github.com/Zeplll/SGLayout-benchmark">https://github.com/Zeplll/SGLayout-benchmark</a> ；arXiv:2611.25410；DOI 10.1145/3831252.3834067；<a href="https://arxiv.org/abs/2611.25410">https://arxiv.org/abs/2611.25410</a></td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="方法对比">方法对比</h3>
+<table>
+	<thead>
+			<tr>
+					<th>范式</th>
+					<th>机制</th>
+					<th>代表工作</th>
+					<th>评估指标（各工作自述口径）</th>
+					<th>开源可复现性</th>
+					<th>主要局限</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>自回归</td>
+					<td>把版图展平为 token 序列，逐元素/逐顶点预测下一个；误差随序列累积</td>
+					<td>LayoutVAE（2019）、LayoutTransformer（2020–21）、LayouTransformer（2022）</td>
+					<td>NLL、FID/IS（图形线）；合法图案数、多样性（芯片图案线）</td>
+					<td>LayoutTransformer 有公开代码页；LayouTransformer 代码未核实</td>
+					<td>顺序偏差：先生成的元素约束后者，无法全局修正；芯片图案线上合法率低于扩散+白盒组合（89,726/10 万 vs 100,000/10 万，DiffPattern 口径）</td>
+			</tr>
+			<tr>
+					<td>GAN/VAE</td>
+					<td>学分布后一次采样；判别器/变分下界驱动</td>
+					<td>LayoutGAN（2019）、DeePattern TCAE（2019）、CUP VCAE+LegalGAN（2020）、WellGAN（2019）、GeniusRoute（2019）、GraphPlanner（2022）</td>
+					<td>重叠率/对齐度（图形线）；合法图案数、多样性；阱/布线质量（模拟线）</td>
+					<td>MAGICAL 开源（<a href="https://github.com/magical-eda/MAGICAL">https://github.com/magical-eda/MAGICAL</a> ）；LayoutGAN 官方实现仅含 MNIST sanity test（第三方复现报告指出布局生成部分无官方代码）</td>
+					<td>合法性无保证：CUP 时代 10 万生成中仍有约 15% 不合法；GAN 训练不稳定、模式坍缩；合法性须靠后处理 GAN/求解器补</td>
+			</tr>
+			<tr>
+					<td>扩散</td>
+					<td>前向加噪、反向迭代去噪；可离散化（拓扑）或连续化（坐标）；推理时可注入约束</td>
+					<td>LayoutDM/LayoutDiffusion（2023，图形线）、DiffPattern（2023）、ChipDiffusion（2024–25）、DiffPlace（2025）、Duke sub-3nm（2025）</td>
+					<td>图形线：FID、Max IoU；芯片图案线：合法率、多样性（KLayout DRC）；芯片布局线：合法性分数（无重叠+不出界）、HPWL、RUDY 拥塞</td>
+					<td>ChipDiffusion、DiffPlace 代码公开；DiffPattern 代码未找到</td>
+					<td>采样慢（多步去噪）；合法性仍依赖外部机制（白盒求解、流形约束、引导采样）；宏布局工作限于 macro-only、老基准（IBM 2004/ISPD 2005）</td>
+			</tr>
+			<tr>
+					<td>LLM 提示/代码生成</td>
+					<td>LLM 写可执行版图代码或编辑脚本；工具执行+评估闭环精炼</td>
+					<td>LayoutCopilot（2024）、ReLay（2026）、SGLayout（2026）</td>
+					<td>任务通过率（SGLayout：76.79% vs 基线 50.89%）；LayoutCopilot 为定性案例评估，未见统一通过率口径</td>
+					<td>SGLayout 基准开源；ReLay 基准为论文自报数据集；LayoutCopilot 代码未核实</td>
+					<td>LLM 缺乏空间感知，一次生成不可靠（SGLayout 论文的出发点）；依赖闭环迭代次数与评估器质量；仅覆盖参数化/模板化版图，未触及全定制数字布局</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>评估口径的关键差异（读数前必问的四个问题）</strong></p>
+<ol>
+<li><strong>&ldquo;合法&quot;指什么？</strong> DiffPattern 的 100% 是在其规则集 + 白盒求解器下；ChipDiffusion 的合法性分数只量无重叠+不出界；SGLayout 的通过率含 DRC 但限于其 112 任务与 GDSFactory 规则子集。三者不可直接比较。</li>
+<li><strong>&ldquo;生成&quot;还是&quot;优化&rdquo;？</strong> ChipDiffusion 与 DiffPlace 用引导采样/能量条件把优化目标注入生成过程——严格说是&quot;生成式采样器 + 优化引导&quot;的混合体。纯采样（无引导）与优化后结果的差距，论文未完全剥离。</li>
+<li><strong>基线是谁？</strong> ChipDiffusion 的&quot;HPWL 降低超 50%&ldquo;是相对既往<strong>学习型</strong>宏布局方法、macro-only 设置；未见与 DREAMPlace/RePlAce 等解析式布局器或商用工具的同场对比。LayoutDiffusion 的 FID 2.490 是相对图形布局基线，与芯片指标无关。</li>
+<li><strong>数据从哪来？</strong> 芯片线三篇扩散工作的数据策略各不相同：DiffPattern 用真实图案库训练；ChipDiffusion 完全用合成数据（Rent&rsquo;s Rule 生成网表）；Duke 用预训练图像基础模型 + 少样本微调。合成数据迁移到真实电路的有效性是 ChipDiffusion 一文的核心论证，也是最需警惕的一环——其零样本结论建立在 IBM/ISPD 老基准上。</li>
+</ol>
+<h3 id="商业落地现状">商业落地现状</h3>
+<p><strong>结论先行：未见生成式版图功能的产品化。</strong> 截至 2026-11-22 的公开检索，三大厂商均无官方来源支持的&quot;生成式模型直接产生版图&quot;已发布功能：</p>
+<ul>
+<li><strong>Synopsys</strong>：<a href="http://Synopsys.ai">Synopsys.ai</a> 套件的核心是 <a href="http://DSO.ai">DSO.ai</a>（RL 优化）、<a href="http://VSO.ai">VSO.ai</a>、<a href="http://TSO.ai">TSO.ai</a> 与 Copilot 助手；CEO 在 SNUG 上宣称的&quot;数百次流片、PPA 提升超 10%&ldquo;指向优化与验证，不是生成式版图合成。见 EDN 综述 <a href="https://www.edn.com/edas-big-three-compare-ai-notes-with-tsmc/">https://www.edn.com/edas-big-three-compare-ai-notes-with-tsmc/</a></li>
+<li><strong>Cadence</strong>：Cerebrus 是 RL 驱动的 PPA 优化；JedAI 平台把生成式 AI 用于设计调试与分析（workflow 自动化、模型训练、数据分析、LLM 服务）；2026-02-10 发布的 ChipStack AI &ldquo;Super&rdquo; Agent 包含负责&quot;SoC 版图&quot;的虚拟工程师，但公开报道描述的是 agent 编排调用既有工具、生成测试与调试代码，不是扩散/生成模型直接合成版图。<a href="https://www.theregister.com/software/2026/02/10/cadence-opens-the-door-to-chips-designed-for-ai-by-ai/5118221">https://www.theregister.com/software/2026/02/10/cadence-opens-the-door-to-chips-designed-for-ai-by-ai/5118221</a></li>
+<li><strong>Siemens EDA</strong>：公开材料集中在 Solido 仿真加速、Catapult AI NN（HLS）、Fuse agent 编排；未见生成式版图合成功能。</li>
+<li><strong>专利侧的早期信号</strong>：IBM 2018 年申请、2020 年授权的 US10699055B2 是芯片侧 GAN 图案生成的最早专利动作，但未见后续产品化报道。</li>
+</ul>
+<p>商用 AI 版图仍处在三分叉格局——RL 优化（<a href="http://DSO.ai/Cerebrus%EF%BC%89%E3%80%81%E9%A2%84%E6%B5%8B/%E5%88%86%E6%9E%90%EF%BC%88JedAI%E3%80%81InsightAI%EF%BC%89%E3%80%81agent">DSO.ai/Cerebrus）、预测/分析（JedAI、InsightAI）、agent</a> 编排（ChipStack/Fuse/AgentEngineer）；&ldquo;生成式合成版图&quot;尚未进入任何一家的产品叙事。学术界的扩散布局工作若要产品化，最先可能的落点是 DFM 图案库生成（数据闭环最短、签核在环外），而非直接生成可流片版图。</p>
+<h3 id="开源与实践路线">开源与实践路线</h3>
+<p><strong>可直接复用的开源资产：</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>资产</th>
+					<th>内容</th>
+					<th>链接</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>chipdiffusion</td>
+					<td>Chip Placement with Diffusion Models 官方代码：合成数据生成、GNN+注意力去噪模型</td>
+					<td><a href="https://github.com/vint-1/chipdiffusion">https://github.com/vint-1/chipdiffusion</a></td>
+			</tr>
+			<tr>
+					<td>DiffPlace</td>
+					<td>DiffPlace 官方代码（论文摘要内明示公开）</td>
+					<td><a href="https://github.com/HySonLab/DiffPlace/">https://github.com/HySonLab/DiffPlace/</a></td>
+			</tr>
+			<tr>
+					<td>SGLayout-benchmark</td>
+					<td>SGLayout 的 112 个 GDSFactory 参数化版图任务基准</td>
+					<td><a href="https://github.com/Zeplll/SGLayout-benchmark">https://github.com/Zeplll/SGLayout-benchmark</a></td>
+			</tr>
+			<tr>
+					<td>MAGICAL</td>
+					<td>UT Austin 模拟版图全流程（含 WellGAN、GeniusRoute 的生成式组件）</td>
+					<td><a href="https://github.com/magical-eda/MAGICAL">https://github.com/magical-eda/MAGICAL</a></td>
+			</tr>
+			<tr>
+					<td>LayoutDiffusion</td>
+					<td>图形版图扩散模型的项目页与代码</td>
+					<td><a href="https://layoutdiffusion.github.io">https://layoutdiffusion.github.io</a></td>
+			</tr>
+			<tr>
+					<td>CircuitNet / KLayout</td>
+					<td>本节工作的验证底座：KLayout 在 DiffPattern-Flex 中被用作 DRC 合法性核查工具（DiffPattern-Flex 论文 arXiv:2505.04173）</td>
+					<td>—</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>可执行的最小验证实验建议（以下为建议，尚未实际运行）：</strong></p>
+<ol>
+<li><strong>扩散宏布局复现</strong>：克隆 chipdiffusion，按 README 生成合成数据并在 IBM/ISPD macro-only 基准上推理，核对论文 Table 5 的 HPWL/RUDY 自述数字，并记录&quot;合法性分数&quot;的实际分布（是否确为 1）；再把同一模型放到一个非基准小网表（如 OpenROAD 的公开设计）上，检验零样本迁移是否成立。</li>
+<li><strong>DiffPlace 对照实验</strong>：克隆 DiffPlace 仓库，在其自带基准上复现&quot;多数场景零重叠&quot;的声称，并与 chipdiffusion 在同一基准上做 HPWL/重叠率的同场对照（两篇论文未直接对打）。</li>
+<li><strong>LLM 参数化版图闭环</strong>：克隆 SGLayout-benchmark，用一个本地可用的 LLM（如 Qwen3-8B 量级）跑通 GDSFactory 任务子集，记录一次生成通过率 vs 闭环精炼后通过率，验证&quot;schema 引导&quot;相对纯提示的增量；同时用 KLayout 对生成版图做独立 DRC 抽查。</li>
+<li><strong>图案生成合法性复核</strong>：DiffPattern 代码未找到，暂不可直接复现；替代方案是用其论文公开的 Deep Squish 表示思路，在公开 7nm 图案数据上训练一个小规模离散扩散原型，以 KLayout 验证合法率，检验&quot;白盒合法化&quot;相对&quot;纯神经网络合法性&quot;的差距量级。</li>
+</ol>
+<h3 id="工程判断与待追踪问题">工程判断与待追踪问题</h3>
+<p><strong>何时可信——四条判断线：</strong></p>
+<ol>
+<li><strong>合法性必须由求解器背书，不是模型自称。</strong> 本线最有价值的共识是 DiffPattern 确立的模式：扩散模型只负责&quot;提议拓扑&rdquo;，合法性由白盒非线性系统裁决。任何只报&quot;模型生成合法率&quot;而不说明裁决机制的工作，数字都应打折。像素相似不等于 DRC clean（CircuitNet 的 DRC PR-AUC 仅 0.63 是同类教训）。</li>
+<li><strong>&ldquo;生成&quot;与&quot;优化&quot;的边界决定估值。</strong> ChipDiffusion/DiffPlace 的亮眼数字一半来自生成范式（并行采样、零样本），一半来自引导采样里的优化成分。采购或立项评估时应要求剥离实验：无引导纯采样 vs 有引导，否则会把优化收益误算为生成收益。</li>
+<li><strong>数据主权与 PDK 封闭性是生成式方法最硬的制约。</strong> 真实版图数据掌握在 foundry 与设计公司手中，PDK 规则不公开；DiffPattern 随规则集变化须重训、ChipDiffusion 靠合成数据、Duke 靠基础模型迁移——三种绕法各有代价。开源 PDK（SKY130/GF180MCU）上的生成式版图工作是当前最现实的突破口，但尚无标杆工作。</li>
+<li><strong>规模天花板仍未打破。</strong> 全部扩散布局工作都限于宏布局（macro-only）、小规模老基准；标准单元级全芯片生成式布局、时序/拥塞闭环的生成式布局均未见。SGLayout 覆盖的是参数化单元级版图，不是全芯片。任何&quot;生成式版图已可流片&quot;的说法都与现有证据不符。</li>
+</ol>
+<p><strong>待追踪问题：</strong></p>
+<ul>
+<li>DiffPlace 期刊版（IEEE Trans. AI）发表后的同行评议反馈，以及其与 ChipDiffusion 的同场对照是否出现；</li>
+<li>SGLayout-benchmark 被社区采用后的复现结果，以及其 112 任务之外的泛化；ReLay（2026-11-19，双向版图-代码翻译）的后续：库演化是否在更多 PDK 上验证；</li>
+<li>Duke sub-3nm 扩散图案工作是否在后续会议上公布签核规则集细节与可复现代码；</li>
+<li>DiffPattern/DiffPattern-Flex 代码是否开源；</li>
+<li>是否有工作把扩散布局做到标准单元级或时序闭环；</li>
+<li>商用三家是否在 2026 年内把生成式版图合成功能写进产品发布（目前未见）。</li>
+</ul>
+<h3 id="说明">说明</h3>
+<ul>
+<li>历史跨度为 2018 年（IBM 专利申请）至 2026 年 11 月 22 日，主体为 2019–2026 年的生成式版图发展；图形版图源头线（LayoutGAN 等）为方法论背景，不属芯片本身，已在时间线中分线标注。商业产品状态（<a href="http://Synopsys.ai">Synopsys.ai</a>、ChipStack、Fuse 等）截至 2026-11-22。</li>
+<li>文中关键数字均为原作者报告，未经独立复现，跨论文数字因数据与划分不同不可直接比较：DiffPattern 合法率 100%、多样性 10.815（10 万生成图案，DAC 2023）；ChipDiffusion 相对学习型宏布局方法 HPWL 降低超 50%、RUDY 拥塞降低超 35%（macro-only）；SGLayout 112 任务通过率 76.79% vs 基线 50.89%；ReLay 库函数占 held-out 版图 53–66% 的构建调用；LayoutDiffusion RICO FID 2.490（图形线，与芯片指标无关）。</li>
+<li>证据以论文原文（DAC/ICCAD/CICC/NeurIPS/CVPR/ICCV/ICLR）、arXiv 预印本、专利原文、厂商官方新闻与项目仓库为主；二手转述（EDN、The Register 等）仅用于交叉印证产品状态。</li>
+<li>尚待确认的事项：DiffPattern / DiffPattern-Flex 是否开源未确认；Floorplet 的生成式延伸未找到一手来源，未列入时间线；GANNES 与 WellGAN 的关系未核实，未列入时间线；Chai 等的 LayoutDM（CVPR 2023 同名）arXiv 编号未核对；ChipDiffusion Table 5 与 DiffPlace 的 HPWL 逐项数值未逐项摘录；LayoutCopilot 的定量评估口径未逐项核对；SGLayout 的 112 任务细节与 DRC 规则集未逐项核对全文；LayoutGAN 官方代码现状未独立验证；商用&quot;无生成式版图功能&quot;的结论以公开检索未见为准，非厂商内部确认；LithoGAN（DAC 2019）等相邻生成式工作（版图→光刻图像的生成式建模，非版图生成本身）未展开。</li>
+</ul>
+
+  
+</article>
+</main>
+</div></body>
+</html>

@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI × EDA 日报｜2026-12-08 · 归档</title>
+<link rel="stylesheet" href="/archive/style.css">
+<script src="/archive/theme.js"></script>
+</head>
+<body><div class="shell">
+<header>
+  <a href="https://xlindo.com/">返回 xlindo.com</a>
+  
+  <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+    <span class="theme-icon sun" aria-hidden="true">☀︎</span>
+  </button>
+</header>
+<main>
+
+
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#要点">要点</a></li>
+    <li><a href="#产业动态">产业动态</a>
+      <ul>
+        <li><a href="#其他动态">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#学术研究">学术研究</a>
+      <ul>
+        <li><a href="#aionllm-agent-画标准单元并流片验证补报v1-2026-12-04">AION：LLM agent 画标准单元并流片验证（补报，v1 2026-12-04）</a></li>
+        <li><a href="#其他论文">其他论文</a></li>
+      </ul>
+    </li>
+    <li><a href="#开源生态">开源生态</a>
+      <ul>
+        <li><a href="#正式发布">正式发布</a></li>
+        <li><a href="#重点更新">重点更新</a></li>
+        <li><a href="#其他合并">其他合并</a></li>
+        <li><a href="#持续关注">持续关注</a></li>
+      </ul>
+    </li>
+    <li><a href="#产品与开发者">产品与开发者</a>
+      <ul>
+        <li><a href="#grus-eda-v01817drt-负波前残留归因量化measurement-only">Grus EDA v0.18.17：DRT 负波前残留归因量化（measurement-only）</a></li>
+        <li><a href="#moores-lab-榜单kanishk-988-分并列榜首分无新参赛者">Moores Lab 榜单：Kanishk 98.8 分并列榜首分，无新参赛者</a></li>
+        <li><a href="#其他动态-1">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#社区热议">社区热议</a>
+      <ul>
+        <li><a href="#easyboard硬件全流程-agent-新仓库新项目观察">EasyBoard：硬件全流程 Agent 新仓库（新项目观察）</a></li>
+        <li><a href="#其他动态-2">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#本期小结">本期小结</a></li>
+    <li><a href="#历史回顾ai-驱动的-soc-集成与-ip-复用自动化约-19902026">历史回顾：AI 驱动的 SoC 集成与 IP 复用自动化（约 1990–2026）</a>
+      <ul>
+        <li><a href="#核心结论">核心结论</a></li>
+        <li><a href="#背景设计复用运动的起源与传统集成痛点">背景：设计复用运动的起源与传统集成痛点</a></li>
+        <li><a href="#时间线">时间线</a></li>
+        <li><a href="#方法对比">方法对比</a></li>
+        <li><a href="#商业落地现状">商业落地现状</a></li>
+        <li><a href="#开源与实践路线">开源与实践路线</a></li>
+        <li><a href="#工程判断与待追踪问题">工程判断与待追踪问题</a></li>
+        <li><a href="#说明">说明</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </details>
+</aside>
+
+<article>
+  <a href="/archive/channels/ai/">返回 AI</a>
+  <div class="meta">
+  
+    <a class="channel" href="/archive/channels/ai/">AI</a>
+  
+  <time datetime="2026-12-08">2026-12-08</time>
+</div>
+
+  <h1>AI × EDA 日报｜2026-12-08</h1>
+  
+  <ul class="tag-list" aria-label="文章标签">
+    <li><a href="/archive/tags/ai--eda/">AI × EDA</a></li><li><a href="/archive/tags/%E6%97%A5%E6%8A%A5/">日报</a></li>
+  </ul>
+
+
+  <p>覆盖时段：2026-12-07 09:00 至 2026-12-08 09:00（北京时间）</p>
+<h2 id="要点">要点</h2>
+<ol>
+<li><strong>学术</strong>：补报一篇重点论文——AION（v1 12 月 4 日）：LLM agent 为开放 PDK 画标准单元并流片验证，相对纯 PDK 基线面积 −8.37%、线长 −11.50%。其余批次截稿后才上线，留待下期筛查；本期无当日新论文不是&quot;无新论文&quot;。</li>
+<li><strong>开源</strong>：librelane 发布 3.1.0rc1 预发布版；合并方面 OpenROAD 6 项（DRT 内存/提速两连）、OpenSTA 5 项（功耗并行化 + SPEF 段错误修复）、Icarus 6 项、CIRCT 4 项、Yosys 3 项、Verilator 3 项。Verilator #9210/#9219 合并后 master 测试失败仍无可认定的修复。iEDA 与 OpenFASOC 仓库地址已变更（旧址 404，新址见开源生态）。</li>
+<li><strong>产品</strong>：Grus EDA v0.18.17 做 DRT 负波前残留归因量化（1,620 个引脚中 63% 为几何不可移动、仅 39 个可 rip-up；measurement-only，无布线行为变化）；Moores Lab 9 行新成绩，Kanishk Sama 98.8 分并列榜首分，无新参赛者；统计口径异常持续（投稿 109，entrants 回落至 12）。</li>
+<li><strong>产业</strong>：无重大更新；Synopsys Q4 FY2026 财报今日盘后（各家预期口径不一，预期非实绩）；Autopilot 的 GA 仍未宣布，距年底剩约 23 天；ChipNexus 本期无法访问，NEX 最新版本未能重新确认。</li>
+<li><strong>社区</strong>：无重大事件；新仓库 EasyBoard（硬件全流程 Agent）值得观察；BetterSPICE 第二帖 +3 分/+2 评论，OpenAI 芯片设计报告帖连续第十六期沉寂。</li>
+</ol>
+<hr>
+<h2 id="产业动态">产业动态</h2>
+<p>本期 Cadence、Synopsys、Siemens EDA、NVIDIA、Google/DeepMind、Ansys、Keysight、TSMC、Mistral、ChipNexus、ChipAgents、Harmonic 均无可核验的 AI×EDA 直接新发布。</p>
+<h3 id="其他动态">其他动态</h3>
+<ul>
+<li><strong>Synopsys Q4 FY2026 财报前瞻</strong>：定于今日美股收盘后（电话会 17:00 ET / 14:00 PT）；最新官方稿仍为 12 月 1 日 GTC DC 合作稿。市场预期口径不一致：Finnhub/Quiver 共识营收约 26.1 亿美元、EPS 4.21 美元；Zacks 共识营收 25.6 亿美元、EPS 4.12 美元（12 月 3 日稿）；公司自身指引（8 月 26 日发布）营收 25.3–25.8 亿美元、non-GAAP EPS 4.10–4.16 美元；AlphaStreet 共识 EPS 4.13 美元（17 位分析师）。预期非实绩，须待盘后核验。<a href="https://www.quiverquant.com/news/SYNOPSYS+Q4+2026+Earnings+Preview%3A+Recent+%24SNPS+Insider+Trading%2C+Hedge+Fund+Activity%2C+and+More">https://www.quiverquant.com/news/SYNOPSYS+Q4+2026+Earnings+Preview%3A+Recent+%24SNPS+Insider+Trading%2C+Hedge+Fund+Activity%2C+and+More</a></li>
+<li><strong>Synopsys Autopilot</strong>：GA 仍未宣布，官方口径仍为&quot;availability planned for the end of 2026&quot;，距年底剩约 23 天；Synopsys 官网 12 月 7 日上线博客《Synopsys at 40, Part 1》（公司史回顾），非产品发布。</li>
+<li><strong>TSMC AI Design Kit</strong>：仍无 TSMC 官方独立通稿；TSMC 官方最新通稿为 12 月 4 日亚利桑那扩建稿，ADK 仅有 12 月 1 日二手回响（事件为 11 月 24 日慕尼黑 OIP 研讨会）。</li>
+<li><strong>Mistral × NVIDIA</strong>：公开 EDA/CAE agent 评测基准/数据集仍仅为计划——10 月 21 日合作稿中的&quot;公开基准与开放数据集&quot;承诺无任何落地痕迹；Mistral 博客最新为 12 月 3 日 Crashtral（汽车碰撞 CAE，主题边缘）。</li>
+<li><strong>Cadence Maestro</strong>：early access 无新客户反馈、无可复现评测；官方稿日期为 2026 年 10 月 26 日，12 月 6 日 UBS 谈话仅复述战略与指引。</li>
+<li><strong>ChipNexus NEX Analog Agent</strong>：无新部署客户/成功率披露；本期博客站与主站均无法访问，未能重新确认最新版本是否为 NEX v5.89（11 月 28 日），下期继续核查。</li>
+<li><strong>TSMC 投资总额口径争议</strong>：无新的官方回应或独立通稿；事件本身为 12 月 4 日奠基仪式 + 12 月 5 日路透社澄清（公司口径 2650 亿美元 vs 白宫坚持 3650 亿美元），对峙状态无变化。</li>
+<li>其余产业消息多为主题外、旧闻重抓或二手传闻，未收录：NVIDIA NeurIPS 开放模型博客（通用模型，无 EDA/CAE 内容）、TrendForce MediaTek 专利/EMIB 传闻（先进封装二手传闻）、Cadence OrCAD Xplore（11 月 9/10 日稿，板级选型）、Siemens 收购 Breker（无交割完成公告）、Ansys/Keysight 无产品新稿、ChipAgents 最新仍为 12 月 2 日 Hazard3 缺陷长文、Harmonic Aristotle Rust 扩展（11 月 16 日）。</li>
+</ul>
+<hr>
+<h2 id="学术研究">学术研究</h2>
+<p>本期收录延迟公布批次中的论文（补报）；其余批次于截稿后上线，留待下期筛查。以下数字均为作者报告，未经独立复现。</p>
+<h3 id="aionllm-agent-画标准单元并流片验证补报v1-2026-12-04">AION：LLM agent 画标准单元并流片验证（补报，v1 2026-12-04）</h3>
+<p>AION 是开源 RTL-to-GDS 流程（Quadri、Schiavone、Mallasén、Atienza），用 LLM agent 为开放 IHP SG13G2 130nm PDK 扩展标准单元库：确定性步骤留给既有工具，模型只负责开放式搜索的版图绘制——agent 在正确原语之上写 Python 生成器而非直接写 GDS；agent 不被信任：仅允许改一个文件，只有宿主运行的 DRC、LVS 与可布线性检查通过才接受版图，且新单元只有胜过被替换的 PDK 单元才入库。用 Claude Opus 5.5 时，记录的每次运行中每个单元都在首轮循环内通过验证，中位每单元 5.7 分钟、32k 输出 token（约 1.31 美元）；尝试的开源权重模型均未产出干净单元。2026 年 9 月已在一块 Tiny Tapeout tile 上流片双精度 posit ALU：扩展库相对纯 PDK 基线标准单元面积 −8.37%、布线线长 −11.50%，signoff 干净；RISC-V 核面积 −4.64%/线长 −5.25%，SHA-256 核 −4.68%/−9.93%。</p>
+<p>证据限制：全部数字为作者自报（单 PDK、单流程、Claude Opus 5.5 单模型），开源权重模型零干净单元的结果说明方法对模型能力高度敏感；无第三方复现。</p>
+<p><strong>为什么重要</strong>：LLM agent 首次在&quot;画标准单元&quot;这一此前须专家版图设计师的环节上拿出可流片、可量化的端到端证据，且把验证门控（DRC/LVS/routability + 胜过 PDK 才入库）做成了流程本身——&ldquo;模型提议、工具裁决&quot;是本领域目前最可信的组织方式；agent 驱动物理设计的落地形态很可能不是&quot;端到端自动设计&rdquo;，而是&quot;在工具链的验证门控之内给模型划一块有边界的搜索地盘&quot;。</p>
+<p><a href="https://arxiv.org/abs/2612.07261">https://arxiv.org/abs/2612.07261</a></p>
+<h3 id="其他论文">其他论文</h3>
+<ul>
+<li><strong>μ-TUNA</strong>（2612.06529，v1 2026-12-03）：AMD Versal ACAP 上 AI 引擎超低延迟 DNN 推理框架，层间经高带宽级联直连 + 开销感知性能模型做设计空间探索，用于 LHC 粒子探测器硬件触发的 fast jet tagging，首个 AIE 阵列上喷注分类器端到端部署；作者报告 5 层 DeepSets 在 VEK280 上延迟 840 ns，比未优化基线低约 15×，比现有 ACAP 框架平均延迟降低 &gt;1.8×。属加速器部署而非芯片设计自动化流程。<a href="https://arxiv.org/abs/2612.06529">https://arxiv.org/abs/2612.06529</a></li>
+<li><strong>PINO FeNAND 保持预测</strong>（2612.07765，v1 2026-12-04）：物理信息神经算子替代 TCAD 做铁电 NAND 保持特性分析，作者报告盲测阈值电压平均绝对误差擦除态 7.1 mV、编程态 6.8 mV，GPU 预测比 TCAD 保持+读出仿真快 &gt;10⁶ 倍，另训 I-V 模型并以 Verilog-A 实现在 SPICE 仿真器中复现。器件级 TCAD 替代模型，与 10 月 24 期 NN 晶体管建模同类方法，但面向存储器件保持分析早期研究、未直接挂钩 EDA 流程环节。<a href="https://arxiv.org/abs/2612.07765">https://arxiv.org/abs/2612.07765</a></li>
+<li><strong>DeltaFlow</strong>（2612.06791，v1 2026-12-04）：把 GEMM 脉动阵列扩展到门控 DeltaNet 注意力的加速器，作者报告 RTL 仿真 GDN 平均有效计算利用率 38.4%（为优化后 A100 基线的 2.80×、TPU v6e 的 10.38×），GEMM 最高 89.0%，RTL、软件栈与综合流均开源。加速器架构论文而非 EDA 自动化。<a href="https://arxiv.org/abs/2612.06791">https://arxiv.org/abs/2612.06791</a></li>
+<li>往期追踪的 18 篇论文（2612.02496、2612.03598、2612.04180、2612.03752、2612.04296、NEVA 2611.33346、TranSAGE 2610.32279、MOSAIC 2611.31733、IMPACT 2610.39040、SentryWard 2611.33817、2611.38375、2611.40534、sail-x86 2611.40606、SpecRead 2609.33699、TensorLean 2612.05654、Arrayset Revisited 2612.05746、ChipArc 2611.37679、svlang-sdk 2612.03431）均无新版。</li>
+<li>同批其余近似命中多为硬件安全、存储器架构、存内计算、软件形式化验证、量子纠错解码、晶体逆向设计等相邻主题，未收录。</li>
+</ul>
+<hr>
+<h2 id="开源生态">开源生态</h2>
+<p>以下除正式发布外均为已合并、尚未随版本发布的变更。</p>
+<h3 id="正式发布">正式发布</h3>
+<ul>
+<li><strong>librelane 3.1.0rc1</strong>（12 月 7 日，预发布）：3.1.0 首个候选版（target dev 分支）：ruff 统一 lint（#1079）、STA 报告最大时钟频率（#835）、Odb.InsertECODiodes 改进（#1087）、OpenROAD 补丁回迁（#1078）、Verilator.Lint 热修复（#1091）、IOPlacement 引脚厚度倍增（#1093）、nix-eda 8（#1094）；其中 #835/#1087/#1078/#1091 已在往期报道，release 本身为新事件。<a href="https://github.com/librelane/librelane/releases/tag/3.1.0rc1">https://github.com/librelane/librelane/releases/tag/3.1.0rc1</a></li>
+<li><strong>Grus EDA v0.18.17</strong>：见「产品与开发者」。</li>
+<li>其余核心库本期无新 release（Verilator v5.054、Slang v12.2、Yosys v0.71、OpenROAD 26Q4、KLayout v0.30.14-1、Chisel v7.17.0、Magic 8.3.710 均为此前版本；CIRCT ESIRuntime-0.10.0 仅为 tag，不计 release）。Verible 的 release 本期未能核验。</li>
+</ul>
+<h3 id="重点更新">重点更新</h3>
+<p><strong>OpenROAD</strong></p>
+<ul>
+<li><strong>drt: keep grid graph nodes only for the route box</strong>（12 月 7 日合并）：DRT 布线图节点只保留在布线框内，降内存、提速。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12612">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12612</a></li>
+<li><strong>drt: process the best A successor without queuing it</strong>（12 月 7 日合并）：A* 最优后继免入队直接处理，布线提速。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12609">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12609</a></li>
+<li><strong>rsz: give a top-level port&rsquo;s BufferedNet load its slew limit</strong>（12 月 7 日合并）：顶层端口缓冲网负载获得 slew 上限，修时序优化遗漏。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12600">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12600</a></li>
+<li><strong>grt: deduplicate 3D maze neighbor relaxation</strong>（12 月 7 日合并）：3D 迷宫布线邻居松弛去重，提速。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12574">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12574</a></li>
+<li><strong>Web GUI: escape design names in the schematic</strong>（12 月 7 日合并）：网页端原理图转义设计名，防 SVG 注入/显示错误。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12335">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12335</a></li>
+<li><strong>odb: write bump centers in write_3dbx bump maps</strong>（12 月 7 日合并）：3Dblox 写出新增 bump 中心信息。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12603">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12603</a></li>
+</ul>
+<p><strong>OpenROAD-flow-scripts</strong></p>
+<ul>
+<li><strong>Add RTLMP_PIN_AWARE_CHANNELS=0 to bp_dual</strong>（12 月 7 日合并）：bp_dual 设计关闭引脚感知通道宏布局选项。<a href="https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4949">https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4949</a></li>
+<li><strong>grt: honour MATCH_CELL_FOOTPRINT</strong>（12 月 7 日合并）：GRT 遵循单元占位匹配约束。<a href="https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4910">https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4910</a></li>
+</ul>
+<p><strong>OpenSTA</strong></p>
+<ul>
+<li><strong>sta: parallelize findInstPowers</strong>（12 月 7 日合并）：实例功耗计算并行化。<a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/511">https://github.com/The-OpenROAD-Project/OpenSTA/pull/511</a></li>
+<li><strong>power: precompute ActivitySim source Bernoulli specs and add O(1) SimRng jump-ahead</strong>（12 月 7 日合并）：功耗仿真预计算与随机数 O(1) 快进，提速。<a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/515">https://github.com/The-OpenROAD-Project/OpenSTA/pull/515</a></li>
+<li><strong>search: prefilter PathEnum diversions and use flat heap and prune vector</strong>（12 月 7 日合并）：路径枚举剪枝加扁平堆优化，时序搜索提速。<a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/521">https://github.com/The-OpenROAD-Project/OpenSTA/pull/521</a></li>
+<li><strong>parasitics: avoid segfault on coupling cap in unknown SPEF D_NET</strong>（12 月 7 日合并）：未知 SPEF 网络耦合电容段错误修复（关键崩溃修复）。<a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/526">https://github.com/The-OpenROAD-Project/OpenSTA/pull/526</a></li>
+<li><strong>sta: Use Tag::hash() in TagHash::operator()</strong>（12 月 7 日合并）：Tag 哈希改用自有哈希函数，修哈希正确性/性能。<a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/518">https://github.com/The-OpenROAD-Project/OpenSTA/pull/518</a></li>
+</ul>
+<p><strong>LibreLane</strong></p>
+<ul>
+<li><strong>IOPlacement: let PDKs set the pin thickness multipliers</strong>（12 月 7 日合并）：PDK 可配置引脚厚度倍增系数（同日计入 3.1.0rc1）。<a href="https://github.com/librelane/librelane/pull/1093">https://github.com/librelane/librelane/pull/1093</a></li>
+</ul>
+<p><strong>Yosys</strong></p>
+<ul>
+<li><strong>microchip: fix SLE latch/ff sim model</strong>（12 月 7 日合并）：Microchip SLE 锁存器/触发器仿真模型修复。<a href="https://github.com/YosysHQ/yosys/pull/6541">https://github.com/YosysHQ/yosys/pull/6541</a></li>
+<li><strong>ast: apply casez/casex wildcards to every case item expression</strong>（12 月 7 日合并）：casez/casex 通配符作用于每个 case 项表达式，修语义。<a href="https://github.com/YosysHQ/yosys/pull/6536">https://github.com/YosysHQ/yosys/pull/6536</a></li>
+<li><strong>read_verilog: propagating size to case items</strong>（12 月 7 日合并）：位宽传播至 case 项，修综合语义。<a href="https://github.com/YosysHQ/yosys/pull/6606">https://github.com/YosysHQ/yosys/pull/6606</a></li>
+</ul>
+<p><strong>Verilator</strong></p>
+<ul>
+<li><strong>Support virtual interface triggers for strings, queues, dynamic arrays, and events</strong>（12 月 7 日合并）：虚接口触发支持字符串/队列/动态数组/事件。<a href="https://github.com/verilator/verilator/pull/9464">https://github.com/verilator/verilator/pull/9464</a></li>
+<li><strong>Fix false MULTIDRIVEN on unpacked struct members (#4226)</strong>（12 月 7 日合并）：非打包结构体成员误报多驱动修复。<a href="https://github.com/verilator/verilator/pull/9496">https://github.com/verilator/verilator/pull/9496</a></li>
+<li><strong>Support program running in reactive region (#7688)</strong>（12 月 7 日合并）：program 块可在 reactive 区运行，SV 语义补齐。<a href="https://github.com/verilator/verilator/pull/9527">https://github.com/verilator/verilator/pull/9527</a></li>
+</ul>
+<p><strong>Slang</strong></p>
+<ul>
+<li><strong>Fix union constant ordering and trivia alignment</strong>（12 月 7 日合并）：联合体常量排序与 trivia 对齐修复。<a href="https://github.com/MikePopoloski/slang/pull/2196">https://github.com/MikePopoloski/slang/pull/2196</a></li>
+</ul>
+<p><strong>CIRCT</strong></p>
+<ul>
+<li><strong>[Moore][ImportVerilog] Make <strong><a href="http://moore.net"><strong>moore.net</strong></a></strong> op return net type</strong>（12 月 7 日合并）：<a href="http://moore.net">moore.net</a> 返回 net 类型。<a href="https://github.com/llvm/circt/pull/11732">https://github.com/llvm/circt/pull/11732</a></li>
+<li><strong>[FIRRTL] ExtractInstances: wire domain ports with domain defines</strong>（12 月 7 日合并）：实例抽取时域端口接 domain define。<a href="https://github.com/llvm/circt/pull/11590">https://github.com/llvm/circt/pull/11590</a></li>
+<li><strong>[ESI][Cosim] Store host memory writes in atomic 64-bit words</strong>（12 月 7 日合并）：协同仿真宿主内存写改为原子 64 位字。<a href="https://github.com/llvm/circt/pull/11731">https://github.com/llvm/circt/pull/11731</a></li>
+<li><strong>[ExportVerilog] Assign inside sv.ifdef is folded into the wire&rsquo;s declaration outside it</strong>（12 月 8 日合并）：ifdef 内赋值折叠进线网声明，修 Verilog 输出。<a href="https://github.com/llvm/circt/pull/11787">https://github.com/llvm/circt/pull/11787</a></li>
+</ul>
+<p><strong>cocotb</strong></p>
+<ul>
+<li><strong>verilator supports structs</strong>（12 月 7 日合并）：Verilator 仿真器支持结构体。<a href="https://github.com/cocotb/cocotb/pull/5883">https://github.com/cocotb/cocotb/pull/5883</a></li>
+</ul>
+<p><strong>Icarus Verilog</strong></p>
+<ul>
+<li><strong>Report where SDF parsing stopped after partial annotation</strong>（12 月 7 日合并）：SDF 部分标注后报告解析中断位置。<a href="https://github.com/steveicarus/iverilog/pull/1959">https://github.com/steveicarus/iverilog/pull/1959</a></li>
+<li><strong>Test two ordered delayed-data transitions at the same simulation time</strong>（12 月 7 日合并）：同一仿真时刻两次有序延迟数据跳变处理。<a href="https://github.com/steveicarus/iverilog/pull/1960">https://github.com/steveicarus/iverilog/pull/1960</a></li>
+<li><strong>Preserve a clock path to a selected output bit</strong>（12 月 7 日合并）：保留至选定输出位的时钟路径。<a href="https://github.com/steveicarus/iverilog/pull/1962">https://github.com/steveicarus/iverilog/pull/1962</a></li>
+<li><strong>Support qualified scalar $setuphold events with a negative hold limit</strong>（12 月 7 日合并）：负 hold 上限的限定标量 $setuphold 事件支持。<a href="https://github.com/steveicarus/iverilog/pull/1963">https://github.com/steveicarus/iverilog/pull/1963</a></li>
+<li><strong>vvp: support and/or/xor reductions with a with clause</strong>（12 月 7 日合并）：vvp 支持带 with 子句的与/或/异或归约。<a href="https://github.com/steveicarus/iverilog/pull/1964">https://github.com/steveicarus/iverilog/pull/1964</a></li>
+<li><strong>vvp: order signed queue and darray elements by value</strong>（12 月 7 日合并）：有符号队列/动态数组元素按值排序。<a href="https://github.com/steveicarus/iverilog/pull/1965">https://github.com/steveicarus/iverilog/pull/1965</a></li>
+<li><strong>Fix an unsigned/signed comparison</strong>（12 月 7 日提交）：有符号/无符号比较修复。<a href="https://github.com/steveicarus/iverilog/commit/70e0649">https://github.com/steveicarus/iverilog/commit/70e0649</a></li>
+</ul>
+<p><strong>Surelog</strong></p>
+<ul>
+<li><strong>Do not let an interface instance inherit the enclosing scope&rsquo;s parameter</strong>（12 月 8 日合并）：接口实例不再继承外层作用域参数，修参数解析。<a href="https://github.com/chipsalliance/Surelog/pull/4388">https://github.com/chipsalliance/Surelog/pull/4388</a></li>
+</ul>
+<p><strong>LiteX</strong></p>
+<ul>
+<li><strong>bios/serialboot, tools/litex_term: Pass bootargs r1/r2/r3 over serial boot</strong>（12 月 7 日合并）：串口启动传递 bootargs 寄存器。<a href="https://github.com/enjoy-digital/litex/pull/2828">https://github.com/enjoy-digital/litex/pull/2828</a></li>
+</ul>
+<p><strong>nextpnr</strong></p>
+<ul>
+<li><strong>Convert machxo2 to himbaechel API</strong>（12 月 7 日合并）：MachXO2 迁移至 himbaechel 架构 API。<a href="https://github.com/YosysHQ/nextpnr/pull/1970">https://github.com/YosysHQ/nextpnr/pull/1970</a></li>
+</ul>
+<p><strong>KLayout</strong></p>
+<ul>
+<li><strong>Fixing a long-existing bug that scrambled dither pattern</strong>（12 月 7 日提交）：长期存在的抖动图案错乱 bug 修复。<a href="https://github.com/KLayout/klayout/commit/723bef0">https://github.com/KLayout/klayout/commit/723bef0</a></li>
+</ul>
+<h3 id="其他合并">其他合并</h3>
+<ul>
+<li>其余合并多为测试、内部重构与 CI 配置调整，未单列；CIRCT #11790（ExportVerilog !sv.string 测试）于本期时段结束后合并，不计入本期。</li>
+</ul>
+<h3 id="持续关注">持续关注</h3>
+<ul>
+<li><strong>Verilator #9210/#9219 合并后 master 测试失败仍无可认定的修复</strong>：#9202 仍 open（更新停留在 2026 年 11 月 18 日）、#9227 仍 closed 未合并；本期 master 提交中无相关修复命中，继续追踪。</li>
+<li><strong>iEDA 与 OpenFASOC 仓库地址变更</strong>：旧地址 <code>ieda-project/iEDA</code> 与 <code>The-OpenROAD-Project/OpenFASOC</code> 均已 404，新址为 <code>OSCC-Project/iEDA</code> 与 <code>idea-fasoc/OpenFASOC</code>（均可达，本期零动态）；此前按旧地址记录的&quot;零动态&quot;结论不受影响。</li>
+<li><strong>本期零实质动态</strong>：ABC、Verible（release 未核验）、Magic、Netgen、Amaranth、Chipyard、skywater-pdk、gf180mcu-pdk、iEDA、AiEDA、OpenFASOC、OpenRAM、ALIGN、OpenDB、OpenRCX、sby、UHDM。</li>
+</ul>
+<hr>
+<h2 id="产品与开发者">产品与开发者</h2>
+<h3 id="grus-eda-v01817drt-负波前残留归因量化measurement-only">Grus EDA v0.18.17：DRT 负波前残留归因量化（measurement-only）</h3>
+<p>Grus EDA 12 月 7 日发布 v0.18.17（PR #40），DRT 负波前攻关线继续。实质内容：Phase-A <code>NW|</code> 波前侧普查，针对 post-B1 布线状态（仅写出归因，布线本身不动，全四条 probe leg 输出不变性已证明）；picorv32 s4 上 1,620 个 <code>neg_wave*</code> 引脚中 1,022 个（63%）为 <code>pocket_geometric</code>（不可移动的 Obs/ObsPin/Pin 墙）、559 个（34.5%）为 <code>window_exhausted</code>（rip-up 宇宙内 owner、迭代耗尽）、仅 39 个可 rip-up——不可行动类别占主导；第 4 个窗口会触发（owners=1,030）但 K5 按设计未测量；协商残留现以几何为主导，已记入 docs/<a href="http://results.md">results.md</a> 与 <a href="http://e6-negotiation.md">e6-negotiation.md</a>。</p>
+<p>须明说：<strong>本版为 measurement-only，无布线行为变化</strong>，不是功能版本。</p>
+<p><strong>为什么重要</strong>：这是 DRT 攻关线的诊断步骤——v0.18.16 刚实现&quot;质量与速度同向改善&quot;，本版先把残留归因量化，明确下一步不是继续加窗口而是几何约束本身；把&quot;测量&quot;与&quot;改动&quot;分开发布，也是攻关线可审计性的好习惯。</p>
+<p>来源：<a href="https://github.com/grus-systems/grus-eda/releases/tag/v0.18.17">https://github.com/grus-systems/grus-eda/releases/tag/v0.18.17</a></p>
+<h3 id="moores-lab-榜单kanishk-988-分并列榜首分无新参赛者">Moores Lab 榜单：Kanishk 98.8 分并列榜首分，无新参赛者</h3>
+<p>Moores Lab 榜首仍为 Jagadish Rongali 98.8 分（WRR Arbiter，12 月 5 日，已报；separated 98.79 仍高于新晋第二名）。本期 9 行新成绩：<strong>Kanishk Sama 98.8 分</strong>（Serial Data Receiver）——由已报 94.6 提升，并列榜首分（separated 98.76，列第 2）；<strong>Dami Oyeniyi 97.4 分</strong>（WRR Arbiter）——由已报 96.9 提升；<strong>Sai G 97.2 分</strong>（AXI4 NIC Fabric）——由已报 92.4 大幅提升；<strong>Krithik Sama 96.8 分</strong>（Serial Data Receiver）——由已报 95.4 提升；<strong>J oy 96.0 分</strong>（WRR Arbiter）——由已报 91.0 提升；<strong>Kanishk Sama 95.6 分</strong>（WRR Arbiter）——由已报 94.1 提升；<strong>Krithik Sama 95.2 分</strong>（WRR Arbiter）——由已报 92.4 提升；<strong>Sai G 84.7 分</strong>（WRR Arbiter）——Sai G 新增第二个 sample；<strong>erry T 72.3 分</strong>（Serial Data Receiver）——由已报 62.0 提升。无新参赛者：standings 25 行共 12 名参赛者，全部为此前已见名字。Yezir Hasan 97.4 分已在 12 月 6 期报道，不重复。</p>
+<p>平台统计：5 samples、6 dimensions、submissions 109（上期 84）、entrants 12（上期 13，不增反减）、rated_dimensions 672、tokens 760,786,280。统计口径异常持续：entrants 累计计数回落，投稿增量（+25）大于 standings 可见新增（9 行），差额不可见；两次拉取对照数值完全相同，未复现上期一小时内浮动，但 entrants 回落本身即口径不稳定证据。投稿总数只可作为&quot;参与热度&quot;的粗糙信号，不可与突变前直接比较，榜单分数本身仍以 standings 行为准。</p>
+<p><strong>为什么重要</strong>：Kanishk 一日内再进一步并列榜首分，Sai G 一日两题大幅提升，榜单头部竞争已进入同一题目的分数深挖。</p>
+<p>来源：<a href="https://benchmark.mooreslab.ai/">https://benchmark.mooreslab.ai/</a></p>
+<h3 id="其他动态-1">其他动态</h3>
+<ul>
+<li><strong>vibe-ic 一日四版 v1.49.28–v1.49.31</strong>（12 月 7 日）：v1.49.28「Save only measured vectors in Step 70 ngspice transients」；v1.49.29「Preserve routing tracks under wide PDN rail stacks」；v1.49.30「Retry EQY on the native derived-clock modeling error」；v1.49.31「Use declared bus request and response timing in the reset-X proof」。均为一句话 commit 式备注、无实质 changelog；其中 v1.49.29（PDN 布线轨道保留）与 v1.49.30/31（EQY/复位 X 证明）触及布线与形式验证方法本身，但无细节可核验。</li>
+<li><strong>ChipNexus</strong>：博客站与主站本期均无法访问，上期博客站刚恢复并确认最新仍为 NEX v5.89（11 月 28 日）；本期未能重新确认最新版本，下期继续核查。</li>
+<li><strong>IC Studio</strong>：仓库与文档站仍 404，来源灭失持续；无 fork 或改名线索。</li>
+<li><strong>BetterSPICE</strong>：无新版，最新仍为 v1.1.0（12 月 6 日，已报）；许可证为 source-available（AGPLv3 + Commons Clause）。</li>
+<li><strong>ChipAgents</strong>：无新发布/版本更新；最新博客仍为 12 月 2 日 Hazard3 缺陷长文，12 月 3 日 AWS re:Invent CEO 受访声称无新事实跟进。</li>
+<li><strong>Circuit Mind</strong>：无新发布，最新动态仍为 10 月 28 日 $25M 融资与 Agentic Verification Engine 上线。</li>
+<li><strong>CELUS</strong>：无新发布/版本更新；BrainChip×CELUS 联合 webinar 定于 12 月 7 日，属营销活动，非产品发布。</li>
+<li><strong>Product Hunt</strong>：12 月 7 日 50 个上新中无 AI×EDA 新品。Yosys v0.71（11 月 12 日）、KLayout v0.30.14（11 月 22 日）、Chisel v7.17.0（11 月 18 日）均无新 release。</li>
+</ul>
+<hr>
+<h2 id="社区热议">社区热议</h2>
+<p>本期无社区重大事件；Hacker News 与 AI×EDA 直接相关的新帖仅 ButterSim 一条（昨日已报）。</p>
+<h3 id="easyboard硬件全流程-agent-新仓库新项目观察">EasyBoard：硬件全流程 Agent 新仓库（新项目观察）</h3>
+<p>EasyBoard 是 12 月 6 日创建的新仓库（Apache-2.0；15 stars、28 提交、1 fork；参加嘉立创 EDA AI 生态热身赛）：自然语言说出想要的板子，Agent 在嘉立创 EDA 专业版中完成方案、选型、原理图、电源仿真、PCB 布局布线与发版核查，附 ngspice 仿真、降额核对、Gerber/BOM/IPC 网表导出；软件编写与固件烧录仍在开发中；面向 MCU 中小板卡。证据限制：板级 PCB（非硅片 EDA）；作者自述实跑验证，无独立复现；无 HN/Reddit 讨论。</p>
+<p>来源：<a href="https://github.com/gjjjjjjjjjy/easyboard">https://github.com/gjjjjjjjjjy/easyboard</a></p>
+<h3 id="其他动态-2">其他动态</h3>
+<ul>
+<li><strong>SemiEngineering 观点文《What Happened To High-Level Synthesis?</strong>》（12 月 7 日）：回顾 HLS 三十年未达预期，论及 AI 生成 HLS——短期&quot;AI 会比 HLS 更快地给出更差的结果&quot;，长期取决于谁来做海量实验积累面积/性能/功耗权衡知识；观点文，无新产品、新数据或新事件。<a href="https://semiengineering.com/what-happened-to-high-level-synthesis/">https://semiengineering.com/what-happened-to-high-level-synthesis/</a></li>
+<li><strong>2AM Logic Pulse 12 月 7 日摘要</strong>指出了两篇 arXiv 论文：AION（见学术研究）与 DeltaFlow（见学术研究其他论文）；其余条目分属产业/学术渠道。</li>
+<li><strong>BetterSPICE 第二帖</strong>：250→253 分、103→105 评论（+3/+2）；作者 arwidV 回复称 MIL-STD 217 已列入未来功能，另一条新顶层评论为用户兴趣表态，无新项目信息；首帖 4 分/2 评论，零变化。</li>
+<li><strong>Frostbite</strong>：689 分/372 评论，零变化；博客最新仍为 11 月 18 日首发，四项跟进均未发布。</li>
+<li><strong>OpenAI 芯片设计报告帖</strong>：226 分/171 评论，零变化，连续第十六期沉寂。</li>
+<li><strong>RealPCB 帖</strong> 2 分/1 评论、<strong>Vitalik 长文帖</strong> 4 分/0 评论、<strong>FieldForge 帖</strong> 109 分/19 评论、<strong>PED-Bench 帖</strong> 3 分/2 评论，均零变化。TSMC A14 旧转帖由 2 分/0 评论升至 11 分/5 评论（迟到的关注，无新事实）。</li>
+<li>其余社区内容多为旧论文重发、二手解读与器件/贸易/政策新闻，未收录。Reddit 与 X 未见相关讨论（公开检索未见）。</li>
+</ul>
+<hr>
+<h2 id="本期小结">本期小结</h2>
+<p>本期最值得注意的是 AION：它把 LLM agent 的活动范围收敛到&quot;画版图&quot;这一个开放式搜索环节，其余全部交给确定性工具，并在入库环节加了一道&quot;胜过 PDK 才入库&quot;的比较门控；Tiny Tapeout 的硅实测（面积 −8.37%/线长 −11.50%）让&quot;agent 画标准单元&quot;从演示变成了可复现的流程。同时，开源权重模型零干净单元的结果提醒我们，该方法目前对闭源前沿模型的依赖很重。</p>
+<p>开源工具链的日常迭代仍是本期实质：OpenROAD 的 DRT 两连（布线图节点收敛 + A* 免入队）与 OpenSTA 的功耗并行化/路径枚举优化同属&quot;把求解器跑得更快、内存更省&quot;的工程主线；Yosys 的 casez/casex 与位宽传播修复、Verilator 的 program reactive 区支持、Icarus 的 SDF/时序系列继续收紧 SystemVerilog 语义；librelane 3.1.0rc1 把 STA 最大时钟频率报告与 PDK 引脚厚度配置收进候选版。升级 OpenSTA 可获得功耗计算并行化与 SPEF 段错误修复；librelane 用户可试用 3.1.0rc1 的 STA 频率报告。</p>
+<p>Grus 的 DRT 攻关线进入&quot;先诊断、再动手&quot;的阶段：v0.18.17 的归因普查（63% 几何不可移动、仅 39 个可 rip-up）说明残留未布线网络的主因已从&quot;算法没搜到&quot;转向&quot;几何约束本身&quot;，下一步的改进空间在约束建模而非搜索窗口。Moores Lab 的统计口径仍不可信，榜单分数本身仍以 standings 行为准；Kanishk 98.8 分并列榜首分，头部竞争已进入深挖阶段。学术侧的空窗仍是公告机制造成的：批次延迟到截稿后才上线，下期须首先筛查延迟批次与本期时段的全部论文，不得因本期当日新论文为零而得出&quot;学术无进展&quot;的结论。</p>
+<hr>
+<h2 id="历史回顾ai-驱动的-soc-集成与-ip-复用自动化约-19902026">历史回顾：AI 驱动的 SoC 集成与 IP 复用自动化（约 1990–2026）</h2>
+<p>日报覆盖当日进展；本节每日深挖一个历史主题，补齐 2026 年 10 月 21 日日报开始之前的 AI × EDA 技术脉络。</p>
+<p>本期回顾 AI 驱动的 SoC 集成与 IP 复用自动化：奠基 1995–1996 年，主线 1996–2026 年。本节只写历史，当日新进展不进本节。</p>
+<h3 id="核心结论">核心结论</h3>
+<ol>
+<li><strong>集成是 SoC 经济性的主战场，不是附属工序。</strong> 从 1996 年 VSIA 成立的动因（0.35/0.25 微米工艺下门数远超设计能力）到 2024 年 Wilson/Siemens 调查（验证占工程量 60–70%，首次流片成功率仅 14%），三十年主线始终是同一命题：新写 RTL 的占比越来越小，集成与验证的占比越来越大。2026 年 5 月一份厂商白皮书称现代 SoC 集成 300–500 个 IP 块、新写 RTL 不足十分之一——该数字本身是厂商白皮书口径、未经独立审计，但方向与 RMM（1998）&ldquo;绝大多数 IP 来自内部复用&quot;的判断一致。</li>
+<li><strong>标准先行、工具随后、信任最后——三次浪潮的顺序从未变过。</strong> 第一波（1996–2009）是契约标准化：VSIA 虚拟插座 → RMM 方法论 → AMBA 总线 → IP-XACT 打包格式；第二波（2010–2020）是平台化：CoWare/Platform Architect 并入 Synopsys、Arteris 把 NoC 从定制 fabric 变成可配置 IP、RISC-V 生态用生成器（Rocket Chip/Chipyard/LiteX）把集成变成&quot;参数展开&rdquo;；第三波（2022–2026）是边界重定义：UCIe 把集成从片内推向封装级，LLM agent 开始啃接口适配与集成验证这两块最手工的硬骨头。每一波的&quot;当时声称&quot;（即插即用、零手工集成）都只兑现了一半：手工胶水逻辑减少了，但配置、验证与信任成本转移而非消失。</li>
+<li><strong>IP-XACT 是本线最成功的&quot;boring infrastructure&quot;，也是争议最大的标准。</strong> 它没有消灭集成工作，但它把&quot;每个 IP 一套交付物格式&quot;的 N×M 问题收敛为&quot;每家一套 IP-XACT 描述&quot;的 N×1 问题。Arteris 2020 年收购 Magillem、2022 年收购 Semifore 的逻辑就是沿着这条线收&quot;数据层集成&quot;的钱。争议在于：IP-XACT 只描述元数据，不保证语义正确——接口时序、复位域、时钟域、功耗意图仍在格式之外，这正是 2024–2026 年 LLM 集成 agent 试图补的缺口，也是其最容易翻车的地方。</li>
+<li><strong>生成式集成（generator-based SoC）是开源侧唯一跑通的规模化集成范式，商用侧仍是&quot;平台 + 服务&quot;。</strong> Rocket Chip（2016 年报告时已流片 11 次）、Chipyard（2020）、LiteX（2019 年论文）的共同点是：集成逻辑本身可编程、可复现、可版本化。商用侧至今没有对等的&quot;开源式&quot;集成基准：没有公开的&quot;集成正确性&quot;基准、没有跨厂商的集成工时可比数据，Arteris 的 FlexNoC&quot;门数 −30%、连线 −50%&ldquo;等数字自 2009 年起就是厂商声称、无第三方复现。这是本线与布局布线线（有 ISPD/CircuitNet 基准）的最大差别。</li>
+<li><strong>2024–2026 年 LLM 切入集成环节的真实位置是&quot;外围三件套&rdquo;，不是&quot;自动集成 SoC&quot;。</strong> 可证实的三类进展：(a) 协议/接口 RTL 生成基准（ProtocolLLM，2025-06）；(b) 协议桥验证环境 agent 化（Arm 作者，arXiv:2611.16202，2026-11-12，单桥验证、96.8% 覆盖率为作者自报）；(c) 端到端 SoC 协同设计基准（HSCO-Bench，arXiv:2605.19399，NeurIPS 2026，基于 ESP 平台、agent 须改 NoC 拓扑配置）。三者均为预印本或基准论文，无量产 SoC 案例；与此同时，2026-11-28 一篇行业评论明确主张寄存器映射这类控制面仍须确定性 schema 工具（Agnisys IDesignSpec、SystemRDL、PeakRDL），LLM 只做上游解析——这是&quot;模型做参谋、schema 做裁判&quot;在本线的具体形态。</li>
+</ol>
+<h3 id="背景设计复用运动的起源与传统集成痛点">背景：设计复用运动的起源与传统集成痛点</h3>
+<p><strong>起源（1995–1999）</strong>：0.35/0.25 微米工艺使单芯片门数跃升，设计能力跟不上硅容量；业界共识解法是系统级集成（SLI）+ 复用大功能块（当时称 system-level macros / virtual components）。VSIA（Virtual Socket Interface Alliance）1996 年成立，发起方为 Toshiba 与 Cadence，随后 Mentor、Fujitsu 加入；1996 年 9 月首次正式会议 35 家公司，1997 年 3 月成员超 100 家，高峰超 200 家；目标是虚拟插座——预验证 IP 通过标准接口即插即用。后来结果：VSIA 未能实现&quot;即插即用&quot;的原始承诺（软件与验证复用直至 2001/2003 年才开始触及），2007 年 7 月关闭，工作移交其他联盟与标准组织；但它留下了两个 durable 遗产：IP 可标准化打包的观念、以及 QIP 质量度量。</p>
+<p>《Reuse Methodology Manual》（RMM，1998 年初版；第二版 DAC 1999；第三版 2002 年）由 Michael Keating（Synopsys）与 Pierre Bricaud（Mentor）合著，是 Mentor–Synopsys 设计复用合作的产物。当时的声称（书中估算，1999 年 EDN 书评转述）：为复用而设计一块功能块的成本是单次使用的 2–3 倍；集成一块高度可复用块的工作量约为单次开发的 1/10，即 10 倍生产力收益；非充分复用设计的收益降至约 2 倍。后来共识：2–3 倍成本是经验法则而非实测统计；&ldquo;10 倍&quot;只针对&quot;已按 RMM 充分设计&quot;的块，现实中大量 IP 并不满足前提。配套的 OpenMORE（Open Measure of Reuse Excellence）评估表格 1999 年 11 月推出，2001 年 6 月捐给 VSIA；后演进为 QIP（Quality IP Metric，覆盖 soft/hard/verification IP 及供应商资质）。</p>
+<p><strong>传统集成痛点（四类，至今未根除）</strong>：</p>
+<ol>
+<li><strong>接口不匹配</strong>：协议、位宽、字节序、突发语义、握手时序的差异需手工写桥/适配器；每新增一个 IP 就新增一组胶水逻辑。AMBA 解决的是&quot;说同一种协议&rdquo;，不解决&quot;参数与语义对齐&quot;。</li>
+<li><strong>配置爆炸</strong>：可配置 IP 的参数组合（缓存大小、总线宽度、地址映射、时钟域）呈组合增长；地址映射与寄存器映射是跨硬件/软件/文档的&quot;单一事实源&quot;难题，错一位即系统级故障。</li>
+<li><strong>集成验证成本</strong>：IP 级回归通过不等于系统级正确；协议桥、互连死锁、复位/时钟域穿越、功耗意图只在集成后暴露。Wilson/Siemens 2024 年调查：验证占工程量 60–70%，首次流片成功率 14%（2020 年为 32%，2022 年为 24%）；2026 年 9 月 Foster 报告的 2026 年调查进一步降至约 5%——但须注明：2024 年起受访者招募方式改变，与 2007–2022 年序列不可直接同比；且 2026 年调查同时报告验证约占项目时间 49%、97% 的 IC/ASIC 项目含嵌入式处理器。</li>
+<li><strong>IP 质量黑盒</strong>：第三方 IP 的交付物（RTL、时序模型、验证环境、文档）完整性与真实质量不对称；QIP/OpenMORE 试图量化但未成为强制性行业门槛，采购决策至今依赖供应商声誉与硅验证记录。</li>
+</ol>
+<h3 id="时间线">时间线</h3>
+<table>
+	<thead>
+			<tr>
+					<th>年份</th>
+					<th>里程碑</th>
+					<th>首发来源</th>
+					<th>证据类型</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1996-09</td>
+					<td><strong>VSIA 成立，IP 复用运动制度化</strong>。首次正式会议 35 家公司；提出虚拟插座概念。2007-07 关闭。</td>
+					<td>SemiEngineering 词条：<a href="https://semiengineering.com/entities/vsia/%EF%BC%9BEDN%EF%BC%9Ahttps://www.edn.com/evaluating-ip-with-the-four-cs-compare-consider-collect-and-calculate/">https://semiengineering.com/entities/vsia/；EDN：https://www.edn.com/evaluating-ip-with-the-four-cs-compare-consider-collect-and-calculate/</a></td>
+					<td>词条/回顾</td>
+			</tr>
+			<tr>
+					<td>1996 / 1999 / 2003</td>
+					<td><strong>AMBA 演进：片内互操作的第一条公用契约</strong>。1996 年 AMBA 首版（ASB+APB）；1999 年 AMBA 2 增加 AHB；2003 年 AMBA 3 引入 AXI（规范 v1.0 首版 2003-06-16，Arm 文档 IHI 0022 修订记录）。随后 AXI4（2010-03-03，规范 v2.0）、ACE（2011）、CHI（2013）、AXI5（定义于 2017-12-18 Issue F；AXI5 专属重写版 Issue J 2023-03-01；最新 Issue L 2025-08-27）。2024-02 Arm 发布 CHI C2C，把 CHI 扩展到 chiplet 间。</td>
+					<td>Arm AMBA 规范（IHI 0022 Issue L）：<a href="https://documentation-service.arm.com/static/63ff0ebd56ea36189d4e7ee7%EF%BC%9B%E7%BB%B4%E5%9F%BA%E6%A2%B3%E7%90%86%EF%BC%9Ahttps://en.wikipedia.org/wiki/Advanced_Microcontroller_Bus_Architecture%EF%BC%9BCHI">https://documentation-service.arm.com/static/63ff0ebd56ea36189d4e7ee7；维基梳理：https://en.wikipedia.org/wiki/Advanced_Microcontroller_Bus_Architecture；CHI</a> C2C：<a href="https://www.edge-ai-vision.com/2024/02/ecosystem-collaboration-drives-new-amba-specification-for-chiplets/">https://www.edge-ai-vision.com/2024/02/ecosystem-collaboration-drives-new-amba-specification-for-chiplets/</a></td>
+					<td>标准文档</td>
+			</tr>
+			<tr>
+					<td>1998–2002</td>
+					<td><strong>RMM 方法论与 OpenMORE/QIP：复用的&quot;操作手册&quot;与质量标尺</strong>。初版 1998，第二版 DAC 1999，第三版 2002；OpenMORE 1999-11 推出、2001-06 捐 VSIA；QIP 为 VSIA 后期成果。</td>
+					<td>Springer 第三版：<a href="https://link.springer.com/book/10.1007/b116360%EF%BC%9BEE">https://link.springer.com/book/10.1007/b116360；EE</a> Times：<a href="https://www.eetimes.com/synopsys-mentor-release-second-edition-of-rmm/%EF%BC%9BEDN">https://www.eetimes.com/synopsys-mentor-release-second-edition-of-rmm/；EDN</a> 书评（1999-09-02）：<a href="https://www.edn.com/not-the-last-word-on-reuse/">https://www.edn.com/not-the-last-word-on-reuse/</a></td>
+					<td>专著/当时报道</td>
+			</tr>
+			<tr>
+					<td>2003–2010</td>
+					<td><strong>IP-XACT（IEEE 1685）：打包格式标准化</strong>。SPIRIT 联盟 2003 年由 6 家公司创立；IP-XACT 1.5 于 2009 年 6 月底移交 IEEE P1685 工作组；IEEE 1685-2009 于 2009-12-09 获批、2010-02-18 出版；SPIRIT 与 Accellera 合并 2009-06 宣布、2010-04 完成；后续修订 1685-2014、1685-2022（Accellera 于 2023-06 批准 2022 版补充材料）。同族标准 SystemRDL：Denali 2007-05 捐赠，SPIRIT 2009-05-18/19 批准发布 1.0 版。</td>
+					<td>IEEE 1685-2009 页：<a href="http://standards.ieee.org/standard/1685-2009.html%EF%BC%9BAccellera">http://standards.ieee.org/standard/1685-2009.html；Accellera</a> IP-XACT 工作组：<a href="https://ocp-ip.org/activities/working-groups/ip-xact">https://ocp-ip.org/activities/working-groups/ip-xact</a></td>
+					<td>标准文档</td>
+			</tr>
+			<tr>
+					<td>2002–2013</td>
+					<td><strong>EDA/IP 整合潮：集成能力被收进&quot;平台&quot;</strong>。Synopsys DesignWare：1990 年代 Foundation Library 起家；2002 年收购 inSilicon；2004 年收购 Accelerant；2010-06-10 宣布收购 Virage Logic（约 3.15 亿美元，2010-09-03 完成）；同期 Arm 2004 年收购 Artisan（约 9 亿美元）。Synopsys 2010-02-08 宣布收购 CoWare（ESL/Platform Architect，2010-03-26 完成）。Cadence 2013-04-22 完成收购 Tensilica（成交现金约 3.26 亿美元，2013-03-11 签协议）。</td>
+					<td>Synopsys 通稿：<a href="http://news.synopsys.com/?item=123167%EF%BC%88Virage%EF%BC%89%EF%BC%9Bhttps://news.synopsys.com/home?item=123132%EF%BC%88CoWare%EF%BC%89%EF%BC%9BSemiWiki">http://news.synopsys.com/?item=123167（Virage）；https://news.synopsys.com/home?item=123132（CoWare）；SemiWiki</a> DesignWare 史：<a href="https://semiwiki.com/eda/synopsys/1917-a-brief-history-of-synopsys-designware-ip/">https://semiwiki.com/eda/synopsys/1917-a-brief-history-of-synopsys-designware-ip/</a></td>
+					<td>厂商官方通稿</td>
+			</tr>
+			<tr>
+					<td>2003 / 2006 / 2009</td>
+					<td><strong>Arteris 把互连 fabric 变成可配置 IP</strong>。Arteris 2003 年成立；2006 年推出首个商用 NoC IP 产品；2009 年推出 FlexNoC。当时声称（厂商口径）：相对等效混合总线/交叉开关，门数 −30%、连线 −50%。后来结果：至 2012 年超 40 家客户、2 亿颗采用其 IP 的 SoC（厂商口径）；2013-10 Qualcomm 收购 FlexNoC 产品组合；2016 年 Ncore 相干互连；2020-11-30 收购 Magillem（780 万美元）；2021-10-07 Nasdaq 上市（AIP）；2022-12 收购 Semifore（310 万美元）；2023–2025 年推出 FlexGen。</td>
+					<td>Arteris 词条梳理：<a href="https://en.wikipedia.org/wiki/Arteris%EF%BC%9BSemiEngineering">https://en.wikipedia.org/wiki/Arteris；SemiEngineering</a> 收购分析：<a href="https://semiengineering.com/an-acquisition-to-streamline-soc-integration/%EF%BC%882021-02-15%EF%BC%89%EF%BC%9BSEC">https://semiengineering.com/an-acquisition-to-streamline-soc-integration/（2021-02-15）；SEC</a> S-1/A：<a href="https://www.sec.gov/Archives/edgar/data/1667011/000119312521300473/d52087ds1a.htm">https://www.sec.gov/Archives/edgar/data/1667011/000119312521300473/d52087ds1a.htm</a></td>
+					<td>厂商/SEC 文件</td>
+			</tr>
+			<tr>
+					<td>2015–2020</td>
+					<td><strong>开源生成式集成范式成熟：集成变成&quot;参数展开&quot;</strong>。2015-10-13 Arm 推出 Cortex-M0 DesignStart 免费预商用准入，2017-06-20 扩展至 Cortex-M3 并取消预付许可费。开源侧：Rocket Chip 生成器技术报告 2016-04-15（UCB/EECS-2016-17，报告时已流片 11 次、可启动 Linux）；OpenPiton ASPLOS 2016；LiteX 自 2015 年起从 MiSoC 分叉、OSDA 2019 论文（arXiv:2005.02506）；FuseSoC 首提交 2011-08-30、2014 年更名、OSDA 2019 受邀论文；Chipyard IEEE Micro 2020-07（DOI 10.1109/MM.2020.2996616）。ESP（哥伦比亚大学）ASP-DAC 2016 提出&quot;插槽化&quot;异构 SoC 平台方法论，DATE 2020 ESP4ML 扩展至 ML 加速器集成。</td>
+					<td>Rocket Chip 报告：<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2016/EECS-2016-17.html%EF%BC%9BChipyard%EF%BC%9Ahttps://dl.acm.org/doi/10.1109/MM.2020.2996616%EF%BC%9BLiteX">https://www2.eecs.berkeley.edu/Pubs/TechRpts/2016/EECS-2016-17.html；Chipyard：https://dl.acm.org/doi/10.1109/MM.2020.2996616；LiteX</a> 论文：<a href="https://ar5iv.labs.arxiv.org/html/2005.02506%EF%BC%9BFuseSoC">https://ar5iv.labs.arxiv.org/html/2005.02506；FuseSoC</a> 论文：<a href="https://fusesoc.net/osda19_fusesoc.pdf">https://fusesoc.net/osda19_fusesoc.pdf</a></td>
+					<td>大学技术报告/论文</td>
+			</tr>
+			<tr>
+					<td>2022–2026</td>
+					<td><strong>集成边界重定义 + LLM 切入集成环节</strong>。UCIe 1.0 于 2022-03-02 发布（1.1 版 2023-08-08、2.0 版 2024-08、3.0 版 2025-08-05），把&quot;多厂商 IP 混搭&quot;从片内推向封装级——但互操作性的真实程度仍有争议。LLM 侧：ProtocolLLM（arXiv:2506.07945，2025-06，SPI/I²C/UART/AXI 生成基准）；Zhang 等《From Pragmas to Partners》（arXiv:2602.01401，v1 2026-02-01，LATTE &lsquo;26 立场论文：把&quot;自动生成接口适配器&quot;列为 agent 可补的 HLS 短板之一）；HSCO-Bench（arXiv:2605.19399，2026-05，NeurIPS 2026，基于 ESP 平台，agent 须完成 NoC 拓扑集成等全闭环）；Arm 作者的协议桥 UVM agent（arXiv:2611.16202，2026-11-12 提交，AHB-to-APB 桥，96.8% 功能覆盖、4.7× 搭建加速为作者自报，单桥验证、预印本）。</td>
+					<td>UCIe 发布稿：<a href="https://www.uciexpress.org/_files/ugd/0c1418_e7fa0820a56042d192bfa4e7d3493742.pdf%EF%BC%9BProtocolLLM%EF%BC%9Ahttps://ar5iv.labs.arxiv.org/html/2506.07945%EF%BC%9BFrom">https://www.uciexpress.org/_files/ugd/0c1418_e7fa0820a56042d192bfa4e7d3493742.pdf；ProtocolLLM：https://ar5iv.labs.arxiv.org/html/2506.07945；From</a> Pragmas to Partners：<a href="https://arxiv.org/pdf/2602.01401%EF%BC%9BUVM">https://arxiv.org/pdf/2602.01401；UVM</a> agent：<a href="https://arxiv.org/abs/2611.16202">https://arxiv.org/abs/2611.16202</a></td>
+					<td>标准/预印本</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="方法对比">方法对比</h3>
+<p><strong>三代集成方法的机制对比</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>路线</th>
+					<th>代表</th>
+					<th>创新机制</th>
+					<th>评估方式</th>
+					<th>开放可复现性</th>
+					<th>局限</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>契约标准化</td>
+					<td>VSIA/RMM/AMBA/IP-XACT</td>
+					<td>用公开契约（总线协议、打包 XML、方法论手册）把 N×M 集成问题降维</td>
+					<td>行业采纳度、标准版本迭代</td>
+					<td>标准文本公开（IEEE 1685 可免费下载）；RMM 为商业书籍</td>
+					<td>只覆盖&quot;描述层&quot;，不保证语义/时序正确；合规≠可集成</td>
+			</tr>
+			<tr>
+					<td>平台/生成器</td>
+					<td>Rocket Chip/Chipyard/LiteX/ESP/OpenPiton</td>
+					<td>集成逻辑本身可编程：参数化生成器 + 统一互连（TileLink/AXI/NoC）+ 配置即代码</td>
+					<td>流片次数、能否启动 Linux、FPGA 演示</td>
+					<td>代码全开源，可复现链完整（Chipyard 文档超 100 页、FireSim 仿真）</td>
+					<td>限于 RISC-V/研究生态；无商用签核背书；生成器参数空间本身需验证</td>
+			</tr>
+			<tr>
+					<td>包管理器式</td>
+					<td>FuseSoC/Edalize</td>
+					<td>借鉴软件包管理：core 文件描述依赖、版本、工具后端抽象</td>
+					<td>兼容核心数、支持工具数（2018-12：14 种工具、数百核心；2019-12：500+ 核心）</td>
+					<td>开源（BSD-2-Clause）；最后推送 2026-11-10，仍活跃</td>
+					<td>只解决&quot;找得到、编得过&quot;，不解决协议语义与系统验证</td>
+			</tr>
+			<tr>
+					<td>商用集成平台</td>
+					<td>Platform Architect / FlexNoC+Magillem / DesignWare</td>
+					<td>预验证子系统 + 物理感知互连生成 + IP-XACT 数据层自动化</td>
+					<td>客户数、量产颗数（均为厂商口径）</td>
+					<td>闭源；评估依赖厂商白皮书与客户证言</td>
+					<td>无公开可比基准；定价不公开；&ldquo;门数 −30%&ldquo;等数字自 2009 年起无第三方复现</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>声称 vs 实际结果（四组）</strong></p>
+<ul>
+<li><strong>&ldquo;即插即用&rdquo;（VSIA，1996）</strong>：当时声称预验证 IP 经标准插座可直接组装。后来结果：VSIA 2007 年关闭时自己承认软件与验证复用从未真正解决；&ldquo;即插即用&quot;退化为&quot;有标准可依的手工集成&rdquo;。</li>
+<li><strong>RMM &ldquo;10 倍生产力&rdquo;（1999）</strong>：书中估算，条件是 IP&quot;充分按复用设计&rdquo;。后来共识：该数字是方法论宣传口径，不是受控实测；现实收益高度依赖 IP 质量，劣质 IP 的集成成本可能超过重写。</li>
+<li><strong>FlexNoC &ldquo;门数 −30%、连线 −50%&quot;（2009）</strong>：厂商营销口径，比较基准为&quot;等效混合总线/交叉开关&rdquo;（未公开具体设计）。后来结果：无独立第三方复现；但市场采纳（2012 年 40+ 客户、2 亿颗）是独立可观察的事实——采纳度可信，百分比数字不可直接引用为工程结论。</li>
+<li><strong>LLM 集成 agent 的加速倍数（2025–2026）</strong>：arXiv:2611.16202 的 4.7× 搭建加速、96.8% 覆盖率是单桥（AHB-to-APB）、单作者、预印本自报，无独立复现、无流片背书；HSCO-Bench 与 ProtocolLLM 是基准论文而非部署证据。<strong>禁止横比</strong>：上述数字与 RMM 的 10×、FlexNoC 的 −30% 分属不同基准、不同年代、不同口径，不得放在同一标尺比较。</li>
+</ul>
+<p><strong>方法论缺口</strong>：本线<strong>没有</strong>类似 VerilogEval/ISPD/CircuitNet 的&quot;集成正确性&quot;公开基准；ProtocolLLM（2025）与 HSCO-Bench（2026）是首次把集成子任务基准化的尝试，但二者覆盖面都窄（前者是协议 RTL 生成，后者是端到端 agent 任务）。集成工时、集成缺陷逃逸率等关键量度无公开可比数据；Wilson 调查是唯一长期序列，但它是问卷调查且 2024 年起招募方式改变。</p>
+<h3 id="商业落地现状">商业落地现状</h3>
+<table>
+	<thead>
+			<tr>
+					<th>工具/产品</th>
+					<th>厂商</th>
+					<th>历史重要版本</th>
+					<th>当前可证实状态（2026-12-08）</th>
+					<th>适用场景</th>
+					<th>限制</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>DesignWare IP</td>
+					<td>Synopsys</td>
+					<td>Foundation Library（1990 年代）；inSilicon 2002；Virage Logic 收购 2010-09-03 完成</td>
+					<td>在售，Synopsys IP 业务核心；2025-07-17 Synopsys 完成收购 Ansys 后 IP 组合未见拆分公告</td>
+					<td>接口/模拟/处理器/存储器 IP 一站式采购</td>
+					<td>定价不公开；IP 质量依赖厂商硅验证记录，无公开横向评分</td>
+			</tr>
+			<tr>
+					<td>Platform Architect / Virtualizer</td>
+					<td>Synopsys（源自 CoWare，2010-03-26 收购完成）</td>
+					<td>CoWare Platform Architect（ESL 时代产品；精确首发年份未核实）</td>
+					<td>仍在 Synopsys 系统级产品线中（以 Virtualizer/Platform Architect 名义）；近年公开材料少</td>
+					<td>架构探索、虚拟原型、软硬件协同</td>
+					<td>公开路线图信息稀疏；与 <a href="http://3DSO.ai">3DSO.ai</a>（DSE）的关系未见官方清晰划分</td>
+			</tr>
+			<tr>
+					<td>FlexNoC / Ncore / FlexGen</td>
+					<td>Arteris（Nasdaq: AIP，2021-10-07 上市）</td>
+					<td>FlexNoC 2009；Ncore 2016；FlexNoC 5（物理感知，2023–2025 期）；FlexGen 2023–2025</td>
+					<td>在售；2026-01 完成收购 Cycuity（约 4310 万美元，硬件安全保障软件）</td>
+					<td>可配置 NoC fabric 生成、相干互连、汽车/数据中心 SoC</td>
+					<td>厂商性能数字无第三方复核；FlexGen 的&quot;10×/30%/10%&ldquo;为厂商声称</td>
+			</tr>
+			<tr>
+					<td>Magillem Connectivity / Registers；CSRCompiler（Semifore）</td>
+					<td>Arteris（Magillem 收购 2020-11-30，780 万美元；Semifore 收购 2022-12，310 万美元）</td>
+					<td>Magillem 套件源自 2000 年代法国 IP 部署工具商</td>
+					<td>在售，Arteris&quot;SoC 集成自动化&quot;产品线；与 FlexNoC 协同销售</td>
+					<td>IP-XACT 打包、SoC 组装、寄存器/存储器映射生成、文档联动</td>
+					<td>定价不公开；与 Synopsys/Cadence 自有 IP-XACT 流程的重叠度未见公开比较</td>
+			</tr>
+			<tr>
+					<td>Arm DesignStart / CoreLink</td>
+					<td>Arm</td>
+					<td>DesignStart 门户学术版 2010 年前已存在；Cortex-M0 免费预商用 2015-10-13；M3 扩展 2017-06-20（零预付许可费）</td>
+					<td>在售/提供中；CoreLink 子系统（SSE 等）为预验证子系统路线代表</td>
+					<td>中小团队/初创低成本切入 Arm 生态 SoC</td>
+					<td>免费包为固定配置处理器 RTL；量产仍需商业许可；高端核不在免费范围</td>
+			</tr>
+			<tr>
+					<td>Cadence Tensilica Xtensa / HiFi</td>
+					<td>Cadence（2013-04-22 收购完成）</td>
+					<td>Xtensa 可配置处理器（Tensilica 1997 年创立）</td>
+					<td>在售，Cadence IP 业务核心之一</td>
+					<td>可配置 DSP/数据面处理器 IP 集成</td>
+					<td>集成仍需 Xtensa 配置工具链；与 RISC-V 开源核的竞争态势未见官方口径</td>
+			</tr>
+			<tr>
+					<td>Agnisys IDesignSpec 等寄存器生成工具</td>
+					<td>Agnisys（商业）/ PeakRDL（开源）</td>
+					<td>IDesignSpec 为多年前已上市的确定性寄存器规范编译工具（精确首发年份未核实）</td>
+					<td>在售；2026-11-28 行业评论仍将其列为寄存器映射的&quot;强制&quot;工具</td>
+					<td>从单一寄存器事实源生成 RTL/UVM/头文件/文档</td>
+					<td>与 LLM 集成 agent 的关系是互补而非替代；定价不公开</td>
+			</tr>
+			<tr>
+					<td><a href="http://Synopsys.ai">Synopsys.ai</a> Copilot / Cadence ChipStack / Siemens Fuse 等 agent 产品</td>
+					<td>三大 EDA</td>
+					<td>ChipStack 2026-02-10；Fuse Agent 2026-03-16 等</td>
+					<td>在售/early access；集成环节多以&quot;文档问答、配置建议、脚本生成&quot;形态出现，未见&quot;自动完成 SoC 集成&quot;的量产宣称</td>
+					<td>集成辅助、文档驱动的 IP 选型与配置</td>
+					<td>无公开的集成任务成功率基准；定价与版本细节未核实</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="开源与实践路线">开源与实践路线</h3>
+<p><strong>关联仓库 / 标准 / IP 库：</strong></p>
+<ul>
+<li><strong>FuseSoC</strong>：<a href="https://github.com/olofk/fusesoc%EF%BC%88BSD-2-Clause%EF%BC%9B%E5%88%9B%E5%BB%BA">https://github.com/olofk/fusesoc（BSD-2-Clause；创建</a> 2014-02-18；最后推送 2026-11-10；约 1,487 stars，第三方聚合数据，星数仅作活跃度参考）</li>
+<li><strong>Edalize</strong>：FuseSoC 的构建后端抽象（原为 FuseSoC 一部分，后独立）</li>
+<li><strong>Chipyard</strong>：<a href="https://github.com/ucb-bar/chipyard%EF%BC%88%E5%90%AB">https://github.com/ucb-bar/chipyard（含</a> Rocket Chip、BOOM、FireSim 集成）</li>
+<li><strong>LiteX</strong>：<a href="https://github.com/enjoy-digital/litex%EF%BC%88BSD">https://github.com/enjoy-digital/litex（BSD</a> 2-Clause；约 4,228 stars，第三方聚合数据）</li>
+<li><strong>ESP</strong>：<a href="https://github.com/sld-columbia/esp%EF%BC%88%E5%93%A5%E4%BC%A6%E6%AF%94%E4%BA%9A%E5%A4%A7%E5%AD%A6%EF%BC%9BHSCO-Bench">https://github.com/sld-columbia/esp（哥伦比亚大学；HSCO-Bench</a> 亦基于 ESP）</li>
+<li><strong>OpenPiton</strong>：<a href="http://www.openpiton.org%EF%BC%88Princeton%EF%BC%9BASPLOS">http://www.openpiton.org（Princeton；ASPLOS</a> 2016）</li>
+<li><strong>OpenTitan</strong>：采用 FuseSoC 做 IP 集成（2019 年 FuseSoC 作者博客证实）</li>
+<li><strong>PeakRDL</strong>：开源 SystemRDL 工具链（寄存器生成方向；仓库当前 release 未逐项核对）</li>
+<li><strong>标准</strong>：IEEE 1685-2022（IP-XACT）、AMBA 5（AXI5/CHI，Arm IHI 0022 Issue L，2025-08-27）、UCIe 3.0（2025-08-05）、SystemRDL 2.0（Accellera）</li>
+</ul>
+<p><strong>最小验证实验（建议，未运行</strong>）——目标：验证&quot;生成器式集成&quot;相对&quot;手工集成&quot;在接口适配环节的真实收益，复现本线最核心的争议点。</p>
+<ol>
+<li>取 LiteX 仓库 + 一颗开源 RISC-V 软核（如 VexRiscv），用 LiteX 生成一个含 CPU + UART + SPI + LiteDRAM 的最小 SoC，在 Verilator 下仿真启动到打印 &ldquo;Hello&rdquo;；</li>
+<li>再手工写一个 AXI-Lite 从设备（寄存器文件 8 个寄存器，含 1 个读副作用寄存器），分别用 (a) 纯手工 RTL、(b) LLM 生成 RTL（任选一公开模型，记录提示词与模型版本）、(c) PeakRDL/SystemRDL 确定性生成三种方式实现，接入同一 LiteX SoC；</li>
+<li>用同一测试集检验三者：地址译码完备性（未映射地址是否正确返回错误/无别名）、字节选通（WSTRB/PSTRB 部分写）、读副作用语义、与自动生成的 C 头文件的一致性。</li>
+</ol>
+<p><strong>判断成败的指标</strong>：(i) 三种方式各自的&quot;首次仿真通过率&quot;与&quot;人工修正行数/总行数&rdquo;；(ii) 地址别名与字节选通类静默错误数（以形式化/穷举检查为准，不是&quot;能跑起来&rdquo;）；(iii) 寄存器 RTL 与 C 头文件/UVM 模型的一致性是否由单一事实源保证；(iv) 总工时（含调试）而非只计生成时间。<strong>预期</strong>：LLM 方式在 (i) 的生成速度上占优，在 (ii)(iii) 上大概率落后——该实验的价值正在于量化这个落差，而非证明某一方胜利。</p>
+<h3 id="工程判断与待追踪问题">工程判断与待追踪问题</h3>
+<p><strong>工程判断</strong>：</p>
+<ol>
+<li><strong>集成自动化的兑现顺序是&quot;描述 → 生成 → 验证 → 信任&quot;，目前 LLM 只走到第二步的门口。</strong> 描述层（IP-XACT/SystemRDL）与生成层（Chipyard/LiteX/ESP/FlexNoC）已是工程现实；验证层（协议桥 agent、HSCO-Bench）刚有基准；信任层（谁为 LLM 生成的适配器背书、出了硅问题谁负责）完全空白。采购与立项决策应按这个顺序排优先级。</li>
+<li><strong>&ldquo;单一事实源&quot;是集成环节最值得投钱的基础设施，其次才是 agent。</strong> 寄存器映射、地址映射、时钟/复位/功耗意图的跨视图一致性，是集成缺陷的最大来源；Magillem/Semifore 被收购、PeakRDL/IDesignSpec 被反复强调，都指向同一结论。没有 schema 层，agent 生成的适配器只是更快的错误制造机。</li>
+<li><strong>开源生成器路线是个人与小团队验证集成自动化的唯一可复现路径</strong>，但其天花板是签核与信任：Rocket Chip 11 次流片是研究级流片，不能等同于量产 SoC 的集成成熟度。</li>
+<li><strong>Chiplet 没有简化集成，而是把集成问题复制了一份到封装级。</strong> UCIe 解决的是&quot;怎么连&rdquo;，没解决&quot;连上之后谁验证、配置谁管理、出了问题谁负责&quot;；CHI C2C（2024-02）与 UCIe 的互补关系值得追踪，但 2026 年内尚无大规模多厂商互操作量产证据。</li>
+</ol>
+<p><strong>待追踪问题</strong>：</p>
+<ul>
+<li>HSCO-Bench（arXiv:2605.19399）的完整结果与代码可用性；</li>
+<li>arXiv:2611.16202（Arm 协议桥 UVM agent）是否有后续版本/同行评议/多桥扩展；</li>
+<li>ProtocolLLM（arXiv:2506.07945）的 AXI 子任务细节与 RAG 增益是否可复现；</li>
+<li>Arteris FlexGen 的第三方复核与量产客户披露；</li>
+<li>CoWare Platform Architect 精确首发年份、Synopsys 现行系统级产品线划分；</li>
+<li>SystemRDL 2.0 发布时间与 PeakRDL 当前 release；</li>
+<li>Wilson/Siemens 2026 年调查（5% 首次流片成功率）的完整方法论说明与&quot;招募方式改变&quot;的具体影响；</li>
+<li>是否出现&quot;LLM 生成 UPF/集成级功耗意图&quot;的可验证案例（截至 2026-12-04 未见）。</li>
+</ul>
+<h3 id="说明">说明</h3>
+<ul>
+<li>本回顾覆盖约 1990–2026 年，核心节点集中于 1996–2026 年，1990 年代早期（1996 年前）仅以工艺动因为背景，未设独立里程碑。仓库活跃度（FuseSoC 最后推送 2026-11-10、LiteX 星数）引自第三方聚合页，星数仅作参考。</li>
+<li>证据以一手来源为主（IEEE 标准页、Arm 规范文档、厂商收购通稿与 SEC 文件、大学技术报告、arXiv 摘要页）；二手整理为辅（SemiEngineering 词条、SemiWiki、EDN/EE Times 历史回顾、维基百科词条——用于交叉核对年份，不单独作为关键断言的唯一依据）。</li>
+<li>明确缺口（未核实/未打开）：Wilson/Siemens 功能验证研究原始报告（2024、2026）未直接打开，数字经多家二手转述交叉核对，引用时已标注招募方式改变的口径风险；HSCO-Bench（arXiv:2605.19399）仅经二手整理核验，未打开 arXiv 摘要页逐项核对；CoWare Platform Architect 精确首发年份、Synopsys coreBuilder/coreAssembler 当前版本、Agnisys IDesignSpec 首发年份、SystemRDL 2.0 发布日期、PeakRDL 仓库当前 release 均未核实；Cadence/Siemens 各自的 IP-XACT 导入导出工具现状未逐项核实；&ldquo;300–500 个 IP 块&quot;出自 2026-05 厂商白皮书（Alef Micro），按厂商声称处理，未见独立审计；最小验证实验为建议，未实际运行；RMM 原书未通读（依据 Springer 目录与 EDN/EE Times 当时报道）；ESP 原始论文（ASP-DAC 2016）未逐项打开，以哥伦比亚大学公开 PDF 与 DATE 2020 论文为准；部分 2025–2026 年预印本仅核验摘要页，未通读全文。</li>
+<li>上表&quot;定价&quot;全部写&quot;不公开/未知&rdquo;，未做任何价格推测；Synopsys/Cadence/Siemens 各自的 IP-XACT 导入导出工具细节（如 Synopsys coreBuilder/coreAssembler 的当前版本）未逐项核实，列为缺口。</li>
+</ul>
+
+  
+</article>
+</main>
+</div></body>
+</html>

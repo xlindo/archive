@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI × EDA 日报｜2026-12-07 · 归档</title>
+<link rel="stylesheet" href="/archive/style.css">
+<script src="/archive/theme.js"></script>
+</head>
+<body><div class="shell">
+<header>
+  <a href="https://xlindo.com/">返回 xlindo.com</a>
+  
+  <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+    <span class="theme-icon sun" aria-hidden="true">☀︎</span>
+  </button>
+</header>
+<main>
+
+
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#要点">要点</a></li>
+    <li><a href="#产业动态">产业动态</a>
+      <ul>
+        <li><a href="#其他动态">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#学术研究">学术研究</a>
+      <ul>
+        <li><a href="#其他动态-1">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#开源生态">开源生态</a>
+      <ul>
+        <li><a href="#正式发布">正式发布</a></li>
+        <li><a href="#重点更新">重点更新</a></li>
+        <li><a href="#其他合并">其他合并</a></li>
+        <li><a href="#持续关注">持续关注</a></li>
+      </ul>
+    </li>
+    <li><a href="#产品与开发者">产品与开发者</a>
+      <ul>
+        <li><a href="#grus-eda-v01814--v01816质量预设上线负波前攻关首次质量与速度同向改善">Grus EDA v0.18.14 / v0.18.16：质量预设上线，负波前攻关首次质量与速度同向改善</a></li>
+        <li><a href="#betterspice-v110数据表核验标签与-agent-安全加固">BetterSPICE v1.1.0：数据表核验标签与 agent 安全加固</a></li>
+        <li><a href="#moores-lab-榜单单日-16-行新成绩两名新参赛者">Moores Lab 榜单：单日 16 行新成绩、两名新参赛者</a></li>
+        <li><a href="#其他动态-2">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#社区热议">社区热议</a>
+      <ul>
+        <li><a href="#buttersim用-gemini-搭建的-rtl-仿真加速器新项目观察">ButterSim：用 Gemini 搭建的 RTL 仿真加速器（新项目观察）</a></li>
+        <li><a href="#其他动态-3">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#本期小结">本期小结</a></li>
+    <li><a href="#历史回顾ai-驱动的量子芯片设计自动化约-20102026">历史回顾：AI 驱动的量子芯片设计自动化（约 2010–2026）</a>
+      <ul>
+        <li><a href="#核心结论">核心结论</a></li>
+        <li><a href="#背景原工程问题与传统路线的代价">背景：原工程问题与传统路线的代价</a></li>
+        <li><a href="#时间线">时间线</a></li>
+        <li><a href="#方法对比">方法对比</a></li>
+        <li><a href="#商业落地现状">商业落地现状</a></li>
+        <li><a href="#开源与实践路线">开源与实践路线</a></li>
+        <li><a href="#工程判断与待追踪问题">工程判断与待追踪问题</a></li>
+        <li><a href="#说明">说明</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </details>
+</aside>
+
+<article>
+  <a href="/archive/channels/ai/">返回 AI</a>
+  <div class="meta">
+  
+    <a class="channel" href="/archive/channels/ai/">AI</a>
+  
+  <time datetime="2026-12-07">2026-12-07</time>
+</div>
+
+  <h1>AI × EDA 日报｜2026-12-07</h1>
+  
+  <ul class="tag-list" aria-label="文章标签">
+    <li><a href="/archive/tags/ai--eda/">AI × EDA</a></li><li><a href="/archive/tags/%E6%97%A5%E6%8A%A5/">日报</a></li>
+  </ul>
+
+
+  <p>覆盖时段：2026-12-06 09:00 至 2026-12-07 09:00（北京时间）</p>
+<h2 id="要点">要点</h2>
+<ol>
+<li><strong>开源</strong>：Surelog 与 UHDM 双双发布 v1.95；合并方面 OpenROAD 5 项、Slang 12 项、Icarus 8 项、Verilator 7 项、OpenSTA 2 项、Surelog 5 项，另补报 Slang 12 月 5 日提交 2 项。Verilator #9210/#9219 合并后 master 测试失败仍无可认定的修复。</li>
+<li><strong>产品</strong>：Grus EDA 一日两版——v0.18.14 新增 DRT <code>--preset quality</code> 质量预设，v0.18.16 在 picorv32 上未布线网络 790→752 且 route_ms 反降 17.5%，质量与速度首次同向改善；BetterSPICE 发布 v1.1.0（160,784 个器件模型的数据表核验标签 + MCP 数据标记与 SPICE 沙箱化）；Moores Lab 单日 16 行新成绩、两名新参赛者，投稿 54→84（统计口径仍在浮动）。</li>
+<li><strong>产业</strong>：三大 EDA 厂商无新发布；Synopsys Autopilot 的 GA 仍未宣布（承诺进入最后一个月，剩约 24 天）；Synopsys Q4 FY2026 财报定于 12 月 8 日盘后。</li>
+<li><strong>学术</strong>：arXiv 原定今日公布的批次延迟未上线，本期无新论文收录，留待下期补查；往期追踪的 16 篇论文均无新版。</li>
+<li><strong>社区</strong>：无重大事件；新项目 ButterSim（用 Gemini 搭建的 RTL 仿真加速器）仅 1 分/0 评论；BetterSPICE 第二帖新增评论均为许可证争论的嵌套回复，无实质新信息。</li>
+</ol>
+<hr>
+<h2 id="产业动态">产业动态</h2>
+<p>本期三大 EDA 厂商（Cadence、Synopsys、Siemens EDA）无新发布，TSMC、NVIDIA、Mistral、Ansys、Keysight 亦无 AI×EDA 新稿。</p>
+<h3 id="其他动态">其他动态</h3>
+<ul>
+<li><strong>Synopsys Q4 FY2026 财报前瞻</strong>：财报定于 12 月 8 日美股收盘后（电话会 14:00 PT）；市场预期 Q4 营收约 26.1 亿美元、EPS 4.21 美元（Finnhub 共识转述），预期非实绩，出结果前不得当作实绩。<a href="https://www.quiverquant.com/news/SYNOPSYS+Q4+2026+Earnings+Preview%3A+Recent+%24SNPS+Insider+Trading%2C+Hedge+Fund+Activity%2C+and+More">https://www.quiverquant.com/news/SYNOPSYS+Q4+2026+Earnings+Preview%3A+Recent+%24SNPS+Insider+Trading%2C+Hedge+Fund+Activity%2C+and+More</a></li>
+<li><strong>Synopsys Autopilot</strong>：GA 仍未宣布，最新官方稿仍为 12 月 1 日 GTC DC 合作稿；官方口径仍为&quot;availability planned for the end of 2026&quot;，剩约 24 天。</li>
+<li><strong>TSMC AI Design Kit</strong>：仍无 TSMC 官方独立通稿，仅 12 月 1 日二手回响（事件为 11 月 24 日慕尼黑 OIP 研讨会演示）。</li>
+<li><strong>Mistral × NVIDIA</strong>：公开基准/数据集仍仅为计划；Mistral 最新动态为 12 月 3 日 Crashtral（汽车碰撞 CAE，主题边缘）。</li>
+<li><strong>Cadence Maestro</strong>：early access 无新客户反馈、无可复现评测（12 月 6 日 UBS 谈话仅复述战略与指引，无客户名、无基准细节）。</li>
+<li><strong>ChipNexus NEX Analog Agent</strong>：无新部署客户/成功率披露；最新版本为 NEX v5.89（11 月 28 日），新增 Gemini 4 Carbon/Argon 支持、更广的 Claude 支持、敏感文件访问审批等；博客站已可访问，主站仍超时。</li>
+<li><strong>TSMC 投资总额口径争议</strong>：无新事实——白宫仍坚持 3650 亿、公司发言人邮件口径仍为 2650 亿，对峙状态无变化。</li>
+<li>时段外条目（仅记录）：Harmonic Aristotle 多时钟验证（12 月 2 日）、Google Antigravity 自主代码库优化（12 月 3 日 17:00 UTC）此前未收录；Synopsys × NVIDIA GTC DC 合作稿（12 月 1 日，Nemotron 后训练 token 效率 11× 等数字均为厂商声称）已在 12 月 1/2 期记录。其余产业消息多为旧闻、转载或主题外内容，未收录。</li>
+</ul>
+<hr>
+<h2 id="学术研究">学术研究</h2>
+<p>arXiv 原定今日公布的批次延迟未上线（按官方时间表应于北京时间今早 09:00 公告，至截稿时仍未见），本期无新论文收录；该批与随后批次将于下期一并筛查，<a href="http://cs.AI/cs.LG">cs.AI/cs.LG</a> 等大分类的标题筛查也随批次上线后补做。</p>
+<h3 id="其他动态-1">其他动态</h3>
+<ul>
+<li>往期追踪的 16 篇论文（2612.02496、2612.03598、2612.04180、2612.03752、2612.04296、NEVA 2611.33346、TranSAGE 2610.32279、MOSAIC 2611.31733、IMPACT 2610.39040、SentryWard 2611.33817、2611.38375、2611.40534、sail-x86 2611.40606、SpecRead 2609.33699、TensorLean 2612.05654、Arrayset Revisited 2612.05746）均无新版；ChipArc（2611.37679）仍为 v2、svlang-sdk（2612.03431）仍为 v2。</li>
+<li><strong>形式化验证引导的贝叶斯优化覆盖率收尾</strong>（arXiv:2610.17449，v1 为 2026 年 10 月 12 日，属往期论文）：AST/COI 映射残留覆盖目标到 testbench 旋钮 + 形式化可达性清理不可达目标 + 难度分组贝叶斯优化；作者报告 OpenTitan AES 261/271、Entropy Source 2210/2277；单次运行、未做因果分解；已被 ACM TODAES 接收。以下数字均为作者报告。<a href="https://arxiv.org/abs/2610.17449">https://arxiv.org/abs/2610.17449</a></li>
+</ul>
+<hr>
+<h2 id="开源生态">开源生态</h2>
+<p>以下除正式发布外均为已合并、尚未随版本发布的变更。</p>
+<h3 id="正式发布">正式发布</h3>
+<ul>
+<li><strong>UHDM v1.95</strong>（12 月 6 日）：实质内容承接 12 月 5 日的 drivers/loads 分组与流式 Save/Restore。<a href="https://github.com/chipsalliance/UHDM/releases/tag/v1.95">https://github.com/chipsalliance/UHDM/releases/tag/v1.95</a></li>
+<li><strong>Surelog v1.95</strong>（12 月 6 日）：跟随 UHDM 1.95 升级；本期 Surelog 合并含 UVM 2020.3.1 捆绑（见下）。<a href="https://github.com/chipsalliance/Surelog/releases/tag/v1.95">https://github.com/chipsalliance/Surelog/releases/tag/v1.95</a></li>
+<li><strong>Grus EDA v0.18.14 / v0.18.16</strong>：见「产品与开发者」。</li>
+<li>其余核心库本期无新 release（Verilator v5.054、Slang v12.2、Yosys v0.71、OpenROAD 26Q4、KLayout v0.30.14-1、Chisel v7.17.0、Magic 8.3.710、librelane <a href="http://3.1.0.dev">3.1.0.dev</a>8 均为此前版本；CIRCT ESIRuntime-0.10.0 仅为 tag，不计 release）。</li>
+</ul>
+<h3 id="重点更新">重点更新</h3>
+<p><strong>OpenROAD</strong></p>
+<ul>
+<li><strong>odb: fix outstanding Coverity findings</strong>（12 月 6 日合并）：修复 ODB 中一批 Coverity 报告：空指针解引用、未初始化成员、dbDatabase::clear() 重建表时对象 id 保持等。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12596">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12596</a></li>
+<li><strong>mpl: fix Coverity findings</strong>（12 月 6 日合并）：修复 MPL（宏布局器）中 Coverity 缺陷：跳过无 track 的 snapping 方向网格、pin access blockage 深度防零除、site 搜索窗口溢出。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12597">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12597</a></li>
+<li><strong>odb: fix multi-patterning wire mask spacing and recolouring in write_def</strong>（12 月 6 日合并）：修正 DEF 写出时多重图形（multi-patterning）线网掩模间距与重着色。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12169">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12169</a></li>
+<li><strong>drt: Support two WITHIN values for LEF58 ADJACENTCUTS</strong>（12 月 6 日合并）：详细布线支持 LEF58 ADJACENTCUTS 规则的两个 WITHIN 值（先进节点切口间距）。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12260">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12260</a></li>
+<li><strong>drt: limit the NDR safe distance to layers that can be routed</strong>（12 月 6 日合并）：NDR 安全距离限制在可布线层，避免在不可布线层上过度约束。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12605">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12605</a></li>
+</ul>
+<p><strong>OpenSTA</strong></p>
+<ul>
+<li><strong>search: write_timing_model numbers templates independent of pin addresses</strong>（12 月 6 日合并）：写时序模型时模板编号不再依赖 pin 地址，输出顺序更稳定。<a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/510">https://github.com/The-OpenROAD-Project/OpenSTA/pull/510</a></li>
+<li><strong>search: free the new states on a tag cache hit</strong>（12 月 6 日合并）：tag 缓存命中时释放新建的 states（内存泄漏修复）。<a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/507">https://github.com/The-OpenROAD-Project/OpenSTA/pull/507</a></li>
+</ul>
+<p><strong>Verilator</strong></p>
+<ul>
+<li><em>Support multiple simultaneous &ndash;trace- traces</em>*（12 月 6 日合并）：支持同时启用多种 &ndash;trace-* 追踪格式（此前单选）。<a href="https://github.com/verilator/verilator/pull/9505">https://github.com/verilator/verilator/pull/9505</a></li>
+<li><strong>Fix wide enumeration methods</strong>（12 月 6 日合并）：修复宽枚举类型的方法处理。<a href="https://github.com/verilator/verilator/pull/9508">https://github.com/verilator/verilator/pull/9508</a></li>
+<li><strong>Fix V3Const folding pointer AstCMethodHard into bitwise ops</strong>（12 月 6 日合并）：修复 V3Const 常量折叠把 AstCMethodHard 指针折入位运算的问题。<a href="https://github.com/verilator/verilator/pull/9512">https://github.com/verilator/verilator/pull/9512</a></li>
+<li><strong>Add genvar as localparam to generate blocks</strong>（12 月 6 日合并）：generate 块中新增 genvar 作为 localparam 的支持。<a href="https://github.com/verilator/verilator/pull/9444">https://github.com/verilator/verilator/pull/9444</a></li>
+<li><strong>Fix typed interface port to generic interface port connections</strong>（12 月 6 日提交）：修复类型化接口端口到泛型接口端口的连接。<a href="https://github.com/verilator/verilator/commit/9cc4d2c">https://github.com/verilator/verilator/commit/9cc4d2c</a></li>
+<li><strong>Fix reduction XOR post-Verilog optimization</strong>（12 月 6 日提交）：修复归约异或在 Verilog 后优化中的问题。<a href="https://github.com/verilator/verilator/commit/2343c7e">https://github.com/verilator/verilator/commit/2343c7e</a></li>
+<li><strong>Fix wide signed shifts</strong>（12 月 6 日提交）：修复宽有符号移位。<a href="https://github.com/verilator/verilator/commit/f4a8699">https://github.com/verilator/verilator/commit/f4a8699</a></li>
+</ul>
+<p><strong>Slang</strong></p>
+<ul>
+<li><strong>Visit a stream with a with range through the range alone</strong>（12 月 6 日合并）：流式操作符的 with 范围可仅经范围本身访问。<a href="https://github.com/MikePopoloski/slang/pull/2195">https://github.com/MikePopoloski/slang/pull/2195</a></li>
+<li><strong>语义与诊断收紧批（11 项提交，12 月 6 日）</strong>：流式拼接的尺寸转换（dd37b44）、null 可作边沿事件表达式（6aa1e0c）、新增 &ndash;allow-bare-cr 选项（59aee85）、generate 循环选择支持于 config 实例路径（92a2d01）、未知模块错误提示未搜索库中的定义（7e5f4a3，诊断改进）、无符号 4 态基类型枚举允许 X/Z 扩展值（1ddc26c）、packed 结构成员在约束中视为随机变量（443f0a8）、不检查来自类型参数的 format 参数类型（5c1de23）、修复类 covergroup 中 cross bin 的类成员查找（07920a6）、bind 类型参数缺失于源作用域改为可降级错误（d3b4eae）、基类无效的类中抑制未知成员错误（b2af231）。<a href="https://github.com/MikePopoloski/slang/commit/dd37b44">https://github.com/MikePopoloski/slang/commit/dd37b44</a></li>
+<li><strong>12 月 5 日提交（2 项，本期补报）</strong>：新增 &ndash;relax-array-state-conversions 兼容选项（3e60627）；修复 TypeReferenceExpression 等价比较改为比较被引用类型（2804df7）。<a href="https://github.com/MikePopoloski/slang/commit/3e60627">https://github.com/MikePopoloski/slang/commit/3e60627</a></li>
+</ul>
+<p><strong>Icarus Verilog</strong></p>
+<ul>
+<li><strong>elab: restrict string and real find() to the with form</strong>（12 月 6 日合并）：字符串与实数 find() 限定为 with 形式（承接昨日 #1949）。<a href="https://github.com/steveicarus/iverilog/pull/1950">https://github.com/steveicarus/iverilog/pull/1950</a></li>
+<li><strong>vvp: support string and real unique/min/max with a with clause</strong>（12 月 6 日合并）：vvp 支持带 with 子句的字符串与实数 unique/min/max。<a href="https://github.com/steveicarus/iverilog/pull/1951">https://github.com/steveicarus/iverilog/pull/1951</a></li>
+<li><strong>Preserve omitted IOPATH delays in simulation ticks during partial SDF annotation</strong>（12 月 6 日合并）：部分 SDF 标注时在仿真 tick 中保留省略的 IOPATH 延迟。<a href="https://github.com/steveicarus/iverilog/pull/1952">https://github.com/steveicarus/iverilog/pull/1952</a></li>
+<li><strong>Preserve constant bit selects on parallel module paths</strong>（12 月 6 日合并）：并行模块路径上保留常量位选择。<a href="https://github.com/steveicarus/iverilog/pull/1953">https://github.com/steveicarus/iverilog/pull/1953</a></li>
+<li><strong>Delay the shared reference clock for static negative SETUP</strong>（12 月 6 日合并）：静态负 SETUP 检查延迟共享参考时钟。<a href="https://github.com/steveicarus/iverilog/pull/1954">https://github.com/steveicarus/iverilog/pull/1954</a></li>
+<li><strong>ivlpp: propagate VHDL preprocessing failures</strong>（12 月 6 日合并）：ivlpp 传播 VHDL 预处理失败（此前静默吞掉）。<a href="https://github.com/steveicarus/iverilog/pull/1945">https://github.com/steveicarus/iverilog/pull/1945</a></li>
+<li><strong>vvp: keep empty queue element type after a with read</strong>（12 月 6 日合并）：with 读取后空队列保持元素类型。<a href="https://github.com/steveicarus/iverilog/pull/1955">https://github.com/steveicarus/iverilog/pull/1955</a></li>
+<li><strong>Match indexed SDF IOPATH terminals by parent signal and declared bit</strong>（12 月 7 日合并）：按父信号与声明位匹配带索引的 SDF IOPATH 端子。<a href="https://github.com/steveicarus/iverilog/pull/1958">https://github.com/steveicarus/iverilog/pull/1958</a></li>
+</ul>
+<p><strong>Surelog</strong></p>
+<ul>
+<li><strong>Bundle UVM 2020.3.1; compile a non-matching uvm_</strong><a href="http://pkg.sv"><strong>pkg.sv</strong></a>** from source**（12 月 6 日合并）：捆绑 UVM 2020.3.1；不匹配的 uvm_<a href="http://pkg.sv">pkg.sv</a> 改为从源码编译。<a href="https://github.com/chipsalliance/Surelog/pull/4381">https://github.com/chipsalliance/Surelog/pull/4381</a></li>
+<li><strong>Untyped parameter keeps an unsized override&rsquo;s value</strong>（12 月 6 日合并）：无类型参数保留无尺寸覆盖值。<a href="https://github.com/chipsalliance/Surelog/pull/4382">https://github.com/chipsalliance/Surelog/pull/4382</a></li>
+<li><strong>Keep a module typedef&rsquo;s range symbolic over a type-parameter element</strong>（12 月 6 日合并）：模块 typedef 的范围在类型参数元素上保持符号化。<a href="https://github.com/chipsalliance/Surelog/pull/4383">https://github.com/chipsalliance/Surelog/pull/4383</a></li>
+<li><strong>$bits: size a type-param struct override in its declaring scope</strong>（12 月 6 日合并）：$bits 在声明作用域内确定类型参数结构覆盖的尺寸。<a href="https://github.com/chipsalliance/Surelog/pull/4384">https://github.com/chipsalliance/Surelog/pull/4384</a></li>
+<li><strong>$bits: substitute type-param overrides in nested struct members</strong>（12 月 6 日合并）：$bits 在嵌套结构成员中代换类型参数覆盖。<a href="https://github.com/chipsalliance/Surelog/pull/4386">https://github.com/chipsalliance/Surelog/pull/4386</a></li>
+</ul>
+<h3 id="其他合并">其他合并</h3>
+<ul>
+<li><strong>ORFS #4948</strong>（12 月 6 日合并）：aes 流程 PLACE_DENSITY 改为 1.0，替代 LB addon（私有平台配置微调），无新能力证据。<a href="https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4948">https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4948</a></li>
+<li>其余合并多为内部重构、CI 与文档/测试调整，未单列；Surelog #4385 与 UHDM #1243 为版本提升，实质已计入 v1.95 正式发布。</li>
+</ul>
+<h3 id="持续关注">持续关注</h3>
+<ul>
+<li><strong>Verilator #9210/#9219 合并后 master 测试失败仍无可认定的修复</strong>：#9202 仍 open（更新停留在 2026 年 11 月 18 日）、#9227 仍 closed 未合并；本期 master 提交中无相关修复命中，继续追踪。</li>
+<li><strong>skywater-pdk</strong>：零提交、零 release，但仓库更新时间变为 12 月 6 日 19:29（UTC），stars 3826→3828、forks 500 未变，无推送记录，变动原因无证据，不作发布计。</li>
+<li><strong>本期零实质动态</strong>：ABC、Verible、cocotb、nextpnr、librelane、Magic、Yosys、CIRCT、iEDA、AiEDA、OpenFASOC、Chisel、KLayout、sby。martoast/OpenRAM 与 chipsalliance/chipyard 仓库仍不可达（404）。</li>
+</ul>
+<hr>
+<h2 id="产品与开发者">产品与开发者</h2>
+<h3 id="grus-eda-v01814--v01816质量预设上线负波前攻关首次质量与速度同向改善">Grus EDA v0.18.14 / v0.18.16：质量预设上线，负波前攻关首次质量与速度同向改善</h3>
+<p>Grus EDA 12 月 6 日发布两版。v0.18.14（PR #38）给 <code>grus-eda drt</code> 新增 <code>--preset quality</code>，展开为实测的 <code>--res-hist-step 4 --ripup-mode displacer</code> 参数组合；测量结论是 s4+displacer 在全部 5 个已布线设计上把未布线网络减少 35%（aes）至 83%（gcd），代价为 route_ms 增加 3.6–7.3 倍，因此预设仍为 opt-in 而非默认；DEF 与显式传参逐字节一致（picorv32 锚点已复现）。v0.18.16（PR #39，版本号跳过 v0.18.15，该版不存在）继续负波前 attach 残留攻关：普查发现残留 neg_attach_stub 全部属于可重试/干净未命中（波前生长树之外的 OFFER_CLEAN 附着节点），新增 <code>NetRun::extend_clean_miss</code> 让失败网络的树向这些节点生长。实测：picorv32 s4+displacer 未布线网络 790→752、stub 引脚 458→377，route_ms 反降 17.5%；gcd s4 12→10 个未布线网络；天线指标改善，同时按 card-#135 标准披露了新增 1 处 met1.2 intra-net 发现。以下数字均为作者报告。</p>
+<p><strong>为什么重要</strong>：DRT 负波前方向连续第四天迭代（12 月 4 日起），未布线网络数在 picorv32 上持续收敛且本版同时省了时间，是该攻关线首次&quot;质量与速度同向改善&quot;的版本；<code>--preset quality</code> 把此前手工调参的 DRT 质量配置固化为一条可复现命令，降低高质量布线的试错成本，但 3.6–7.3 倍耗时意味着它仍是&quot;要质量就付时间&quot;的显式 trade-off，不宜默认开启。</p>
+<p>来源：<a href="https://github.com/grus-systems/grus-eda/releases/tag/v0.18.14%EF%BC%9Bhttps://github.com/grus-systems/grus-eda/releases/tag/v0.18.16">https://github.com/grus-systems/grus-eda/releases/tag/v0.18.14；https://github.com/grus-systems/grus-eda/releases/tag/v0.18.16</a></p>
+<h3 id="betterspice-v110数据表核验标签与-agent-安全加固">BetterSPICE v1.1.0：数据表核验标签与 agent 安全加固</h3>
+<p>BetterSPICE 发布 v1.1.0（12 月 6 日），是 1.0.0（11 月 28 日）后的首个小版本更新，发布正文内容充实：① 器件库数据表核验状态——160,784 个模型中 14,843 个已与厂商数据表比对、737 个为据数据表修正的副本，未核验模型打 amber &ldquo;Unverified&rdquo; 标签；② Agent 侧：<code>bspice mcp</code> 的每个结果包进 data marker，电路/零件/模型文本以数据而非指令形式交给 agent；③ 更安全的 SPICE 运行：电路与模型文件只把经审核的行送进 ngspice，可读文件/执行 shell 的行会被剔除并告警；ngspice 仅从固定路径加载；④ macOS 内置 ngspice 可加载，Simulate 可在 Mac 上跑厂商模型；⑤ <code>bspice tran --probes</code> 只保留指定信号，大型反激电路不再因 5 个对比信号产生 9.3 GB 数据；另修 web 端长仿真失败、Save As 覆盖他人文件等一批问题。</p>
+<p>边界：这是电路级 SPICE 仿真器（板级/分立电路亦可用），非芯片 PnR 工具；许可证为 source-available（AGPLv3 + Commons Clause），不得称&quot;开源&quot;。</p>
+<p><strong>为什么重要</strong>：数据表核验标签直接回应&quot;160k 厂商模型可信度&quot;的质疑，把&quot;模型可信度&quot;从口号变成了可查的状态字段；MCP 数据标记与 SPICE 沙箱化直接回应&quot;agent 驱动仿真&quot;场景的提示注入风险，对 EDA agent 场景有直接意义。</p>
+<p>来源：<a href="https://github.com/arwidcool/BetterSPICE/releases/tag/betterspice-v1.1.0">https://github.com/arwidcool/BetterSPICE/releases/tag/betterspice-v1.1.0</a></p>
+<h3 id="moores-lab-榜单单日-16-行新成绩两名新参赛者">Moores Lab 榜单：单日 16 行新成绩、两名新参赛者</h3>
+<p>Moores Lab standings 现为 25 行（上期 22 行），榜首未变（Jagadish Rongali 98.8 分，12 月 5 日，已报）。本期新成绩：Dami Oyeniyi 96.9 分（WRR Arbiter，由上期已报的 95.0 提升）；Krithik Sama 95.4 分（Serial Data Receiver，此前最高为已报的 81.3 分）；Kanishk Sama 94.6 分（Serial Data Receiver，由已报 93.4 提升）及 94.1 分（WRR Arbiter）、90.6 分（AXI4-Lite to APB3 Bridge）；新参赛者 Sai G 92.4 分（AXI4 NIC Fabric）；Krithik Sama 92.4 分（WRR Arbiter）、87.3 分（AXI4-Lite）、86.4 分（AXI4 NIC）、85.3 分（Multi-Channel DMA）——一日内集齐全部 5 个 sample；J oy 91.0 分（WRR Arbiter）；Jagadish Rongali 90.6 分（AXI4 NIC Fabric，榜首新增一个 sample）；新参赛者 erry T 62.0 分（Serial Data Receiver；平台显示名即 &ldquo;erry T&rdquo;，疑似截断，原样记录）。平台统计：5 samples、6 dimensions、submissions 84（上期 54）、entrants 13、rated_dimensions 516、tokens 565,758,949；两名新参赛者与 entrants 11→13 吻合。</p>
+<p>证据限制：榜单仅返回 standings（25 行），其余投稿不可见；评分细则与测试集未披露，分数为平台自评；统计口径继 12 月 5 日突变（57→29）后本期投稿数又跳升 54→84，增幅（+30）大于 standings 可见新增行数，且同一接口一小时内又显示 submissions 82、entrants 12、rated_dimensions 504、tokens 554,219,462——统计值上下浮动，口径仍未解释。投稿总数只可作为&quot;参与热度&quot;的粗糙信号，不可与突变前直接比较，榜单分数本身仍以 standings 行为准。</p>
+<p><strong>为什么重要</strong>：单日两名新人且 Krithik、Kanishk 一日覆盖全部五题，说明奖金赛中段参与面仍在快速扩大；五 sample 全部已有 90+ 分成绩，榜单头部竞争转向同一题目的分数深挖。</p>
+<p>来源：<a href="https://benchmark.mooreslab.ai/">https://benchmark.mooreslab.ai/</a></p>
+<h3 id="其他动态-2">其他动态</h3>
+<ul>
+<li><strong>vibe-ic 一日四版 v1.49.24–v1.49.27</strong>（12 月 6 日）：停摆 3 天后自动流水线恢复；四版均为一句话 commit 式备注、无实质 changelog，其中 v1.49.26 formal deck elaboration 与 v1.49.27 CDC 检查触及验证方法本身，但无细节可核验。</li>
+<li><strong>ButterSim</strong>：Show HN 首秀，见社区热议。</li>
+<li><strong>IC Studio</strong>：仓库与文档站仍 404，来源灭失持续；euiyun 的 fork 亦 404。</li>
+<li><strong>ChipNexus</strong>：博客站已可访问、最新仍为 NEX v5.89（11 月 28 日），无新版；主站仍超时。</li>
+<li><strong>Product Hunt</strong>：12 月 6 日 50 个上新中无 AI×EDA 新品。Yosys v0.71、KLayout v0.30.14、Chisel v7.17.0 均无新版；ChipAgents/Circuit Mind/CELUS 无新发布或版本更新。</li>
+<li>Yezir Hasan 97.4 分已在 12 月 6 期报道，不重复收录。</li>
+</ul>
+<hr>
+<h2 id="社区热议">社区热议</h2>
+<p>本期无社区重大事件；Hacker News 与 AI×EDA 直接相关的新帖仅 ButterSim 一条。</p>
+<h3 id="buttersim用-gemini-搭建的-rtl-仿真加速器新项目观察">ButterSim：用 Gemini 搭建的 RTL 仿真加速器（新项目观察）</h3>
+<p>ButterSim 是 Mohammad A. Nili 发布的硬件加速 RTL 仿真平台（Show HN 首秀，12 月 6 日；仓库创建于 12 月 5 日），含 bsm_compiler 数据流编译器、多 tile ASIC 架构（257 核 RV64IMCB+Zicond）与周期精确虚拟平台；自称基于 MICRO &lsquo;23 ASH 与 ASPLOS &lsquo;20 Chronos 的独立干净实现，Apache-2.0 许可。README 明确声明：所有性能数字均来自虚拟平台仿真、尚未流片。仓库仅 1 次提交、1 星、0 fork；HN 帖 1 分/0 评论，未引起讨论。有可核实来源的真实新项目，但无任何社区讨论，仅记观察。</p>
+<p>来源：<a href="https://news.ycombinator.com/item?id=50785717%EF%BC%9Bhttps://github.com/manili/ButterSim">https://news.ycombinator.com/item?id=50785717；https://github.com/manili/ButterSim</a></p>
+<h3 id="其他动态-3">其他动态</h3>
+<ul>
+<li><strong>BetterSPICE 第二帖</strong>：242→250 分、97→103 评论（+8/+6）；新增 6 条评论全部为嵌套回复，继续 12 月 5 日的许可证争论与失效模式仿真功能讨论，无实质新信息；首帖 4 分/2 评论，零变化。</li>
+<li><strong>Frostbite</strong>：689 分/372 评论，零变化；博客最新仍为 11 月 18 日首发，四项跟进均未发布。</li>
+<li><strong>OpenAI 芯片设计报告帖</strong>：226 分/171 评论，零变化，连续第十五期沉寂。</li>
+<li><strong>RealPCB 帖</strong> 2 分/1 评论、<strong>Vitalik 长文帖</strong> 4 分/0 评论、<strong>FieldForge 帖</strong> 109 分/19 评论、<strong>PED-Bench 帖</strong> 3 分/2 评论，均零变化。</li>
+<li>其余社区内容多为 11 月 18 日 OpenAI 报告的二手复述、旧帖引用与主题外新闻，未收录；2AM Logic Pulse 最新条目仍为 12 月 2 日，本期无更新。Reddit 与 X 未见相关讨论（公开检索未见）。</li>
+</ul>
+<hr>
+<h2 id="本期小结">本期小结</h2>
+<p>本期实质在开源工具链的日常迭代：Surelog/UHDM v1.95 双发布延续连发节奏，升级可获得 UVM 2020.3.1 捆绑与 drivers/loads 分组等能力；OpenROAD 的 LEF58 ADJACENTCUTS 双 WITHIN 值支持与 NDR 安全距离收紧是先进节点布线规则落地的直接体现，OpenROAD 用户在先进节点上应关注 DRT 的 ADJACENTCUTS 变化；Verilator 的多 trace 并行与 Slang 的提交批继续收紧 SystemVerilog 语义与诊断；Icarus 的 SDF/时序系列修复集中在仿真精度一侧。</p>
+<p>产品侧两个拐点值得记：Grus EDA 的 DRT 攻关线在 v0.18.16 首次&quot;质量与速度同向改善&quot;，<code>--preset quality</code> 把手工调参固化为可复现命令；BetterSPICE v1.1.0 的 MCP 数据标记与 SPICE 沙箱化直接回应 agent 驱动仿真的提示注入风险，160k 模型的数据表核验标签把可信度变成了可查的状态字段。Moores Lab 的统计口径仍不可信，投稿总数只可作参与热度的粗糙信号。学术侧的空窗是公告机制造成的：批次延迟未上线不等于本周无新论文，下期须首先复查延迟批次与随后批次，不得因本期无收录而得出&quot;学术无进展&quot;的结论。</p>
+<hr>
+<h2 id="历史回顾ai-驱动的量子芯片设计自动化约-20102026">历史回顾：AI 驱动的量子芯片设计自动化（约 2010–2026）</h2>
+<p>日报覆盖当日进展；本节每日深挖一个历史主题，补齐 2026 年 10 月 21 日日报开始之前的 AI × EDA 技术脉络。</p>
+<p>本期回顾 AI 驱动的量子芯片设计自动化：奠基 2007 年，主线 2018–2026 年。本节只写历史，当日新进展不进本节。</p>
+<h3 id="核心结论">核心结论</h3>
+<ol>
+<li><strong>量子芯片设计自动化不是经典 EDA 的平移，而是一条独立演化线。</strong> 经典 EDA 的约束是时序/功耗/面积/DRC；量子芯片的核心约束是哈密顿量参数（比特频率、非谐性、耦合强度 g、读出腔频率与线宽 κ）与制造散布。设计问题本质上是&quot;几何 → 电磁仿真 → 哈密顿量&quot;的正向链路没有解析逆映射，长期靠&quot;猜测—仿真—修正&quot;的手工循环。AI 的切入点首先是把这条链路变成可学习的代理模型（surrogate），其次才是布局与编译。</li>
+<li><strong>真正改变工作流的里程碑是开源工具链而非单篇论文。</strong> 2021 年 Qiskit Metal（参数化版图 + EPR 等量化分析）与 KQCircuits（KLayout 之上的参数化 QPU 绘制 + 掩模导出）把&quot;画芯片&quot;从手工 CAD 变成了可编程、可版本控制的流程；2023 年 SQuADDS 在此之上叠加了&quot;实测验证过的设计数据库 + 最佳猜测（best-guess）逆向起点&quot;，把新器件的设计起点从空白页变成了可查询的先验。这是本领域最接近经典 EDA&quot;PDK + IP 复用&quot;的一步。</li>
+<li><strong>编译与映射是 AI 渗透最深、但也是&quot;论文指标与部署效果&quot;落差最大的环节。</strong> 从 2018 年 SABRE 启发式（至今仍是 Qiskit transpiler 的默认路由）到 2025–2026 年一波 RL 映射论文（QAP-Router、CO-MAP、QARMA、DeepQMap），作者自报的 SWAP/CNOT 削减幅度越来越大（15%–85%），但全部是预印本、在自选基准与自选基线上的结果，彼此基线不同，<strong>禁止横比</strong>，且无第三方复现记录。真正的部署级验证来自 2026 年 7 月 Google 的 Nature 工作：RL 在运行中的纠错码上持续校准，这是同行评审过的硬件实测。</li>
+<li><strong>2026 年是&quot;逆向设计&quot;集中爆发的一年，但仍停留在元件级。</strong> 2026 年 7 月 Seidel 等人的神经网络逆向设计（平面 transmon，频率平均误差 0.73%）与 11 月 Rychetsky 等人的 FNO 量子点逆协同设计（电荷密度相对 L² 误差 0.6%、17,000 倍加速）都只解决单器件/单点问题；多比特芯片级的频率分配、串扰与布线联合逆向设计仍无公开验证。</li>
+<li><strong>最大争议：AI 设计出的芯片能否不经&quot;专家手工收尾&quot;直接流片。</strong> 截至本期，没有任何公开记录显示一颗由 LLM agent 或 RL 端到端设计的超导芯片被制造并实测；Quantum Metal 官方文档 2026 年新增的 <code>chip-design</code> agent skill 与 17 比特表面码芯片的 AI 重建实验，明确标注为&quot;复现已知答案的测试，不是目标&quot;，且重建品&quot;是 mockup，不是掩模&quot;。厂商的自然语言设计产品（Silicofeller Quantum Studio）同理：功能描述来自厂商文档，无独立验证。</li>
+</ol>
+<h3 id="背景原工程问题与传统路线的代价">背景：原工程问题与传统路线的代价</h3>
+<p><strong>原工程问题（分四层）：</strong></p>
+<ul>
+<li><strong>器件层：</strong> 给定目标哈密顿量参数（比特频率 f₀₁、非谐性 α、耦合 g、腔频率与 κ），求几何尺寸。传统做法是物理学家凭经验画版图 → 有限元电磁仿真（ANSYS HFSS/Q3D）→ 提取电容/本征模 → EPR 或集总振子模型量化成哈密顿量 → 手工调几何再仿真。SQuADDS 论文（2023）明确指出：正向可算、逆向无解，设计是&quot;guess and check&quot;。</li>
+<li><strong>芯片层：</strong> 多比特频率分配。固定频率 transmon 的制造频率散布约 1–2%（结电阻散布 2–4%），而容错格点要求频率精度 0.25–0.5% 才能避开&quot;频率碰撞&quot;（邻比特/串扰门共振）。传统解法是拓扑设计（heavy-hex 等）降低碰撞概率 + 制造后逐个激光退火（LASIQ）修正。</li>
+<li><strong>控制层：</strong> 每个比特有上百个模拟控制参数（脉冲幅度、频率、通量偏置），会随温度与时间漂移。传统做法是停机、扫参、重校准；长算法无法承受停机。</li>
+<li><strong>编译层：</strong> 逻辑线路映射到硬件连通图受限的物理比特，需插入 SWAP 门（每个 SWAP = 3 个 CNOT），属 NP-hard。传统做法是启发式搜索（SABRE）。</li>
+</ul>
+<p><strong>传统方法的代价与瓶颈：</strong> 一次全芯片 EM 仿真以分钟到小时计，手工迭代周期以周计；校准随比特数超线性增长（成对相互作用 ~N²）；频率碰撞使无修正的大规模固定频率格点良率&quot;很快趋近于 0&quot;（LASIQ 论文的统计良率模型结论）。这些正是 ML 代理模型、贝叶斯优化与 RL 的切入点：前者省仿真时间，后两者省人工调参时间。</p>
+<h3 id="时间线">时间线</h3>
+<table>
+	<thead>
+			<tr>
+					<th>年份</th>
+					<th>里程碑</th>
+					<th>首发来源</th>
+					<th>证据类型</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>2007</td>
+					<td>Transmon 比特奠基：电荷噪声不敏感的超导比特，使可扩展超导芯片成为可能；此后全部设计自动化工作都以 transmon 族器件为主要对象</td>
+					<td>Koch et al., <em>Phys. Rev. A</em> 76, 042319 (2007)</td>
+					<td>同行评审论文</td>
+			</tr>
+			<tr>
+					<td>2018-09-07</td>
+					<td><strong>SABRE</strong>：首个被工业界编译器采纳的量子映射启发式。SWAP 双向启发式搜索 + 反向遍历求初映射 + 衰减项平衡深度与门数；在 IBM 20 比特芯片模型上小基准可达最优、附加门减少 91% 甚至清零（作者自报，基准为当时最佳已知算法）</td>
+					<td><a href="https://arxiv.org/abs/1809.02573%EF%BC%88ASPLOS">https://arxiv.org/abs/1809.02573（ASPLOS</a> 2019）</td>
+					<td>预印本 + 会议论文；后被 Qiskit 采纳为默认路由（部署事实）</td>
+			</tr>
+			<tr>
+					<td>2020-09</td>
+					<td><strong>LASIQ 激光退火</strong>：IBM 逐比特自适应激光退火约瑟夫森结，频率设定精度提升近 10 倍；统计良率模型证明该精度足以支撑 distance-3 至 7 的纠错格点，而无修正工艺的良率趋近于 0。后续 65 比特处理器实测调谐精度 18.5 MHz、中位双比特门保真度 98.7%（作者自报）</td>
+					<td><a href="https://arxiv.org/pdf/2009.00781%EF%BC%9B%E6%9C%9F%E5%88%8A%E7%89%88">https://arxiv.org/pdf/2009.00781；期刊版</a> <a href="https://www.nature.com/articles/s41534-021-00464-5%EF%BC%88npj">https://www.nature.com/articles/s41534-021-00464-5（npj</a> Quantum Inf., 2021）</td>
+					<td>同行评审论文 + 硬件实测</td>
+			</tr>
+			<tr>
+					<td>2021-03</td>
+					<td><strong>Qiskit Metal 发布</strong>：IBM 开源超导器件设计框架，参数化 QComponent 版图 + GDS 导出 + EPR/集总振子/准集总等量化分析 + 自动布线算法。2026 年内更名为 Quantum Metal（文档版本 0.10.2，包名 <code>quantum-metal</code>，默认 lite 无 GUI 安装；更名具体日期未确认）</td>
+					<td><a href="https://doi.org/10.5281/zenodo.4618153%EF%BC%882021%EF%BC%89%EF%BC%9B%E6%96%87%E6%A1%A3">https://doi.org/10.5281/zenodo.4618153（2021）；文档</a> <a href="https://qiskit-community.github.io/qiskit-metal/tut/1-Overview/1.2-Bird%27s-eye-view-of-Quantum-Metal.html">https://qiskit-community.github.io/qiskit-metal/tut/1-Overview/1.2-Bird%27s-eye-view-of-Quantum-Metal.html</a></td>
+					<td>开源发布 + 官方文档</td>
+			</tr>
+			<tr>
+					<td>2021-05-03 / 2021-06-17</td>
+					<td><strong>DRL 自动设计门 + KQCircuits 开源（同年双线）</strong>：(a) Baum 等人（Q-CTRL）在超导硬件上用深度 RL 自主设计通用门集，单比特门比默认 DRAG 快 3 倍、双比特 ZX 门优于默认门 2 倍以上，且 25 天免重校准（PRX Quantum 2, 040324, 2021）；(b) IQM 与 Aalto 开源 KQCircuits，基于 KLayout 的参数化 QPU 绘制、掩模与仿真脚本导出</td>
+					<td>(a) <a href="https://arxiv.org/abs/2105.01079%EF%BC%9B(b)">https://arxiv.org/abs/2105.01079；(b)</a> <a href="https://iqm.tech/press-releases/iqm-announces-kqcircuits-an-open-source-software-to-design-superconducting-quantum-processors/">https://iqm.tech/press-releases/iqm-announces-kqcircuits-an-open-source-software-to-design-superconducting-quantum-processors/</a></td>
+					<td>(a) 同行评审 + 硬件实测；(b) 厂商官方发布</td>
+			</tr>
+			<tr>
+					<td>2021-07-18 / 2022-06-16</td>
+					<td><strong>器件分析工具链补齐</strong>：scqubits（能谱、相干时间估计、QuTiP 接口）与 SQcircuit（任意超导电路自动构建哈密顿量并高效对角化）发布，使&quot;电路网表 → 哈密顿量&quot;一步自动化</td>
+					<td>scqubits：<a href="https://arxiv.org/abs/2107.08552%EF%BC%88">https://arxiv.org/abs/2107.08552（</a><em>Quantum</em> 5, 583）；SQcircuit：<a href="https://arxiv.org/abs/2206.08319">https://arxiv.org/abs/2206.08319</a></td>
+					<td>同行评审论文 + 开源包</td>
+			</tr>
+			<tr>
+					<td>2023-09 / 2023-12-20</td>
+					<td><strong>ML 首次系统进入超导电路设计 + 实测验证数据库</strong>：(a) Nugraha &amp; Shao（HKUST）QCE 2023，用 Qiskit Metal + ANSYS 仿真数据训练 ML 模型，正向预测 transmon 频率、逆向推断满足指标的几何尺寸，作者自称首个将 ML 用于超导电路设计的工作；(b) SQuADDS：USC 团队开源实测验证的设计数据库，HuggingFace 托管，约 5×10⁶ 预仿真设计（作者站称，截至 2024-07），&ldquo;最佳猜测&quot;前端按目标哈密顿量参数返回起点设计；6 比特 xmon 器件仿真与实测的 RMS 误差 α 4.1%、κ 16.9%、g 10.4%、ω 3.0%（作者自报）</td>
+					<td>(a) <a href="https://www.computer.org/csdl/proceedings-article/qce/2023/432301b360/1SuQBoaOOEU%EF%BC%88QCE">https://www.computer.org/csdl/proceedings-article/qce/2023/432301b360/1SuQBoaOOEU（QCE</a> 2023）；(b) <a href="https://arxiv.org/abs/2312.13483">https://arxiv.org/abs/2312.13483</a></td>
+					<td>(a) 会议论文；(b) 预印本 + 开源数据库</td>
+			</tr>
+			<tr>
+					<td>2026-07 / 2026-11</td>
+					<td><strong>逆向设计与在线校准同年成熟（预印本 + Nature 各一）</strong>：(a) Seidel 等人神经网络元件级逆向设计（2026-07-22）：冻结前向代理模型、在哈密顿量空间算损失，97% 生成设计几何可用，频率平均误差 0.73%、非谐性 1.58%，单次查询约 60 ms（CPU），约为常规 EM 电容提取（约 2 分钟）的 2,000 倍；(b) Sivak 等人 Google：RL 以纠错码的错误探测事件为学习信号，在 Willow 处理器上边计算边校准，注入漂移下逻辑稳定性提升 3.5 倍、已校准器件上逻辑错误率再降 20%，面码逻辑错误率 7.72×10⁻⁴/周期（distance-7）；(c) Rychetsky 等人 FNO 量子点逆协同设计（2026-11-04）：电荷密度相对 L² 误差 0.6%，GPU 上比 CPU 物理仿真快 17,000 倍</td>
+					<td>(a) <a href="https://arxiv.org/abs/2607.20795%EF%BC%9B(b)">https://arxiv.org/abs/2607.20795；(b)</a> <em>Nature</em> 655, 879–884（2026-07-08 在线；DOI 10.1038/s41586-026-10759-2）<a href="https://pubmed.ncbi.nlm.nih.gov/42420457/%EF%BC%9B(c)">https://pubmed.ncbi.nlm.nih.gov/42420457/；(c)</a> <a href="https://arxiv.org/abs/2611.06994">https://arxiv.org/abs/2611.06994</a></td>
+					<td>(a)(c) 预印本，作者自报；(b) 同行评审 + 硬件实测</td>
+			</tr>
+	</tbody>
+</table>
+<p>注：时间线起点约为 2010–2026 年，但 2007 年 transmon 是不可绕过的奠基节点，故列为第一项并注明。</p>
+<h3 id="方法对比">方法对比</h3>
+<table>
+	<thead>
+			<tr>
+					<th>方法</th>
+					<th>代表性研究</th>
+					<th>创新机制</th>
+					<th>评估指标与实验条件</th>
+					<th>开放可复现性与局限</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>启发式编译（非 ML 基线）</td>
+					<td>SABRE, Li et al. 2018–2019</td>
+					<td>前层 + 扩展集代价函数、反向遍历初映射、SWAP 衰减项</td>
+					<td>IBM 20 比特芯片模型 + 标准基准；附加门减少 91%（小基准）</td>
+					<td>已部署为 Qiskit 默认路由，可复现；但启发式，无学习能力，换拓扑需重调</td>
+			</tr>
+			<tr>
+					<td>监督学习正/逆向建模</td>
+					<td>Nugraha &amp; Shao, QCE 2023；Seidel et al. 2026-07</td>
+					<td>仿真数据训练前向代理；逆向模型 + 冻结前向模型、在哈密顿量空间算损失</td>
+					<td>Nugraha：单 transmon 仿真数据；Seidel：平面 transmon，约 1,000 样本量级数据集，EM 求解器验证，频率误差 0.73%</td>
+					<td>Seidel 数据集规模小、仅单器件、未流片验证；Nugraha 论文未公开代码与数据（未找到开源仓库）</td>
+			</tr>
+			<tr>
+					<td>神经网络频率配置 + 贝叶斯优化</td>
+					<td>频率优化，<em>Chin. Phys. Lett.</em> 42, 030204 (2025)</td>
+					<td>神经网络作误差代理模型 + 闭环贝叶斯优化，局部芯片窗口优化频率配置</td>
+					<td>超导芯片实测：单比特 RB 与双比特 XEB 验证，变分本征求解器能量计算改善（具体数值见原文）</td>
+					<td>期刊论文；可比前提为同一芯片、同一基准线路，勿与别家芯片横比</td>
+			</tr>
+			<tr>
+					<td>高斯过程自动调谐（自旋量子点）</td>
+					<td>van Straaten, Oxford DPhil 论文 2024</td>
+					<td>GP 全自动调谐（仅射频测量）+ 贝叶斯优化电荷传感器；恒定电容模型求基态电荷组态，快数个量级，可仿 16 点阵列</td>
+					<td>Ge/SiGe 空穴器件实测，优于手动调谐（作者自报）；16 点阵列为仿真</td>
+					<td>论文与开源包可查：<a href="https://ora.ox.ac.uk/objects/uuid:4e73b9f9-cfb7-4958-add3-af26c4ca12f9/files/dd217qq41m%EF%BC%9B%E5%B1%80%E9%99%90%EF%BC%9A%E7%89%B9%E5%AE%9A%E5%99%A8%E4%BB%B6%E6%9E%B6%E6%9E%84">https://ora.ox.ac.uk/objects/uuid:4e73b9f9-cfb7-4958-add3-af26c4ca12f9/files/dd217qq41m；局限：特定器件架构</a></td>
+			</tr>
+			<tr>
+					<td>深度 RL 门设计与校准</td>
+					<td>Baum et al., PRX Quantum 2021；Sivak et al., <em>Nature</em> 2026</td>
+					<td>模型无关 DRL 直接在硬件上搜脉冲；RL 以 QEC 探测事件为奖励信号、在线微调上千控制参数</td>
+					<td>Baum：云超导硬件实测，25 天免重校准；Sivak：Willow 处理器，distance-5/7 面码与 distance-5 色码，逻辑错误率 7.72×10⁻⁴/周期</td>
+					<td>均已同行评审且硬件实测，可信度最高一档；局限：Sivak 方法要求漂移缓慢、系统 staying close to 训练状态，大漂移下未验证</td>
+			</tr>
+			<tr>
+					<td>RL 映射/路由（2025–2026 预印本潮）</td>
+					<td>QAP-Router（arXiv:2605.12365）；CO-MAP（arXiv:2605.13638）；QARMA（arXiv:2506.09323）；DeepQMap（arXiv:2511.18079）</td>
+					<td>动态二次分配建模 + Transformer 策略；组合优化目标 + RL；注意力 + GNN；双向 LSTM 噪声自适应 + Rainbow DQN</td>
+					<td>作者自报：QAP-Router 在 MQTBench/AgentQ/QUEKO 的 1,831 条真实线路上 CNOT 数比工业编译器少 15.7%/30.4%/12.1%；CO-MAP 比现有编译器少 65–85% SWAP；DeepQMap 平均保真度 0.920 vs QUBO 基线 0.618（+49.3%）</td>
+					<td><strong>全部为预印本，无同行评审与第三方复现；各家基线（Qiskit 版本/优化等级/目标器件）不同，数字禁止横比；DeepQMap 的 49.3% 提升幅度异常大，应视为待验证声称</strong></td>
+			</tr>
+			<tr>
+					<td>哈密顿量学习（诊断/校准工具）</td>
+					<td>Roushan 等，<em>Nat. Commun.</em> 15, 9595 (2024)</td>
+					<td>tensorESPRIT 超分辨率频率提取 + 约束流形优化，抗 SPAM 误差</td>
+					<td>Sycamore 处理器，14 比特耦合系统，亚 MHz 精度；27 比特网格空间误差图</td>
+					<td>同行评审 + 硬件实测；属表征工具而非设计工具</td>
+			</tr>
+			<tr>
+					<td>LLM agent 设计（2026 新芽）</td>
+					<td>Quantum Metal <code>chip-design</code> agent skill；17 比特表面码芯片 AI 重建实验</td>
+					<td>以规范（比特数、连通性、频率）为输入，循环&quot;搭建—DRC—仿真—修正&rdquo;</td>
+					<td>重建 ETH Wallraff 组 17 比特芯片（Krinner et al., <em>Nature</em> 2022），14.4 mm 方形芯片、348 个元件，约 1 分钟跑完；官方明确标注为 mockup、非掩模</td>
+					<td>官方文档：<a href="https://qiskit-community.github.io/qiskit-metal/circuit-examples/F.Small-quantum-chips/53-Wallraff_17Qubit_SurfaceCode.html%EF%BC%9B">https://qiskit-community.github.io/qiskit-metal/circuit-examples/F.Small-quantum-chips/53-Wallraff_17Qubit_SurfaceCode.html；</a><strong>无同行评审论文证明 agent 可无人工干预设计新芯片并流片</strong></td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>方法差异要点（与经典 EDA/ML 对照）：</strong> 经典 ML 布局布线有海量开源版图数据可训；量子芯片的训练数据是昂贵的 EM 仿真或更昂贵的实测器件数据，数据集常只有千量级，因此 2026 年的逆向设计论文普遍强调&quot;小数据集可用&quot;（Seidel 约 1,000 样本）。GNN/RL 在编译层有效，是因为线路与耦合图是天然的图结构且仿真成本低；但在物理版图层，GNN 几乎无公开验证——版图到性能的映射依赖全波 EM 仿真，代理模型的泛化边界至今未被系统测试。这是本领域与经典 ML-EDA 最大的方法论分野。</p>
+<h3 id="商业落地现状">商业落地现状</h3>
+<table>
+	<thead>
+			<tr>
+					<th>工具/产品</th>
+					<th>厂商</th>
+					<th>历史重要版本与当前可证实状态（截至 2026-12-07）</th>
+					<th>适用场景</th>
+					<th>限制</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Qiskit Metal → Quantum Metal</td>
+					<td>IBM / Qiskit 社区</td>
+					<td>2021-03 发布；2026 年内更名 Quantum Metal，文档版本 0.10.2，<code>pip install quantum-metal</code>，lite 默认；内置 DRC、自动布线、EPR/LOM/准集总分析；新增 <code>chip-design</code> agent skill</td>
+					<td>超导芯片参数化设计、教学与研究原型</td>
+					<td>仿真依赖商业求解器（HFSS/Q3D）或开源 FEM（Elmer/Palace，在研）；非全流程 PDK 方案</td>
+			</tr>
+			<tr>
+					<td>KQCircuits</td>
+					<td>IQM（与 Aalto 大学联合开发）</td>
+					<td>2021-06-17 开源（GPLv3）；基于 KLayout；APS March Meeting 2022/2023 报告；IQM 称其 5–150 比特处理器均由此设计、双比特门保真度最高 99.9%（厂商声称，APS 2025 摘要）</td>
+					<td>QPU 参数化绘制、掩模导出、仿真脚本导出</td>
+					<td>本身不做仿真，需外接 HFSS/Q3D/Sonnet/Elmer；厂商的保真度数字无独立审计</td>
+			</tr>
+			<tr>
+					<td>Q-CTRL（Boulder Opal 等控制栈）</td>
+					<td>Q-CTRL</td>
+					<td>Baum et al. 2021 的 DRL 门设计出自该团队；产品化形态为云端量子控制软件（当前产品线与定价未逐项核验，不写）</td>
+					<td>脉冲优化、抗漂移门设计</td>
+					<td>论文成果 ≠ 产品功能对应关系未公开验证</td>
+			</tr>
+			<tr>
+					<td>Silicofeller Quantum Studio</td>
+					<td>Silicofeller（初创厂商）</td>
+					<td>厂商文档描述：自然语言 Designer（提示词 → 布局、频率规划、布线、DRC、Qiskit Metal 代码）、Design Copilot、MCP 接口；文档所载定价：Free 含 1 次 AI 设计、Basic 每月 100 次、Pro 不限量</td>
+					<td>快速原型、教学演示</td>
+					<td><strong>纯厂商文档声称，无同行评审、无独立实测验证</strong>；文档自承 Designer 在侧栏标记为 coming soon、部分解析规则实际不起作用（如衬底/金属词被固定覆盖）</td>
+			</tr>
+			<tr>
+					<td>Google Willow + RL 在线校准</td>
+					<td>Google Quantum AI / DeepMind</td>
+					<td>非售卖产品；2026-07-08 <em>Nature</em> 论文为研究成果，Willow 为 105 比特超导处理器</td>
+					<td>容错计算的长时运行稳定性</td>
+					<td>研究演示，非通用产品；依赖 QEC 探测事件这一特定信号</td>
+			</tr>
+			<tr>
+					<td>Alice &amp; Bob、Atlantic Quantum 等</td>
+					<td>—</td>
+					<td><strong>未找到可核验的公开设计流程材料</strong>，不写功能与进展</td>
+					<td>—</td>
+					<td>列为文献缺口（见说明），不杜撰</td>
+			</tr>
+	</tbody>
+</table>
+<p>另有一条值得记录的 2026 年动向：Qiao 等人 arXiv:2604.11379《From GDSII to Wafer》提出面向晶圆级制造的 Q-EDA 数据转换栈与 9 条量子专用 DRC 规则（预印本，2026-04，<a href="https://arxiv.org/pdf/2604.11379%EF%BC%89%EF%BC%8C%E6%A0%87%E5%BF%97%E7%9D%80%E9%87%8F%E5%AD%90%E8%8A%AF%E7%89%87%E5%BC%80%E5%A7%8B%E8%A1%A5%22%E5%88%B6%E9%80%A0%E6%8E%A5%E5%8F%A3%22%E8%BF%99%E4%B8%80%E7%BB%8F%E5%85%B8">https://arxiv.org/pdf/2604.11379），标志着量子芯片开始补&quot;制造接口&quot;这一经典</a> EDA 早已标准化的环节；但其作者团队的 Q-EDA 系统本身未见开源发布。</p>
+<h3 id="开源与实践路线">开源与实践路线</h3>
+<p><strong>关联仓库与公开资源：</strong></p>
+<ul>
+<li>Quantum Metal：<a href="https://github.com/qiskit-community/qiskit-metal/blob/main/.claude/skills/chip-design/SKILL.md%EF%BC%88agent">https://github.com/qiskit-community/qiskit-metal/blob/main/.claude/skills/chip-design/SKILL.md（agent</a> 设计 skill）；文档 <a href="https://qiskit-community.github.io/qiskit-metal/tut/1-Overview/1.2-Bird%27s-eye-view-of-Quantum-Metal.html">https://qiskit-community.github.io/qiskit-metal/tut/1-Overview/1.2-Bird%27s-eye-view-of-Quantum-Metal.html</a></li>
+<li>SQuADDS：<a href="https://pypi.org/project/SQuADDS/0.3.2/%EF%BC%88%E4%BB%A3%E7%A0%81%E5%BA%93">https://pypi.org/project/SQuADDS/0.3.2/（代码库</a> <code>LFL-Lab/SQuADDS</code>，HuggingFace 托管数据库）；论文 <a href="https://arxiv.org/abs/2312.13483">https://arxiv.org/abs/2312.13483</a></li>
+<li>scqubits / SQcircuit：<a href="https://pypi.org/project/scqubits/%EF%BC%88%E8%AE%BA%E6%96%87">https://pypi.org/project/scqubits/（论文</a> arXiv:2107.08552）；<a href="https://pypi.org/project/SQcircuit/%EF%BC%88%E8%AE%BA%E6%96%87">https://pypi.org/project/SQcircuit/（论文</a> arXiv:2206.08319）</li>
+<li>KQCircuits：文档 <a href="https://iqm-finland.github.io/KQCircuits/%EF%BC%9BGPLv3">https://iqm-finland.github.io/KQCircuits/；GPLv3</a></li>
+<li>MQT Bench（编译基准）：<a href="https://pypi.org/project/mqt-bench/1.0.5/%EF%BC%88">https://pypi.org/project/mqt-bench/1.0.5/（</a><em>Quantum</em> 2023，70,000+ 条基准线路，2–130 比特，四抽象层）；第二版 2026 年改为可编程生成（mqt.bench + <a href="https://mqt-bench.app%EF%BC%89">https://mqt-bench.app）</a></li>
+<li>MQT 离子阱 shuttler：<a href="https://github.com/cda-tum/mqt-ion-shuttler%EF%BC%88QCCD">https://github.com/cda-tum/mqt-ion-shuttler（QCCD</a> 穿梭调度，论文 arXiv:2402.14065）</li>
+<li>Open Hardware Solutions 综述（对照表）：<a href="https://arxiv.org/pdf/2309.17233%EF%BC%88">https://arxiv.org/pdf/2309.17233（</a><em>APL Quantum</em> 2024-03-01）</li>
+</ul>
+<p><strong>可执行的最小验证实验建议（建议，不等于已运行）：</strong></p>
+<ol>
+<li>安装 <code>quantum-metal</code>（lite）与 SQuADDS，从数据库取一个实测验证过的 6-xmon 设计，用其&quot;最佳猜测&quot;接口按目标频率生成变体，跑开源 FEM（Elmer/Palace）或（如有许可）HFSS 提取频率与 g。</li>
+<li><strong>判断成败的指标</strong>：仿真频率与 SQuADDS 实测值的相对误差，是否落在该论文自报的 RMS 区间内（ω 约 3%、g 约 10%）；以及单次&quot;猜测—仿真&quot;循环耗时是否 &lt; 10 分钟。</li>
+<li>进阶：把同一设计喂给 Seidel 等人的逆向设计流程思路（若其代码公开——未确认代码是否开源），检验逆向模型在 SQuADDS 实测设计上的外推误差是否仍 &lt; 2%；若否，说明小数据集代理模型的泛化边界即为当前瓶颈。</li>
+<li>编译层对照：取 MQT Bench 同一算法线路，分别用 Qiskit SABRE（optimization_level 1/3）与任一 2025–2026 RL 映射预印本的开源实现（如有）跑映射，固定目标器件与 Qiskit 版本，比较 SWAP 数与编译时间——<strong>不固定基线的一切比较均无效</strong>。</li>
+</ol>
+<p><strong>输入输出</strong>：输入为目标哈密顿量参数（f₀₁、α、g、腔频）或 OpenQASM 线路；输出为 GDSII/OASIS 版图、网表、仿真脚本。量子芯片至今无统一 PDK：各家工艺（结工艺、层栈、设计规则）不互通，是开源工具链无法复用经典 EDA PDK 模式的根本原因。</p>
+<h3 id="工程判断与待追踪问题">工程判断与待追踪问题</h3>
+<p><strong>与传统 EDA、经典 ML、GNN/RL、LLM Agent 的方法差异：</strong></p>
+<ul>
+<li><strong>vs 传统 EDA</strong>：量子设计没有&quot;标准单元 + 时序收敛&quot;的成熟抽象；设计目标本身就是物理量（哈密顿量），且制造散布直接改变量子行为。LASIQ 这类&quot;制造后修正&quot;在经典芯片中无对应物。</li>
+<li><strong>vs 经典 ML-EDA</strong>：数据稀缺且贵（仿真分钟级、实测周级），导致监督学习只能做元件级代理；GNN 在版图层缺乏公开验证，成功案例集中在编译层（图结构天然、仿真便宜）。</li>
+<li><strong>vs GNN/RL 映射论文潮</strong>：2025–2026 年 RL 映射论文的指标通胀明显，基线不统一；唯一经受住同行评审与硬件检验的 RL 成果是校准侧（Sivak 2026），不是映射侧。工程上应把 SABRE 仍视为默认基线，把 RL 映射视为研究选项。</li>
+<li><strong>vs LLM Agent</strong>：Quantum Metal 的 agent skill 是真实存在的官方能力（2026），但其验证方式是&quot;复现已知芯片&quot;，且官方自承重建品不是掩模。LLM 目前的角色是&quot;会调 API 的绘图员&quot;，不是&quot;会做物理权衡的设计师&quot;；频率分配、串扰预算等物理判断仍在人手里。</li>
+</ul>
+<p><strong>部署风险：</strong> (1) 代理模型外推风险：训练分布外的几何/频率组合误差无界，流片前必须以全波仿真复核；(2) 校准 RL 的探索代价：Sivak 方法需在计算中施加微扰，漂移过快或过大时策略失效；(3) 厂商 AI 设计工具的功能声称未经独立验证，采购决策不应以文档为准；(4) 预印本指标不可作为选型依据。</p>
+<p><strong>研究空白：</strong> 多比特联合逆向设计（频率 + 耦合 + 布线 + 串扰同时优化）；量子芯片 DRC/PDK 标准化（Q-EDA 2026 预印本刚起步）；跨工艺迁移（超导 → 硅自旋 → 离子阱的设计知识能否迁移，基本无研究）；缺陷定位与良率建模的公开数据（各家良率数据不公开，ML 良率模型无从验证）；光量子芯片的自动化设计（本期仅触及经典光子逆向设计，未深入量子光子线路发现）。</p>
+<p><strong>推荐的后续原始资料（按优先级）：</strong> Sivak et al. <em>Nature</em> 2026（校准范式）；Seidel et al. arXiv:2607.20795（逆向设计最新）；SQuADDS arXiv:2312.13483（实践起点）；Open Hardware Solutions arXiv:2309.17233（全景对照）；MQT Bench（编译基准方法论）；Rychetsky et al. arXiv:2611.06994（量子点逆设计）。</p>
+<p><strong>后续值得深挖的方向：</strong> 量子纠错码的版图与布局自动化（表面码格点、ancilla 布局、晶格手术）与本期自然衔接；低温控制电子学（cryo-CMOS）设计自动化是经典 EDA 与量子硬件的交叉口；光量子芯片设计自动化与本期主线同属硬件但技术栈完全不同，适合独立成篇。</p>
+<h3 id="说明">说明</h3>
+<ul>
+<li>本回顾覆盖奠基 2007 年、主线 2018–2026 年；2026 年内事件（Sivak 7 月、Seidel 7 月、Rychetsky 11 月、QAP-Router/CO-MAP 5 月）均属历史回顾，非当日新进展。Quantum Metal 版本与 Silicofeller 功能描述以 2026 年 12 月 7 日可访问的官方文档为准。</li>
+<li>证据强弱分三档：同行评审 + 硬件实测（SABRE 会议版、LASIQ、Baum、Sivak、Hamiltonian 学习、频率优化 CPL 2025）可信度最高；预印本作者自报（Seidel、Rychetsky、QAP-Router、CO-MAP、QARMA、DeepQMap、Q-EDA）须待验证；厂商声称（KQCircuits 保真度、Silicofeller Designer、Q-CTRL 产品化）无独立验证。</li>
+<li>文献访问缺口：Nugraha QCE 2023 全文在 IEEE 付费墙后，只核验了摘要与会议议程，未核验其具体误差数字；Alice &amp; Bob、Atlantic Quantum、IQM 除 KQCircuits 外的设计流程无公开可核验材料；离子阱 QCCD 与光量子方向只覆盖了编译/穿梭一侧，器件版图自动化未深挖；2026 年 5–11 月的 RL 映射预印本均未做代码可用性核查。</li>
+<li>检索中多次出现的 <a href="http://freederia.com">freederia.com</a> 页面自带声明&quot;Records are synthetic, simulated, projected, or exploratory unless independently verified&quot;，其所谓 GNN 良率提升、贝叶斯校准等数字均未采用，本回顾不引用其中任何论断。</li>
+<li>本期未覆盖的重要方向：量子纠错码布局本身的设计自动化；量子控制电子学芯片（cryo-CMOS、低温控制 IC）设计自动化；光量子芯片的线路发现与逆向设计；硅自旋量子点的全流程自动化；量子芯片制造良率的公开建模。</li>
+</ul>
+
+  
+</article>
+</main>
+</div></body>
+</html>

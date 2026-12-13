@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI × EDA 日报｜2026-11-17 · 归档</title>
+<link rel="stylesheet" href="/archive/style.css">
+<script src="/archive/theme.js"></script>
+</head>
+<body><div class="shell">
+<header>
+  <a href="https://xlindo.com/">返回 xlindo.com</a>
+  
+  <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+    <span class="theme-icon sun" aria-hidden="true">☀︎</span>
+  </button>
+</header>
+<main>
+
+
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#要点">要点</a></li>
+    <li><a href="#产业动态">产业动态</a>
+      <ul>
+        <li><a href="#其他动态">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#学术研究">学术研究</a>
+      <ul>
+        <li><a href="#openlayout开放的-agentic-驱动-vlsi-物理设计平台与基准">OpenLayout：开放的 agentic 驱动 VLSI 物理设计平台与基准</a></li>
+        <li><a href="#wafertetris晶圆级加速器上的高效自由形态映射">WaferTetris：晶圆级加速器上的高效自由形态映射</a></li>
+      </ul>
+    </li>
+    <li><a href="#开源生态">开源生态</a>
+      <ul>
+        <li><a href="#正式发布">正式发布</a></li>
+        <li><a href="#重点更新">重点更新</a></li>
+        <li><a href="#其他合并">其他合并</a></li>
+        <li><a href="#持续关注">持续关注</a></li>
+      </ul>
+    </li>
+    <li><a href="#产品与开发者">产品与开发者</a>
+      <ul>
+        <li><a href="#ic-studio-v026--v027全定制-ic-设计环境新增-virtuoso-互操作与-python-api">IC Studio v0.2.6 / v0.2.7：全定制 IC 设计环境新增 Virtuoso 互操作与 Python API</a></li>
+        <li><a href="#其他动态-1">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#社区热议">社区热议</a>
+      <ul>
+        <li><a href="#semiengineering-专家圆桌ai-agents-是否正在成为新的半导体-ip">SemiEngineering 专家圆桌：AI agents 是否正在成为新的半导体 IP</a></li>
+        <li><a href="#其他动态-2">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#本期小结">本期小结</a></li>
+    <li><a href="#历史回顾ai-驱动的现代硬件构造语言与生成式硬件设计chisel--spinalhdl--amaranth--litex约-20112026">历史回顾：AI 驱动的现代硬件构造语言与生成式硬件设计（Chisel / SpinalHDL / Amaranth / LiteX，约 2011–2026）</a>
+      <ul>
+        <li><a href="#核心结论">核心结论</a></li>
+        <li><a href="#问题背景与传统路线">问题背景与传统路线</a></li>
+        <li><a href="#时间线">时间线</a></li>
+        <li><a href="#方法对比">方法对比</a></li>
+        <li><a href="#商业落地现状">商业落地现状</a></li>
+        <li><a href="#开源与实践路线">开源与实践路线</a></li>
+        <li><a href="#工程判断与待追踪问题">工程判断与待追踪问题</a></li>
+        <li><a href="#说明">说明</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </details>
+</aside>
+
+<article>
+  <a href="/archive/channels/ai/">返回 AI</a>
+  <div class="meta">
+  
+    <a class="channel" href="/archive/channels/ai/">AI</a>
+  
+  <time datetime="2026-11-17">2026-11-17</time>
+</div>
+
+  <h1>AI × EDA 日报｜2026-11-17</h1>
+  
+  <ul class="tag-list" aria-label="文章标签">
+    <li><a href="/archive/tags/ai--eda/">AI × EDA</a></li><li><a href="/archive/tags/%E6%97%A5%E6%8A%A5/">日报</a></li>
+  </ul>
+
+
+  <p>覆盖时段：2026-11-16 09:00 至 2026-11-17 09:00（北京时间）</p>
+<h2 id="要点">要点</h2>
+<ol>
+<li><strong>学术</strong>：两篇补报论文（v1 均为 2026-11-13）。OpenLayout 提出面向商用 EDA 工具评测的 agentic 物理设计平台与 OpenLayout-Bench，作者报告准确率提升约 20%；WaferTetris 把 FPGA 布局布线方法迁移到晶圆级加速器映射，Cerebras WSE-3 上 LLM 解码吞吐最高达模板基线 4.42 倍。均为作者报告，未经独立复现。</li>
+<li><strong>产业</strong>：无重大厂商更新；唯一厂商官方新稿是 Synopsys 的 SC26 展会预告，Mistral×NVIDIA 公开基准、Synopsys Autopilot GA 等均无新进展。</li>
+<li><strong>开源</strong>：三项正式发布——CIRCT firtool-1.164.0、Surelog v1.88、UHDM v1.88；ORFS 以 KLayout Python 模块接管 GDS/DRC/LVS 并废弃 Ruby deck。</li>
+<li><strong>产品</strong>：新工具 IC Studio 发布 v0.2.6/0.2.7，全定制 IC 设计环境新增 Virtuoso 互操作与 Python API；仓库历史仅 4 天，证据有限。</li>
+<li><strong>社区</strong>：SemiEngineering 专家圆桌讨论「AI agents 是否正在成为新的半导体 IP」，九位厂商高管把编排、验证、按量计费、信任与专有数据列为 agent 落地的真正瓶颈。</li>
+</ol>
+<hr>
+<h2 id="产业动态">产业动态</h2>
+<p>本期没有重大产业更新。唯一一家厂商的官方新稿是 Synopsys 的 SC26 展会预告；NVIDIA 的 SC26 批量发布均为 HPC/科学计算硬件与通用科学 agent，与芯片设计流程无直接交集。</p>
+<h3 id="其他动态">其他动态</h3>
+<ul>
+<li><strong>Synopsys SC26 展会预告</strong>：CORSAIR PRO 运行 Ansys Fluent、IonQ 量子算法接入 LS-DYNA，均为展会演示、尚未举行；SC26 全体大会于 11 月 16 日 17:30（CT）举行，展览 11 月 17–19 日才开放。</li>
+<li><strong>NVIDIA SC26 批量发布</strong>：均为 HPC/科学计算硬件与通用科学 agent，无芯片设计流程相关内容。</li>
+<li><strong>NVIDIA CEO 继任传闻</strong>：FT 称黄仁勋与亲信讨论回归、董事会据报排除回归，特朗普已表态，相关请愿超 18 万；FT 原文为付费墙内容，以上均为二手转述、信源相互冲突，属公司治理话题而非 EDA。</li>
+<li><strong>Anthropic IPO</strong>：无新 filing（S-1/A No. 2 仍为最新），定价预期 11 月 18 日、首日交易 11 月 19 日；订单簿据报超额认购约 7 倍；其芯片设计相关说法仍无一手披露。</li>
+<li><strong>Electronic Design 的 ChipAgents 署名文</strong>：主题为物理感知协同优化，文中案例为厂商自述，未经证实。</li>
+<li>Mistral×NVIDIA 公开基准、Synopsys Autopilot GA、Cadence Maestro 具名客户反馈、Archgen Newton 官方稿均无新进展。Cadence 侧信息主要经 BusinessWire 交叉印证，可能有遗漏。</li>
+</ul>
+<hr>
+<h2 id="学术研究">学术研究</h2>
+<p>本期两篇论文均为公告滞后补报（v1 2026-11-13）。11 月 17 日的新论文在本期成稿时尚未公布，将于下期收录；部分相邻分类未逐篇梳理，可能有遗漏。以下数字均为作者报告，未经独立复现。</p>
+<h3 id="openlayout开放的-agentic-驱动-vlsi-物理设计平台与基准">OpenLayout：开放的 agentic 驱动 VLSI 物理设计平台与基准</h3>
+<p>OpenLayout 是以多智能体协作加内嵌设计知识驱动自迭代设计空间优化（DSO）的 agentic VLSI 物理设计平台，并配套发布基准 OpenLayout-Bench——面向先进工艺节点、使用商用 EDA 工具评估 LLM 的物理设计能力。作者报告实验准确率较基线方法提升约 20%，工作已开源（补报，v1 2026-11-13）。</p>
+<p><strong>为什么重要</strong>：这是本期唯一直接命中「EDA agent / 自主物理设计」主线的实质性进展，且自带针对商用工具链的评测基准；若基准站得住，agentic 物理设计的比较将第一次有公共标尺。约 20% 为作者自报数字，引用时只作论文自报。</p>
+<p>来源：<a href="https://arxiv.org/abs/2611.18517%EF%BC%88%E5%BC%80%E6%BA%90%E4%BB%93%E5%BA%93%EF%BC%9Ahttps://github.com/fenggev56/OpenLayout%EF%BC%89">https://arxiv.org/abs/2611.18517（开源仓库：https://github.com/fenggev56/OpenLayout）</a></p>
+<h3 id="wafertetris晶圆级加速器上的高效自由形态映射">WaferTetris：晶圆级加速器上的高效自由形态映射</h3>
+<p>WaferTetris 放弃固定矩形模板、以类俄罗斯方块策略在晶圆上自由打包计算，并建立 per-color 门控架构模型，使现有 FPGA 布局布线算法（VTR PathFinder 协商拥塞布线）可用于强制执行 Cerebras WSE 路由约束。作者报告在 Cerebras WSE-3 上实测：LLM 解码吞吐最高达模板基线 4.42 倍；LLaMA3.1-8B 上下文长度达手动优化的 WaferLLM 的 1.8 倍（80k vs 44k），同等上下文吞吐持平或更高（最高 1.10 倍）（补报，v1 2026-11-13）。</p>
+<p><strong>为什么重要</strong>：把成熟的 FPGA 布局布线方法论迁移到 90 万 PE 晶圆级加速器映射，是 placement / routing / congestion 方法在晶圆级尺度的新应用，对 EDA for AI 有参照意义；但它解决的是 WSE-3 的特定约束，属晶圆级映射与架构/编译侧，不等于通用 EDA 流程的进展。</p>
+<p>来源：<a href="https://arxiv.org/abs/2611.18527">https://arxiv.org/abs/2611.18527</a></p>
+<hr>
+<h2 id="开源生态">开源生态</h2>
+<p>以下除正式发布外均为已合并、尚未随版本发布的变更。</p>
+<h3 id="正式发布">正式发布</h3>
+<ul>
+<li><strong>CIRCT firtool-1.164.0</strong>（11 月 16 日）：<a href="https://github.com/llvm/circt/releases/tag/firtool-1.164.0">https://github.com/llvm/circt/releases/tag/firtool-1.164.0</a></li>
+<li><strong>Surelog v1.88</strong>（11 月 16 日）：<a href="https://github.com/chipsalliance/Surelog/releases/tag/v1.88">https://github.com/chipsalliance/Surelog/releases/tag/v1.88</a></li>
+<li><strong>UHDM v1.88</strong>（11 月 16 日）：<a href="https://github.com/chipsalliance/UHDM/releases/tag/v1.88">https://github.com/chipsalliance/UHDM/releases/tag/v1.88</a></li>
+</ul>
+<h3 id="重点更新">重点更新</h3>
+<p><strong>OpenROAD（2 项）</strong></p>
+<ul>
+<li>#12286 mpl 重构顶层方法结构并新增 site grid snap 支持：宏布局可吸附 site 网格。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12286">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12286</a></li>
+<li>#12280 grt 在 FR 增量拥塞恢复时保留全部重布线网的 guide，正确性修复。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12280">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12280</a></li>
+</ul>
+<p><strong>ORFS（1 项）</strong></p>
+<ul>
+<li>#4757 以 KLayout Python 模块接管 GDS、DRC 与 LVS，废弃 Ruby deck，不再要求安装 KLayout 应用。该 PR 创建于 10 月 28 日。<a href="https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4757">https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4757</a></li>
+</ul>
+<p><strong>Yosys（1 项）</strong></p>
+<ul>
+<li>#6507 为 $anyinit 的 -set-def-formal 新增初始 Q 条件，面向形式验证。<a href="https://github.com/YosysHQ/yosys/pull/6507">https://github.com/YosysHQ/yosys/pull/6507</a></li>
+</ul>
+<p><strong>Verilator（6 PR + 3 直接提交）</strong></p>
+<ul>
+<li>#9243 修复串行定序时寻找下一 scope 的二次搜索，性能修复。<a href="https://github.com/verilator/verilator/pull/9243">https://github.com/verilator/verilator/pull/9243</a></li>
+<li>#9239 修复 ANSI 端口缺失 CONTASSREG 与 PROCASSWIRE，正确性修复。<a href="https://github.com/verilator/verilator/pull/9239">https://github.com/verilator/verilator/pull/9239</a></li>
+<li>#9233 新增 LATCHDLY 告警：always_latch 中的非阻塞赋值（#5819）。<a href="https://github.com/verilator/verilator/pull/9233">https://github.com/verilator/verilator/pull/9233</a></li>
+<li>#9212 修复 if/else 合并丢失赋值内时序控制（#9197）。<a href="https://github.com/verilator/verilator/pull/9212">https://github.com/verilator/verilator/pull/9212</a></li>
+<li>#9161 追踪改用运行时模型描述符（#4613、#7001），重大重构。<a href="https://github.com/verilator/verilator/pull/9161">https://github.com/verilator/verilator/pull/9161</a></li>
+<li>#9100 修复动态数组与队列尺寸的 solve-before 约束求解（#9092）。<a href="https://github.com/verilator/verilator/pull/9100">https://github.com/verilator/verilator/pull/9100</a></li>
+<li>直接提交 c6c4456：新增 TIMEPRECTRUNC 告警，timeprecision 被截断时提示（#9240）。<a href="https://github.com/verilator/verilator/commit/c6c44560a">https://github.com/verilator/verilator/commit/c6c44560a</a></li>
+<li>直接提交 dc87abd：新增 $readmem 越界告警（#9251）。<a href="https://github.com/verilator/verilator/commit/dc87abd32">https://github.com/verilator/verilator/commit/dc87abd32</a></li>
+<li>直接提交 e11728e：修复 $random 导致的错误拆分优化（#9228）。<a href="https://github.com/verilator/verilator/commit/e11728e3e">https://github.com/verilator/verilator/commit/e11728e3e</a></li>
+</ul>
+<p><strong>Slang（21 个直接提交）</strong></p>
+<p>多项 crash 与断言修复（ebb71f3 队列 delete、5c39782 checker 实例、efaa3ed/460a5f9/dfed44a/874366e 断言系列）、隐式 net 生成错误修复（9692cc3）、常量求值修复（f77e8a0，inside 范围）、性能 memoize（e38ebd8），另含迭代器、格式化与诊断改进。全部 21 个提交：5216a3d、d5c4ea2、cc893b9、be0f14e、f4ae325、f870f99、5967ad8、6b8f7a5、7cd1dbe、a3d3778、efaa3ed、460a5f9、dfed44a、874366e、ebb71f3、ada6ba6、5c39782、9692cc3、b66176e、e38ebd8、f77e8a0。代表链接：<a href="https://github.com/MikePopoloski/slang/commit/5216a3d">https://github.com/MikePopoloski/slang/commit/5216a3d</a></p>
+<p><strong>CIRCT（6 PR，另见上文发布）</strong></p>
+<ul>
+<li>#11599 ESI 运行时新增 SegmentedMessageData::asMessageData() API。<a href="https://github.com/llvm/circt/pull/11599">https://github.com/llvm/circt/pull/11599</a></li>
+<li>#11598 ESI 服务线程遇异常改为记日志而非终止，健壮性修复。<a href="https://github.com/llvm/circt/pull/11598">https://github.com/llvm/circt/pull/11598</a></li>
+<li>#11597 ESI PipelineStage 延迟数组边界钳制：DATA_DELAY=0 时负边界 [0:-1]/[-1] 的处理，并为 assert 加 ifndef SYNTHESIS。<a href="https://github.com/llvm/circt/pull/11597">https://github.com/llvm/circt/pull/11597</a></li>
+<li>#11587 FIRRTL StripDomains 只从 unsafe_domain_cast 剥离被跳过的域，正确性修复。<a href="https://github.com/llvm/circt/pull/11587">https://github.com/llvm/circt/pull/11587</a></li>
+<li>#11537 FIRRTL list.contains 支持 class 与 anyref，新能力。<a href="https://github.com/llvm/circt/pull/11537">https://github.com/llvm/circt/pull/11537</a></li>
+<li>#11311 ESI WriteChannelPort 新增回调（拉）模式，新能力。<a href="https://github.com/llvm/circt/pull/11311">https://github.com/llvm/circt/pull/11311</a></li>
+</ul>
+<p><strong>Verible（1 项）</strong></p>
+<ul>
+<li>#2654 iterator_range 成员值初始化，消除未初始化成员。<a href="https://github.com/chipsalliance/verible/pull/2654">https://github.com/chipsalliance/verible/pull/2654</a></li>
+</ul>
+<p><strong>Icarus Verilog（8 PR + 2 直接提交）</strong></p>
+<ul>
+<li>#1809 支持队列切片与队列索引中的 $，新语言能力。<a href="https://github.com/steveicarus/iverilog/pull/1809">https://github.com/steveicarus/iverilog/pull/1809</a></li>
+<li>#1808 新增不支持的动态数组事件表达式诊断。<a href="https://github.com/steveicarus/iverilog/pull/1808">https://github.com/steveicarus/iverilog/pull/1808</a></li>
+<li>#1807 释放 Valgrind 清理期间的 automatic 块上下文，修复泄漏。<a href="https://github.com/steveicarus/iverilog/pull/1807">https://github.com/steveicarus/iverilog/pull/1807</a></li>
+<li>#1806 经类作用域调用静态方法与写静态属性，新能力。<a href="https://github.com/steveicarus/iverilog/pull/1806">https://github.com/steveicarus/iverilog/pull/1806</a></li>
+<li>#1805 修复 vvp 类数组属性引用泄漏。<a href="https://github.com/steveicarus/iverilog/pull/1805">https://github.com/steveicarus/iverilog/pull/1805</a></li>
+<li>#1804 修复重复 vvp 对象的引用计数。<a href="https://github.com/steveicarus/iverilog/pull/1804">https://github.com/steveicarus/iverilog/pull/1804</a></li>
+<li>#1802 修复混合实数/整型复合赋值，正确性修复。<a href="https://github.com/steveicarus/iverilog/pull/1802">https://github.com/steveicarus/iverilog/pull/1802</a></li>
+<li>#1801 elaboration 处理拼接端口的全部成员。<a href="https://github.com/steveicarus/iverilog/pull/1801">https://github.com/steveicarus/iverilog/pull/1801</a></li>
+<li>直接提交 66a8541：vlog95 修复批。<a href="https://github.com/steveicarus/iverilog/commit/66a8541">https://github.com/steveicarus/iverilog/commit/66a8541</a></li>
+<li>直接提交 2293e1e：新增 $atooct/$atobin，并修复参数的 $atohex/$atoi 处理。<a href="https://github.com/steveicarus/iverilog/commit/2293e1e">https://github.com/steveicarus/iverilog/commit/2293e1e</a></li>
+</ul>
+<p><strong>Surelog（7 PR，另见上文发布）</strong></p>
+<ul>
+<li>#4269 注册设计源中声明的 config，新能力。<a href="https://github.com/chipsalliance/Surelog/pull/4269">https://github.com/chipsalliance/Surelog/pull/4269</a></li>
+<li>#4268 编译带显式名称与表达式的非 ANSI 端口，新能力。<a href="https://github.com/chipsalliance/Surelog/pull/4268">https://github.com/chipsalliance/Surelog/pull/4268</a></li>
+<li>#4267 编译 type(expr) 类型运算符，新能力。<a href="https://github.com/chipsalliance/Surelog/pull/4267">https://github.com/chipsalliance/Surelog/pull/4267</a></li>
+<li>#4266 编译用作赋值目标的赋值模式，新能力。<a href="https://github.com/chipsalliance/Surelog/pull/4266">https://github.com/chipsalliance/Surelog/pull/4266</a></li>
+<li>#4265 解析 1800-2023 soft union 与 inside 容差范围，新能力。<a href="https://github.com/chipsalliance/Surelog/pull/4265">https://github.com/chipsalliance/Surelog/pull/4265</a></li>
+<li>#4263 编译 for 循环变量声明的全部 declarator，新能力。<a href="https://github.com/chipsalliance/Surelog/pull/4263">https://github.com/chipsalliance/Surelog/pull/4263</a></li>
+<li>#4262 为逻辑等价 &lt;-&gt; 发射 vpiIffOp。<a href="https://github.com/chipsalliance/Surelog/pull/4262">https://github.com/chipsalliance/Surelog/pull/4262</a></li>
+</ul>
+<p><strong>LiteX（1 项）</strong></p>
+<ul>
+<li>#2803 修复远程构建往返：打包内容与回传同步。<a href="https://github.com/enjoy-digital/litex/pull/2803">https://github.com/enjoy-digital/litex/pull/2803</a></li>
+</ul>
+<p><strong>nextpnr（2 项）</strong></p>
+<ul>
+<li>#1913 扇出归属节点而非出 pip，时序模型修正。<a href="https://github.com/YosysHQ/nextpnr/pull/1913">https://github.com/YosysHQ/nextpnr/pull/1913</a></li>
+<li>#1912 新增 GateMate predictDelay 模型。<a href="https://github.com/YosysHQ/nextpnr/pull/1912">https://github.com/YosysHQ/nextpnr/pull/1912</a></li>
+</ul>
+<h3 id="其他合并">其他合并</h3>
+<ul>
+<li>OpenROAD #12241：BIG_INT 改 constexpr，未优化构建可链接。</li>
+<li>OpenROAD #12231：FieldSolver.cpp 补 &lt;stdexcept&gt; 包含。</li>
+<li>OpenROAD #12177：处理器数量获取更可移植。</li>
+<li>OpenROAD #12312：STA 同步至最新 OpenSTA master（配套 OpenSTA #476）。</li>
+<li>OpenSTA #476：上游同步，内容为测试迁移、buildifier 与文档重生成，未见功能性修复。</li>
+<li>LiteX #2804：from builder import * 不再导出 datetime。</li>
+<li>SBY #352：项目更名 SymbiYosys → SBY（文档与代码批量更名，无功能变化）。</li>
+</ul>
+<h3 id="持续关注">持续关注</h3>
+<p>Verilator #9210 与 #9219 合并后 master 测试失败仍未修复：11 月 17 日一笔测试相关直接提交（1b51324bf，无提交说明、无 issue 引用）无法确认为修复。LibreLane、ABC、OpenDB、OpenRCX、KLayout、Magic、Netgen、Amaranth、Chipyard、SKY130、GF180、iEDA、AiEDA、OpenFASOC、OpenRAM、ALIGN 等 16 个仓库本期无实质动态。</p>
+<hr>
+<h2 id="产品与开发者">产品与开发者</h2>
+<h3 id="ic-studio-v026--v027全定制-ic-设计环境新增-virtuoso-互操作与-python-api">IC Studio v0.2.6 / v0.2.7：全定制 IC 设计环境新增 Virtuoso 互操作与 Python API</h3>
+<p>IC Studio 是 Rust 编写的跨平台全定制 IC 设计环境，覆盖原理图、SPICE 仿真、版图、DRC/LVS 与寄生提取，带 GPU 加速。11 月 16 日发布的 v0.2.6（17 个提交 / 119 个文件）新增：经 SKILL dump 整体导入 Virtuoso 库、经 Virtuoso layer map 文件导入 GDS、Python API（PyO3）、ADE Assembler 风格的项目验证计划、copilot 流式回答与重构聊天窗、Virtuoso 风格图层显示包；同日 v0.2.7 为 5 个提交的跟进（UI 修复 + SRAM thin cell 与 4T pixel 示例）。</p>
+<p><strong>为什么重要</strong>：它直接面向全定制模拟/混合信号设计流程，Virtuoso 库与 GDS 互操作是其实用化的关键一步，也是此前未在日报出现过的新工具。需要留意证据强度：仓库创建于 2026-11-12，仅 4 天历史、0 star；release 正文极短，功能细节据提交信息，无任何独立报道或第三方验证。</p>
+<p>来源：<a href="https://github.com/geniuskey/ic-studio/releases/tag/v0.2.6">https://github.com/geniuskey/ic-studio/releases/tag/v0.2.6</a> 、<a href="https://github.com/geniuskey/ic-studio/releases/tag/v0.2.7">https://github.com/geniuskey/ic-studio/releases/tag/v0.2.7</a></p>
+<h3 id="其他动态-1">其他动态</h3>
+<ul>
+<li><strong>Gerberus v0.1.0</strong>：板级电气缺陷检查新工具首发，属板级 ECAD；0 star、单作者。</li>
+<li><strong>Moores Lab</strong>：平台无变化（5 个样本 / 33 件参赛作品 / 209 个已评维度，榜首 94.1%）；首页榜单与排行榜页口径仍不一致（首页第 5 名 77.2% 在排行榜前 12 名中无对应条目，首页疑似缓存或旧快照）。</li>
+<li>eda-ops、plainproof、ChipNexus、ARTL 本期均无更新；Product Hunt 11 月 16 日上新中无芯片设计相关产品。</li>
+</ul>
+<hr>
+<h2 id="社区热议">社区热议</h2>
+<h3 id="semiengineering-专家圆桌ai-agents-是否正在成为新的半导体-ip">SemiEngineering 专家圆桌：AI agents 是否正在成为新的半导体 IP</h3>
+<p>SemiEngineering 11 月 16 日组织多方专家圆桌，讨论 AI agent 作为可复用设计能力的定位、编排与验证挑战、按量计费对 EDA 商业模式的冲击，以及信任与专有数据障碍。受访者包括 ChipAgents CEO William Wang、Movellus CEO Mo Faisal、Cadence 的 Rob Knoth、Silvaco CEO Wally Rhines、Arm 的 Robbie Williamson、Synopsys 的 Prith Banerjee、Keysight 的 Niels Faché、Cognichip 的 Stelios Diamantidis、Siemens EDA 的 Ankur Gupta。</p>
+<p><strong>为什么重要</strong>：九位厂商高管同场讨论 agent 的 IP 化定位与商业模式，是本期社区侧唯一一条有明确出处的 AI×EDA 实质内容；多位受访者把「编排、验证、按量计费、信任与专有数据」列为 agent 落地的真正瓶颈，而非模型能力本身。此为专家观点讨论（与 10 月 29 日的左移主题圆桌同类），无实测基准。</p>
+<p>来源：<a href="https://semiengineering.com/are-ai-agents-the-new-semiconductor-ip/">https://semiengineering.com/are-ai-agents-the-new-semiconductor-ip/</a></p>
+<h3 id="其他动态-2">其他动态</h3>
+<ul>
+<li>Hacker News 本期无 AI×EDA 相关热帖；ICCAD 2026 官方获奖名单尚未公布；X 与 Reddit 受访问限制，本期未见 AI×EDA 社区热点。</li>
+</ul>
+<hr>
+<h2 id="本期小结">本期小结</h2>
+<p>学术侧两篇补报各占一端：OpenLayout 把 LLM 评估锚定在商用 EDA 工具链的物理设计流程上，若其基准站得住，agentic 物理设计的比较将第一次有公共标尺，但约 20% 的数字出自作者实验、未经独立复现；WaferTetris 的价值在方法迁移——VTR PathFinder 这类成熟协商拥塞布线能被改造成晶圆级约束求解器，说明 FPGA 布局布线工具链在超大规模映射问题上有复用空间，但它解决的是 Cerebras WSE-3 的特定约束，不等于通用 EDA 流程的进展。</p>
+<p>开源侧的三项发布与 ORFS 的 KLayout Python 模块是本期最实在的工程变化：firtool-1.164.0、Surelog/UHDM v1.88 均可直接升级；ORFS 废弃 Ruby deck、改走 KLayout Python 模块，依赖 KLayout 应用安装的流程需要跟进迁移；Icarus 连续大批量合并类作用域与参数化类能力，SystemVerilog 面向对象支持正在快速补齐。</p>
+<p>社区侧，SemiEngineering 圆桌的共识值得注意：多位厂商高管把编排、验证、按量计费、信任与专有数据列为 agent 落地的真正瓶颈，而非模型能力本身——这与「模型提议、工具裁决」的工程判断一致。</p>
+<hr>
+<h2 id="历史回顾ai-驱动的现代硬件构造语言与生成式硬件设计chisel--spinalhdl--amaranth--litex约-20112026">历史回顾：AI 驱动的现代硬件构造语言与生成式硬件设计（Chisel / SpinalHDL / Amaranth / LiteX，约 2011–2026）</h2>
+<p>日报覆盖当日进展；本节每日深挖一个历史主题，补齐 2026 年 10 月 21 日日报开始之前的 AI × EDA 技术脉络。</p>
+<p>本节聚焦 AI 如何与现代硬件构造语言结合，跨度约 2011–2026 年。与 LLM 直接生成 Verilog 的主线不同，这里只谈构造语言本身的历史及其与 LLM 的结合；与 HLS 的区别在于构造语言是 RTL 级生成器，而非 C→RTL 的高层次综合；FPGA 设计自动化主题此前留下的 Amaranth/LiteX 首发年份与当前版本问题，本节补齐了 LiteX 论文与 Migen 沿革，Amaranth 改名年份仍未确认（见「说明」）。</p>
+<h3 id="核心结论">核心结论</h3>
+<ol>
+<li><strong>构造语言解决的是「生成器」问题，不是「语言」问题。</strong> Chisel（2012）、SpinalHDL（2014）、Migen（2011）三条线的共同出发点都不是「发明一种更好写的 HDL」，而是把硬件设计变成宿主语言里的程序：参数化、组合、复用由 Scala/Python 的类型系统与元编程承担，输出仍是可综合的 Verilog/VHDL。十四年后回看，真正跑通的不是语言本身，而是语言之上的生成器生态——Rocket Chip/Chipyard、VexRiscv、LiteX。</li>
+<li><strong>中间表示（IR）才是这条线最 durable 的资产。</strong> FIRRTL（2016）把 Chisel 从「一个 Scala 库」升级为「一个硬件编译器框架」，CIRCT（2020）又把这套思想搬进 LLVM/MLIR。语言前端可以换代（Chisel 2→3→CIRCT 后端），IR 层面的变换、优化与插桩能力留了下来。这是构造语言与 HLS 的关键区别：HLS 抽象掉硬件，构造语言保留硬件语义、只抽象掉重复劳动。</li>
+<li><strong>LLM 与构造语言的结合，2025 年才真正成题。</strong> 此前 LLM 生成硬件几乎默认以 Verilog 为目标语言。ReChisel（2025-05-26，arXiv:2505.19734）与 ChiseLLM（2025-04，arXiv:2504.19144）是第一批把 Chisel 当作一等生成目标的工作，核心发现一致：基座模型写 Chisel 远弱于写 Verilog（ReChisel 论文声称 GitHub 上 Chisel 代码量仅约 Verilog 的 1/20），必须靠编译/仿真反馈的反思循环或领域微调补课。</li>
+<li><strong>「构造语言 + LLM」最有价值的组合不是「LLM 直接写 Chisel」，而是「LLM 写生成器参数、构造语言负责展开」。</strong> 人类写 Scala/Python 生成器、LLM 填参数与配置、编译器展开并验证——这条分工同时利用了 LLM 的语义理解与构造语言的类型安全。反之，让 LLM 直接输出大段 Chisel 会把 Scala 类型错误与硬件语义错误叠加，调试成本高于直接写 Verilog。</li>
+<li><strong>商业落地的天花板仍是签核与信任，不是表达力。</strong> 三大 EDA 厂商至今没有一家把构造语言作为签核流程的一等输入；构造语言的工业存在感集中在 SiFive/RISC-V 生态、FPGA/开源 SoC 与学术界。LLM 的加入没有改变这一点，只是把「谁来写生成器」的门槛再降低了一档。</li>
+</ol>
+<h3 id="问题背景与传统路线">问题背景与传统路线</h3>
+<p>传统 RTL 写法（Verilog/VHDL，1980 年代定型）存在三类结构性痛点，构造语言逐一针对：</p>
+<ul>
+<li><strong>参数化贫弱</strong>：Verilog 的 parameter/generate 与 VHDL 的 generic 只能做有限的数值与结构展开；想写「一个 N 路可配、带可选缓存一致性协议的 SoC 生成器」，传统语言需要大量重复模板或外部脚本生成代码。Chisel 的回答是：用 Scala 的函数、类、泛型与类型推断直接写生成器，生成器本身就是程序。</li>
+<li><strong>复用靠复制粘贴</strong>：传统 IP 复用靠拷贝文件改参数，接口不匹配要到综合/仿真才暴露。构造语言把接口写成宿主语言的类型（Chisel 的 Bundle、SpinalHDL 的 Bundle、Amaranth 的 Record），类型检查在生成阶段就拦截大量接线错误。</li>
+<li><strong>验证与变换割裂</strong>：传统流程里，插桩、形式化、优化都要在 Verilog 文本上做二次开发。FIRRTL/CIRCT 把「生成后的电路」变成结构化 IR，变换成为编译器 pass，这是构造语言路线对 EDA 流程最实质的贡献。</li>
+</ul>
+<p>但传统路线也有构造语言至今未完全替代的优势：Verilog/VHDL 是签核工具的原生输入，工程师存量最大，调试时「所见即所得」（没有生成器展开这一层黑箱）；构造语言多一层展开，定位问题时需要在生成器源码、FIRRTL 与最终 Verilog 三层之间来回映射。这也是「构造语言 + LLM」必须面对的调试成本结构。</p>
+<p>历史前史：嵌入式 DSL 的思想早于 Chisel——MyHDL 等 Python 尝试在先——本节聚焦 2012 年后形成生态的三条主线（Scala 线：Chisel/SpinalHDL；Python 线：Migen/Amaranth/LiteX）。</p>
+<h3 id="时间线">时间线</h3>
+<p>下表区分里程碑事实与当时声称：标注「当时声称」的数字为原始材料自述；核心结论与「说明」给出回望判断。</p>
+<table>
+	<thead>
+			<tr>
+					<th>日期</th>
+					<th>里程碑</th>
+					<th>一手来源</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>2012-06-03–07</td>
+					<td><strong>Chisel 在 DAC 2012 发表</strong>。Bachrach 等《Chisel: Constructing Hardware in a Scala Embedded Language》，UC Berkeley。提出「硬件构造语言」概念：嵌入 Scala 的 DSL，支持高度参数化生成器与分层 DSL；可生成 C++ 周期精确仿真器或面向 FPGA/ASIC 的 Verilog。Chisel 手册初版 2012 年 10 月。</td>
+					<td><a href="https://doi.org/10.1145/2228360.2228584">论文 DOI</a>；<a href="https://digicoll.lib.berkeley.edu/nanna/record/135315/files/EECS-2013-98.pdf?withWatermark=0&amp;withMetadata=0&amp;registerDownload=1&amp;version=1">Berkeley 技术报告 EECS-2013-98</a></td>
+			</tr>
+			<tr>
+					<td>2011–2012</td>
+					<td><strong>Python 线起源：Migen 与 MiSoC</strong>。Sébastien Bourdeauducq 在 Milkymist 项目（2007–2011 用 Verilog 建 SoC）后，于 2011 年尝试基于 MyHDL 未果，开发 Migen FHDL（基于 Python 元编程）；2012 年启动 MiSoC，证明 Migen 特别适合 SoC 构建。M-Labs 2017 年 8 月回顾幻灯片自述此沿革。</td>
+					<td><a href="https://bpb-us-e1.wpmucdn.com/blog.umd.edu/dist/c/490/files/2017/08/m-labs_2017_aug_small-1zxckd6.pdf">回顾幻灯片</a></td>
+			</tr>
+			<tr>
+					<td>2014-12</td>
+					<td><strong>SpinalHDL 启动</strong>。Charles Papon 在大学期间因讲授 Chisel 的项目作业而接触 Chisel，认为其范式好、当时实现不足，2014 年 12 月从零启动 SpinalHDL（Scala 嵌入式库，生成 VHDL/Verilog，强调与现有工具链互操作与黑盒集成）。FOSDEM 2017 演讲自述 &ldquo;started in December 2014&rdquo;。VexRiscv（2017 年前后，精确年份未确认，见「说明」）成为 SpinalHDL 的引爆应用。</td>
+					<td><a href="https://archive.fosdem.org/2017/schedule/event/spinal_hdl/attachments/slides/1776/export/events/attachments/spinal_hdl/slides/1776/presentation.pdf">FOSDEM 2017 幻灯片</a>；<a href="https://www.openedhardware.com/p/a-new-approach-to-coding-hardware">访谈</a></td>
+			</tr>
+			<tr>
+					<td>2015–2016</td>
+					<td><strong>生成器证明价值：Rocket Chip 与 LiteX</strong>。Rocket Chip 技术报告 2016-04-15（UCB/EECS-2016-17）：基于 Chisel 的开源 RISC-V SoC 生成器，内含 Rocket 有序核与 BOOM 乱序核。当时声称：已流片 11 次、均可启动 Linux（&ldquo;taped out eleven times&rdquo;，为报告原文声称，未经独立验证的流片记录）。LiteX 自 2015 年起作为 MiSoC 的分支演进，2020-05-05 以 arXiv:2005.02506 发表系统论文，成为 FPGA SoC 构建器的事实标准之一。</td>
+					<td><a href="https://digicoll.lib.berkeley.edu/record/134436">Rocket Chip 报告</a>；<a href="https://www.ensta-bretagne.fr/lelann/papers/litex.pdf">LiteX 论文</a></td>
+			</tr>
+			<tr>
+					<td>2016-01-22</td>
+					<td><strong>FIRRTL 规范发布</strong>。Izraelevitz、Li、Bachrach 发布《Specification for the FIRRTL Language》v0.2.0（UCB/EECS-2016-9），定义「灵活 RTL 中间表示」：Chisel 展开后的标准化电路表示，支撑逻辑优化与设计插桩等自动变换；后扩展为 ICCAD 2017 论文与 Izraelevitz 2019 年博士论文《Unlocking Design Reuse with Hardware Compiler Frameworks》（UCB/EECS-2019-168，2019-12-05）。</td>
+					<td><a href="https://raw.githubusercontent.com/chipsalliance/firrtl-spec/main/spec.md">FIRRTL 规范</a>；<a href="https://ieeexplore.ieee.org/abstract/document/8203780">ICCAD 论文</a>；<a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2019/EECS-2019-168.html">博士论文</a></td>
+			</tr>
+			<tr>
+					<td>2020-07-04 → 2022-09</td>
+					<td><strong>CIRCT 接管 IR 层</strong>。2020 年 7 月 4 日，Stephen Neuendorffer（Xilinx Research Labs）致信 LLVM-dev，提议 CIRCT（Circuit IR Compilers and Tools）成为 LLVM 孵化项目：以 MLIR 表达硬件抽象，参与方包括 Xilinx、SiFive、Microsoft、PNNL、ETH Zürich、EPFL、Stanford、Cornell。2022 年 9 月，SiFive 的 chisel-circt 实验分支并入 chisel3 主仓库，Chisel 开始向 CIRCT/MLIR 后端迁移。</td>
+					<td><a href="https://lists.llvm.org/pipermail/llvm-dev/attachments/20200705/a915d2aa/attachment.html">LLVM-dev 提议信</a>；<a href="https://circt.llvm.org/docs/Charter/">CIRCT 章程</a>；<a href="https://discourse.llvm.org/t/firtool-fails-on-chisel-circt-demo/65075">合并讨论</a></td>
+			</tr>
+			<tr>
+					<td>2025-04 → 2025-05-26</td>
+					<td><strong>LLM × Chisel 成题</strong>。ChiseLLM（arXiv:2504.19144，2025 年 4 月）：针对推理模型做 Chisel 领域适配，作者报告 ChiseLLM-7B/32B 相对基座模型语法正确率提升 18.85%/26.32%（Pass@5 口径）。ReChisel（arXiv:2505.19734，2025 年 5 月 26 日提交）：LLM 智能体 + 编译/仿真反馈反思循环 + 逃逸机制，在 VerilogEval Spec-to-RTL、AutoChip HDLBits、RTLLM 三个基准的 Chisel 改写版上评测，作者结论是可达到与同期 Verilog 生成智能体可比的水平；并引用 ChatChisel（用 LLM 生成五级流水 RISC-V CPU）为相关工作。</td>
+					<td><a href="https://arxiv.org/html/2504.19144v1">ChiseLLM</a>；<a href="https://arxiv.org/abs/2505.19734">ReChisel</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>补充节点（日期未确认到日）：nMigen 更名为 Amaranth（PyPI 官方描述确认 &ldquo;previously nMigen&rdquo;，改名年份未确认，见「说明」）；Chisel 3 系列在 2017 年前后成为主流（3.2-SNAPSHOT 时期文档可考，精确首发日未确认）；VexiiRiscv 作为 VexRiscv 的第二代重写，截至 2025-01-07 支持 RV32/64 IMAFDCSU（来源：<a href="https://spinalhdl.github.io/VexiiRiscv-RTD/master/VexiiRiscv/Introduction/%EF%BC%89%E3%80%82">https://spinalhdl.github.io/VexiiRiscv-RTD/master/VexiiRiscv/Introduction/）。</a></p>
+<h3 id="方法对比">方法对比</h3>
+<p><strong>三条技术路线的定位</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>维度</th>
+					<th>传统 Verilog/VHDL</th>
+					<th>构造语言（Chisel/SpinalHDL/Amaranth）</th>
+					<th>LLM 直接生成 RTL</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>抽象层级</td>
+					<td>RTL 本身，事件驱动语义</td>
+					<td>RTL 生成器：宿主语言程序展开为 RTL</td>
+					<td>自然语言/规约 → RTL 文本</td>
+			</tr>
+			<tr>
+					<td>参数化与复用</td>
+					<td>parameter/generate，有限</td>
+					<td>宿主语言全部机制（泛型、继承、高阶函数）</td>
+					<td>靠提示词复述，无类型保证</td>
+			</tr>
+			<tr>
+					<td>错误发现时机</td>
+					<td>综合/仿真时</td>
+					<td>生成（elaborate）时类型检查拦截一部分</td>
+					<td>编译/仿真反馈后迭代修复</td>
+			</tr>
+			<tr>
+					<td>可验证性</td>
+					<td>工具链原生支持</td>
+					<td>需经 FIRRTL/CIRCT 或生成 Verilog 后再验证</td>
+					<td>依赖外部反馈循环（AutoChip/RTLFixer/ReChisel 模式）</td>
+			</tr>
+			<tr>
+					<td>调试成本</td>
+					<td>低（所见即所得）</td>
+					<td>中（生成器源码 ↔ FIRRTL ↔ Verilog 三层映射）</td>
+					<td>高（错误可能同时来自语义与语法）</td>
+			</tr>
+			<tr>
+					<td>签核适配</td>
+					<td>原生</td>
+					<td>生成 Verilog 后进入传统流程</td>
+					<td>生成 Verilog 后进入传统流程</td>
+			</tr>
+			<tr>
+					<td>适用场景</td>
+					<td>签核、存量 IP、精确时序控制</td>
+					<td>处理器/SoC 生成器、参数化 IP 族、研究原型</td>
+					<td>小模块、测试激励、胶水逻辑、探索性设计</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>构造语言内部对比</strong></p>
+<ul>
+<li><strong>Chisel（Scala）</strong>：学术与 RISC-V 生态的中心；FIRRTL/CIRCT 变换生态最完整；Chipyard 把 Rocket/BOOM/加速器、FireSim 仿真与物理设计串成敏捷硬件开发框架（来源：<a href="https://chipyard.readthedocs.io/en/1.12.1/Chipyard-Basics/Chipyard-Components.html%EF%BC%89%E3%80%82%E4%BB%A3%E4%BB%B7%EF%BC%9AScala/JVM">https://chipyard.readthedocs.io/en/1.12.1/Chipyard-Basics/Chipyard-Components.html）。代价：Scala/JVM</a> 工具链重，学习曲线陡。</li>
+<li><strong>SpinalHDL（Scala）</strong>：刻意只做 RTL 描述、强调与现有工具互操作（生成 VHDL/Verilog、可黑盒集成既有 IP）；内置跨时钟域、锁存、组合环等自动检查（作者访谈中自述）；VexRiscv/VexiiRiscv 是其标杆。定位比 Chisel 更「工程师友好」、更少学术框架色彩。</li>
+<li><strong>Migen/Amaranth/LiteX（Python）</strong>：Python 宿主语言门槛最低，FPGA SoC 构建最顺滑；LiteX 提供总线、DDR（LiteDRAM）、以太网等完整 SoC 库，支持 VexRiscv、Rocket、PicoRV32 等多核；Amaranth 自带仿真器与构建系统，目标为「覆盖 FPGA 开发全流程」。ASIC 签核流程适配弱于 Chisel 线。</li>
+</ul>
+<p><strong>LLM 与构造语言结合的三种方法（2025 年现状）</strong></p>
+<ol>
+<li><strong>直接生成 Chisel</strong>（ReChisel、ChiseLLM）：把 VerilogEval/RTLLM 式基准改写为 Chisel 目标；共识是基座模型先天弱（训练语料少），必须补领域微调或反馈循环。ChiseLLM 的数据处理与「提示引导推理轨迹合成」是其方法核心；ReChisel 的反思循环与逃逸机制是其方法核心。两者均为预印本，未见同行评议发表记录（见「说明」）。</li>
+<li><strong>LLM 写生成器、构造语言展开</strong>：LLM 输出高层参数/配置或生成器代码片段，Chisel/SpinalHDL/LiteX 负责展开与类型检查。这是工程上最可信的组合，但目前只有零散实践（如 ChatChisel 生成 RISC-V CPU、ChatCPU 等），尚无统一基准衡量「生成器质量」而非「单模块通过率」。</li>
+<li><strong>LLM 做构造语言的翻译与迁移</strong>：Verilog↔Chisel 互译、Chisel 2→3 迁移、Migen→Amaranth 迁移辅助。此方向在公开文献中几乎空白，是明确的研究空白（见「工程判断与待追踪问题」）。</li>
+</ol>
+<h3 id="商业落地现状">商业落地现状</h3>
+<ul>
+<li><strong>SiFive 与 RISC-V 生态</strong>：Chisel/Rocket Chip 的最大商业出口。SiFive 承接 Rocket Chip 的维护（Chipyard 文档称 Rocket 核「最初由 UC Berkeley 与 SiFive 开发，现由 CHIPS Alliance 维护」），Freedom 系列 SoC 配置即基于 Rocket 生成器。Chisel 社区会议自 2020 年起由 CHIPS Alliance 主办（第 3 届 2020-01-29–30）。SiFive 近年业务收缩的公开报道与 Chisel 投入的关系尚无公开证据，本节不作断言。</li>
+<li><strong>三大 EDA 厂商</strong>：Synopsys、Cadence、Siemens 均未把构造语言作为签核流程的一等输入；其 AI 产品线（<a href="http://Synopsys.ai">Synopsys.ai</a> Copilot、Cadence ChipStack、Siemens Fuse）面向的是传统 Verilog/SystemVerilog 流程。构造语言对厂商的意义更多在 IR 层：CIRCT/MLIR 的思路与厂商内部编译器基础设施同源，但无公开证据表明厂商已采纳 CIRCT 作为产品组件。</li>
+<li><strong>FPGA 厂商与开源工具链</strong>：Lattice、Efinix 等厂商的 FPGA 可由 LiteX + Yosys/nextpnr 全开源链直达比特流；Xilinx/Intel FPGA 则通过 LiteX 生成 Verilog 后进厂商工具链。这是构造语言最实在的商业落地点：中小团队与研究机构用 LiteX 绕开厂商 SoC 工具的许可证与封闭性。</li>
+<li><strong>Amaranth 的商业支撑</strong>：PyPI 官方描述称开发得到 LambdaConcept、ChipEleven 与 Chipflow 支持；早期版本曾列 SymbioticEDA。无公开营收或采用规模数字，不引用任何规模声称。</li>
+<li><strong>定价与采购</strong>：全部四条线均为开源（Chisel/SpinalHDL/Migen/Amaranth/LiteX 均为 BSD/MIT/LGPL 类许可，SpinalHDL 核心 LGPL、库 MIT），无 license 费用；成本在人力与工具链维护，不在采购。</li>
+</ul>
+<h3 id="开源与实践路线">开源与实践路线</h3>
+<p><strong>可复现路径（按投入排序）</strong></p>
+<ol>
+<li><strong>最快上手（30 分钟级）：LiteX + VexRiscv</strong>。装 LiteX（litex_<a href="http://setup.py">setup.py</a>），用 litex_boards 为一块手头 FPGA 板（如 Digilent Arty A7）生成含 VexRiscv 的 SoC，进厂商工具链或开源链出比特流；串口可见 LiteX BIOS。验证点：SoC 能否启动、LiteDRAM 时序是否收敛。</li>
+<li><strong>Chisel 入门（半天级）</strong>：chisel-tutorial/chisel-book（Martin Schoeberl 的 Chisel 书，GitHub 开源）走一遍计数器→FIFO→RISC-V 单周期核；用 chiseltest 写测试，对比生成的 Verilog 与手写版本的综合结果。验证点：同一模块 Chisel 生成版与手写 Verilog 版的面积/时序差异（预期接近，但以实测为准，不预设数字）。</li>
+<li><strong>SpinalHDL 入门（半天级）</strong>：SpinalTemplateSbt 模板工程，复现 VexRiscv 的一个最小配置（GenSmallest），观察 SpinalHDL 的跨时钟域与锁存检查如何报错；再试 VexiiRiscv 的命令行生成器，对比两代核的配置方式。</li>
+<li><strong>LLM × Chisel 最小实验（建议，未运行）</strong>：取 ReChisel 开源仓库（<a href="https://github.com/niujuxin/rechisel%EF%BC%8C%E5%9C%B0%E5%9D%80%E6%8D%AE%E8%AE%BA%E6%96%87%EF%BC%8C%E4%BB%93%E5%BA%93%E7%8E%B0%E7%8A%B6%E6%9C%AA%E7%BB%8F%E7%8B%AC%E7%AB%8B%E7%A1%AE%E8%AE%A4%EF%BC%89%E4%B8%8E">https://github.com/niujuxin/rechisel，地址据论文，仓库现状未经独立确认）与</a> VerilogEval Spec-to-RTL 的 Chisel 改写子集，用同一模型分别直出 Verilog 与 Chisel，对比一次通过率与「经编译/仿真反馈三轮后」的通过率；记录两类典型失败：Scala 类型错误 vs 硬件语义错误。本实验仅为建议，未实际运行，不报告任何结果。</li>
+</ol>
+<p><strong>推荐阅读与代码入口</strong></p>
+<ul>
+<li>Chisel 入门以 chisel-book 仓库与 DAC 2012 论文为准。</li>
+<li>FIRRTL 规范：<a href="https://raw.githubusercontent.com/chipsalliance/firrtl-spec/main/spec.md">https://raw.githubusercontent.com/chipsalliance/firrtl-spec/main/spec.md</a></li>
+<li>CIRCT：<a href="https://circt.llvm.org/docs/Charter/">https://circt.llvm.org/docs/Charter/</a></li>
+<li>SpinalHDL 文档：<a href="https://spinalhdl.github.io/SpinalDoc-RTD/v1.5.0/SpinalHDL/Getting%20Started/Scala%20Guide/interaction.html">https://spinalhdl.github.io/SpinalDoc-RTD/v1.5.0/SpinalHDL/Getting%20Started/Scala%20Guide/interaction.html</a></li>
+<li>Amaranth：<a href="https://pypi.org/project/amaranth/0.5.1/%EF%BC%880.5.1">https://pypi.org/project/amaranth/0.5.1/（0.5.1</a> 为本期成稿时 PyPI 所示版本）</li>
+<li>LiteX：<a href="https://www.ensta-bretagne.fr/lelann/papers/litex.pdf">https://www.ensta-bretagne.fr/lelann/papers/litex.pdf</a></li>
+</ul>
+<h3 id="工程判断与待追踪问题">工程判断与待追踪问题</h3>
+<p><strong>到底解决了什么、没解决什么</strong></p>
+<p>解决了：（1）参数化 SoC 生成器的工程可行性——Rocket Chip 11 次流片（报告声称）与 LiteX 的日常商用是硬证据；（2）硬件编译器变换的基础设施——FIRRTL/CIRCT 让「在生成后自动改电路」成为常规操作；（3）FPGA SoC 的民主化——小团队不用厂商全套工具也能做出可启动 Linux 的 SoC。</p>
+<p>没解决：（1）签核信任：构造语言生成的 Verilog 仍需走传统签核，生成器本身的正确性没有形式化保障，生成器 bug 会系统性污染所有派生设计；（2）调试映射：三层映射的调试成本在大型 SoC 上显著；（3）人才与存量：工业界 Verilog/SystemVerilog 工程师占绝对多数，构造语言团队招聘与交接成本高；（4）LLM 语料稀缺：Chisel 代码量约 Verilog 的 1/20（ReChisel 论文声称），直接生成路线的天花板首先是数据，其次才是模型。</p>
+<p><strong>部署风险</strong></p>
+<ul>
+<li><strong>生成器即单点故障</strong>：一个参数化生成器的 bug 会复制到全部配置，回归测试必须覆盖参数空间而非单点设计。</li>
+<li><strong>工具链断裂风险</strong>：Chisel 正处在 FIRRTL→CIRCT 迁移期，版本锁定（Chisel/FIRRTL/CIRCT/firtool 四件套）是真实运维成本；LiteX/Migen 的滚动发布同样需要锁定提交哈希。</li>
+<li><strong>LLM 生成代码的「看似合理」风险</strong>：Chisel 的类型系统能拦住一部分错误，但拦不住「语法正确、语义错误」的硬件（如错误的握手协议、亚稳态处理缺失）。LLM 生成的构造语言代码必须经过与 Verilog 生成代码同等甚至更严的验证。</li>
+<li><strong>许可证与合规</strong>：各项目许可不同（如 SpinalHDL 核心 LGPL），商用集成前需确认许可文本。</li>
+</ul>
+<p><strong>研究空白与待追踪问题</strong></p>
+<ol>
+<li><strong>构造语言专属基准缺失</strong>：现有评测都是把 Verilog 基准翻译成 Chisel，没有衡量「生成器质量」（参数化正确性、面积/时序随参数的变化、接口组合正确性）的基准。追踪：ReChisel/ChiseLLM 后续是否发布 Chisel 原生基准。</li>
+<li><strong>Verilog↔Chisel 互译与迁移</strong>：无系统工作；追踪 2026 年相关预印本。</li>
+<li><strong>LLM 生成 SpinalHDL/Amaranth</strong>：公开文献几乎只覆盖 Chisel；追踪 SpinalHDL/Amaranth 的 LLM 生成研究是否出现。</li>
+<li><strong>Chisel 7.x 与 CIRCT 迁移完成度</strong>：Chisel 最新稳定版据 Wikipedia 为 7.6.0（2025-12-20，二手记载，未经官方发布页确认），与 FIRRTL 旧后端的去留；追踪 Chipyard 对新版本的跟进。</li>
+<li><strong>SiFive/Chisel 投入变化</strong>：SiFive 业务调整是否影响 Chisel 与 Rocket Chip 维护节奏；追踪 CHIPS Alliance 的提交动态。</li>
+<li><strong>Amaranth 0.5/0.6 与 LiteX 的协同</strong>：Amaranth 0.5 已移除 Migen 兼容层（见 changelog），LiteX 仍基于 Migen；两条 Python 线的分叉如何演进，追踪 LiteX 是否引入 Amaranth 互操作官方方案。</li>
+</ol>
+<h3 id="说明">说明</h3>
+<ul>
+<li>历史跨度约 2011–2026 年（Migen 起源至 2025 年 LLM×Chisel 论文；Chisel 本人 2012 年发表）。更早的嵌入式 DSL 前史（MyHDL 等）未系统梳理。文中「当前版本/现状」表述以 2026 年 11 月 17 日为准。</li>
+<li>多数论文依据 arXiv 摘要与 HTML 版，实验数字未逐表摘录全文；ChiseLLM/ReChisel 的百分比数字均为作者报告，未经独立复现。三大 EDA 厂商对构造语言的官方立场无一手来源，本节只写「无公开证据表明采纳」，不作肯定断言；SiFive 业务变化未确认。各项目 LICENSE 文本与 Chisel 官网均未逐项确认。</li>
+<li>未确认项清单：
+<ol>
+<li>nMigen 更名为 Amaranth 的具体年份与公告日期——未确认（仅 PyPI 确认 &ldquo;previously nMigen&rdquo;）。</li>
+<li>Chisel 3 的精确首发日期与 Chisel 5/6/7 各版本发布日期——未确认；「7.6.0 / 2025-12-20」引自 Wikipedia 二手记载，未经 GitHub 发布页确认。</li>
+<li>VexRiscv 的精确启动年份——仅 VexiiRiscv 文档称其「2017 年前后积累技术债」，精确到日未确认。</li>
+<li>Rocket Chip「流片 11 次」——为 2016 年技术报告原文声称，未经独立验证的流片记录；2016 年之后的新增流片数未统计。</li>
+<li>ReChisel 论文声称「GitHub 上 Chisel 代码量仅约 Verilog 的 1/20」——为论文内声称，未独立统计。</li>
+<li>ChatChisel 的发表年份与 venue——仅见 ReChisel 引用，原文未经独立确认。</li>
+<li>ChiseLLM 与 ReChisel 的同行评议状态——截至 2026-11-17 仅见 arXiv 预印本，未见会议/期刊发表记录。</li>
+<li>ReChisel 开源仓库现状（<a href="https://github.com/niujuxin/rechisel%EF%BC%89%E2%80%94%E2%80%94%E4%BB%85%E8%AE%BA%E6%96%87%E8%87%AA%E8%BF%B0%E5%9C%B0%E5%9D%80%EF%BC%8C%E7%8E%B0%E7%8A%B6%E6%9C%AA%E7%BB%8F%E9%80%90%E9%A1%B9%E7%A1%AE%E8%AE%A4%E3%80%82">https://github.com/niujuxin/rechisel）——仅论文自述地址，现状未经逐项确认。</a></li>
+<li>Amaranth 与 LiteX 的当前 release 号仍未经逐项确认（本节确认的是 LiteX 论文 2020-05-05 与 Migen 沿革）。</li>
+<li>上文 LLM×Chisel 最小验证实验未实际运行，无任何实验结果；方法对比表中的定性判断为综合研判，非实测结论。</li>
+</ol>
+</li>
+</ul>
+
+  
+</article>
+</main>
+</div></body>
+</html>

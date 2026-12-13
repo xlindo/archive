@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI × EDA 日报｜2026-10-21 · 归档</title>
+<link rel="stylesheet" href="/archive/style.css">
+<script src="/archive/theme.js"></script>
+</head>
+<body><div class="shell">
+<header>
+  <a href="https://xlindo.com/">返回 xlindo.com</a>
+  
+  <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+    <span class="theme-icon sun" aria-hidden="true">☀︎</span>
+  </button>
+</header>
+<main>
+
+
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#要点">要点</a></li>
+    <li><a href="#产业动态">产业动态</a>
+      <ul>
+        <li><a href="#socionext--cadenceinnostack-ai-super-agent-进入大型-3nm-soc-物理设计">Socionext × Cadence：InnoStack AI Super Agent 进入大型 3nm SoC 物理设计</a></li>
+      </ul>
+    </li>
+    <li><a href="#学术研究">学术研究</a>
+      <ul>
+        <li><a href="#e-layout布局阶段用强化学习e-graph-与图-rag-做逻辑重构">E-Layout：布局阶段用强化学习、E-Graph 与图 RAG 做逻辑重构</a></li>
+        <li><a href="#pact可组合的硬件通信协议类型检查">Pact：可组合的硬件通信协议类型检查</a></li>
+      </ul>
+    </li>
+    <li><a href="#开源生态">开源生态</a>
+      <ul>
+        <li><a href="#重点更新">重点更新</a></li>
+      </ul>
+    </li>
+    <li><a href="#产品与开发者">产品与开发者</a></li>
+    <li><a href="#社区热议">社区热议</a></li>
+    <li><a href="#本期小结">本期小结</a></li>
+  </ul>
+</nav>
+  </details>
+</aside>
+
+<article>
+  <a href="/archive/channels/ai/">返回 AI</a>
+  <div class="meta">
+  
+    <a class="channel" href="/archive/channels/ai/">AI</a>
+  
+  <time datetime="2026-10-21">2026-10-21</time>
+</div>
+
+  <h1>AI × EDA 日报｜2026-10-21</h1>
+  
+  <ul class="tag-list" aria-label="文章标签">
+    <li><a href="/archive/tags/ai--eda/">AI × EDA</a></li><li><a href="/archive/tags/%E6%97%A5%E6%8A%A5/">日报</a></li>
+  </ul>
+
+
+  <p>覆盖时段：2026-10-20 09:00 至 2026-10-21 09:00（北京时间）</p>
+<h2 id="要点">要点</h2>
+<ol>
+<li><strong>Agent 进入真实 3nm SoC 后端工作流</strong>：Socionext 与 Cadence 公布 InnoStack AI Super Agent 在大型 3nm SoC 物理设计中的应用，结合 RAG、MCP 与企业私有设计方法；&ldquo;最高 5× 效率提升&quot;为客户预期，不是已验证结果。</li>
+<li><strong>OpenROAD 新增原生电容求解器框架</strong>：floating-random-walk（FRW）无网格电容场求解器与 ITF 工艺堆栈解析合入，与后续 RC/寄生参数抽取直接相关；当前仍为受限几何/均匀介质模型，ITF 解析尚未与求解耦合，不是完整签核级抽取方案。</li>
+<li><strong>Verilator 补强 SystemVerilog 仿真与覆盖率</strong>：新增动态/关联数组文件读入支持与 covergroup/cross 的 <code>option.at_least</code> 计数门槛。</li>
+<li><strong>研究</strong>：ICCAD'26 接收的 E-Layout 把逻辑重构移至布局之后的物理设计阶段；Pact 通过类型系统证明硬件模块间的周期敏感通信安全。均为作者结果，尚非独立验证。</li>
+</ol>
+<hr>
+<h2 id="产业动态">产业动态</h2>
+<h3 id="socionext--cadenceinnostack-ai-super-agent-进入大型-3nm-soc-物理设计">Socionext × Cadence：InnoStack AI Super Agent 进入大型 3nm SoC 物理设计</h3>
+<p>Socionext 与 Cadence 10 月 20 日发布联合新闻稿（Business Wire）：Socionext 正在把前端设计中使用的 agentic AI 扩展到先进制程的物理设计，使用 Cadence InnoStack AI Super Agent 处理大型 3nm SoC。公开说明的机制包括 RAG、MCP、自定义 AI skills 与企业内部工程知识，应用点包括 floorplanning、定制 timing-analysis checks 与未来的 checklist automation；双方计划把能力推广到更多项目。</p>
+<p>Socionext 声称预期最高 5× 总体效率增益，但新闻稿没有披露独立 benchmark、测量样本、对照组、运行成本、PPA signoff 或失败率，不能表述为已经实现五倍。本次是客户应用扩展公告，不是 InnoStack 的全新产品版本发布。</p>
+<p><strong>为什么重要</strong>：这类设计的核心不只是让模型生成 Tcl，而是把已有 EDA 工具、特定 PDK/项目约束、企业私有设计规则与可审计的执行步骤纳入 agent harness；Agent 如何访问 STA/数据库、工具反馈如何验证、跨项目重用设计知识如何隔离机密，是后续观察点。</p>
+<p>来源：<a href="https://www.businesswire.com/news/home/20261020409161/en/Socionext-Expands-Agentic-AI-to-Advanced-Large-Scale-SoC-Physical-Design">https://www.businesswire.com/news/home/20261020409161/en/Socionext-Expands-Agentic-AI-to-Advanced-Large-Scale-SoC-Physical-Design</a> ；Cadence 官方公司发布入口：<a href="https://newsroom.cadence.com/overview/default.aspx">https://newsroom.cadence.com/overview/default.aspx</a></p>
+<hr>
+<h2 id="学术研究">学术研究</h2>
+<p>以下两篇为 10 月 19 日公开的论文。以下数字均为作者报告，未经独立复现。</p>
+<h3 id="e-layout布局阶段用强化学习e-graph-与图-rag-做逻辑重构">E-Layout：布局阶段用强化学习、E-Graph 与图 RAG 做逻辑重构</h3>
+<p>传统物理设计优化常在固定 netlist 上做 buffer insertion 与 cell sizing；即便综合利用预计物理信息，也可能与真实布局后时序不一致。E-Layout（arXiv v1，标注 Accepted by ICCAD'26）在布局阶段保持布线与时序信息反馈，使局部逻辑功能等价重构参与物理优化：先用 equality saturation / e-graph 构造功能等价逻辑候选，再用 graph retrieval-augmented generation 联系逻辑选择与物理实现，以强化学习基于设计级 timing 反馈选择互不冲突的局部替换集。作者报告在 9 个不同设计上，相比其选用的商业物理设计流程，平均 TNS 改善 6%、WNS 改善 2%、面积下降 1%（基线版本、工艺/约束、运行代价与统计稳健性需审阅全文，不能推断所有先进制程、所有设计都能获益）。</p>
+<p><strong>为什么重要</strong>：它连接前端等价变换与后端真实时序数据，比&quot;直接让 LLM 改 RTL&quot;更注重可验证等价与物理闭环，对 timing closure、布局后 ECO、logic restructuring 有启发。</p>
+<p><a href="https://arxiv.org/abs/2610.26432">https://arxiv.org/abs/2610.26432</a> （DOI：<a href="https://doi.org/10.48550/arXiv.2610.26432">https://doi.org/10.48550/arXiv.2610.26432</a> ）</p>
+<h3 id="pact可组合的硬件通信协议类型检查">Pact：可组合的硬件通信协议类型检查</h3>
+<p>传统 HDL 允许模块在时钟周期敏感的交互中违反通信约束（握手时序、消息传递、控制流、公平性），此类组合问题不一定能通过单模块检查发现。Pact（arXiv v1，标注 Conditionally accepted to POPL 2027）是 Anvil 的类型化扩展，通过包含通信、控制与时序行为的类型对独立模块执行模块化检查，兼容类型保证系统组合后的 communication safety；支持子系统未完工时的增量检查，并通过 type inference 降低人工标注。作者报告实现了判定算法，并在 10 个来源于开源硬件 IP 的周期精确翻译基准上检验表达能力与效率。</p>
+<p><strong>为什么重要</strong>：适合关注 RTL interface protocol、模块间握手、design-by-contract 与硬件形式化验证的开发者；但这是论文/研究编译器成果，不等同于当前商用 Verilog/SVA 工具已支持该机制。</p>
+<p><a href="https://arxiv.org/abs/2610.26599">https://arxiv.org/abs/2610.26599</a> （DOI：<a href="https://doi.org/10.48550/arXiv.2610.26599">https://doi.org/10.48550/arXiv.2610.26599</a> ）</p>
+<hr>
+<h2 id="开源生态">开源生态</h2>
+<p>以下均为已合入上游主分支、尚未随版本发布的变更。</p>
+<h3 id="重点更新">重点更新</h3>
+<p><strong>OpenROAD：新增 floating-random-walk 电容场求解器，开始接入 ITF 工艺堆栈数据</strong></p>
+<p>10 月 21 日合入两项：新增 <code>src/fsv</code> 的 mesh-free FRW 静电求解原型，用导体表面随机游走与 Green&rsquo;s function 估算 Maxwell capacitance matrix 的一行及统计误差，提供空间索引、重要性采样、可复用表格与工作线程，以 Philox stream 与有序归并实现多线程结果确定性；提交描述中 unit cube 对解析值相差约 +0.08%（局部测试，不是完整工艺/版图精度保证）。随后补充 ITF reader / process stack，支持 SkyWater130 ITF 中使用的多种 layer/dielectric/conductor/via 属性，含 conformal dielectrics 的几何堆栈建模与错误关键字检查。</p>
+<p>当前限制明确：求解器仅支持地平面上、均匀介质中的 Manhattan 导体，以 C++ API 提供；ITF stack reader 尚未进入求解内核。因此它有潜力作为后续 extraction calibration / RC 模型验证基础，但尚不具备真实多层材料 full 3D signoff parasitic extraction 能力。后续观察 ITF 与 solver 联动、非均匀介质/多层建模、OpenDB 导入、OpenRCX 关联及 benchmark。</p>
+<ul>
+<li>FRW 求解器提交：<a href="https://github.com/The-OpenROAD-Project/OpenROAD/commit/ce53a5f35b8b718f4b642f5455295a32f2758bcb">https://github.com/The-OpenROAD-Project/OpenROAD/commit/ce53a5f35b8b718f4b642f5455295a32f2758bcb</a> （合并记录 PR #11871：<a href="https://github.com/The-OpenROAD-Project/OpenROAD/commit/f6ba44be01026694c8c6817ae9bf9a7ee1bd8aac">https://github.com/The-OpenROAD-Project/OpenROAD/commit/f6ba44be01026694c8c6817ae9bf9a7ee1bd8aac</a> ）</li>
+<li>ITF reader 提交：<a href="https://github.com/The-OpenROAD-Project/OpenROAD/commit/5a5dd3b2dfc81f98f3664f359a835799dd899d5c">https://github.com/The-OpenROAD-Project/OpenROAD/commit/5a5dd3b2dfc81f98f3664f359a835799dd899d5c</a> （合并记录 PR #11877：<a href="https://github.com/The-OpenROAD-Project/OpenROAD/commit/8c055da575db4550e730fb01377ee77cc66c80ce">https://github.com/The-OpenROAD-Project/OpenROAD/commit/8c055da575db4550e730fb01377ee77cc66c80ce</a> ）</li>
+</ul>
+<p><strong>Verilator</strong></p>
+<ul>
+<li><code>$readmemh</code> 支持关联与动态数组：扩展 SystemVerilog 仿真中 memory file I/O 对关联数组和动态数组的支持并加入回归测试，减少特定验证 testbench 与标准行为之间的实现缺口；采用此能力须使用包含该提交的构建版本。<a href="https://github.com/verilator/verilator/commit/8b8b32a80f8ec198474c5da126ab2d09a586fabe">https://github.com/verilator/verilator/commit/8b8b32a80f8ec198474c5da126ab2d09a586fabe</a></li>
+<li>支持 coverage <code>option.at_least</code> 层级门槛：在 covergroup/cross 层级支持 <code>option.at_least</code>，记录每个 bin 的最低命中次数，并反映在 <code>verilator_coverage</code> 的覆盖率判断和测试排序中，对 coverage closure 与回归测试选择的准确性有价值。<a href="https://github.com/verilator/verilator/commit/47203930752303311f69324653645df67e62bb85">https://github.com/verilator/verilator/commit/47203930752303311f69324653645df67e62bb85</a></li>
+</ul>
+<p><strong>CIRCT</strong></p>
+<ul>
+<li>ESI runtime 新增 segmented message 非阻塞写入：<code>WriteChannelPort</code> 与 <code>TypedWritePort</code> 为 <code>SegmentedMessageData</code> 增加 <code>tryWrite</code> 非阻塞路径，成功则转移消息所有权、失败保留调用方数据供重试，默认实现 flatten 后沿用既有写入，后端可覆盖实现 scatter-gather；改善编译器生成硬件与 cosimulation/runtime 之间的主机通信路径，但该提交未直接证明吞吐量或 PPA 提升。<a href="https://github.com/llvm/circt/commit/53d6f845004a9b4677e73603fbfbf34c87746bf1">https://github.com/llvm/circt/commit/53d6f845004a9b4677e73603fbfbf34c87746bf1</a></li>
+</ul>
+<hr>
+<h2 id="产品与开发者">产品与开发者</h2>
+<p>本期无值得单列的产品与开发者动态。</p>
+<hr>
+<h2 id="社区热议">社区热议</h2>
+<p>本期无独立的社区技术进展。X 与 Reddit 的公开检索覆盖不完整，不表示相关平台上没有内容。</p>
+<hr>
+<h2 id="本期小结">本期小结</h2>
+<p>本期最值得注意的是两条&quot;从生成走向闭环&quot;的信号。产业侧，Socionext 把 agentic AI 从前端扩展到 3nm SoC 物理设计，关键不在模型生成 Tcl，而在把工具、PDK 约束与企业私有规则纳入可审计的 agent harness——但 5× 效率仍只是预期，无独立测量。开源侧，OpenROAD 的 FRW 电容求解器与 ITF 堆栈解析为早期寄生 RC 估算与 MLRC ground truth 打开了原生内核的可能，但求解与工艺堆栈尚未耦合，离签核级抽取还有距离。学术侧，E-Layout 与 Pact 分别从物理闭环与类型证明两个方向强调&quot;可验证&rdquo;——等价重构由真实时序裁决、通信安全由类型系统保证，与产业侧的 agent 叙事形成对照。</p>
+
+  
+</article>
+</main>
+</div></body>
+</html>

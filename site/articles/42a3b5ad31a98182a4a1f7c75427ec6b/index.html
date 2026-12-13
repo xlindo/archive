@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI × EDA 日报｜2026-12-02 · 归档</title>
+<link rel="stylesheet" href="/archive/style.css">
+<script src="/archive/theme.js"></script>
+</head>
+<body><div class="shell">
+<header>
+  <a href="https://xlindo.com/">返回 xlindo.com</a>
+  
+  <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+    <span class="theme-icon sun" aria-hidden="true">☀︎</span>
+  </button>
+</header>
+<main>
+
+
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#要点">要点</a></li>
+    <li><a href="#产业动态">产业动态</a>
+      <ul>
+        <li><a href="#synopsys--nvidia-在-gtc-dc-展示-autopilot-平台进展后训练-nemotron-验证任务-token-效率-11厂商声称">Synopsys × NVIDIA 在 GTC DC 展示 Autopilot 平台进展：后训练 Nemotron 验证任务 token 效率 11×（厂商声称）</a></li>
+        <li><a href="#其他动态">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#学术研究">学术研究</a>
+      <ul>
+        <li><a href="#from-layout-to-physics-physics-grounded-modeling-for-label-efficient-analog-layout-automationl2p">From Layout to Physics: Physics-Grounded Modeling for Label-Efficient Analog Layout Automation（L2P）</a></li>
+        <li><a href="#origent-post-training-hardware-engineering-agents-through-scalable-environment-synthesis">OriGent: Post-Training Hardware Engineering Agents through Scalable Environment Synthesis</a></li>
+        <li><a href="#verisegue-local-rl-and-cloud-llm-collaborative-verification-across-risc-v-processors-and-ai-accelerators">VeriSegue: Local RL and Cloud LLM Collaborative Verification Across RISC-V Processors and AI Accelerators</a></li>
+        <li><a href="#evopath-an-llm-agent-flow-for-false-path-identification-in-transistor-level-sram-timing-sign-off">EvoPath: An LLM-Agent Flow for False-Path Identification in Transistor-Level SRAM Timing Sign-Off</a></li>
+        <li><a href="#strata-symmetry-aware-physics-manifold-discovery-and-submodular-pareto-labeling-on-unlabeled-circuit-graphs">STRATA: Symmetry-Aware Physics-Manifold Discovery and Submodular Pareto Labeling on Unlabeled Circuit Graphs</a></li>
+        <li><a href="#sdcoder-llm-based-timing-constraint-generation-via-rl-and-type-routed-reference-injection">SDCoder: LLM-Based Timing Constraint Generation via RL and Type-Routed Reference Injection</a></li>
+        <li><a href="#resynp3d-bridging-logic-resynthesis-and-tier-repartitioning-during-3d-ic-placement-optimization">ReSynP3D: Bridging Logic Resynthesis and Tier Repartitioning during 3D IC Placement Optimization</a></li>
+        <li><a href="#rtluminate-illuminating-rtl-code-generation-with-assertion-feedback">RTLuminate: Illuminating RTL Code Generation with Assertion Feedback</a></li>
+        <li><a href="#其他论文">其他论文</a></li>
+      </ul>
+    </li>
+    <li><a href="#开源生态">开源生态</a>
+      <ul>
+        <li><a href="#重点更新">重点更新</a></li>
+        <li><a href="#其他动态-1">其他动态</a></li>
+        <li><a href="#持续关注">持续关注</a></li>
+      </ul>
+    </li>
+    <li><a href="#产品与开发者">产品与开发者</a>
+      <ul>
+        <li><a href="#grus-eda-一日三版-v0173--v0177">Grus EDA 一日三版 v0.17.3 → v0.17.7</a></li>
+        <li><a href="#ic-studio-v0219">IC Studio v0.2.19</a></li>
+        <li><a href="#其他动态-2">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#社区热议">社区热议</a>
+      <ul>
+        <li><a href="#ai-wont-break-the-eda-big-three-but-it-may-change-who-gets-to-build-chips">AI Won&rsquo;t Break the EDA Big Three, but It May Change Who Gets to Build Chips</a></li>
+        <li><a href="#chip-design-needs-more-than-frontier-models">Chip Design Needs More Than Frontier Models</a></li>
+        <li><a href="#openais-models-rewrote-chip-circuits-verification-still-has-the-last-word">OpenAI&rsquo;s Models Rewrote Chip Circuits. Verification Still Has the Last Word.</a></li>
+        <li><a href="#其他动态-3">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#本期小结">本期小结</a></li>
+    <li><a href="#历史回顾ai-驱动的存算一体与新型存储器芯片设计自动化约-20162026">历史回顾：AI 驱动的存算一体与新型存储器芯片设计自动化（约 2016–2026）</a>
+      <ul>
+        <li><a href="#核心结论">核心结论</a></li>
+        <li><a href="#背景存算的问题定义与传统路线">背景：存算的问题定义与传统路线</a></li>
+        <li><a href="#时间线">时间线</a></li>
+        <li><a href="#研究方法与技术对比">研究方法与技术对比</a></li>
+        <li><a href="#商业产品与工具进展">商业产品与工具进展</a></li>
+        <li><a href="#开源与实践路线">开源与实践路线</a></li>
+        <li><a href="#工程判断与待追踪问题">工程判断与待追踪问题</a></li>
+        <li><a href="#说明">说明</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </details>
+</aside>
+
+<article>
+  <a href="/archive/channels/ai/">返回 AI</a>
+  <div class="meta">
+  
+    <a class="channel" href="/archive/channels/ai/">AI</a>
+  
+  <time datetime="2026-12-02">2026-12-02</time>
+</div>
+
+  <h1>AI × EDA 日报｜2026-12-02</h1>
+  
+  <ul class="tag-list" aria-label="文章标签">
+    <li><a href="/archive/tags/ai--eda/">AI × EDA</a></li><li><a href="/archive/tags/%E6%97%A5%E6%8A%A5/">日报</a></li>
+  </ul>
+
+
+  <p>覆盖时段：2026-12-01 09:00 至 2026-12-02 09:00（北京时间）</p>
+<h2 id="要点">要点</h2>
+<ol>
+<li><strong>学术补报 8 篇</strong>：感恩节延期公告的又一批论文已上线收录（v1 为 11 月 28–30 日）——模拟版图物理建模 L2P、硬件 agent 后训练 OriGent、本地 RL + 云端 LLM 协同验证 VeriSegue、SRAM 误路径 agent EvoPath、SDC 生成专用模型 SDCoder、3D IC 跨层重综合 ReSynP3D 等；下一批论文尚未公告，严格窗口内的新论文将于下期收录。</li>
+<li><strong>产业 1 条</strong>：Synopsys × NVIDIA 在 GTC DC 展示 Autopilot 进展——Nemotron 后训练模型验证任务 token 效率 11×（厂商声称），为 Autopilot 自 9 月 28 日发布以来首次公开的量化进展；但仍未宣布 GA。</li>
+<li><strong>开源 49 项</strong>：CIRCT 13 项领衔（FIRRTL registry 四件套、LLHD net 支持批）；Verilator 5 合并 + 9 直接提交（always 组合化收紧簇延续）；OpenSTA 上游同步 Tcl 9 支持；Yosys 多线程 abc pass；本期无正式发布；Surelog/UHDM v1.93 已打 tag、release 仍未切割。</li>
+<li><strong>产品 2 条</strong>：Grus EDA 一日三版（v0.17.3/6/7，上期提到的 10 条 dev 提交已随 v0.17.3 发版）；IC Studio v0.2.19（连续第六期发布）。</li>
+<li><strong>社区 3 条</strong>：Medium 台湾 AI EDA 创业长文、EE Times 播客（ChipAgents CPO 谈前沿模型之外）、Substack 对 OpenAI 芯片报告的批判分析（补报，发布日已核实）。</li>
+</ol>
+<hr>
+<h2 id="产业动态">产业动态</h2>
+<h3 id="synopsys--nvidia-在-gtc-dc-展示-autopilot-平台进展后训练-nemotron-验证任务-token-效率-11厂商声称">Synopsys × NVIDIA 在 GTC DC 展示 Autopilot 平台进展：后训练 Nemotron 验证任务 token 效率 11×（厂商声称）</h3>
+<p>Synopsys 用 NVIDIA NeMo Gym 对 Nemotron 开源权重模型做后训练，配 Verification AgentEngineer 展示：token 效率提升 11×、UVM 覆盖率通过率提升 11%（对比对象为未具名的 &ldquo;frontier model&rdquo;；脚注：基准测试由 Synopsys、NVIDIA 与 Prime Intellect 共同完成）；NeMo Eval Author 发现测试套件缺口，使 AMS AgentEngineer 完成率提升 25%；PrimeSim SPICE 相对纯 CPU 工作负载加速最高 18×（厂商声称）；Autopilot 平台引入 NeMo Switchyard / NeMo Eval Author 实现自改进 agent 循环；NVIDIA OpenShell 作为安全运行时层补强平台护栏；GPU 加速基准：Ansys Rocky 最高 130×、Speos 94×、HFSS 18×（脚注：内部基准，NVIDIA GPU 对 CPU 核心）；客户案例 Owens Corning 的 Ansys Fluent 仿真从 12 小时（132 CPU 核心）降至 1 小时（2 块 NVIDIA RTX 6000 Blackwell Max-Q GPU），单设计总运行时间减少 22 天。</p>
+<p><strong>为什么重要</strong>：这是 Autopilot 平台自 9 月 28 日发布以来首次公开的量化进展，也是 Nemotron 后训练用于验证任务的首个公开数字；同时确认了 OpenShell 在 Synopsys 平台内的运行时定位。证据限制：全部倍数均为厂商声称，对比模型未具名，未披露测试设计、PDK、工具版本、样本量与复现方法；本稿为 GTC DC 合作展示（12 月 1 日），未宣布 Autopilot GA，未披露定价与新的可用性时间表；未发现独立第三方复现或可下载的基准/数据集。</p>
+<p>来源：<a href="https://news.synopsys.com/2026-12-01-Synopsys-Showcases-Engineering-and-Design-Achievements-on-Anniversary-of-Strategic-Partnership-with-NVIDIA">https://news.synopsys.com/2026-12-01-Synopsys-Showcases-Engineering-and-Design-Achievements-on-Anniversary-of-Strategic-Partnership-with-NVIDIA</a></p>
+<h3 id="其他动态">其他动态</h3>
+<ul>
+<li><strong>NVIDIA GTC DC agent 基础设施一揽子发布</strong>（Nemotron 4 系列预览、GR00T 2、Nemotron 3.5 Decision、Cerebras 合作、OpenShell 进入 Perplexity Portable Computer 与 ServiceNow Arc 桌面 agent 等）：与 EDA 的直接关联仅为 OpenShell 与 Nemotron 后训练（见上），其余为通用 agent 基础设施，无 EDA 专属交付物。</li>
+<li><strong>TSMC AI Design Kit</strong>：仍无 TSMC 官方独立通稿；12 月 1 日仅有二次报道复述 11 月 24 日慕尼黑 OIP 事件。</li>
+<li><strong>Cadence Maestro</strong>：early access 无新客户反馈。</li>
+<li><strong>Synopsys Autopilot GA</strong>：本期无宣布。</li>
+<li><strong>Mistral × NVIDIA</strong>：公开基准/数据集仍仅为计划。旁证：NVIDIA 在 GTC DC 宣布 Nemotron Coalition 扩员，Mistral 为创始成员并提供数据集/agent 运行日志与训练环境——但这属于 Nemotron 4 训练数据合作，不是 10 月 21 日承诺的 CAE/EDA 公开基准/数据集。</li>
+<li><strong>Cadence CEO 出席 UBS 会议</strong>（12 月 1 日）：会已按计划举行（Devgan 于 12-01 14:35 PT、北京时间 12-02 06:35 参加 fireside chat），公开报道均为 11 月 24 日会前通告的转载，未见会后关于 Maestro / AI EDA 的实质内容报道；回放存于 <a href="http://investor.cadence.com">investor.cadence.com</a>（180 天），文字记录/纪要尚未被索引收录。</li>
+<li><strong>ChipNexus NEX Analog Agent</strong>：无部署客户与成功率披露（博客最新仍为 NEX v5.89，11 月 28 日）。</li>
+<li><strong>Harmonic Aristotle</strong>：无新进展；Tensordyne 案例页无日期，但 11 月 20 日的综述已引用该案例，发布时间早于 11 月 20 日。</li>
+<li>Cadence「参加未来投资者会议」通告（12 月 1 日）仅预告 12 月 8 日 Nasdaq 投资者会议与 Wells Fargo TMT 峰会；Cadence OrCAD Xplore 产品发布于 11 月 9/10 日；Siemens 100MW AI 数据中心蓝图为数据中心电气/冷却基础设施，与芯片设计无关；Siemens 自验证 EDA agent 已于 DAC 2026 发布（10 月 21 日）；Siemens 收购 Breker 官方稿为 11 月 17 日；Siemens SPS 2026 为工业 AI；AMD×Liqid 私有研究 AI 博客为主题外；Keysight CEO 售股非产品新闻；Synopsys Q4 FY2026 财报定于 12 月 8 日（未来事件）；Google/DeepMind、Intel/Altera、Ansys 独立均无 AI×EDA 相关新稿。</li>
+</ul>
+<hr>
+<h2 id="学术研究">学术研究</h2>
+<p>本期收录感恩节延期公告的又一批论文（v1 为 11 月 28–30 日，逐篇标注）；下一批论文尚未公告，严格窗口内的新论文将于下期收录。以下数字均为作者报告。</p>
+<h3 id="from-layout-to-physics-physics-grounded-modeling-for-label-efficient-analog-layout-automationl2p">From Layout to Physics: Physics-Grounded Modeling for Label-Efficient Analog Layout Automation（L2P）</h3>
+<p>提出 layout-first 两阶段范式：先从开源版图与寄生提取数据学习「版图→物理量」关系，再用少量金标准 testbench 标注数据对齐到电路级 QoR；12 项下游 QoR 任务上仿真标签需求最多降低 96.8%，同时达到甚至超过全数据前向基线，并支持跨设计集、跨 PDK 的双向迁移。工程意义：模拟版图自动化最大的瓶颈是「同一网表多版图皆合法」导致监督信号稀缺昂贵；该工作把版图本身变成确定性物理监督源，是模拟 EDA 数据基础设施的关键一步。（v1：2026-11-28）</p>
+<p><a href="https://arxiv.org/abs/2611.38565">https://arxiv.org/abs/2611.38565</a></p>
+<h3 id="origent-post-training-hardware-engineering-agents-through-scalable-environment-synthesis">OriGent: Post-Training Hardware Engineering Agents through Scalable Environment Synthesis</h3>
+<p>从公开硬件仓库的已合并 PR 合成可执行训练任务——恢复修复前仓库状态、按参考修复验证测试、生成问题描述；产出 18,257 个可执行任务，覆盖 90 个仓库（RTL 设计、验证、EDA 工具、硬件 DSL、固件）；后训练 Qwen3.6-35B 后，HWE-Bench v1.1（417 任务）解决率从 40.8% 升至 SFT 后 66.8%、RL 后 74.2%（+33.4 个百分点）；代码、任务、轨迹与模型权重均已开源。工程意义：首次系统性补齐硬件工程 agent 的 post-training 数据缺口。（v1：2026-11-28）</p>
+<p><a href="https://arxiv.org/abs/2611.38637">https://arxiv.org/abs/2611.38637</a></p>
+<h3 id="verisegue-local-rl-and-cloud-llm-collaborative-verification-across-risc-v-processors-and-ai-accelerators">VeriSegue: Local RL and Cloud LLM Collaborative Verification Across RISC-V Processors and AI Accelerators</h3>
+<p>在 RocketChip、SonicBOOM、Gemmini、AxCore 与未见过的 CVA6 等 5 个开源 RTL 设计上，本地 RL 与执行引导的冻结 LLM 闭环协作：真实 RTL 覆盖率提升 +20.2%–41.4%（VCS Score +9.17 pp），CVA6 达到 100% 零样本功能闭环；差分分流发现 20 个新根因（含 11 个 RTL bug 与 1 个在世 0-day GEM-D8）、53 处 Gemmini 静默逃逸，并给出经形式化检查的 45nm AxCore 补丁。工程意义：私有 RTL 与波形保留在本地、仅受控推理上云的架构，兼顾验证 agent 的效果与企业研发保密；数字均为作者自报。（v1：2026-11-28）</p>
+<p><a href="https://arxiv.org/abs/2611.38811">https://arxiv.org/abs/2611.38811</a></p>
+<h3 id="evopath-an-llm-agent-flow-for-false-path-identification-in-transistor-level-sram-timing-sign-off">EvoPath: An LLM-Agent Flow for False-Path Identification in Transistor-Level SRAM Timing Sign-Off</h3>
+<p>agent 结合领域技能、图电路分析与 agent 记忆，自动识别晶体管级 SRAM 时序签核中的功能不可敏化误路径；每条时序例外均由确定性 SAT 或 SPICE 证据确立（差分仿真、事件可靠 SAT 证明、SAT 引导的 SPICE 验证）；在 12 个 SRAM 设计上，数字路径的误路径识别与开关级符号参考一致，并在模拟节点路径上补足了后者无法表达的行为。工程意义：时序签核中最依赖专家经验的人工环节被 agent 流程化，且结论逐条有 SAT/SPICE 证据背书，符合签核场景对可审计性的硬要求。（v1：2026-11-29）</p>
+<p><a href="https://arxiv.org/abs/2611.39308">https://arxiv.org/abs/2611.39308</a></p>
+<h3 id="strata-symmetry-aware-physics-manifold-discovery-and-submodular-pareto-labeling-on-unlabeled-circuit-graphs">STRATA: Symmetry-Aware Physics-Manifold Discovery and Submodular Pareto Labeling on Unlabeled Circuit Graphs</h3>
+<p>针对公开模拟语料「无标签、有缺陷网表」的问题，用无监督物理验证流程规范化电路图、识别 10 类模拟电路族，并为每张可行图提炼带 SKY130 多 corner 放大器认证的 Pareto 权衡卡；4,084 张图、665,017 次 ngspice-42 评估上，SPICE 验证的 11 类 Macro-F1 提升 4.66–6.14 倍，产出 824 个已验证拓扑（1,103 张多 PDK 卡），OpAmp 尺寸优化比冷启动快 1.31 倍。工程意义：为模拟电路的生成/预测模型补上了「可验证语料 + 权衡流形」这一层基建；数字均为作者自报。（v1：2026-11-29）</p>
+<p><a href="https://arxiv.org/abs/2611.39313">https://arxiv.org/abs/2611.39313</a></p>
+<h3 id="sdcoder-llm-based-timing-constraint-generation-via-rl-and-type-routed-reference-injection">SDCoder: LLM-Based Timing Constraint Generation via RL and Type-Routed Reference Injection</h3>
+<p>构建 61,826 条已验证训练样本，以 SFT + GRPO（OpenSTA 奖励）训练本地可部署的 14B 模型生成 SDC 脚本；针对多周期路径等稀有约束类型做类型召回诊断与参考脚本微调；新基准 SDCBench-X（140 任务）上通过 87/100 通用任务与 39/40 稀有类型任务（GRPO 单独为 84/4，GPT-6.1-sol 为 72/22），在既有 SDCBench 上与 GPT-6.1-sol 持平（19/22）。工程意义：时序约束生成首次有了本地可部署的专用模型与 OpenSTA 奖励的可复现训练/评测链路。（v1：2026-11-29）</p>
+<p><a href="https://arxiv.org/abs/2611.39330">https://arxiv.org/abs/2611.39330</a></p>
+<h3 id="resynp3d-bridging-logic-resynthesis-and-tier-repartitioning-during-3d-ic-placement-optimization">ReSynP3D: Bridging Logic Resynthesis and Tier Repartitioning during 3D IC Placement Optimization</h3>
+<p>将时序驱动的跨层逻辑重综合嵌入布局迭代：用布尔变换与时序感知工艺映射重构关键组合区域，实测跨层延迟惩罚引导重综合、关键度加权局部分层再分配；在 8 个设计、2 个工艺节点的 16 个案例上，布线后频率（WNS 导出）平均提升 9.1%、最高 34.2%，优于开源 Pin-3D。工程意义：把「先定逻辑结构再布局」的传统顺序打破，跨层关键路径优化获得新的自由度。（v1：2026-11-29）</p>
+<p><a href="https://arxiv.org/abs/2611.39504">https://arxiv.org/abs/2611.39504</a></p>
+<h3 id="rtluminate-illuminating-rtl-code-generation-with-assertion-feedback">RTLuminate: Illuminating RTL Code Generation with Assertion Feedback</h3>
+<p>用开源断言挖掘工具从可信参考仿真轨迹提取行为属性，以断言失败反馈迭代精炼开源小语言模型（1.3B–14B）生成的 RTL，全程无需微调；VerilogEval-Human v2 通过率最高提升 34.6 个百分点，RTLLM v2.1 最高提升 22.0 个百分点。工程意义：断言反馈让可本地部署的开源小模型逼近专有大模型，兼顾功能正确性与设计机密保护。（v1：2026-11-30）</p>
+<p><a href="https://arxiv.org/abs/2611.41490">https://arxiv.org/abs/2611.41490</a></p>
+<h3 id="其他论文">其他论文</h3>
+<ul>
+<li>此前提到的 7 篇论文均无新版或无可证实技术变化：NEVA（2611.33346）、TranSAGE（2610.32279）、SpecRead v2（2609.33699）、MOSAIC（2611.31733）、IMPACT（2610.39040）、SentryWard（2611.33817）无新版；DuoArchitect（2611.31983）已出 v2（2026-11-29），但 v1/v2 摘要逐字相同，未见可证实技术变化。</li>
+<li>相邻领域新论文：DRAM 延迟模型（2611.38375，LLM agent 合成 DRAM 延迟模型，存储器仿真建模）；AGNN 硬件木马检测（2611.40534，GNN 硬件木马识别，安全相邻领域）；SchGen v2（2605.30345，PCB 原理图生成，板级相邻领域；v2 变化未核实）；sail-x86（2611.40606，x86-64 形式化与全系统执行，体系结构形式方法相邻领域）。</li>
+<li>会议渠道：DAC 2027 投稿截止 11 月 11/18 日已过、尚无接收公布；ASP-DAC 2027 程序页已上线（含 Agentic Physical Design with OpenROAD 教程、LLMs for IC Design 专题），但程序发布时间是否在本期时段内无法核实；DATE 2027 接收消息为 11 月 17 日；ICCAD/ISPD/MLCAD 无新接收或发布消息。</li>
+</ul>
+<hr>
+<h2 id="开源生态">开源生态</h2>
+<p>本期无正式发布：各仓库最新 release 均在本期时段之前（最近的是 Verible v0.0-4306-g230db676，2026-11-30T19:42:18Z，上期已报道）。以下均为已合并、尚未随版本发布的变更。</p>
+<h3 id="重点更新">重点更新</h3>
+<p><strong>OpenROAD（2 项）</strong></p>
+<ul>
+<li>同步上游 parallaxsw/OpenSTA 12/01 master（含 Tcl 9 支持、write_sdc 延迟标志修复 #585/#586/#591 等），OpenROAD 侧适配调用方（#12535）。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12535">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12535</a></li>
+<li>详细布局像素结构体由 48B 压至 16B、Grid::pixels_ 扁平化，布局内存占用显著下降（#12453）。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12453">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12453</a></li>
+</ul>
+<p><strong>OpenSTA（2 项）</strong></p>
+<ul>
+<li>上游同步合集：Tcl 9 支持、write_sdc 延迟标志修复（#585/#586/#591）、Sta::replaceEquivCellBefore、废弃 API 移除等（#504）。<a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/504">https://github.com/The-OpenROAD-Project/OpenSTA/pull/504</a></li>
+<li>write_sdc 对标准集合异常命名的写入修正（#498）。<a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/498">https://github.com/The-OpenROAD-Project/OpenSTA/pull/498</a></li>
+</ul>
+<p><strong>Yosys（3 项）</strong></p>
+<ul>
+<li>setundef 忽略 meminit 单元，避免误删初始化单元（#6588）。<a href="https://github.com/YosysHQ/yosys/pull/6588">https://github.com/YosysHQ/yosys/pull/6588</a></li>
+<li>链接式 abc pass 支持多线程，并行综合提速（#6458）。<a href="https://github.com/YosysHQ/yosys/pull/6458">https://github.com/YosysHQ/yosys/pull/6458</a></li>
+<li>smtbmc 对 1-bit/Bool 触发器的 witness 处理修复（形式验证正确性）（#6563）。<a href="https://github.com/YosysHQ/yosys/pull/6563">https://github.com/YosysHQ/yosys/pull/6563</a></li>
+</ul>
+<p><strong>Verilator（5 项 PR + 9 项直接提交）</strong></p>
+<ul>
+<li>拆分出的非阻塞赋值延迟句柄上 VAccess 访问修复（#9441）。<a href="https://github.com/verilator/verilator/pull/9441">https://github.com/verilator/verilator/pull/9441</a></li>
+<li>检查器误拒无类型 property 端口修复（#9436）。<a href="https://github.com/verilator/verilator/pull/9436">https://github.com/verilator/verilator/pull/9436</a></li>
+<li>整数除法取整与 IEEE 不一致修复（maxint/-1 情形）（#9430）。<a href="https://github.com/verilator/verilator/pull/9430">https://github.com/verilator/verilator/pull/9430</a></li>
+<li>内联约束中静态字段引用修复（#9416）。<a href="https://github.com/verilator/verilator/pull/9416">https://github.com/verilator/verilator/pull/9416</a></li>
+<li>断言后带空 action_block 的 else 分支修复（#9360）。<a href="https://github.com/verilator/verilator/pull/9360">https://github.com/verilator/verilator/pull/9360</a></li>
+<li>直接提交：输出端口内条件逻辑新增报错（a9f81f64b5a3，#2541，<a href="https://github.com/verilator/verilator/commit/a9f81f64b5a3%EF%BC%89%EF%BC%9B%E9%80%92%E5%BD%92%E6%8E%A5%E5%8F%A3%E6%8F%92%E5%85%A5%E5%90%8C%E5%90%8D%E5%8F%8C%E7%AC%A6%E5%8F%B7%E4%BF%AE%E5%A4%8D%EF%BC%8809f3d9b72ada%EF%BC%8C#7813%EF%BC%8Chttps://github.com/verilator/verilator/commit/09f3d9b72ada%EF%BC%89%EF%BC%9Balways_latch">https://github.com/verilator/verilator/commit/a9f81f64b5a3）；递归接口插入同名双符号修复（09f3d9b72ada，#7813，https://github.com/verilator/verilator/commit/09f3d9b72ada）；always_latch</a> 内事件控制缺失的 IEEE 报错补齐（e50eb807dab8，与 #9405 的 ALWNIWAIT 同属 always 组合化收紧簇，<a href="https://github.com/verilator/verilator/commit/e50eb807dab8%EF%BC%89%EF%BC%9B%E5%90%AB">https://github.com/verilator/verilator/commit/e50eb807dab8）；含</a> fork..join_none 的 always 被误转为组合逻辑修复（eb5a00532a8a，#9265，<a href="https://github.com/verilator/verilator/commit/eb5a00532a8a%EF%BC%89%EF%BC%9B%E7%AD%89%E5%BE%85%E4%BA%8B%E4%BB%B6%E7%9A%84">https://github.com/verilator/verilator/commit/eb5a00532a8a）；等待事件的</a> always 被误转为组合逻辑修复（b7b673d3502e，<a href="https://github.com/verilator/verilator/commit/b7b673d3502e%EF%BC%89%EF%BC%9B%E5%86%B2%E7%AA%81%E4%B8%89%E6%80%81%E9%A9%B1%E5%8A%A8%E5%88%9B%E5%BB%BA%E4%BF%AE%E5%A4%8D%EF%BC%88b90547e6d5ac%EF%BC%8C#7071%EF%BC%8Chttps://github.com/verilator/verilator/commit/b90547e6d5ac%EF%BC%89%EF%BC%9B%E9%9D%9E%E5%86%85%E8%81%94%E5%87%BD%E6%95%B0%E7%9A%84">https://github.com/verilator/verilator/commit/b7b673d3502e）；冲突三态驱动创建修复（b90547e6d5ac，#7071，https://github.com/verilator/verilator/commit/b90547e6d5ac）；非内联函数的</a> strobe/monitor 修复（e9da9e58ec6c，#9418，<a href="https://github.com/verilator/verilator/commit/e9da9e58ec6c%EF%BC%89%EF%BC%9B%E5%B8%A6">https://github.com/verilator/verilator/commit/e9da9e58ec6c）；带</a> NBA 延迟的虚接口/类句柄修复（9b778ea391bb，#9420，<a href="https://github.com/verilator/verilator/commit/9b778ea391bb%EF%BC%89%EF%BC%9B%E5%90%AB">https://github.com/verilator/verilator/commit/9b778ea391bb）；含</a> fork..join_none 的任务过早执行修复（81e1ddf406fb，#9419，<a href="https://github.com/verilator/verilator/commit/81e1ddf406fb%EF%BC%89%E3%80%82">https://github.com/verilator/verilator/commit/81e1ddf406fb）。</a></li>
+</ul>
+<p><strong>CIRCT（13 项）</strong></p>
+<ul>
+<li>FIRRTL registry 四件套：新增 registry 类型与操作（#11617，<a href="https://github.com/llvm/circt/pull/11617%EF%BC%89%EF%BC%9Bregistry">https://github.com/llvm/circt/pull/11617）；registry</a> 的解析与输出（#11619，<a href="https://github.com/llvm/circt/pull/11619%EF%BC%89%EF%BC%9Bregistry">https://github.com/llvm/circt/pull/11619）；registry</a> 降至 OM（#11618，<a href="https://github.com/llvm/circt/pull/11618%EF%BC%89%EF%BC%9B%E9%AA%8C%E8%AF%81">https://github.com/llvm/circt/pull/11618）；验证</a> registry 插入流程（#11692，<a href="https://github.com/llvm/circt/pull/11692%EF%BC%89%E3%80%82">https://github.com/llvm/circt/pull/11692）。</a></li>
+<li>Arc 新增基础 LLHD 信号/探针/赋值支持（#11507）。<a href="https://github.com/llvm/circt/pull/11507">https://github.com/llvm/circt/pull/11507</a></li>
+<li>AggregateToComb 对聚合类型寄存器合法化（#11685）。<a href="https://github.com/llvm/circt/pull/11685">https://github.com/llvm/circt/pull/11685</a></li>
+<li>MooreToCore 在 wait_event 中观测 net 值（#11675，<a href="https://github.com/llvm/circt/pull/11675%EF%BC%89%EF%BC%9BMooreToCore">https://github.com/llvm/circt/pull/11675）；MooreToCore</a> 延迟 net 赋值降级（#11669，<a href="https://github.com/llvm/circt/pull/11669%EF%BC%89%E3%80%82">https://github.com/llvm/circt/pull/11669）。</a></li>
+<li>HoistNets 后增加公共子表达式消除（#11674）。<a href="https://github.com/llvm/circt/pull/11674">https://github.com/llvm/circt/pull/11674</a></li>
+<li>LLHD Sig2Reg 支持 net（#11604，<a href="https://github.com/llvm/circt/pull/11604%EF%BC%89%EF%BC%9BLLHD">https://github.com/llvm/circt/pull/11604）；LLHD</a> 新增信号投影操作的 net 等价形式（#11602，<a href="https://github.com/llvm/circt/pull/11602%EF%BC%89%E3%80%82">https://github.com/llvm/circt/pull/11602）。</a></li>
+<li>LowerDomains 中域汇点的读经 wire 路由（#11654）。<a href="https://github.com/llvm/circt/pull/11654">https://github.com/llvm/circt/pull/11654</a></li>
+<li>HWToBTOR2 输出 assert/assume 标签（形式验证可用性）（#11680）。<a href="https://github.com/llvm/circt/pull/11680">https://github.com/llvm/circt/pull/11680</a></li>
+</ul>
+<p><strong>cocotb</strong></p>
+<ul>
+<li>Verilator 仿真在 vpi_finish 后停止求值设计（仿真语义修正）（#5944）。<a href="https://github.com/cocotb/cocotb/pull/5944">https://github.com/cocotb/cocotb/pull/5944</a></li>
+</ul>
+<p><strong>librelane（2 项）</strong></p>
+<ul>
+<li>ODB ECO 二极管插入改进（#1087）。<a href="https://github.com/librelane/librelane/pull/1087">https://github.com/librelane/librelane/pull/1087</a></li>
+<li>openroad STA 流程新增报告最大时钟频率（#835）。<a href="https://github.com/librelane/librelane/pull/835">https://github.com/librelane/librelane/pull/835</a></li>
+</ul>
+<p><strong>nextpnr（3 项）</strong></p>
+<ul>
+<li>Gowin DSP 链仅标记 sbo/sbi 链尾（链处理修正）（#1967）。<a href="https://github.com/YosysHQ/nextpnr/pull/1967">https://github.com/YosysHQ/nextpnr/pull/1967</a></li>
+<li>MULT 配对限制扩展至 PADD（#1963）。<a href="https://github.com/YosysHQ/nextpnr/pull/1963">https://github.com/YosysHQ/nextpnr/pull/1963</a></li>
+<li>GateMate 仅对 C_* mux 配置选中的 CPLINES 弧计时（时序正确性）（#1964）。<a href="https://github.com/YosysHQ/nextpnr/pull/1964">https://github.com/YosysHQ/nextpnr/pull/1964</a></li>
+</ul>
+<p><strong>Surelog（2 项）</strong></p>
+<ul>
+<li>展开作裸 else 分支的 loop generate 结构（elaborate 修复）（#4348）。<a href="https://github.com/chipsalliance/Surelog/pull/4348">https://github.com/chipsalliance/Surelog/pull/4348</a></li>
+<li>非阻塞事件控制中的 automatic 变量处理修正，删除重复诊断 CP0387（#4347）。<a href="https://github.com/chipsalliance/Surelog/pull/4347">https://github.com/chipsalliance/Surelog/pull/4347</a></li>
+</ul>
+<p><strong>UHDM</strong></p>
+<ul>
+<li>class_defn implements 支持、层次化 enum 常量、未绑定 tf 名称绑定修复（#1231）。<a href="https://github.com/chipsalliance/UHDM/pull/1231">https://github.com/chipsalliance/UHDM/pull/1231</a></li>
+</ul>
+<p><strong>Icarus Verilog（5 项）</strong></p>
+<ul>
+<li>tgt-vvp 统一向量数组归约实现（#1896）。<a href="https://github.com/steveicarus/iverilog/pull/1896">https://github.com/steveicarus/iverilog/pull/1896</a></li>
+<li>静态初始化器调用静态方法导致编译器 abort 修复（#1900）。<a href="https://github.com/steveicarus/iverilog/pull/1900">https://github.com/steveicarus/iverilog/pull/1900</a></li>
+<li>反向拷贝 unpacked 数组时元素顺序修复（#1899）。<a href="https://github.com/steveicarus/iverilog/pull/1899">https://github.com/steveicarus/iverilog/pull/1899</a></li>
+<li>复制函数调用时保留宽度与有符号性（#1897）。<a href="https://github.com/steveicarus/iverilog/pull/1897">https://github.com/steveicarus/iverilog/pull/1897</a></li>
+<li>vvp 空队列索引越界读修复（#1884）。<a href="https://github.com/steveicarus/iverilog/pull/1884">https://github.com/steveicarus/iverilog/pull/1884</a></li>
+</ul>
+<p><strong>LiteX</strong></p>
+<ul>
+<li>以太网时序约束将收发器输出时钟纳入异步组（时序约束正确性）（#2834）。<a href="https://github.com/enjoy-digital/litex/pull/2834">https://github.com/enjoy-digital/litex/pull/2834</a></li>
+</ul>
+<h3 id="其他动态-1">其他动态</h3>
+<ul>
+<li>Surelog #4346：sv-tests 扩展（interface classes、randsequence、type operator、1364 keywords、Icarus 回归，测试套件扩充）。</li>
+<li>UHDM #1232：UhdmLint 未绑定 tf 名称仅在 $unit 函数内报告（诊断范围收紧）。</li>
+<li>Netgen 直接提交批 4 项（03488de、fec28427、8968c50c、7b15c3ed，12 月 1 日）：2d boundary layers 系列（按边描述符/名称选择边界、保留层域材料名、新边不再复用几何边）。Netgen 为通用网格生成器，EDA 边缘性强。</li>
+<li>Netgen 另有直接提交 40e98901「curved prisms: conforming quad- and trig-face shapes」（11 月 30 日）。</li>
+<li>KLayout #2565（MacPorts Ruby 3.4.13，CI）已合并。</li>
+</ul>
+<h3 id="持续关注">持续关注</h3>
+<p>Verilator #9210/#9219 合并后 master 测试失败仍无可认定的修复：#9202 仍 open（created 2026-11-13T15:20:42Z，updated 2026-11-18T11:52:34Z），#9227 仍为 closed 且未合并（closed_at 2026-11-14T20:40:29Z）；本期 Verilator master 提交无一提及 #9202/#9210/#9219/#9227 或 t_cover_toggle/cover_toggle。</p>
+<p>Surelog/UHDM v1.93 均未发布：最新仍为 v1.92（Surelog 2026-11-28T06:46:14Z、UHDM 2026-11-28T05:39:03Z）；但 v1.93 tag 已存在（两库 tags 前三均为 v1.93/v1.92/v1.91）——即版本已打 tag，release 尚未切割。Surelog #4333 修复的 bug 在 v1.93 同样存在；其修复已于 11 月 30 日合并入 master，须待 v1.93 release 切割后验证是否含修复，本期无法验证。</p>
+<p>CIRCT #11690 已于 2026-12-02T01:02:53Z 合并（属下期时段）；Verilator #9442/#9439/#9438/#9437、OpenROAD #12519/#12478（依赖 bump）尚未合并。</p>
+<p>ORFS、ABC、Slang、Verible、KLayout、OpenDB、OpenRCX、Chisel、sby（YosysHQ/sby）、Chipyard、google/skywater-pdk、iEDA、AiEDA、OpenFASOC、f4pga、Magic、Amaranth、openlane2 本期无实质动态；Netgen 无合并 PR，但有 4 项直接提交（见其他动态）。martoast/OpenRAM、librelane/openlane、The-OpenROAD-Project/LibreLane、chipsalliance/chipyard 四个旧地址均为 404。</p>
+<hr>
+<h2 id="产品与开发者">产品与开发者</h2>
+<h3 id="grus-eda-一日三版-v0173--v0177">Grus EDA 一日三版 v0.17.3 → v0.17.7</h3>
+<p>Grus EDA 一日三版（12 月 1 日 03:43 / 14:09 / 17:12 UTC）。上期提到的 10 条 dev 提交（STA corner sweep、sta-spef-coverage 设计+实现、sta-latch-borrow-prop 规范、drt-attach-refusal-census 规范及 review follow-up 规范）已全部随 v0.17.3 发版（compare v0.17.1&hellip;v0.17.3，67 commits）；本期 dev 工作亦已发版（compare v0.17.3&hellip;v0.17.7，44 commits）：v0.17.6 含 sta-borrow-event-prop、e5-cts-level-repair、drt-displacer-ripup、drt-wave-steer-picorv32、n7-power-gap、sta-latch-borrow-prop；v0.17.7 含 perf-drt-jpeg。限定：单人研究原型，0 star；性能/正确性数字均为作者自报。版本号跳号（无 v0.17.2/4/5；releases 仅列 6 条：v0.17.7/6/3/1、v0.16.0、v0.15.2）。</p>
+<p><a href="https://github.com/grus-systems/grus-eda/releases/tag/v0.17.7">https://github.com/grus-systems/grus-eda/releases/tag/v0.17.7</a></p>
+<h3 id="ic-studio-v0219">IC Studio v0.2.19</h3>
+<p>IC Studio 发布 v0.2.19（12 月 1 日）：发布正文为空，系自动发布；据 main 分支提交标题：Virtuoso bindkeys（自 .cdsinit 导入）、platform builder（layer spec / rules / conventions）、发布 CI 在 RHEL 8.10 / Rocky 8.10 / Ubuntu 上测试 Linux 构建。tag 提交 <code>a5ba9ad</code>（chore: release v0.2.19）。连续第六期发布（v0.2.14→v0.2.19）。</p>
+<p><a href="https://github.com/geniuskey/ic-studio/releases/tag/v0.2.19">https://github.com/geniuskey/ic-studio/releases/tag/v0.2.19</a></p>
+<h3 id="其他动态-2">其他动态</h3>
+<ul>
+<li><strong>Grus EDA</strong>：v0.17.7 之后 1 条未发版 dev 提交（<code>kurena: spec drt-wave-steer-bounded</code>）。</li>
+<li><strong>Moores Lab</strong>：两份新投稿，standings 13→15 行。计数变化：submissions 38→40、entrants 7→9、rated_dimensions 245→257、tokens 482,439,108→498,929,980；samples 仍为 5。两份新投稿：Shounak Das，weighted-round-robin-arbiter，88.4 分，rank 2，提交于 2026-12-01T21:28:12Z；Alex Navarro，axi4-nic-fabric，85.4 分，rank 6，提交于 2026-12-01T02:35:13Z。entrants +2 未完全解释——standings 中新面孔仅 Alex Navarro 一人可定位，另一新增 entrant 未定位；其余 25 份未上榜投稿的原因仍无官方说明。</li>
+<li><strong>vibe-ic</strong>：自动流水线本期 48 版（v1.48.54–v1.49.1）。此前两版的精确发布时间已确认：v1.48.42 = 2026-11-30T01:32:26Z，v1.48.43 = 2026-11-30T02:12:27Z（两版均属上期时段，已在上期批量计入）。</li>
+<li><strong>IC Studio</strong>：发布后 1 条 docs 提交（README）未发版。</li>
+<li><strong>RealPCB</strong>：无代码动态（main 最新提交仍为 2026-11-24T19:07:06Z），stars 仍为 3；11-28T19:38:38Z 的 updated_at bump 原因仍无新证据，维持「高度可能新增 1 star，未证实」。</li>
+<li><strong>ESIRuntime-0.9.0</strong>：API 可见性本期未能确认；Atom feed 仍列该 tag（updated 2026-11-17T20:11:59Z），发布事实不变。</li>
+<li>eda-ops、plainproof、pylogic-eda、QDA、Ergodex AI、ARTL 均无动态；Hacker News 无直接相关原帖；Product Hunt 12 月 1 日上新中无 EDA/芯片设计相关产品（最接近者 TrueDraft CAD 为建筑平面图 CAD，非芯片 EDA、无 AI 成分）。厂商 changelog 无新发布：OrCAD Xplore 官方稿为 2026 年 11 月 9/10 日，Zuken CR-8000 2026 为 2026 年 10 月 20 日，CELUS 12 月 1 日 EE Times electronica 评述仅引述 COO 言论、无新品发布，Fable 5.2 仍为最新。</li>
+</ul>
+<hr>
+<h2 id="社区热议">社区热议</h2>
+<h3 id="ai-wont-break-the-eda-big-three-but-it-may-change-who-gets-to-build-chips">AI Won&rsquo;t Break the EDA Big Three, but It May Change Who Gets to Build Chips</h3>
+<p>Medium 分析长文（12 月 1 日），作者 Jerry Tsou 访谈五位台湾 AI EDA 创始人的一手分析。实质新信息：AIYO（规范生成并验证 RTL）、SiliconMind（客户数据上训练模型）、DigWise（制造数据回流设计）、NeuroShine（多物理仿真）、Pulsaris Lyra（客户实测线长 −2.95%~−3.5%、via 数 −5.8%~−12.25%，均为厂商自报）；Ricursive（AlphaChip 联创）3 亿美元 Series A、40 亿美元估值；AIYO 称 1 名工程师 2 个月可完成 RISC-V 前端项目（作者注明对比口径待确认）。其余为观点分析，无新事件。</p>
+<p><a href="https://medium.com/@jerry_41282/ai-wont-break-the-eda-big-three-but-it-may-change-who-gets-to-build-chips-1269d300a0f5">https://medium.com/@jerry_41282/ai-wont-break-the-eda-big-three-but-it-may-change-who-gets-to-build-chips-1269d300a0f5</a></p>
+<h3 id="chip-design-needs-more-than-frontier-models">Chip Design Needs More Than Frontier Models</h3>
+<p>EE Times 播客（AI with Sally，12 月 1 日），嘉宾 ChipAgents CPO Solaiman Rahim。专家讨论，无新产品事实。核心观点：物理感知模型、持久设计本体、&ldquo;super architect&rdquo;（跨域多目标联合优化）；明确称「从规范自动出可流片芯片」仍非常遥远。<strong>本期由 ChipAgents 赞助，受访者为 ChipAgents CPO，属厂商视角，非独立评测。</strong></p>
+<p><a href="https://www.eetimes.com/podcasts/chip-design-needs-more-than-frontier-models/">https://www.eetimes.com/podcasts/chip-design-needs-more-than-frontier-models/</a></p>
+<h3 id="openais-models-rewrote-chip-circuits-verification-still-has-the-last-word">OpenAI&rsquo;s Models Rewrote Chip Circuits. Verification Still Has the Last Word.</h3>
+<p>Substack 独立批判分析，对 11 月 18 日 OpenAI 报告新增实质观察：模型编辑的代码多为 XLS 而非原生 Verilog；Ho 所称 &ldquo;13% die area&rdquo; 与后文 &ldquo;13%/10% standard-cell area&rdquo; 口径可能不一致；列出五个待核验问题（14% 的 P/P/A 拆分、AMD 是否会自报数据、RISC-V 从规范任务的省略项影响、GPT-Synopsys 数据不训练承诺的可验证性）。（补报，发布于 2026-11-30）</p>
+<p><a href="https://shubhamvermatech.substack.com/p/openais-models-rewrote-chip-circuits">https://shubhamvermatech.substack.com/p/openais-models-rewrote-chip-circuits</a></p>
+<h3 id="其他动态-3">其他动态</h3>
+<ul>
+<li><strong>FieldForge 评论进展</strong>（HN，现 106 分 / 19 评论，上期 97/14；+9 分、+5 评论）：新增 5 条评论内容为 scikit-rf 集总元件建模 vs OpenEMS、全 EM 终验、Jetson Orin 硬件、CUDA 可移植性质疑——无 AI 成分、无新项目数据。</li>
+<li>追踪帖：Frostbite 原帖 689 分 / 372 评论（+2 分，0 新增评论）；OpenAI 芯片设计报告帖 225 分 / 171 评论（0 变化，连续第十期沉寂）；RealPCB 帖 2 分 / 1 评论（0 变化）；Vitalik 长文帖 4 分 / 0 评论（0 变化）。Frostbite 四项跟进（跟进帖、RTL/ISA 发布、SPEC/PARSEC 对比、ASL 详述）均未发布：Architect Labs 博客索引页仅 4 篇，最新仍为 2026-11-18 首发；LinkedIn 官方口径仍为未来计划；二次报道均标注 &ldquo;not released / planned / will come later&rdquo;。Architect Labs 的 GitHub 组织与 X 内容本期未能直接核查，结论基于博客索引页与公开搜索。</li>
+<li>HN 其他内容：Z86 超标量 OoO x86 CPU（SystemVerilog，1 分，无 AI）、Tiny Tapeout Tile 物理设计教程（2 分，教学）、Icey FPGA 板（3 分）、Ternary LLMs on FPGA（1 分，LLM 在 FPGA 上运行）、Kraken Rust→Lean 4 形式验证（2 分，软件 FV）、VeriTok（1 分，未证实与芯片相关）、《AI Agents Can Optimize Machine Code Beyond -O3, with Equivalence Proved in Lean4》（11 分，机器码优化，非 EDA）、Advent of Microarchitecture 2026 系列（教学）、Z2RAM SRAM（67 分，存储器件新闻）、Amazon Trainium3SR/Graviton Nitro（AI 加速器硬件，非 EDA）、Cerebras×Nvidia agentic inference（AI infra）、Nvidia 芯片走私/中国新闻簇（新闻）、《Semiconductor chips are the new oil》（CNBC 原文 11-26）、《What Taiwan Can Teach America About Building a Chip Industry》（NYT 11-30，产业政策）、Frostbite 二次报道批（11-19~11-30 更新，均为 11-18 首发复述，无新数据）、OpenAI 报告二次复述批（electricbuzz、technoajeet、theflashpointnow、<a href="http://eyas.cc">eyas.cc</a>，无新数据）——均主题外或无 AI 成分。</li>
+<li>Reddit 与 X 的原生内容本期未能覆盖，社区结论限于公开搜索可见范围。</li>
+</ul>
+<hr>
+<h2 id="本期小结">本期小结</h2>
+<p>本期是感恩节延期公告的第二个「补报期」：学术 8 篇全部来自感恩节延期公告的又一批论文，内容上形成两条清晰的主线。<strong>第一条是「验证 agent 的闭环化」</strong>：VeriSegue（本地 RL + 云端 LLM，私有 RTL 不出本地）、EvoPath（误路径识别逐条 SAT/SPICE 证据背书）、RTLuminate（断言反馈精炼开源小模型），与上期的 agentic helper assertion 共同指向同一点——验证 agent 正在从「能跑 demo」走向「结论可审计」，而可审计性（确定性证据、形式化检查、本地部署）正是签核场景的硬门槛。<strong>第二条是「时序与物理设计的 agent 化」</strong>：SDCoder（SDC 生成专用模型 + OpenSTA 奖励）、ReSynP3D（3D IC 跨层逻辑重综合进布局迭代），与上期的 PILOT-Agent 一起，把 LLM 引导的优化从 RTL 生成推进到时序约束与物理设计环节。L2P 与 STRATA 则补上了模拟一侧的数据基建（版图即物理监督源、无标签电路图的验证语料）。</p>
+<p>产业侧，Synopsys × NVIDIA 的 GTC DC 展示是 Autopilot 自 9 月 28 日发布以来首次公开的量化进展：11× token 效率与 11% UVM 覆盖率提升（厂商声称）首次把 Nemotron 后训练与验证任务挂钩，OpenShell 在平台内的运行时定位也首次明确；但 GA 仍未宣布，12 月是承诺到期的最后一个月。开源侧延续上期的语义收紧潮：CIRCT 的 FIRRTL registry 四件套与 LLHD net 支持、Verilator 的 always 组合化收紧簇、Surelog/UHDM 的 SystemVerilog 语义收紧，大多是「让非法代码报错、让合法代码通过」的正确性工作，直接影响 RTL 编写与仿真验证环节的工具可信度；OpenSTA 上游同步 Tcl 9 支持与 OpenROAD 的 dpl 内存优化（Pixel 48B→16B）是本期仅有的两处性能/兼容性实质变化。产品侧 Grus EDA 一日三版显示单人原型的迭代速度，但仍需独立验证；社区侧 Medium 长文与 Substack 批判分析从两个方向给出了同一判断——「模型提议、工具裁决、人签核」仍是当前 AI×EDA 的共识形态。</p>
+<hr>
+<h2 id="历史回顾ai-驱动的存算一体与新型存储器芯片设计自动化约-20162026">历史回顾：AI 驱动的存算一体与新型存储器芯片设计自动化（约 2016–2026）</h2>
+<p>日报覆盖当日进展；本节每日深挖一个历史主题，补齐 2026 年 10 月 21 日日报开始之前的 AI × EDA 技术脉络。</p>
+<h3 id="核心结论">核心结论</h3>
+<ol>
+<li><strong>存算一体是「搬运税」倒逼出来的架构，不是器件的附庸。</strong> 冯·诺依曼架构下，DNN 权重搬运的能耗与延迟在 2015 年前后已超过计算本身（Timeloop/Accelergy 教程的经典口径：8 位整数乘法约 0.2 pJ，从 DRAM 取两个操作数约 128 pJ）。ISAAC（ISCA 2016）与 PRIME（ISCA 2016）同年给出同一答案：把矩阵乘法做到存储阵列里去——用忆阻器电导做权重、用基尔霍夫定律做求和。十年后回看，这两篇论文定义了整条线的坐标系：之后所有的模拟存算、数字存算、DRAM 内处理，本质上都是在这个坐标系里换器件、换精度、换商业形态。</li>
+<li><strong>2016–2019 年是「论文定义路线」，2020–2023 年是「硅片检验路线」，2024–2026 年是「商业分化路线」。</strong> 第一阶段的标志是 ISAAC/PRIME/MNSIM/NeuroSim/DNN+NeuroSim/Accelergy——一套从器件到架构的仿真与评估话语成型；第二阶段的标志是 IBM HERMES 64 核 PCM 芯片（<em>Nature Electronics</em> 2023）、三星 HBM-PIM（2021）、SK hynix GDDR6-AiM（ISSCC 2022）、TetraMem 2,048 电导态（<em>Nature</em> 2023）——存算第一次有了可测量的硅片精度、面积与能效数字；第三阶段的标志是商业路线的分叉：模拟路线（Mythic 2022 年底险些断粮、2023 年 1,300 万美元续命）、数字路线（d-Matrix Corsair 2024 年 11 月发布）、电荷域路线（EnCharge EN100 2025 年 5 月发布），以及 Untether AI 2025 年 6 月停止硬件业务——「谁能交付可编程、可量产的芯片」成了比「谁的 TOPS/W 高」更硬的筛选器。</li>
+<li><strong>「模拟 vs 数字」之争的实际结果是各安其位，而非一方胜出。</strong> 模拟存算在单位面积能效上占优，但 ADC 开销、器件变异、编程精度与良率始终是税；数字存算（d-Matrix DIMC、Untether at-memory SRAM 阵列、SRAM 数字 CIM 宏）放弃了模拟的密度红利，换来标准数字流程、可综合性与可测试性。十年共识：边缘小模型（语音唤醒、视觉）是模拟存算唯一兑现量产的场景（Syntiant NDP100/NDP120 出货超千万片，截至 2021 年 1 月）；数据中心大模型推理至今仍是数字存算与 GPU/HBM 的战场，模拟存算没有拿下可验证的份额。</li>
+<li><strong>存算的 EDA 接口至今没有「编译器时刻」。</strong> 与传统 EDA 不同，存算设计自动化的核心矛盾不在布局布线，而在「器件—电路—架构—算法」四层之间的接口：权重映射、量化感知训练、变异性建模、ADC/外围电路代价估计，每一层都有自己的工具（NeuroSim、AIHWKit、Timeloop/Accelergy、CiMLoop），但四层之间没有统一的中间表示与签核标准。最接近「编译器」的东西是 DNN+NeuroSim 的「算法到硬件自动映射」与 AIHWKit 的「Analog Tile」抽象，但两者都是仿真/评估框架，不是生成 GDS 的综合工具。存算编译器至今仍是研究空白，而非产品。</li>
+<li><strong>LLM/agent 时代给存算加了两个新变量，也暴露了一个旧短板。</strong> 新变量一：大模型推理的权重规模与 KV 缓存使「存内计算」的经济性论证从 CNN 时代的「权重 stationary」扩展到「KV stationary」，d-Matrix Corsair 直接以 Llama 3 8B/70B 的 token/s 作为卖点；新变量二：LLM/agent 正在进入存算设计流程本身（以 CiMLoop 的统计能量模型做快速 DSE、agent 调映射参数），但截至 2026-12-02 仍停留在论文与演示阶段。旧短板：存算芯片的「可编程性」与「可验证性」仍无公开基准——没有一家厂商公布过第三方复现的端到端模型精度与良率数据，TOPS/W 数字基本不可横比。</li>
+</ol>
+<h3 id="背景存算的问题定义与传统路线">背景：存算的问题定义与传统路线</h3>
+<p><strong>问题定义</strong>。冯·诺依曼瓶颈在 DNN 时代的具体形态是「权重搬运税」：一个卷积层或 Transformer 层的权重矩阵远大于片上 SRAM 能容纳的量，推理时权重必须反复从 DRAM/HBM 搬到计算单元。存算一体（Compute-in-Memory, CIM；同义术语 Processing-in-Memory, PIM；近存计算 Near-Data Processing）的基本主张是：把计算做到存储阵列内部或紧邻处，让权重「不动」，只搬运输入激活与部分和。实现方式按计算域分为三支：</p>
+<ul>
+<li><strong>模拟存算（Analog CIM/AIMC）</strong>：以忆阻器（ReRAM/RRAM）、相变存储器（PCM）、磁存储器（MRAM/STT-MRAM/SOT-MRAM）、铁电 FET（FeFET）等新型非易失器件的电导/电阻值表示权重，交叉阵列（crossbar）上输入电压 × 电导、按基尔霍夫电流定律求和，一次完成整个矩阵—向量乘法（MVM）。优点是密度与并行度极高；代价是 ADC/DAC 开销、器件非理想性（非线性、变异、漂移、有限耐久）与编程精度。</li>
+<li><strong>数字存算（Digital CIM/DIMC）</strong>：在 SRAM 阵列内或紧邻处嵌入数字乘加逻辑（如 d-Matrix 的 DIMC、Untether 的 at-memory SRAM 阵列、学术界的 SRAM 数字 CIM 宏），用标准 CMOS 数字电路做 MVM。优点是可综合、可测试、精度可控、能进标准数字流程；代价是放弃了模拟的密度与能效红利。</li>
+<li><strong>DRAM 内处理（DRAM PIM）</strong>：在 DRAM 芯片或模组内加轻量计算单元（三星 HBM-PIM、SK hynix GDDR6-AiM、AXDIMM），利用 DRAM 的 bank 级并行带宽。优点是容量大、与现有内存接口兼容；代价是计算能力弱（HBM-PIM 仅 9 条指令左右的轻量单元），只适合访存受限（memory-bound）的工作负载。</li>
+</ul>
+<p><strong>传统路线（存算之前）</strong>。在 2016 年之前，DNN 加速器的主流是「近存」而非「存内」：DaDianNao（2014）把 eDRAM 紧贴神经功能单元（NFU），权重仍需搬运到 NFU；Eyeriss（ISCA 2016）靠数据流与复用把搬运降到最低，但计算与存储仍是分离的模块。传统存储器编译只解决「生成一个符合时序/面积的 SRAM 宏」，不解决「让存储器自己算」。传统 SoC 集成做法是把 SRAM/DRAM 当作黑盒 IP，计算单元通过总线或 NoC 访问——这正是存算要打破的接口。2016 年之前的新型存储器研究则集中在「做更好的存储器」（密度、耐久、速度），而非「让存储器做计算」；HP 实验室 2008 年的忆阻器工作（Strukov 等，<em>Nature</em>）提供了器件物理基础，但从器件到「全功能加速器」之间隔了八年，直到 ISAAC/PRIME 才补上架构层。</p>
+<p><strong>代价与瓶颈</strong>。存算的四项结构性代价在十年里没有一项被彻底解决，只是被不同路线以不同方式分摊：（1）<strong>精度税</strong>：模拟 MVM 的有效精度通常只有 3–4 位（IBM HERMES 芯片实测，2023），需要量化感知训练、比特切片（bit-slicing）与多相读出补偿；（2）<strong>外围税</strong>：ADC 常占模拟 CIM 宏面积与功耗的大头，ISAAC 的核心贡献之一正是降低 ADC 开销的数据编码；（3）<strong>变异与良率税</strong>：器件间变异、周期变异、漂移与温度敏感性使「一次编程、终身使用」的承诺打折扣，需要片上校准与重编程；（4）<strong>可编程性税</strong>：权重一旦写入阵列，更换模型意味着重编程（慢、耗能、损耗耐久），存算芯片本质上是「权重静态」的加速器，与 GPU 的通用性不在同一维度。</p>
+<h3 id="时间线">时间线</h3>
+<p><strong>2016-06｜ISAAC：第一款全功能 ReRAM 交叉阵列 CNN 加速器架构（ISCA 2016）。</strong> Shafiee 等，犹他大学 × HP Labs，「ISAAC: A Convolutional Neural Network Accelerator with In-Situ Analog Arithmetic in Crossbars」，ISCA 2016。提出流水线架构（每层专用交叉阵列 + eDRAM 级间缓冲）、降低 ADC 开销的数据编码；当时声称相对 DaDianNao 吞吐量 14.8×、能效 5.5×、计算密度 7.5×（均为仿真估计，非硅片实测）。后来共识：ISAAC 成为模拟存算引用量最大的架构论文之一，但其数字是「架构仿真」而非流片结果——这一点常被后来的产品宣传混淆。<a href="https://www-old.cs.utah.edu/~rajeev/pubs/isca16.pdf">https://www-old.cs.utah.edu/~rajeev/pubs/isca16.pdf</a></p>
+<p><strong>2016-06｜PRIME：可变形的 ReRAM 主存内神经网络计算（ISCA 2016）。</strong> Chi 等，UCSB × HP Labs × 清华，「PRIME: A Novel Processing-in-Memory Architecture for Neural Network Computation in ReRAM-based Main Memory」，ISCA 2016（6 月 18–22 日，首尔；DOI: 10.1109/ISCA.2016.13）。把一部分 ReRAM 主存阵列配置为 NN 加速器、其余仍作普通内存（「全功能子阵列」概念）；当时声称相对 NPU 性能约 2,360×、能耗约 895×（仿真估计，基线选择有争议）。后来共识：PRIME 的「可变形主存」思想影响深远，但 2,360× 这类数字是「相对弱基线 + 理想器件假设」的产物，不可作产品级解读；其真正遗产是「存储器可按需在存储与计算之间切换」的架构思想。<a href="https://safari.ethz.ch/architecture/fall2023/lib/exe/fetch.php?media=prime_nn_reram.pdf">https://safari.ethz.ch/architecture/fall2023/lib/exe/fetch.php?media=prime_nn_reram.pdf</a></p>
+<p><strong>2016-03｜MNSIM：第一个忆阻器神经形态系统行为级仿真平台（DATE 2016）。</strong> Xia 等，清华 × UCSB × ASU，「MNSIM: Simulation Platform for Memristor-based Neuromorphic Computing System」，DATE 2016（3 月 16 日报告）。提出分层结构与行为级精度模型（互连线与非理想器件因素导致的计算误差率，与 SPICE 误差 &lt;1%）；当时声称相对 SPICE 加速 7,000× 以上。后来共识：MNSIM 2.0（GLSVLSI 2020）继续演进，但其代码公开可用性未确认——「仿真平台」与「开源可用」之间有距离。<a href="https://nicsefc.ee.tsinghua.edu.cn/%2Fnics_file%2Fpdf%2Fpublications%2F2016%2FDATE16_185.pdf">https://nicsefc.ee.tsinghua.edu.cn/%2Fnics_file%2Fpdf%2Fpublications%2F2016%2FDATE16_185.pdf</a></p>
+<p><strong>2017｜NeuroSim：器件—电路—算法分层基准框架（IEDM 2017）。</strong> Chen, Peng &amp; Yu，「NeuroSim: A Circuit-Level Macro Model for Benchmarking Neuro-Inspired Architectures」，IEDM 2017。从晶体管/模拟突触器件特性出发，逐层估计芯片面积、延迟、动态能耗与漏电；支持 SRAM、RRAM、PCM、STT-MRAM、FeFET。后来共识：NeuroSim 成为存算领域事实上的标准评估框架，被 Intel、三星、台积电、SK hynix 等产业界研究者使用；其 2021 年验证工作用台积电 40nm RRAM 的 16-kb CIM 宏后仿真数据做了校准。<a href="https://shimeng.ece.gatech.edu/downloads/">https://shimeng.ece.gatech.edu/downloads/</a></p>
+<p><strong>2019｜DNN+NeuroSim：端到端基准框架（IEDM 2019）与 Accelergy/Timeloop 存算扩展（ICCAD 2019 / ISPASS 2019–2020）。</strong> Peng 等，「DNN+NeuroSim: An End-to-End Benchmarking Framework for Compute-in-Memory Accelerators with Versatile Device Technologies」，IEDM 2019（32.5.1–4）；把 NeuroSim 电路宏模型与 PyTorch 接合，支持硬件兼容的量化训练与 VGG/ResNet/ViT 在 CIFAR/ImageNet 上的芯片级面积、能效与吞吐量评估。同年，Wu, Emer &amp; Sze 发表 Accelergy（ICCAD 2019），Wu, Sze &amp; Emer 发表面向 PIM 的架构级能量/面积估计器（ISPASS 2020），当时声称对 PIM 加速器设计的总能量估计准确率 95%（作者自评）；Timeloop（Parashar 等，ISPASS 2019）提供映射搜索。后来共识：这两条线是互补的——DNN+NeuroSim 是「器件—电路—算法」纵向打通，Timeloop/Accelergy 是「架构—映射」横向搜索；但两者都停在「评估」而非「综合」，不生成版图。<a href="https://ieee-ceda.org/media/dnnneurosim-v20-end-end-benchmarking-framework-compute-memory-accelerators-chip-training">https://ieee-ceda.org/media/dnnneurosim-v20-end-end-benchmarking-framework-compute-memory-accelerators-chip-training</a> ；<a href="http://accelergy.mit.edu/accelergy_ISPASS.pdf">http://accelergy.mit.edu/accelergy_ISPASS.pdf</a></p>
+<p><strong>2020-11 / 2021-06｜Mythic 首款模拟矩阵处理器：从「行业首款」宣布到 M1076 上市。</strong> 2020 年 11 月 20–23 日，Mythic 宣布业界首款模拟矩阵处理器（Analog Matrix Processor, AMP）；2021 年 6 月 7–8 日，M1076 AMP 正式发布：单芯片最高 25 TOPS、3 W 功耗包络（厂商声称），76 个 AMP tile，M.2 卡形态，面向视频分析（目标检测、分类、深度估计）。当时的声称是「比典型 SoC/GPU 方案低 10 倍功耗」；后来的实际结果：M1076 确实出货（eeNews 2023 年 3 月称已向 Lockheed Martin 等客户供货），但公司 2022 年 11 月耗尽现金、裁员重组，2023 年 3 月 9 日才以 1,300 万美元续命融资与 CEO 换人（Dave Fick 接任）续存——「首款模拟 AI 芯片量产」与「商业上险些倒闭」同时成立。<a href="https://techcrunch.com/2023/03/09/ai-chip-startup-mythic-rises-from-the-aches-with-13m-new-ceo/">https://techcrunch.com/2023/03/09/ai-chip-startup-mythic-rises-from-the-aches-with-13m-new-ceo/</a> ；M1076 发布见 <a href="https://venturebeat.com/ai/mythic-launches-analog-ai-processor-that-consumes-10-times-less-power">https://venturebeat.com/ai/mythic-launches-analog-ai-processor-that-consumes-10-times-less-power</a></p>
+<p><strong>2021-01｜Syntiant NDP120：模拟存算唯一兑现千万级量产的案例。</strong> Syntiant 2021 年 1 月 6 日发布第二代 NDP120（Syntiant Core 2，相对 Core 1 张量吞吐量 25×，厂商声称）；公司称截至 2021 年 1 月已出货超 1,000 万片（NDP100/NDP101 在前），获 Amazon Alexa 认证。NDP100 于 2018 年 3 月 tape-out，基于闪存单元的近存/模拟计算，面向始终在线的语音唤醒与音频传感。后来共识：Syntiant 是模拟存算商业化最成功的案例，但其成功恰恰因为「场景极小」（关键词检测、毫瓦级功耗、7M 参数以内）——把模拟存算的精度与可编程性短板藏进了场景约束里。另据 2025 年行业评述称 Syntiant 后续已放弃模拟设计转向数字（仅见二手评述，未核实）。<a href="https://www.syntiant.com/press-release/syntiant-introduces-second-generation-ndp120-deep-learning-processor-for-audio-and-sensor-apps/">https://www.syntiant.com/press-release/syntiant-introduces-second-generation-ndp120-deep-learning-processor-for-audio-and-sensor-apps/</a></p>
+<p><strong>2021-02｜三星 HBM-PIM（Aquabolt-XL）：DRAM 大厂第一次把计算放进量产内存。</strong> 三星 2021 年 2 月推出业界首款 HBM-PIM（Aquabolt-XL，在 HBM2 Aquabolt 内集成 AI 处理功能）；2021 年 8 月 Hot Chips 33 上公布与 Xilinx Virtex UltraScale+（Alveo）加速器的集成测试：系统性能约 2.5×、能耗降低 60% 以上（厂商声称，语音识别网络）。同期推出 AXDIMM（DRAM 模组内处理）与 LPDDR5-PIM。后来共识：三星计划 2022 年上半年完成 PIM 标准化，但截至 2026-12-02 未见 HBM-PIM 成为独立量产产品线的公开证据——DRAM PIM 停留在「样品 + 合作测试」阶段，未进入主流 AI 加速器供应链。<a href="https://news.samsung.com/global/samsung-brings-in-memory-processing-power-to-wider-range-of-applications">https://news.samsung.com/global/samsung-brings-in-memory-processing-power-to-wider-range-of-applications</a></p>
+<p><strong>2021-04｜IBM AIHWKit 开源：模拟 AI 从「论文仿真」走向「PyTorch 标配」。</strong> Rasch 等，IBM Research，「A Flexible and Fast PyTorch Toolkit for Simulating Training and Inference on Analog Crossbar Arrays」，arXiv:2104.02184（2021 年 4 月 7 日），投稿 AICAS 2021。把 IBM 内部模拟 AI 仿真核心开源为 PyTorch 工具包（<a href="https://github.com/IBM/aihwkit%EF%BC%89%EF%BC%8C%E6%A0%B8%E5%BF%83%E6%8A%BD%E8%B1%A1%E6%98%AF%E3%80%8CAnalog">https://github.com/IBM/aihwkit），核心抽象是「Analog</a> Tile」，可配置器件非理想性（漂移、噪声、非对称更新），支持 Tiki-Taka 等片上训练算法；后推出轻量版 AIHWKit-Lightning（支持大语言模型）。后来共识：AIHWKit 成为模拟 AI 算法研究的事实标准接口（2023 年 APL Machine Learning 教程专文介绍），但它明确只做功能级仿真、不做性能估计——「精度对不对」归它，「快不快、多少面积」不归它。<a href="https://arxiv.org/html/2104.02184">https://arxiv.org/html/2104.02184</a></p>
+<p><strong>2022-02｜SK hynix GDDR6-AiM：第二家内存大厂的 PIM 样品（ISSCC 2022）。</strong> SK hynix 2022 年 2 月 16 日宣布开发 PIM 技术并推出首款样品 GDDR6-AiM（Accelerator-in-Memory），在 GDDR6（16 Gb/s/pin）内集成处理单元，峰值 1 TFLOPS、1 GHz、16 个 bank 各配一个处理单元；当时声称与 CPU/GPU 搭配时特定计算快 16×、功耗降 80%（厂商声称，初步测试）。ISSCC 2022 论文（Session 11.1）报告 1ynm 1.25V 8Gb 样片。后来共识：SK hynix 将 AiM 组合为面向 LLM 的 AiMX 加速卡（据 2026 年二手整理），但截至 2026-12-02 未见 AiMX 量产出货的官方通稿；2024 年 11 月 17 日 SK hynix 与 TetraMem 签署联合研究 SOW（存算合作），显示内存大厂的策略是「内外两条腿」（自研 DRAM PIM + 投资模拟 CIM 创业公司）。<a href="https://www.hpcwire.com/off-the-wire/sk-hynix-develops-pim-next-gen-ai-accelerator/">https://www.hpcwire.com/off-the-wire/sk-hynix-develops-pim-next-gen-ai-accelerator/</a></p>
+<p><strong>2023-03 / 2023-08｜硅片精度双突破：TetraMem 2,048 电导态与 IBM HERMES 64 核芯片。</strong> 2023 年 3 月 29 日，Rao 等（TetraMem × USC × MIT × UMass），「Thousands of conductance levels in memristors integrated on CMOS」，<em>Nature</em> 615:823–829（DOI: 10.1038/s41586-023-05759-5）：在商业代工厂单片集成的 256×256 忆阻器阵列上实现 2,048 个电导态（11 位/单元），用「去噪」编程抑制电导涨落；此前最高报道不超过约 200 态。2023 年 8 月 10 日，Le Gallo 等（IBM），「A 64-core mixed-signal in-memory compute chip based on phase-change memory」，<em>Nature Electronics</em> 6:680–693（DOI: 10.1038/s41928-023-01010-1）：14nm CMOS + 后段集成 PCM 的 HERMES 芯片，64 个 256×256 AIMC 核、片上通信网络，8 位输入/输出 MVM 最高 63.1 TOPS（低精度单相读）/16.1 TOPS（高精度四相读），9.76/2.48 TOPS/W；实测 MVM 有效精度 3–4 位，CIFAR-10 准确率 92.81%（ResNet，接近软件等效）。后来共识：这两项工作共同把存算从「仿真数字」拉回「硅片数字」——TetraMem 证明了「单器件可存 11 位」，IBM 证明了「64 核全芯片可跑 ResNet/LSTM 且精度接近软件」；但两者都未解决「良率与大规模量产成本」问题，HERMES 至今仍是研究芯片而非产品。<a href="https://www.nature.com/articles/s41586-023-05759-5">https://www.nature.com/articles/s41586-023-05759-5</a> ；<a href="https://research.ibm.com/publications/a-64-core-mixed-signal-in-memory-compute-chip-based-on-phase-change-memory-for-deep-neural-network-inference">https://research.ibm.com/publications/a-64-core-mixed-signal-in-memory-compute-chip-based-on-phase-change-memory-for-deep-neural-network-inference</a></p>
+<p><strong>2024–2026｜商业分化：d-Matrix 的数字路线、EnCharge 的电荷域路线、Untether 的出局。</strong> 2024 年 11 月 19 日，d-Matrix 发布 Corsair：基于 Nighthawk 与 Jayhawk II chiplet（6nm）、数字存内计算（DIMC）、150 TB/s 内存带宽（厂商声称），Llama 3 8B 单服务器 60,000 tokens/s、Llama 3 70B 单机架 30,000 tokens/s（厂商声称）；向早期客户供样，广泛供货计划 2025 年第二季度（该计划是否兑现未确认）。2025 年 2 月 13 日，EnCharge AI 完成超 1 亿美元 B 轮（Tiger Global 领投，累计融资超 1.44 亿美元）；2025 年 5 月 29 日发布 EN100：电荷域模拟存算（以金属线开关电容而非晶体管做 MAC），M.2 卡 200+ TOPS / 8.25 W、四芯片 PCIe 卡约 1 POPS（厂商声称），首轮 Early Access 已满，但未公布量产日期、客户与价格。2025 年 6 月，多家媒体报道 Untether AI 停止硬件业务、工程团队被 AMD 吸纳、speedAI 产品线与 imAIgine SDK 停产（仅见二手报道，未见官方通稿）——2018–2022 年一代 AI 推理芯片创业公司的标志性出局。<a href="https://www.eenewseurope.com/en/d-matrix-launches-corsair-for-ai-inference-without-gpus-hbm/">https://www.eenewseurope.com/en/d-matrix-launches-corsair-for-ai-inference-without-gpus-hbm/</a> ；<a href="https://techcrunch.com/2025/02/13/encharge-raises-100m-to-accelerate-ai-using-analog-chips/">https://techcrunch.com/2025/02/13/encharge-raises-100m-to-accelerate-ai-using-analog-chips/</a> ；<a href="https://www.gamesbeat.com/encharge-ai-unveils-en100-ai-accelerator-chip-with-analog-memory/">https://www.gamesbeat.com/encharge-ai-unveils-en100-ai-accelerator-chip-with-analog-memory/</a></p>
+<h3 id="研究方法与技术对比">研究方法与技术对比</h3>
+<p><strong>三条计算域路线的对比（按「离标准数字流程的距离」排序）：</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>路线</th>
+					<th>代表实现</th>
+					<th>权重载体</th>
+					<th>精度与变异</th>
+					<th>可综合/可测试</th>
+					<th>评估基准</th>
+					<th>局限</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>模拟存算（ReRAM/PCM）</td>
+					<td>ISAAC、PRIME、IBM HERMES、TetraMem MX100</td>
+					<td>忆阻器/PCM 电导</td>
+					<td>有效精度 3–4 位（HERMES 实测）；需量化感知训练与校准</td>
+					<td>否（模拟/混合信号定制设计，依赖 PDK 与器件模型）</td>
+					<td>CIFAR-10 92.81%（HERMES，ResNet）；2,048 电导态（TetraMem，单器件）</td>
+					<td>ADC 开销大；变异/漂移/耐久；重编程慢；良率无公开数据</td>
+			</tr>
+			<tr>
+					<td>模拟存算（闪存/电荷域）</td>
+					<td>Mythic M1076（闪存）、EnCharge EN100（开关电容）</td>
+					<td>闪存晶体管/电容电荷</td>
+					<td>厂商声称 8 位级（未见第三方复现）</td>
+					<td>部分（Mythic 用成熟闪存工艺；EnCharge 称用现有半导体工艺）</td>
+					<td>M1076：25 TOPS/3W（厂商声称）；EN100：200+ TOPS/8.25W（厂商声称）</td>
+					<td>厂商数字无独立基准；Mythic 曾断粮；EN100 未公布客户与量产日期</td>
+			</tr>
+			<tr>
+					<td>数字存算（SRAM/DIMC）</td>
+					<td>d-Matrix Corsair、Untether runAI/speedAI</td>
+					<td>SRAM 数字存储 + 数字 MAC</td>
+					<td>数字精度可控（INT8/FP8/BFP）</td>
+					<td>是（标准数字流程、可综合、可扫描测试）</td>
+					<td>Corsair：Llama 3 8B 60k tokens/s（厂商声称）；runAI200：502 INT8 TOPS（厂商资料）</td>
+					<td>放弃模拟密度红利；仍需证明相对 GPU/HBM 的 TCO 优势；Untether 已出局</td>
+			</tr>
+			<tr>
+					<td>DRAM 内处理</td>
+					<td>三星 HBM-PIM、SK hynix GDDR6-AiM</td>
+					<td>DRAM 单元 + 轻量处理单元</td>
+					<td>数字（FP16 MAC 为主）</td>
+					<td>是（内存工艺 + 有限指令集）</td>
+					<td>HBM-PIM：Alveo 系统 2.5×/能耗 −60%（厂商声称）；AiM：16×/−80%（厂商声称，初步测试）</td>
+					<td>计算能力弱；只适合访存受限负载；未进入主流供应链</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>评估指标与口径提醒</strong>：存算领域没有统一的基准，TOPS/W 数字基本不可横比——必须先问四件事：（1）精度口径（INT8 峰值还是有效精度？HERMES 的 63.1 TOPS 是低精度单相读，16.1 TOPS 才是高精度四相读）；（2）是否含外围（ADC/DAC、片上互连、权重编程能耗是否计入）；（3）模型与数据集（CIFAR-10 ResNet 与 Llama 3 70B 的 token/s 完全不是一回事）；（4）是仿真、样片还是量产（ISAAC/PRIME 的倍数是架构仿真，HERMES 的是硅片实测，Mythic/d-Matrix/EnCharge 的是厂商声称）。凡跨工作比较数字而未统一这四项的，一律按无效处理。</p>
+<p><strong>工具链：四层接口与四类工具：</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>工具</th>
+					<th>层次</th>
+					<th>输入 → 输出</th>
+					<th>开源状态</th>
+					<th>评估与局限</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>NeuroSim / DNN+NeuroSim</td>
+					<td>器件 → 电路 → 算法</td>
+					<td>器件参数 + 网络拓扑 + 数据集 → 面积/延迟/能耗/漏电 + 训练/推理精度</td>
+					<td>开源（GitHub neurosim；MLP+NeuroSim V3.0、DNN+NeuroSim 推理 V1.5/训练 V2.1、3D NeuroSim V1.0、2025 年 1 月新增数字 CIM 版本，佐治亚理工页面）</td>
+					<td>2021 年用台积电 40nm RRAM 16-kb 宏后仿真数据校准；但校准系数本身是「调整因子」，外推到新器件/新节点时可信度下降</td>
+			</tr>
+			<tr>
+					<td>MNSIM / MNSIM 2.0</td>
+					<td>行为级系统仿真</td>
+					<td>阵列参数 + 互连/非理想因素 → 面积/功耗/延迟/计算误差率</td>
+					<td>论文发表（DATE 2016 / TCAD 2017 / GLSVLSI 2020）；代码公开可用性未确认</td>
+					<td>声称相对 SPICE 加速 7,000×、精度模型误差 &lt;1%（作者自评）；无公开可复现的仓库入口</td>
+			</tr>
+			<tr>
+					<td>IBM AIHWKit / AIHWKit-Lightning</td>
+					<td>算法级功能仿真</td>
+					<td>PyTorch 模型 + Analog Tile 配置（器件预设）→ 模拟推理/训练精度</td>
+					<td>开源（<a href="https://github.com/IBM/aihwkit%EF%BC%9BPyPI">https://github.com/IBM/aihwkit；PyPI</a> <code>aihwkit</code>；文档 <a href="http://aihwkit.readthedocs.io">aihwkit.readthedocs.io</a>）</td>
+					<td>唯一覆盖「训练 + 推理 + Tiki-Taka/TTv2/TTv3/TTv4 更新算法」的活跃维护工具；但明确不做性能（面积/能耗）估计，需与 NeuroSim 类工具配合</td>
+			</tr>
+			<tr>
+					<td>Timeloop / Accelergy / CiMLoop</td>
+					<td>架构—映射搜索与能量建模</td>
+					<td>架构 YAML + 工作负载 → 映射空间搜索 + 能量/面积估计</td>
+					<td>开源（Timeloop <a href="https://github.com/NVlabs/timeloop%EF%BC%9BAccelergy">https://github.com/NVlabs/timeloop；Accelergy</a> <a href="http://accelergy.mit.edu/%EF%BC%9BCiMLoop">http://accelergy.mit.edu/；CiMLoop</a> <a href="https://github.com/mit-emze/cimloop%EF%BC%8CarXiv:2405.07259%EF%BC%89">https://github.com/mit-emze/cimloop，arXiv:2405.07259）</a></td>
+					<td>Timeloop/Accelergy 的 PIM 扩展声称能量估计准确率 95%（作者自评）；CiMLoop（2024）补上了「数据值相关的能量模型 + 快速统计探索」，但同行评议与大规模复现状态未确认</td>
+			</tr>
+			<tr>
+					<td>CrossSim / MemTorch / TxSim</td>
+					<td>器件—算法联合仿真</td>
+					<td>器件统计模型 + 网络 → 精度退化评估</td>
+					<td>CrossSim（Sandia，2022）、MemTorch（2020）等开源；据 AIHWKit 教程对照表</td>
+					<td>各工具对「非理想性」的建模口径不统一，同一网络在不同工具下的精度退化数字不可直接比较</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>两项关键算法—硬件协同技术：</strong></p>
+<ul>
+<li><strong>Tiki-Taka 与模拟训练的更新算法族</strong>：器件电导更新的非对称性会给 SGD 引入一个非预期的隐式代价项；Gokmen &amp; Haensch 的 Tiki-Taka（arXiv:1909.07908，2019 年预印本；<em>Front. Neurosci.</em> 2020 年 2 月正式发表）用快慢双阵列的耦合动力系统同时最小化原目标与该隐式代价项，在全连接/卷积/LSTM 网络的仿真中恢复了对称器件下的 SGD 精度。AIHWKit 后续实现了 TTv2（浮点 H 缓冲）、TTv3（chopped-TTv2）、TTv4（AGAD）等变体。注意：全部结论均为仿真，未见 HERMES 级芯片上的大规模片上训练实测。</li>
+<li><strong>量化感知训练与硬件感知映射</strong>：DNN+NeuroSim 的「硬件兼容量化训练」与 AIHWKit 的「Analog Tile + 器件预设」构成同一思想的两面——训练时就把 ADC 量化损失、器件变异与漂移写进损失函数或仿真回路。这是存算设计自动化与传统 EDA 最大的方法差异：传统 EDA 的「签核」是时序/功耗/DRC 的确定性检查，存算的「签核」是「给定器件统计分布，模型精度退化是否在预算内」的统计性论证，至今没有标准化的签核流程。</li>
+</ul>
+<h3 id="商业产品与工具进展">商业产品与工具进展</h3>
+<p><strong>按可证实程度分层写；厂商声称的性能数字一律标注，不作背书。</strong></p>
+<ul>
+<li><strong>Mythic（美国，2012 年创立，原名 Isocline）｜模拟闪存存算｜已出货、曾断粮、已续命</strong>。产品：M1076 AMP（2021 年 6 月发布，25 TOPS/3W，厂商声称）、M2000（下一代，2023 年续命融资时称「即将推向市场」，截至 2026-12-02 量产状态未确认）。客户：Lockheed Martin（据 2023 年 3 月 eeNews 报道供货中）。融资：累计约 1.65 亿美元（截至 2021 年 5 月 C 轮 7,000 万美元后）；2022 年 11 月耗尽现金；2023 年 3 月 9 日 1,300 万美元续命融资（Atreides、DCVC、Lux Capital 等），Dave Fick 由 CTO 升任 CEO；2024 年 6 月 Taner Ozcelik（前 NVIDIA 汽车业务高管）接任 CEO。据 2025–2026 年二手整理称公司 2025 年 12 月宣布 1.25 亿美元 D 轮、2026 年 2 月与本田签联合开发协议、2026 年 5 月收购 Videantis——以上三项仅见二手整理，未见官方通稿逐项核对，列为未确认。适用场景：边缘视频分析（目标检测、分类、深度估计）、国防/无人机。限制：模拟精度与可编程性、M2000 迟迟未量产、公司史上有过现金流断裂。</li>
+<li><strong>Syntiant（美国，2017 年创立）｜闪存近存计算｜已量产、千万级出货</strong>。产品：NDP100/NDP101（Syntiant Core 1，2018 年 3 月 tape-out）、NDP120（2021 年 1 月 6 日发布，Core 2，25× 张量吞吐量，厂商声称，10Ku 单价 6 美元，2021 年夏季量产）。出货：截至 2021 年 1 月超 1,000 万片，获 Amazon Alexa 认证。适用场景：始终在线语音唤醒、关键词检测、音频/传感器融合（耳机、可穿戴、智能家居）。限制：模型规模上限约 7M 参数（NDP120），只覆盖小模型场景；后续是否转向数字路线仅见二手评述，未确认。</li>
+<li><strong>TetraMem（美国，2018 年创立，Joshua Yang × Qiangfei Xia）｜多电平 ReRAM 模拟存算｜已流片、评估套件阶段</strong>。产品：MX100 SoC（65nm，10 个忆阻存算核、每核 256×256 1T1R 阵列 + RISC-V CPU，评估套件配 Instinct 1.4 软件栈；2025 年 <em>Science Advances</em> 论文用其做实时信号处理演示）、Cullinan 架构（2024 年披露，与 Synopsys 合作的 RISC-V 模拟存算 SoC）、MLX300（据第三方整理称 12nm、2026 年 10 月 tape-out；未确认）。科研背书：<em>Nature</em> 2023（2,048 电导态）、<em>Science</em> 2024（高精度模拟计算 SoC，DOI: 10.1126/science.adi9405）。合作：2024 年 11 月 17 日与 SK hynix 签署联合研究 SOW；2025 年 4 月 SK Square 战略投资（金额未披露）。限制：尚未见量产客户与出货数字的官方披露；商业模式在「卖芯片」与「授权 IP」之间摇摆（据 2026 年二手整理）。</li>
+<li><strong>d-Matrix（美国，2019 年创立）｜数字存内计算（DIMC）｜已发布、早期客户供样</strong>。产品：Nighthawk chiplet（2021 年）、Jayhawk/Jayhawk II（2023 年 1 月发布 Jayhawk，BoW chiplet 互连平台）、Corsair（2024 年 11 月 19 日发布，6nm、2,400 TFLOPS INT8 峰值/卡、150 TB/s 内存带宽，厂商声称）。融资：2023 年 9 月 6 日 B 轮 1.1 亿美元（Temasek 领投）。适用场景：数据中心生成式 AI 推理（Llama 3 8B/70B，厂商声称的 token/s 数字见时间线）。限制：广泛供货计划 2025 年第二季度是否兑现未确认；DIMC 的 TCO 优势无第三方复现；公司 2023 年曾因生成式 AI 需求重构架构、推迟原定 2023 年底发布。</li>
+<li><strong>EnCharge AI（美国，2022 年从普林斯顿分拆）｜电荷域模拟存算｜已发布、Early Access 阶段</strong>。产品：EN100（2025 年 5 月 29 日发布，200+ TOPS/8.25W M.2 卡、四芯片 PCIe 卡约 1 POPS，厂商声称；配 PyTorch 软件栈）。技术：以金属线开关电容做 MAC，规避晶体管噪声（据公司自述与 DARPA/TSMC 支持背景）。融资：2025 年 2 月 13 日 B 轮超 1 亿美元（Tiger Global 领投，累计超 1.44 亿美元；DARPA 曾提供 1,860 万美元支持，据 Fast Company）。限制：未公布量产日期、客户、价格与独立基准；「20× 能效」为厂商声称；首轮 Early Access 已满、第二轮待定。</li>
+<li><strong>Untether AI（加拿大，2018 年创立）｜at-memory SRAM 计算｜已停止硬件业务</strong>。产品：runAI200（TSMC 16nm，502 INT8 TOPS、200+ MB SRAM，tsunAImi tsn200 加速卡）、speedAI240（TSMC 7nm，FP8，约 2 PFLOPS，厂商声称；speedAI240 Slim 卡 2024 年 10 月发布）。融资：累计约 1.52 亿美元（2021 年 7 月 20 日 B 轮 1.25 亿美元，Tracker Capital 与 Intel Capital 领投）。结局：2025 年 6 月多家媒体报道公司停止硬件业务、工程团队被 AMD 吸纳、speedAI 与 imAIgine SDK 停产（仅见二手报道，未见官方通稿）。教训：数字存算路线的「可综合性」优势并未转化为商业存活——推理芯片创业的筛选器是客户与量产，不是架构新颖性。</li>
+<li><strong>三星 HBM-PIM / SK hynix GDDR6-AiM｜DRAM 大厂 PIM｜样品与合作测试阶段，未见量产产品线</strong>。两者共同点：内存厂商把 PIM 定位为「内存产品的增值功能」而非独立加速器；共同短板：计算指令集极轻（HBM-PIM 约 9 条指令）、软件栈依赖 TensorFlow 免改代码的承诺未经大规模验证。</li>
+<li><strong>IBM HERMES｜研究芯片，非产品</strong>。64 核 PCM 存算芯片（2023）是 IBM Analog AI 研究项目的成果，未见产品化计划；其价值在方法论（全芯片精度实测、AIHWKit 校准）而非商业。IBM 未公布 HERMES 后续芯片或产品路线图（截至 2026-12-02）。</li>
+</ul>
+<h3 id="开源与实践路线">开源与实践路线</h3>
+<p><strong>可获取的工具：</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>工具</th>
+					<th>获取</th>
+					<th>输入 / 输出</th>
+					<th>备注</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>NeuroSim / DNN+NeuroSim</td>
+					<td>佐治亚理工下载页 <a href="https://shimeng.ece.gatech.edu/downloads/">https://shimeng.ece.gatech.edu/downloads/</a> ；代码仓库 <a href="https://github.com/neurosim/DNN_NeuroSim_V1.2">https://github.com/neurosim/DNN_NeuroSim_V1.2</a> （推理 V1.2）；训练版 V2.1 同仓库系列</td>
+					<td>器件参数 + 网络 + 数据集 → 面积/延迟/能耗/精度</td>
+					<td>CC BY-NC 4.0；MLP+NeuroSim V3.0、DNN+NeuroSim 推理 V1.5/训练 V2.1、3D NeuroSim V1.0；2025 年 1 月新增数字 CIM 版本</td>
+			</tr>
+			<tr>
+					<td>IBM AIHWKit</td>
+					<td><a href="https://github.com/IBM/aihwkit">https://github.com/IBM/aihwkit</a> ；PyPI <code>pip install aihwkit</code>；文档 <a href="https://aihwkit.readthedocs.io/en/latest/">https://aihwkit.readthedocs.io/en/latest/</a> ；轻量版 <a href="https://github.com/IBM/aihwkit-lightning">https://github.com/IBM/aihwkit-lightning</a></td>
+					<td>PyTorch 模型 + Analog Tile 配置 → 模拟推理/训练精度</td>
+					<td>最活跃维护的模拟 AI 工具；含 PCM 硬件校准预设（100 万 PCM 器件芯片数据）；只做功能仿真，不做性能估计</td>
+			</tr>
+			<tr>
+					<td>Timeloop / Accelergy</td>
+					<td>Timeloop <a href="https://github.com/NVlabs/timeloop">https://github.com/NVlabs/timeloop</a> ；Accelergy <a href="http://accelergy.mit.edu/">http://accelergy.mit.edu/</a></td>
+					<td>架构描述 + 工作负载 → 映射搜索 + 能量/面积估计</td>
+					<td>ISPASS 2019 / ICCAD 2019 / ISPASS 2020；PIM 扩展在 Accelergy 框架内</td>
+			</tr>
+			<tr>
+					<td>CiMLoop</td>
+					<td><a href="https://github.com/mit-emze/cimloop">https://github.com/mit-emze/cimloop</a> ；论文 <a href="https://arxiv.org/html/2405.07259v2">https://arxiv.org/html/2405.07259v2</a></td>
+					<td>用户自定义电路 + 架构 YAML → 数据值相关能量模型 + 快速统计探索</td>
+					<td>2024 年预印本；自称比高精度模型快数个数量级（作者自评）；同行评议状态未确认</td>
+			</tr>
+			<tr>
+					<td>MNSIM</td>
+					<td>论文 <a href="https://nicsefc.ee.tsinghua.edu.cn/%2Fnics_file%2Fpdf%2Fpublications%2F2016%2FDATE16_185.pdf">https://nicsefc.ee.tsinghua.edu.cn/%2Fnics_file%2Fpdf%2Fpublications%2F2016%2FDATE16_185.pdf</a> ；公开代码仓库未确认</td>
+					<td>阵列参数 → 面积/功耗/延迟/误差率</td>
+					<td>行为级仿真；代码可用性是本线最明确的开源缺口之一</td>
+			</tr>
+			<tr>
+					<td>CrossSim / MemTorch</td>
+					<td>CrossSim（Sandia，2022）、MemTorch（2020）；对照见 AIHWKit 教程 <a href="https://pubs.aip.org/aip/aml/article/1/4/041102/2923573">https://pubs.aip.org/aip/aml/article/1/4/041102/2923573</a></td>
+					<td>器件统计模型 + 网络 → 精度退化</td>
+					<td>各工具非理想性建模口径不统一，数字不可横比</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>公开 PDK 与硬件入口</strong>：存算没有类似 SKY130 的「开源存算 PDK」——新型存储器器件（ReRAM/PCM/MRAM/FeFET）均无公开 PDK；最接近的实践入口是（1）台积电 40nm RRAM 工艺的已发表宏数据（NeuroSim 2021 年验证论文所用）；（2）TetraMem MX100 评估套件（商业渠道，非开源）；（3）IBM AIHWKit 的 PCM 校准预设（基于 100 万 PCM 器件芯片的实测统计模型）。SkyWater SKY130/GF180MCU 等开源 PDK 只能做数字存算（SRAM CIM）部分的实验，不能做新型器件存算。</p>
+<p><strong>最小验证实验（建议、未运行）</strong>：</p>
+<ol>
+<li>安装 AIHWKit（<code>pip install aihwkit</code>），用其自带教程把一个 CIFAR-10 小网络（如 VGG-8）中的线性层/卷积层替换为 Analog 层，分别用理想器件预设与 PCM 校准预设跑推理，对比精度退化；判断成败的指标：PCM 预设下的精度下降是否在 1–2 个百分点以内，以及漂移仿真后 1 天/1 年的精度变化；</li>
+<li>安装 DNN+NeuroSim（训练 V2.1），跑 VGG-8/CIFAR-10 的硬件兼容量化训练，记录芯片级面积、能效与吞吐量估计，并与同一网络的理想数字基线对比；判断指标：ADC 能耗占总能耗的比例是否超过 50%（若超过，说明该配置下模拟红利已被外围吃掉）；</li>
+<li>（进阶）用 Timeloop/Accelergy 对同一工作负载做映射搜索，比较「权重 stationary」与「输出 stationary」两种映射的能量差异；再用 CiMLoop 的统计模型复核同一映射的能量估计，观察两种工具的能量数字是否在同一数量级——若分歧超过 2×，说明能量建模口径本身就是不确定性来源，应以区间而非单点数字报告。</li>
+</ol>
+<p>以上均为建议，未实际运行；运行结果应以「实验记录」而非「论文数字」为准。</p>
+<h3 id="工程判断与待追踪问题">工程判断与待追踪问题</h3>
+<p><strong>工程判断</strong>：</p>
+<ol>
+<li><strong>存算选型先问四个问题，再看 TOPS/W</strong>：模型是否权重静态（频繁换模型则存算的重编程成本致命）？精度预算多少（有效精度 3–4 位是否可接受，量化感知训练能否补回）？外围占比多少（ADC 能耗是否超过总能耗一半）？良率与重编程耐久有无数据（厂商若拿不出，直接按不可部署处理）？四个问题有一个答不上来，TOPS/W 数字就没有工程意义。</li>
+<li><strong>「模拟做参谋、数字做裁判」在存算线上有另一层含义</strong>：模拟存算的「模拟」部分（MVM）永远需要数字外围做校准、量化和控制，数字部分才是可签核、可测试、可量产的骨架。Mythic 与 Syntiant 的成败分化正说明这一点——Syntiant 把模拟藏进极小的场景约束里、靠数字外围兜底，才兑现了量产；Mythic 想用模拟覆盖通用视觉推理，则在精度与可编程性上付了学费。</li>
+<li><strong>存算的 EDA 缺口不在「缺一个工具」，而在「缺一层接口」</strong>：器件模型（紧凑模型、统计变异）→ 电路宏模型（NeuroSim）→ 算法仿真（AIHWKit）→ 架构搜索（Timeloop/CiMLoop）四层之间没有统一的中间表示，权重映射、量化、变异性三件事在每一层都被重复建模、口径不一。最值得投入的工程方向不是「再写一个仿真器」，而是「定义器件—电路—算法之间的契约」：器件统计分布、ADC 精度、编程误差的三元组，应成为存算 IP 交付的标准附件。</li>
+<li><strong>与经典 ML/GNN/RL、LLM Agent 的方法差异</strong>：存算设计自动化的方法论至今仍是「解析模型 + 仿真搜索」（NeuroSim 的解析电路模型、Timeloop 的映射搜索），GNN/RL 在本线的角色比布局布线线薄得多——只有零星工作用 RL 做映射搜索或用 GNN 做非理想性建模，无系统性突破；LLM Agent 在本线几乎空白（截至 2026-12-02），与 agentic EDA 的热度形成反差。原因：存算的设计空间是「器件物理参数 × 电路拓扑 × 映射策略」的连续—离散混合空间，LLM 既无器件物理的先验，也无可验证的奖励信号（一次 SPICE 级评估的成本太高），agent 目前只能做「调参提议」，不能做「设计裁决」。</li>
+<li><strong>部署风险排序</strong>：良率与变异性（无公开数据，风险最高）&gt; 可编程性与模型更换成本 &gt; 软件栈成熟度（各家 SDK 互不兼容，无统一编译器）&gt; 供应链（新型器件依赖特定代厂工艺，TetraMem 的 256×256 阵列即依赖未具名的商业代工厂）。采购存算芯片前，应要求厂商提供三项证据：第三方复现的端到端精度、量产良率区间、重编程耐久数据——三项缺一，按「研究原型」而非「量产产品」评估。</li>
+</ol>
+<p><strong>待追踪问题</strong>：</p>
+<ul>
+<li>Mythic M2000 是否量产、2025 年 12 月 1.25 亿美元 D 轮与本田合作、Videantis 收购三项二手消息的官方确认（截至 2026-12-02 未逐项核对）。</li>
+<li>d-Matrix Corsair 2025 年第二季度广泛供货是否兑现、早期客户的实测 token/s 与 TCO 数据。</li>
+<li>EnCharge EN100 的量产日期、客户与独立基准；其「电荷域」路线的硅片实测精度与良率。</li>
+<li>TetraMem MLX300（12nm，据称 2026 年 10 月 tape-out）的官方确认与 MX100 评估套件的客户反馈。</li>
+<li>Untether AI 停止硬件业务的官方口径（截至本期仅见二手报道）与 AMD 吸纳团队后的技术去向。</li>
+<li>FeFET 存算与 SRAM 数字存算的 ISSCC 级代表性流片：本期未系统梳理，是明确的覆盖缺口（FeFET 器件在 NeuroSim 中有支持，但代表性芯片工作未逐项核对）。</li>
+<li>LLM/agent 进入存算设计流程的首个可验证案例：CiMLoop 统计模型 + agent 做映射搜索、LLM 生成存算编译器中间表示，目前均无公开可复现的演示。</li>
+<li>存算基准的建立：是否存在类似 MLPerf 的「存算精度 + 能效」联合基准？截至 2026-12-02 未见，仍是空白。</li>
+</ul>
+<h3 id="说明">说明</h3>
+<ul>
+<li>历史年份跨度约 2016–2026（背景延伸至 2008 年忆阻器器件工作）；状态核验日期为 2026-12-02。核心结论与时间线以一手/官方来源为准：ISAAC（ISCA 2016 论文 PDF，犹他大学）；PRIME（ISCA 2016 论文，DOI: 10.1109/ISCA.2016.13）；MNSIM（DATE 2016 论文 PDF，清华）；NeuroSim/DNN+NeuroSim（佐治亚理工 LEDC 下载页、IEEE CEDA 介绍页、Frontiers 2021 年验证论文 DOI: 10.3389/frai.2021.659060）；Accelergy/Timeloop（MIT Accelergy 官网论文与 ISCA 2020 教程）；AIHWKit（arXiv:2104.02184，2021-04-07；IBM Research 项目页；APL Machine Learning 教程 2023）；三星 HBM-PIM（三星新闻中心 2021 年 8 月 Hot Chips 33 稿）；SK hynix GDDR6-AiM（SK hynix 2022 年 2 月 16 日通稿经 HPCwire 转述；ISSCC 2022 Session 11.1）；IBM HERMES（<em>Nature Electronics</em> 2023，DOI: 10.1038/s41928-023-01010-1，2023-08-10 在线发表）；TetraMem 2,048 电导态（<em>Nature</em> 2023，DOI: 10.1038/s41586-023-05759-5，2023-03-29 在线发表）；TetraMem <em>Science</em> 2024（DOI: 10.1126/science.adi9405）；Mythic（TechCrunch 2023-03-09 续命融资稿；VentureBeat 2021-06-07 M1076 发布稿）；Syntiant NDP120（Syntiant 官网 2021-01-06 通稿）；d-Matrix Corsair（eeNews Europe 2024-11-19；d-Matrix B 轮通稿 2023-09-06 经 HPCwire）；EnCharge（TechCrunch 2025-02-13 B 轮稿；GamesBeat 2025-05-29 EN100 发布稿）；Tiki-Taka（arXiv:1909.07908；<em>Front. Neurosci.</em> 2020）。</li>
+<li>证据类型：多数为会议/期刊论文与厂商官方通稿（一手）；Mythic 2025–2026 年的三项新消息、TetraMem MLX300、Untether 关停、Syntiant 转向数字四项仅见二手整理或行业评述，未逐项核对官方原文；ISAAC/PRIME 的倍数、Accelergy 的 95%、MNSIM 的 7,000×、各厂商的 TOPS/W 与 token/s 均为作者自评或厂商声称，无第三方复现。</li>
+<li>缺口：2008 年 HP 忆阻器原始论文（Strukov 等，<em>Nature</em>）未逐项打开，仅作背景引用，2016 年之前的新型存储器器件史未系统展开；MNSIM / MNSIM 2.0 的公开代码仓库未找到，「开源可用性」未确认，CrossSim、MemTorch、TxSim 的当前仓库状态未逐项核对；Mythic M2000 的量产状态、2025 年 12 月 D 轮、本田合作、Videantis 收购四项未见官方通稿逐项核对，M1108（M1076 前代）的发布细节未确认；d-Matrix Corsair 2025 年第二季度广泛供货是否兑现未确认，早期客户名单与实测数据未见公开来源；EnCharge EN100 无独立基准、无量产日期、无客户与价格披露，「20× 能效」为厂商声称；TetraMem MLX300（12nm、据称 2026 年 10 月 tape-out）仅见第三方整理，MX100 评估套件的客户反馈未见公开来源；Untether AI 2025 年 6 月停止硬件业务仅见二手报道（AI Wiki 与行业媒体），未见官方通稿，AMD 吸纳团队后的技术去向未确认；Syntiant 从模拟转向数字的说法仅见 2025 年行业评述（Zach Behnke 博文转述），未核实；FeFET 存算、SRAM 数字存算宏的 ISSCC 级代表性流片未系统梳理，MRAM/SOT-MRAM 存算的代表性工作未逐项展开；SK hynix AiMX 加速卡的量产状态未确认，三星 HBM-PIM 标准化完成情况（原计划 2022 年上半年）未见后续官方确认；最小验证实验为建议、未运行，CiMLoop 的同行评议状态与大规模复现未确认。</li>
+<li>本回顾覆盖至 2026-12-02；待追踪问题需在后续回顾或日报中复核。</li>
+</ul>
+
+  
+</article>
+</main>
+</div></body>
+</html>

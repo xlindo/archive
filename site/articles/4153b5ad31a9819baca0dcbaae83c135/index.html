@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI × EDA 日报｜2026-11-11 · 归档</title>
+<link rel="stylesheet" href="/archive/style.css">
+<script src="/archive/theme.js"></script>
+</head>
+<body><div class="shell">
+<header>
+  <a href="https://xlindo.com/">返回 xlindo.com</a>
+  
+  <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+    <span class="theme-icon sun" aria-hidden="true">☀︎</span>
+  </button>
+</header>
+<main>
+
+
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#要点">要点</a></li>
+    <li><a href="#产业动态">产业动态</a>
+      <ul>
+        <li><a href="#siemens-推出-hyperlynx-agentic-toolkit板级-sipi-验证的-agentic-ai-方案">Siemens 推出 HyperLynx Agentic Toolkit：板级 SI/PI 验证的 agentic AI 方案</a></li>
+        <li><a href="#siemens-签署协议拟收购-lauterbach补强半导体设计与验证版图">Siemens 签署协议拟收购 Lauterbach，补强半导体设计与验证版图</a></li>
+        <li><a href="#cadence-推出-orcad-xplore-设计平台元件智能--采购含-ai-自然语言交互">Cadence 推出 OrCAD Xplore 设计平台：元件智能 + 采购，含 AI 自然语言交互</a></li>
+        <li><a href="#其他动态">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#学术研究">学术研究</a>
+      <ul>
+        <li><a href="#svapshot用快照断言验证-ai-生成的-rtlv1-2026-11-09">SVApshot：用快照断言验证 AI 生成的 RTL（v1 2026-11-09）</a></li>
+        <li><a href="#csca反事实信号级信用分配做-verilog-代码生成v1-2026-11-09">CSCA：反事实信号级信用分配做 Verilog 代码生成（v1 2026-11-09）</a></li>
+        <li><a href="#cu-3d可扩展的合法性感知-rtl-to-gds-3d-ic-物理设计流程v1-2026-11-08">CU-3D：可扩展的合法性感知 RTL-to-GDS 3D-IC 物理设计流程（v1 2026-11-08）</a></li>
+        <li><a href="#prism偏好奖励与不确定性结合的-rtl-ppa-综合最小化v1-2026-11-08">PRISM：偏好奖励与不确定性结合的 RTL PPA 综合最小化（v1 2026-11-08）</a></li>
+        <li><a href="#autoc2v综合引导的-llm-训练做-qor-优化的-cverilog-生成v1-2026-11-07">AutoC2V：综合引导的 LLM 训练做 QoR 优化的 C++→Verilog 生成（v1 2026-11-07）</a></li>
+        <li><a href="#rtlrexllm-引导的精确高级-rtl-恢复框架v1-2026-11-07">RTLREX：LLM 引导的精确高级 RTL 恢复框架（v1 2026-11-07）</a></li>
+        <li><a href="#openyieldv2把拓扑作为设计变量的-sram-架构尺寸联合优化v1-2026-11-06">OpenYieldV2：把拓扑作为设计变量的 SRAM 架构–尺寸联合优化（v1 2026-11-06）</a></li>
+        <li><a href="#其他动态-1">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#开源生态">开源生态</a>
+      <ul>
+        <li><a href="#重点更新">重点更新</a></li>
+        <li><a href="#其他合并">其他合并</a></li>
+        <li><a href="#持续关注">持续关注</a></li>
+      </ul>
+    </li>
+    <li><a href="#产品与开发者">产品与开发者</a>
+      <ul>
+        <li><a href="#moores-lab-ai-半导体验证基准平台已上线可提交验证代码按公开-rubric-打分排行榜已有实分">Moores Lab AI 半导体验证基准平台已上线：可提交验证代码、按公开 rubric 打分、排行榜已有实分</a></li>
+        <li><a href="#其他动态-2">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#社区热议">社区热议</a>
+      <ul>
+        <li><a href="#独立核查长文fable-52-发布会宣称逐格核对电子设备案例无外部核查无设计文件">独立核查长文：Fable 5.2 发布会宣称逐格核对，电子设备案例无外部核查、无设计文件</a></li>
+        <li><a href="#其他动态-3">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#本期小结">本期小结</a></li>
+    <li><a href="#历史回顾ai-驱动的硬件安全与可信芯片设计约-20052026">历史回顾：AI 驱动的硬件安全与可信芯片设计（约 2005–2026）</a>
+      <ul>
+        <li><a href="#核心结论">核心结论</a></li>
+        <li><a href="#背景威胁从哪里来">背景：威胁从哪里来</a></li>
+        <li><a href="#背景ml-出现之前的传统路线">背景：ML 出现之前的传统路线</a></li>
+        <li><a href="#时间线">时间线</a></li>
+        <li><a href="#研究方法四条方法线">研究方法：四条方法线</a></li>
+        <li><a href="#方法对比">方法对比</a></li>
+        <li><a href="#两次当时声称-vs-后来共识的清算">两次「当时声称 vs 后来共识」的清算</a></li>
+        <li><a href="#商业产品与工具进展">商业产品与工具进展</a></li>
+        <li><a href="#开源与实践路线">开源与实践路线</a></li>
+        <li><a href="#工程判断与待追踪问题">工程判断与待追踪问题</a></li>
+        <li><a href="#说明">说明</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </details>
+</aside>
+
+<article>
+  <a href="/archive/channels/ai/">返回 AI</a>
+  <div class="meta">
+  
+    <a class="channel" href="/archive/channels/ai/">AI</a>
+  
+  <time datetime="2026-11-11">2026-11-11</time>
+</div>
+
+  <h1>AI × EDA 日报｜2026-11-11</h1>
+  
+  <ul class="tag-list" aria-label="文章标签">
+    <li><a href="/archive/tags/ai--eda/">AI × EDA</a></li><li><a href="/archive/tags/%E6%97%A5%E6%8A%A5/">日报</a></li>
+  </ul>
+
+
+  <p>覆盖时段：2026-11-10 09:00 至 2026-11-11 09:00（北京时间）</p>
+<h2 id="要点">要点</h2>
+<ol>
+<li><strong>学术</strong>：7 篇论文，v1 日期为 2026-11-06 至 11-09。SVApshot 用快照断言验证 AI 生成的 RTL；CSCA 用反事实信号级信用做 Verilog 生成的偏好优化；CU-3D 是零后端 DRC 的 3D-IC RTL-to-GDS 流程；PRISM 做预算感知的 RTL PPA 偏好优化；AutoC2V 以综合反馈驱动 C++→Verilog 生成；RTLREX 从网表恢复等价高级 RTL；OpenYieldV2 把 SRAM 拓扑与尺寸联合优化。</li>
+<li><strong>产业</strong>：Siemens 推出 HyperLynx Agentic Toolkit（4 个板级 SI/PI 专用 agent，112 通道 SerDes 案例「3–4 周→2 小时 20 分钟」为厂商声称）；Siemens 签署协议拟收购 Lauterbach（TRACE32 调试/trace，预计 2027 年上半年交割，金额未披露）；Cadence 推出 OrCAD Xplore 设计平台（元件智能 + 采购，AI 自然语言交互为其中一项功能，「提速最高 80%」为厂商声称）。</li>
+<li><strong>产品</strong>：Moores Lab AI 半导体验证基准平台已上线——5 个样本 IP、六维度公开 rubric、排行榜已有 24 条提交实分（榜首 94.1%）。</li>
+<li><strong>开源</strong>：35 项合并与 11 条简讯，均为只合并、尚未随版本发布；Icarus 10 项、OpenROAD 7 项、Verilator 7 项 PR + 2 项直接提交居前；ORFS 的「每步 .odb 旁必有同名 .sdc」改动需要下游脚本适配。</li>
+<li><strong>社区</strong>：一份独立核查长文逐格对照 Fable 5.2 发布会基准表与各基准方官网，结论是截至 11 月 9 日 20:10 UTC，全部 headline 案例（含三台电子设备）均无外部核查，电子设备部分未公布任何设计文件。</li>
+</ol>
+<hr>
+<h2 id="产业动态">产业动态</h2>
+<h3 id="siemens-推出-hyperlynx-agentic-toolkit板级-sipi-验证的-agentic-ai-方案">Siemens 推出 HyperLynx Agentic Toolkit：板级 SI/PI 验证的 agentic AI 方案</h3>
+<p>Siemens 于 2026 年 11 月 9 日 23:59（UTC-5；北京时间 11 月 10 日 12:59）正式推出 HyperLynx Agentic Toolkit，把 HyperLynx 仿真与领域专用 agentic AI 工作流结合，含 4 个专用 agent（SerDes、DDR、SI、PI），支持与 Fuse、Claude、OpenAI 等 AI 平台集成，目前与 Lighthouse 合作伙伴共同打磨。厂商声称，在 112 通道 SerDes 案例中，原来 3–4 周的工作可在 2 小时 20 分钟内完成，并实现 100% 全网表后布局验证。</p>
+<p>需要留意的是适用范围与证据强度：这是板级电子系统验证（SI/PI），不是硅片 EDA；上述倍数是厂商声称的单一示例，无独立验证、无对照基线披露，早期可用性与 GA 时间在官方博客正文中未写明。</p>
+<p><strong>为什么重要</strong>：这是继 Questa One Agentic Toolkit 之后，Siemens 把 agentic AI 从硅片验证延伸到板级 SI/PI 验证的一步——自然语言提问（「哪个过孔钻孔尺寸能给眼图留更多裕量，为什么？」）直接驱动仿真、诊断与修复建议。对板级高速设计团队，这是验证瓶颈从人工筛查报告转向 agent 编排的信号；对硅片 EDA 而言方法可迁移，但结论不可直接外推。</p>
+<p>来源：<a href="https://blogs.sw.siemens.com/electronic-systems-design/2026/11/09/the-hyperlynx-agentic-toolkit-agentic-ai-for-electronic-systems-verification/">https://blogs.sw.siemens.com/electronic-systems-design/2026/11/09/the-hyperlynx-agentic-toolkit-agentic-ai-for-electronic-systems-verification/</a></p>
+<h3 id="siemens-签署协议拟收购-lauterbach补强半导体设计与验证版图">Siemens 签署协议拟收购 Lauterbach，补强半导体设计与验证版图</h3>
+<p>Siemens 于 2026 年 11 月 10 日 09:30 UTC（北京时间 17:30）宣布已签署收购 Lauterbach 的协议。Lauterbach 是德国嵌入式软件调试与 trace 工具商（TRACE32 品牌），约 170 名员工、1200 余家客户，2025 年营收约 6000 万欧元。Siemens 拟将其硬件辅助验证与嵌入式软件调试/trace 技术整合为单一工作流；交易预计 2027 年上半年完成（须惯常交割条件与监管批准），交易金额未披露。目前仅为签署协议阶段，非交割完成，协同效应为厂商预期。</p>
+<p><strong>为什么重要</strong>：收购的逻辑是硬件/软件协同验证前移——把调试/trace 能力并入硬件辅助验证产品线，让嵌入式软件在物理芯片可用之前就能在统一工作流中开发与验证。对做 SoC + 固件协同的团队，这意味着调试/trace 与仿真/原型验证的工具链整合可能加速；但交割在 2027 年上半年，短期内无产品变化。</p>
+<p>来源：<a href="https://www.prnewswire.com/news-releases/siemens-to-expand-portfolio-for-semiconductor-design-and-verification-with-the-planned-acquisition-of-lauterbach-302934669.html">https://www.prnewswire.com/news-releases/siemens-to-expand-portfolio-for-semiconductor-design-and-verification-with-the-planned-acquisition-of-lauterbach-302934669.html</a></p>
+<h3 id="cadence-推出-orcad-xplore-设计平台元件智能--采购含-ai-自然语言交互">Cadence 推出 OrCAD Xplore 设计平台：元件智能 + 采购，含 AI 自然语言交互</h3>
+<p>Cadence 于 2026 年 11 月 10 日 05:00 UTC（北京时间 13:00）推出 OrCAD Xplore 设计平台，把元件研究、可信内容、供应链情报与采购整合进 OrCAD X Capture，基于 Ultra Librarian 生态（1600 万+ 已验证符号/封装/3D 模型），首发合作伙伴为 TI、ST、Murata、Molex 与 DigiKey（含集成购物车、BOM 直采）。官方稿明确写有 AI 自然语言交互用于简化元件研究、选型、替换与采购。Cadence 在 electronica 2026 的展位（B5 馆 379 号）展示的正是该平台。</p>
+<p>需要留意的是：这是板级 PCB/元件采购平台，不是硅片 EDA，AI 只是其中一项功能而非核心 agent 产品；「元件研究提速最高 80%」为厂商声称，未披露基线与测试条件。</p>
+<p><strong>为什么重要</strong>：对个体工程师与小团队，元件选型/替换/采购的碎片化工作被收进设计工具内，官方称每元件平均省 3 小时符号/封装手工创建验证时间；对 EDA 流程本身的影响有限——AI 在此是元件研究环节的自然语言交互，不是设计自动化 agent。</p>
+<p>来源：<a href="https://www.businesswire.com/news/home/20261109573827/en/Cadence-OrCAD-Xplore-Design-Platform-Unifies-Design-Component-Intelligence-and-Procurement-to-Accelerate-Electronics-System-Development">https://www.businesswire.com/news/home/20261109573827/en/Cadence-OrCAD-Xplore-Design-Platform-Unifies-Design-Component-Intelligence-and-Procurement-to-Accelerate-Electronics-System-Development</a></p>
+<h3 id="其他动态">其他动态</h3>
+<ul>
+<li><strong>Archgen Labs Newton 自主芯片设计 agent</strong>：新增 Product Hunt 11 月 10 日上新（第三方摘要站 StillWorks 列为当日第 9 名）与 YC 官方目录收录（复述其 GPU 加速 placement 引擎获 Hudson River Trading 宏布局挑战第 1 名、LayerTherm 约 5,000×、与 GlobalFoundries 合作 3D 芯片、目标 2027 年首次 tapeout）；仍无官方新闻稿或公司发布页，全部数字为公司自述，未经独立验证。</li>
+<li><strong>Terafab 2032 年月产 100 万片晶圆目标</strong>：11 月 10 日多家转载称已向日本设备商下单、数月内交付，均转述日经 11 月 9 日报道；仍无官方确认，属制造产能愿景而非 EDA 流程。</li>
+<li><strong>Anthropic IPO 路演 11 月 10 日正式启动，但芯片设计仍无一手披露</strong>：官方新闻稿披露 825,000,000 股、定价区间 $70–$78/股、纳斯达克代码 ANT；全文无芯片设计内容。The Information 11 月 3 日的路演芯片说法仍未经证实。</li>
+<li><strong>Google TPU 官方博客（11 月 9 日）中 Gemini 布局「数周→数小时」的一句说法</strong>：Google 博客《Our newest TPUs: 8tx and 8i Max》称用 Gemini 把芯片布局从数周压缩到数小时，未指明哪颗芯片、哪个布局步骤，无基准。</li>
+<li><strong>追踪线索均无进展</strong>：Synopsys Autopilot 距「2026 年底 GA」无官宣或延期信号；Mistral×NVIDIA 公开基准/数据集仍未上线（Mistral Large 4 于 11 月 5 日在文档卡上标为 GA，但那是通用模型里程碑，与 10 月 21 日承诺的 EDA/CAE agent 评测基准无关）；ChipNexus 具名客户与成功率无新披露；Keysight electronica 2026 Agentic AI 方案开幕当日无正式命名/发布，仍只有 11 月 2 日官方预告，下个节点为 11 月 12 日的论坛演讲。</li>
+</ul>
+<hr>
+<h2 id="学术研究">学术研究</h2>
+<p>本期 7 篇论文的 v1 日期为 2026 年 11 月 6 日至 9 日（各条目标注原始提交日期）。覆盖上有一处缺口：2026 年 11 月 11 日的 arXiv 公告在日报收录时点尚未上线，v1 落在 11 月 10 日至 11 日的论文未能在本期收录，将在下期补齐；另有部分相邻分类未逐篇穷尽，标题不含关键词的论文仍可能漏检。以下数字均为作者报告，未经独立复现。</p>
+<h3 id="svapshot用快照断言验证-ai-生成的-rtlv1-2026-11-09">SVApshot：用快照断言验证 AI 生成的 RTL（v1 2026-11-09）</h3>
+<p>为 LLM 生成的 RTL 模块系统性生成并修正 SystemVerilog Assertions（SVA）：快照方法把当前功能捕获为全面的形式断言集作回归套件，含自动去重、断言集扩展、用形式验证反馈做 LLM 引导调试的失败断言迭代修复；可检测人工注入与 AI 引入的 bug。主分类 <a href="http://cs.SE">cs.SE</a>，交叉列入 <a href="http://cs.AR">cs.AR</a>。摘要无具体数字，「high coverage」为定性表述，实验规模与断言集误报率未在摘要中展开。</p>
+<p><strong>为什么重要</strong>：把「AI 写 RTL」之后最缺的一环——回归断言——变成可自动生成的资产：快照断言集既是 AI 改动的护栏，也是 LLM 硬件设计基准从二值 pass/fail 走向断言级细粒度评分的可能路径。与本期历史回顾的硬件安全主题直接呼应：AI 生成 RTL 的可信度问题正在从「生成」转向「验证生成物」。</p>
+<p><a href="https://arxiv.org/abs/2611.12712">https://arxiv.org/abs/2611.12712</a></p>
+<h3 id="csca反事实信号级信用分配做-verilog-代码生成v1-2026-11-09">CSCA：反事实信号级信用分配做 Verilog 代码生成（v1 2026-11-09）</h3>
+<p>反事实偏好优化框架 CSCA：先对采样的候选模块做连续信号级行为验证，定位输出驱动赋值段并施加五种干预，把信号级误差变化转为连续语句信用并映射为 token 权重，做严格加权 DPO；基于 Icarus Verilog 与 CodeV 派生语料，在 VerilogEval 2.0 与 RTLLM v2.0（含代码补全与规约到 RTL）上，作者报告 Qwen2.5-Coder-7B-Instruct 骨干在被评的 7B 规模模型中领先、与大得多的 GPT-5.4-mini（摘要原文）相当。摘要无具体 pass 数。</p>
+<p><strong>为什么重要</strong>：针对 LLM 生成 RTL 训练中「模块级 pass/fail 反馈太粗、无法定位哪条语句该负责」的痛点，把验证信号从模块级下沉到语句级信用，让偏好优化只强化局部正确的语句、不对整段错误回答均匀加权，是 RTL 生成训练信号精细化的一个具体方向。</p>
+<p><a href="https://arxiv.org/abs/2611.11848">https://arxiv.org/abs/2611.11848</a></p>
+<h3 id="cu-3d可扩展的合法性感知-rtl-to-gds-3d-ic-物理设计流程v1-2026-11-08">CU-3D：可扩展的合法性感知 RTL-to-GDS 3D-IC 物理设计流程（v1 2026-11-08）</h3>
+<p>基于商用 EDA 工具的 RTL-to-GDS 3D-IC 物理设计流程，面到面混合键合，17 金属 ASAP7 技术模型；Scaled 细化继承的 2D 布局、Fresh 先布局接收 die；数据与时钟混合键合分配联合优化，保留备选数据位点与电源容量。作者报告 11 个设计（含 133 宏处理器）零后端 DRC 违规、通过信号连通性检查；9 个配对设计更低 footprint/功耗，4 个改善 setup WNS；JPEG 上早期联合规划 +87ps、移动感知划分 +346ps。</p>
+<p><strong>为什么重要</strong>：把数据、时钟、电源三种混合键合连接放在同一优化框架里处理，而不是分步串行——这是 3D-IC 物理设计从「能跑通」向「能签核」推进的一步。3D 流程的瓶颈正在从单点算法转向多约束联合优化。</p>
+<p><a href="https://arxiv.org/abs/2611.11475">https://arxiv.org/abs/2611.11475</a></p>
+<h3 id="prism偏好奖励与不确定性结合的-rtl-ppa-综合最小化v1-2026-11-08">PRISM：偏好奖励与不确定性结合的 RTL PPA 综合最小化（v1 2026-11-08）</h3>
+<p>预算感知的多目标 RTL 优化框架：LLM 驱动重写生成、快速编译/仿真等价过滤、低成本代理特征提取、选择性调用 Synopsys Design Compiler 评估；用成对排序监督训练偏好奖励模型，结合集成不确定性与多样性感知采集规则，维护非支配最优权衡集。作者报告在 RTLLM v2.0 模块上固定综合调用预算下持续获得综合后增益，覆盖 7nm/15nm/45nm；摘要无具体 PPA 数字。</p>
+<p><strong>为什么重要</strong>：直面「商用综合调用太贵、不能在优化循环里随便烧」的现实约束——用偏好奖励模型 + 不确定性采集决定哪些候选值得一次真正的 DC 评估，把综合预算花在刀刃上。这是 LLM 驱动 RTL 优化从「能改」走向「改得起」的关键一步。</p>
+<p><a href="https://arxiv.org/abs/2611.11051">https://arxiv.org/abs/2611.11051</a></p>
+<h3 id="autoc2v综合引导的-llm-训练做-qor-优化的-cverilog-生成v1-2026-11-07">AutoC2V：综合引导的 LLM 训练做 QoR 优化的 C++→Verilog 生成（v1 2026-11-07）</h3>
+<p>真实综合反馈驱动的 C++→Verilog 生成框架：用真实综合结果建训练数据（可综合 C++ 源码、对应 Verilog RTL、QoR 指标、优化目标），SFT + GRPO 对齐，QoR 预测奖励模型（QoR RM）预测时延与资源指标以降低反复调用真实综合的成本。作者称优于未微调基线、HLSPilot/LLM-DSE/AutoDSE 以及 Claude Opus 4.8、GPT-5.5、Gemini 3.1 Pro、DeepSeek v4 Pro、GLM-5.2；摘要无具体数字。</p>
+<p><strong>为什么重要</strong>：把「生成 HLS-C」之后的「优化 HLS-C」也交给 LLM，但训练信号来自真实综合而非模型自评；QoR 预测奖励模型是降低 GRPO 综合调用成本的关键设计。若对比在独立复现中站得住，将成为 HLS 生成的新参照点。</p>
+<p><a href="https://arxiv.org/abs/2611.10824">https://arxiv.org/abs/2611.10824</a></p>
+<h3 id="rtlrexllm-引导的精确高级-rtl-恢复框架v1-2026-11-07">RTLREX：LLM 引导的精确高级 RTL 恢复框架（v1 2026-11-07）</h3>
+<p>从门级网表/输入输出描述恢复等价高级 RTL：LLM 引导协调领域工具做函数恢复、RTL 生成、独立验证与成本引导重写。作者报告 ICCAD 2022 CAD Contest Problem A 的 30 个基准全部恢复出等价高级 RTL，超越 SOTA 方法 WolFEx 的恢复覆盖率；共同恢复的基准上平均语法成本比 WolFEx 低 20.5%，IWLS 2026 竞赛完整真值表基准上比 LLM agent 基线低 95.7%。</p>
+<p><strong>为什么重要</strong>：针对「只有网表、没有 RTL 与文档」的现实场景（遗留 IP、逆向、第三方交付）：恢复出的 RTL 经独立验证与原电路等价，可重新理解、改写与综合。这是 LLM + 领域工具协同做「逆向综合」的代表性工作，与本期历史回顾的硬件安全主题亦相关——同一技术既可用于恢复，也可用于分析。</p>
+<p><a href="https://arxiv.org/abs/2611.10798">https://arxiv.org/abs/2611.10798</a></p>
+<h3 id="openyieldv2把拓扑作为设计变量的-sram-架构尺寸联合优化v1-2026-11-06">OpenYieldV2：把拓扑作为设计变量的 SRAM 架构–尺寸联合优化（v1 2026-11-06）</h3>
+<p>全参数化编译器生成完整 6T/10T SRAM 宏（含外围电路与 replica-bitline 自定时），few-shot TabPFN 代理学习拓扑相关的 PPA 响应（少量全宏 SPICE 样本），粗到精多目标优化器结合离散架构全局探索与连续晶体管尺寸局部细化；联合优化跨越拓扑决策边界，作者报告超最强单拓扑基线的 hypervolume 最高 +17.3%；已开源。</p>
+<p><strong>为什么重要</strong>：SRAM 设计的传统做法是先定拓扑（6T 还是 10T）再调尺寸；OpenYieldV2 把拓扑本身变成可优化变量，并用少量 SPICE 样本的代理模型扛住评估成本——对存储器编译器与定制电路自动化是一条可复现的开源路线（与 OpenRAM/OpenYield 谱系直接衔接）。</p>
+<p><a href="https://arxiv.org/abs/2611.09248">https://arxiv.org/abs/2611.09248</a></p>
+<h3 id="其他动态-1">其他动态</h3>
+<ul>
+<li><strong>Silinx：浏览器端开源 HDL 教学平台</strong>（arXiv:2611.11741，v1 2026-11-09）：浏览器端免费（AGPL-3.0）HDL 教学平台，支持 VHDL/Verilog，C/C++ 经 Silinx HLS（兼容 AMD Vitis HLS，通过其全部 73 个入门示例），Yosys 与 nextpnr 编译为 WebAssembly 在浏览器内跑完整实现流程；作者报告比特流与 ISE 同设计逐字节一致，同优化目标下比 ISE 平均少用 15% slices、关键路径短 14%（面积优化）/少用 21% slices、关键路径短 8%（速度优化）。AI 成分仅为「平台系在测试优先规则下用 AI 编码 agent 开发」，属教学平台，与 AI×EDA 的相关性弱。<a href="https://arxiv.org/abs/2611.11741">https://arxiv.org/abs/2611.11741</a></li>
+</ul>
+<hr>
+<h2 id="开源生态">开源生态</h2>
+<p>本期无新版本发布；以下均为已合并、尚未随版本发布的变更。性能数字为作者报告。</p>
+<h3 id="重点更新">重点更新</h3>
+<p><strong>OpenROAD（7 项）</strong></p>
+<ul>
+<li>#12162 宏布局按时钟引脚对齐：宏布局对齐改按全部非电源引脚（含时钟脚），修复仅有时钟脚在某层时宏偏离轨道 2nm、DRT 找不到接入点（DRT-0073）的真实故障。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12162">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12162</a></li>
+<li>#12137 RSZ 计算 skew 预算时保留引脚级传播时钟，时序正确性修复。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12137">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12137</a></li>
+<li>#12108 DRT 默认过孔对齐到布线层以下，布线正确性修复。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12108">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12108</a></li>
+<li>#12064 超低利用率布局上亚 dbu 移动误触发发散判定修复。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12064">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12064</a></li>
+<li>#12059 3D 布线堆结构优化：O(N) 查找改为 O(1) 位置表，结果逐位一致，解决多金属层 PDK 下 <code>-resistance_aware</code> 3D 布线运行时间扩展差的问题。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12059">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12059</a></li>
+<li>#12045 <code>save_image -web</code> 新增全局布线拥塞热图。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12045">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12045</a></li>
+<li>#12001 修正 fullyRebuffer 中驱动单元尺寸决策，时序修复正确性。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12001">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12001</a></li>
+</ul>
+<p><strong>OpenSTA / ORFS（2 项）</strong></p>
+<ul>
+<li>OpenSTA #465 STA update 1109：上游同步合集（11 月 9 日上游代码，+4305/−22932，184 文件），含 SDC 约束移动（moveConstraints）系列改动。<a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/465">https://github.com/The-OpenROAD-Project/OpenSTA/pull/465</a></li>
+<li>ORFS #4751 每步 .odb 旁必有同名 .sdc：流程行为变更——每步写出的 .odb 旁必有同名 .sdc、读 .odb 即读其 .sdc，删除 find_sdc_file 与按步推断 .sdc 的规则，下游脚本需适配。<a href="https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4751">https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4751</a></li>
+</ul>
+<p><strong>Verilator（7 项 PR + 2 项直接提交）</strong></p>
+<ul>
+<li>#9147 修复 <code>--top</code> 与 <code>--hierarchical</code> 联用：<code>--top</code>（<code>--top-module</code> 别名）在分层子运行重调用时未被剥离，修复后两者一致。<a href="https://github.com/verilator/verilator/pull/9147">https://github.com/verilator/verilator/pull/9147</a></li>
+<li>#9143 大枚举引用宽度计算由二次时间改为线性，此前生成式大枚举设计需耗时数分钟。<a href="https://github.com/verilator/verilator/pull/9143">https://github.com/verilator/verilator/pull/9143</a></li>
+<li>#9141 修复参数化类成员类型 typedef 别名触发的内部错误。<a href="https://github.com/verilator/verilator/pull/9141">https://github.com/verilator/verilator/pull/9141</a></li>
+<li>#9128 修复向 typedef/packed 数组类型转换的常量折叠错误。<a href="https://github.com/verilator/verilator/pull/9128">https://github.com/verilator/verilator/pull/9128</a></li>
+<li>#9127 修复深层 else-if 链解析失败。<a href="https://github.com/verilator/verilator/pull/9127">https://github.com/verilator/verilator/pull/9127</a></li>
+<li>#9108 修复按名连接、顺序与声明不一致的泛型接口端口。<a href="https://github.com/verilator/verilator/pull/9108">https://github.com/verilator/verilator/pull/9108</a></li>
+<li>#9081 修复嵌套 if 链分支中输入守卫的 FSM 覆盖率统计。<a href="https://github.com/verilator/verilator/pull/9081">https://github.com/verilator/verilator/pull/9081</a></li>
+<li>直接提交 fccc4c3 新增 MISINDENT lint 警告：疑似应为 <code>end else</code> 的 <code>end</code> 会被提示。<a href="https://github.com/verilator/verilator/commit/fccc4c3">https://github.com/verilator/verilator/commit/fccc4c3</a></li>
+<li>直接提交 8f61b72 同一 VerilatedContext 下重名模型新增报错（行为护栏）。<a href="https://github.com/verilator/verilator/commit/8f61b72">https://github.com/verilator/verilator/commit/8f61b72</a></li>
+</ul>
+<p><strong>CIRCT / cocotb（3 项）</strong></p>
+<ul>
+<li>CIRCT #11508 OM 为 <code>object.eq</code> 增加折叠器，使其可用于 OM 求值器，新增求值能力。<a href="https://github.com/llvm/circt/pull/11508">https://github.com/llvm/circt/pull/11508</a></li>
+<li>cocotb #5914 Python runner 遵守 VHDL_GPI_INTERFACE：此前忽略该变量、总用仿真器默认接口，改为按该变量选择 VHDL GPI 接口（FLI/VHPI），否则「vhdl and vhpi」CI 配置实际跑的是 FLI。<a href="https://github.com/cocotb/cocotb/pull/5914">https://github.com/cocotb/cocotb/pull/5914</a></li>
+<li>cocotb #5833 修复有符号/VHDL 枚举值处理：超 32 位负枚举按补码编码、FLI/VHPI 下枚举序数按无符号报告并修正文档为零基索引。<a href="https://github.com/cocotb/cocotb/pull/5833">https://github.com/cocotb/cocotb/pull/5833</a></li>
+</ul>
+<p><strong>Icarus Verilog（10 项）</strong></p>
+<ul>
+<li>#1757 tgt-vvp 处理 case 语句中的字符串选择子。<a href="https://github.com/steveicarus/iverilog/pull/1757">https://github.com/steveicarus/iverilog/pull/1757</a></li>
+<li>#1755 SDF 模块路径条件支持有序析取绑定。<a href="https://github.com/steveicarus/iverilog/pull/1755">https://github.com/steveicarus/iverilog/pull/1755</a></li>
+<li>#1754 vlog95 对重合输入 nexus 特化模块体。<a href="https://github.com/steveicarus/iverilog/pull/1754">https://github.com/steveicarus/iverilog/pull/1754</a></li>
+<li>#1752 vlog95 在事件与输入实参中保留层次引用。<a href="https://github.com/steveicarus/iverilog/pull/1752">https://github.com/steveicarus/iverilog/pull/1752</a></li>
+<li>#1750 限制 vvp CHECK 清理时的作用域类型转换。<a href="https://github.com/steveicarus/iverilog/pull/1750">https://github.com/steveicarus/iverilog/pull/1750</a></li>
+<li>#1749 向量转整数改用无符号掩码，修正符号处理。<a href="https://github.com/steveicarus/iverilog/pull/1749">https://github.com/steveicarus/iverilog/pull/1749</a></li>
+<li>#1741 修复接 net 的 <code>input var</code> 端口被误转为 inout 并读到 X。<a href="https://github.com/steveicarus/iverilog/pull/1741">https://github.com/steveicarus/iverilog/pull/1741</a></li>
+<li>#1739 连续加减法改按字操作：逐位进位改为打包字运算，有量化提速（PR 含基准数据）。<a href="https://github.com/steveicarus/iverilog/pull/1739">https://github.com/steveicarus/iverilog/pull/1739</a></li>
+<li>#1738 无效过程赋值左值现在正确计入错误数。<a href="https://github.com/steveicarus/iverilog/pull/1738">https://github.com/steveicarus/iverilog/pull/1738</a></li>
+<li>#1737 拒绝具名实参之后的位置实参。<a href="https://github.com/steveicarus/iverilog/pull/1737">https://github.com/steveicarus/iverilog/pull/1737</a></li>
+</ul>
+<p><strong>Chisel / LiteX（4 项）</strong></p>
+<ul>
+<li>Chisel #5547 新增 EmitFst，支持 .fst 波形输出：新增 <code>Cli.EmitFst</code>，使 Verilator 可输出更省空间的 .fst 波形。<a href="https://github.com/chipsalliance/chisel/pull/5547">https://github.com/chipsalliance/chisel/pull/5547</a></li>
+<li>LiteX #2771 BIOS 的 sdram_spd ROM 检查恢复编译：比对检查因宏名错误从未编译进，修复宏名与 SDRAM_SPD_SIZE 重定义冲突，SPD ROM 比对恢复工作。<a href="https://github.com/enjoy-digital/litex/pull/2771">https://github.com/enjoy-digital/litex/pull/2771</a></li>
+<li>LiteX #2767 MSI-X 表/PBA 按 PHY 宣称的 BAR0 偏移放置：此前被分配到错误地址致主机读错寄存器；另向 Wishbone 主机传递 qword_aligned。<a href="https://github.com/enjoy-digital/litex/pull/2767">https://github.com/enjoy-digital/litex/pull/2767</a></li>
+<li>LiteX #2766 视频帧缓冲 DMA 字转像素改在视频时钟域完成，跨时钟域正确性修复（除非 sys 快 25% 以上）。<a href="https://github.com/enjoy-digital/litex/pull/2766">https://github.com/enjoy-digital/litex/pull/2766</a></li>
+</ul>
+<h3 id="其他合并">其他合并</h3>
+<p>CIRCT SV handles 迁移批（8 项）：#11535（SeqToSV 残留句柄迁移）、#11371（PyCDE Python 迁移）、#11367（FIRRTLToHW 迁移）、#11362（Seq 迁移）、#11360（SeqToSV 迁移）、#11524（LLHD net 操作返回 net 类型）、#11468（细化期间应用 OM 规范化）、#11473（为 assign_net 兼容重构 DriveLikeOp）——<code>!hw.inout</code> 向 SV handles 的机械迁移，无行为变化。nextpnr #1897（res/cap 顺序与 chipdb.h 一致的一行修正；作者称后续还有时序修正以使 apicula 匹配厂商时序）；LiteX #2768（ZynqMP 设备列表新增 Kria K24/K26 SOM 支持）；chipyard 直接提交 a7946ed（热修复，升级 gemmini 子模块以恢复 rocc-software；仓库为 ucb-bar/chipyard）。</p>
+<h3 id="持续关注">持续关注</h3>
+<p>librelane、Slang、verible、KLayout、amaranth、iEDA、AiEDA、OpenFASOC、OpenRAM、skywater-pdk、gf180mcu-pdk、ALIGN-public、sby、surelog 本期无实质动态（无合并 PR 且无提交）；Yosys、ABC、ORFS 本期仅有测试/文档/依赖/实验性提交。各仓库最新发布均在本期之前：librelane <a href="http://3.1.0.dev">3.1.0.dev</a>6（2026 年 11 月 8 日）、KLayout 0.30.13（11 月 5 日）、CIRCT firtool-1.163.0（11 月 5 日）、Verilator v5.054（11 月 1 日）、Slang v12.1（10 月 25 日）、cocotb v2.1.0（8 月 30 日）。</p>
+<hr>
+<h2 id="产品与开发者">产品与开发者</h2>
+<h3 id="moores-lab-ai-半导体验证基准平台已上线可提交验证代码按公开-rubric-打分排行榜已有实分">Moores Lab AI 半导体验证基准平台已上线：可提交验证代码、按公开 rubric 打分、排行榜已有实分</h3>
+<p>Moores Lab AI 半导体验证基准平台已上线（约 2026 年 11 月 9 日晚 UTC；精确时间未见官方披露），不再只是「upcoming launch」预告页：5 个样本 IP、可下载 spec 与 RTL；六个评分维度各有公开 rubric（test plan、drivers/monitors、scoreboard/predictor、assertions、functional coverage、test suite），每项满分 100 分、证据精确到文件与行号，另有 bug-finding efficacy 门控。排行榜已有真实数据：24 条提交、6 名工程师、150 个维度评分、293,895,752 tokens processed，榜首 94.1%、随后 88.0%/86.6%/83.9%/77.2%。排行榜分数为平台自报，无独立复现。</p>
+<p><strong>为什么重要</strong>：验证 collateral（testbench、断言、覆盖组）第一次有了「公开 rubric + 可复现打分 + 共享排行榜」的评测底座，人工与 AI 生成的验证工作可以在同一标尺下比较。对做验证 agent 的团队，这意味着验证质量从主观判断走向可度量的基准；但 rubric 与打分本身由平台方模型执行，其评分一致性仍需独立检验。</p>
+<p>来源：<a href="https://benchmark.mooreslab.ai/">https://benchmark.mooreslab.ai/</a> ；通稿：<a href="https://www.einpresswire.com/article/954512125/moores-lab-ai-launches-new-platform-to-benchmark-semiconductor-verification-performance">https://www.einpresswire.com/article/954512125/moores-lab-ai-launches-new-platform-to-benchmark-semiconductor-verification-performance</a></p>
+<h3 id="其他动态-2">其他动态</h3>
+<ul>
+<li><strong>Moores Lab CVDP 自报成绩</strong>（LinkedIn 帖，2026 年 11 月 9 日 20:01 UTC）：称其 agent harness 在 NVIDIA CVDP 基准 56 题上达 93% 通过率、优于其测试的独立模型配置。公司自述，无独立复现。</li>
+<li><strong>Archgen Labs Newton 登陆 Product Hunt</strong>：StillWorks 摘要列为 2026 年 11 月 10 日当日上新第 9 名；站内上票数、评论数、排名未经核实（产品本身见产业动态）。</li>
+<li><strong>Keysight electronica 2026 Agentic AI 方案</strong>：electronica 已于 11 月 10 日开幕（11 月 10 日至 13 日），但未见该 Agentic AI 演示的新报道；仍只有 11 月 2 日官方预告（「newly launched Agentic AI solution」，未命名、无细节）。</li>
+<li><strong>Siemens HLS shift-left 博客 + 网络研讨会</strong>（博客 2026 年 11 月 9 日 18:43 UTC-5，北京时间 11 月 10 日 07:43）：预告 11 月 10 日的网络研讨会，讲 SystemC + MatchLib + Catapult HLS 流程。无新产品发布。</li>
+<li><strong>eda-ops</strong>：最新提交仍为 v0.3.0（2026 年 11 月 6 日），无 tags/releases，形式验证误报率实测仍未披露。</li>
+<li><strong>plainproof</strong>：最新提交未变（11 月 1 日）。</li>
+<li><strong>ARTL veriRCA</strong>：无新增，官网博客最新帖为 2026 年 10 月 25 日的 p2v 训练数据。</li>
+<li><strong>ChipNexus</strong>：博客索引页最新仍为 NEX v5.85（11 月 3 日）。</li>
+</ul>
+<hr>
+<h2 id="社区热议">社区热议</h2>
+<h3 id="独立核查长文fable-52-发布会宣称逐格核对电子设备案例无外部核查无设计文件">独立核查长文：Fable 5.2 发布会宣称逐格核对，电子设备案例无外部核查、无设计文件</h3>
+<p>2026 年 11 月 10 日 05:47 UTC（北京时间 13:47）发表的 Medium 长文逐格对照 Anthropic 发布会基准表与各基准方官网。关键结论是：截至 11 月 9 日 20:10 UTC，Fable 5.2 的所有 headline 案例（费马大定理证明、两项黑洞物理结果、八天操作系统、Rust 迁移、衣壳预测、三台电子设备）均无外部核查。电子设备部分尤其如此：Anthropic 与造板方 Diode 有商业关系，且未公布任何设计文件；文中另汇总 5 条 11 月 9 日首日的 HN/Reddit/GitHub 用户反馈（19:42–20:10 UTC），无一涉及电子设备复现。这是个人博客的独立分析，非独立实验室复现；结论基于公开资料的逐项核对，未做实验验证。</p>
+<p><strong>为什么重要</strong>：这是 Fable 5.2 三台电子设备原型发布后 24 小时内出现的第一份系统性质疑——把「三台原型无需修复即工作」的官方叙事，置于「无设计文件、无外部复现、无电气验证」的对照之下。对 EDA agent 的评估方法论，这是一个提醒：端到端演示的可信度取决于别人能否拿着同一份设计文件复现，而不是演示本身是否成功。</p>
+<p>来源：<a href="https://medium.com/@mcthkayaa/claude-fable-5-2-review-what-changed-from-fable-5-1-what-it-costs-and-who-can-use-mythos-5-2-888180931c37">https://medium.com/@mcthkayaa/claude-fable-5-2-review-what-changed-from-fable-5-1-what-it-costs-and-who-can-use-mythos-5-2-888180931c37</a></p>
+<h3 id="其他动态-3">其他动态</h3>
+<ul>
+<li><strong>Anthropic 自承在训练中有意抑制 Fable 5.2 的 RSI 相关能力</strong>（<a href="http://gzoo.ai">gzoo.ai</a> 独立博客，2026 年 11 月 10 日）：据 The Decoder 报道，Anthropic 在训练中有意抑制 Fable 5.2/Mythos 5.2 在与递归自我改进最直接相关的能力上的提升，包括「为加速器芯片优化计算内核」和改进 LLM 架构，因此这些领域得分与 Opus 5.5 大致持平是训练选择而非能力上限；Anthropic 自述 agentic coding、硬件开发与传统 AI 研究「不受 RSI 抑制影响」。作者据此质疑发布会基准表的可信度，并指出 IPO 前尚无独立红队评估。该文为小型独立博客，核心事实转引 The Decoder 与 Anthropic 公告，非一手来源。</li>
+<li><strong>SemiWiki《CXO Interview with Solaiman Rahim of ChipAgents》</strong>：正文无日期字段，搜索引擎标注「Last Updated: 1 day ago」，疑似 11 月 10 日刊出；内容为 ChipAgents CPO 访谈（IC-star、与 NVIDIA 合作的 Build-A-Chip-Bench 最高分 16.6%、10 倍提速目标、模型/工具无关路线）。因刊出日期无法核实，仅记为待核验线索。</li>
+<li><strong>ICCAD 2026 现场报道仍缺失</strong>：主会议 11 月 9 日至 11 日进行中，11 月 10 日日程（Vaughn Betz 主题演讲《Spatial Computing Architectures》、AuDoPEDA《Automated QoR Improvement in OpenROAD with Coding Agents》、HELIX 等）已发生，但未见任何现场报道、纪要、演讲实录或社交媒体实况；11 月 9 日 AMD Wittig 主题演讲《AI-Driven Chip Design and the Future of Computing》亦未见实录。11 月 11 日有 Cadence Paul Cunningham 主题演讲（「Design for AI, AI for Design」）。</li>
+<li><strong>First Silicon、ChipAgents physical AI 手记</strong>：均无后续。</li>
+</ul>
+<hr>
+<h2 id="本期小结">本期小结</h2>
+<p>本期最值得工程师注意的是两条相互印证的线。其一，AI 生成 RTL 的验证正在成为独立赛道：SVApshot（快照断言回归套件）与 CSCA（语句级信用偏好优化）同日出现，指向同一个判断——LLM 写 RTL 的瓶颈已从「能不能写出」转向「写出的东西如何被验证、如何被训练信号定位到语句」。对做 RTL agent 的团队，这意味着断言生成与细粒度验证反馈比更大的生成模型更值得投入。其二，验证基准开始有了可复现的标尺：Moores Lab 平台上线意味着验证 collateral 有了公开 rubric 与排行榜；Fable 5.2 独立核查则提醒，任何没有设计文件与外部复现的端到端演示，其分数都应按厂商自述处理。两件事合起来看，AI×EDA 的评估正在从「看演示」转向「看复现链」。</p>
+<p>3D-IC 与 SRAM 定制是联合优化的下一个战场：CU-3D 把数据/时钟/电源混合键合放在同一框架里、OpenYieldV2 把 SRAM 拓扑本身变成优化变量，共同点是把原来分步串行的决策合并到一个优化循环里。这两篇的数字均为作者自报，但方法方向值得跟踪。</p>
+<p>板级 agent 与硅片 agent 的界线正在模糊：Siemens HyperLynx Agentic Toolkit 与 Cadence OrCAD Xplore 同日发布，前者是板级验证的 agent 化、后者是元件研究的 AI 交互化；两者都不是硅片 EDA，但方法（自然语言驱动仿真/诊断、元件知识接入设计工具）与硅片 agent 同源。引用时必须注明板级边界，不可把板级案例的倍数读成硅片流程的证据。</p>
+<p>开源侧本期无架构级变化，以正确性修复为主；Icarus 的 vlog95/elab 系列修复与 Verilator 的宽度/解析系列修复值得跟踪后续回归；ORFS 的 .sdc 伴生规则变更与 CIRCT 的 SV handles 迁移提示下游脚本与方言使用者注意适配。</p>
+<hr>
+<h2 id="历史回顾ai-驱动的硬件安全与可信芯片设计约-20052026">历史回顾：AI 驱动的硬件安全与可信芯片设计（约 2005–2026）</h2>
+<p>日报覆盖当日进展；本节每日深挖一个历史主题，补齐 2026 年 10 月 21 日日报开始之前的 AI × EDA 技术脉络。</p>
+<p>本节聚焦安全威胁建模与防护（木马、侧信道、锁定、PUF），不重复形式验证方法线（模型检查、断言生成、求解器）与测试/良率方法线（测试生成、良率统计）；凡与验证、测试交叉处（如信息流追踪、安全验证），只写其安全目标与威胁模型，不展开方法细节。状态截至 2026 年 11 月 11 日。</p>
+<h3 id="核心结论">核心结论</h3>
+<ol>
+<li><strong>硬件安全是 AI×EDA 里攻防循环最快的一条线，节奏由「攻击先行、防御追赶、评估口径再被推翻」三段构成</strong>：1999 年 DPA 出现 → 2008 年 EPIC 逻辑锁定 → 2015 年 SAT 攻击一夜改写锁定研究方向 → 2016–2017 年 SARLock/Anti-SAT/SFLL 等「抗 SAT」方案 → 2019–2020 年 FALL 等结构攻击再破 SFLL。每一代防御的当时声称几乎都被下一代攻击在 2–4 年内证伪，唯独「没有通用安全度量」这一点始终成立。</li>
+<li><strong>ML 在硬件安全里首先是攻击者的工具，其次才是防御者的工具</strong>：2010 年 Rührmair 等用逻辑回归/进化策略建模攻破强 PUF；2016–2017 年深度学习把侧信道模板攻击变成端到端 CNN；2024 年 GHOST 用 LLM 自动生成可综合木马且 100% 绕过当时测试的 ML 检测器（HW2VEC，单一检测工具，不可泛化）。防御侧的 ML 检测器（结构特征分类器、GNN）始终受制于同一个短板——<strong>训练数据只有几十个手工木马</strong>。</li>
+<li><strong>评估口径是本领域最大的系统性风险，甚至大于模型本身</strong>：2025–2026 年两项独立复核指出，Trust-Hub 上报告的 87%–100% 木马检测准确率很大程度上是「木马熟悉度」而非「木马检测」——随机划分让同一木马的样本同时进入训练集与测试集；按木马家族隔离划分后，未见木马家族的检测 ROC-AUC 跌至 0.53（接近随机），XGBoost 的 F1 从 0.946 跌至 0.464。任何不做木马隔离划分的检测数字，今后都应按噪声处理。</li>
+<li><strong>开放与可验证正在成为可信芯片的实际落点</strong>：OpenTitan（2019 年 11 月宣布）把「开源可审计的硅信任根」从口号变成量产现实，2026 年 3 月随 Nuvoton 实现出货到商用 Chromebook，并成为首个支持基于 SLH-DSA 的后量子安全启动的商用开源信任根（厂商/项目方声称）。与此同时，Trust-Hub、ASCAD、HW2VEC 等开放基准与工具链，仍是学术界唯一可复现的评估底座。</li>
+<li><strong>2024–2026 年的新变量是 LLM 本身成为威胁面</strong>：LLM 生成 RTL 降低了木马植入的门槛（GHOST、TrojanGYM），训练数据投毒可直接污染生成的 HDL（RTL-Breaker，2024 年 11 月预印本）。安全验证的重心正从「检测已植入的木马」向「验证生成过程本身可信」移动，但这方面的防御方法仍处于预印本阶段，尚无工业级共识。</li>
+</ol>
+<h3 id="背景威胁从哪里来">背景：威胁从哪里来</h3>
+<p>现代芯片供应链是全球化、分段外包的：设计、IP 集成、制造、封装、测试可能分属不同司法管辖区的不同厂商。美国国防科学委员会 2005 年 2 月的《高性能微芯片供应》报告已明确警告：美军对海外制造芯片的依赖，「使木马与未经授权的设计植入成为可能」，且「大量电气测试与逆向工程都不能可靠检测被篡改的微电子器件」。DARPA 随后于 2006 年 6 月 5 日发布 TRUST（Trust in Integrated Circuits）计划征集（BAA06-40），要求以「检测概率 vs 虚警概率」的可度量指标建立芯片信任，分三阶段推进——这是硬件安全从零散论文走向有组织的国家级项目的起点。</p>
+<p>威胁模型按植入位置可分为四类，至今仍是教科书分类：</p>
+<ul>
+<li><strong>设计阶段</strong>：第三方 IP、EDA 工具链、RTL/网表中的恶意修改（木马、后门）；</li>
+<li><strong>制造阶段</strong>：不可信代工厂的额外电路、掺杂级修改（2013 年 CHES 论文证明，改掺杂极性即可植入木马，且在所有布线层上看起来合法，能抵抗光学检查与金片对比）；</li>
+<li><strong>运行阶段</strong>：侧信道泄漏（功耗、电磁、时序）导致密钥恢复；</li>
+<li><strong>供应链末端</strong>：超量生产（overproduction）、IP 盗版、逆向工程。</li>
+</ul>
+<h3 id="背景ml-出现之前的传统路线">背景：ML 出现之前的传统路线</h3>
+<ul>
+<li><strong>旁路指纹/金片对比</strong>：测量待测芯片的功耗/时延，与已知良好的「金片」对比。Agrawal 等 2007 年 IEEE 安全与隐私研讨会（SP'07）的 IC 指纹工作是代表。致命短板：金片本身可能不存在（外包制造下谁来保证金片可信），且微小木马的旁路足迹会被工艺偏差淹没。</li>
+<li><strong>逻辑测试与形式化</strong>：功能测试对休眠木马基本无效（触发条件罕见）；形式化等价性检查需要金模型，同样受制于信任根问题。</li>
+<li><strong>侧信道防御</strong>：掩码（masking，把秘密拆成多份随机份额）与隐藏（hiding，均衡功耗/引入噪声）是两类经典对策，均为实现级手工设计，评估依赖模板攻击等统计方法。</li>
+<li><strong>芯片指纹</strong>：2002 年 Pappu 等在《Science》发表「Physical one-way functions」（Science 297, 2026–2030），用光学散斑做不可克隆标识；同年 Gassend 等在 ACM CCS 发表硅物理随机函数（Silicon Physical Random Functions），把概念落到硅片上。PUF 从此成为「用制造偏差做身份」的标准原语——但当时无人预料，八年后 ML 会成为它的头号敌人。</li>
+</ul>
+<h3 id="时间线">时间线</h3>
+<table>
+	<thead>
+			<tr>
+					<th>年份</th>
+					<th>里程碑</th>
+					<th>首发来源</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1999-08</td>
+					<td><strong>差分功耗分析（DPA）诞生</strong>：Kocher、Jaffe、Jun 在 CRYPTO'99 证明，统计大量功耗迹即可恢复密钥。侧信道从此成为硬件安全的中心战场，也为 17 年后的深度学习侧信道攻击埋下伏笔</td>
+					<td>Kocher et al., <em>Differential Power Analysis</em>, CRYPTO'99, LNCS 1666, pp. 388–397（1999 年）；综述见 <a href="https://anysilicon.com/semipedia/differential-power-analysis-side-channel-attacks/">https://anysilicon.com/semipedia/differential-power-analysis-side-channel-attacks/</a></td>
+			</tr>
+			<tr>
+					<td>2002</td>
+					<td><strong>PUF 起源年</strong>：Pappu 等《Science》光学物理单向函数；Gassend 等 CCS'02 硅物理随机函数。芯片指纹从光学走向硅片</td>
+					<td>Pappu et al., <em>Physical one-way functions</em>, Science 297, 2026–2030（2002）；Gassend et al., <em>Silicon physical random functions</em>, ACM CCS 2002, pp. 148–160</td>
+			</tr>
+			<tr>
+					<td>2005-02 → 2006-06-05</td>
+					<td><strong>国家级议程确立</strong>：美国防科学委员会 2005 年 2 月报告警告海外制造风险；DARPA 2006 年 6 月 5 日发布 TRUST 计划征集（BAA06-40），以可度量的检测/虚警概率定义信任</td>
+					<td>DARPA TRUST 计划页 <a href="https://www.darpa.mil/research/programs/trusted-integrated-circuits">https://www.darpa.mil/research/programs/trusted-integrated-circuits</a> ；征集报道 <a href="https://www.eetimes.com/pentagon-fears-enemies-could-tamper-with-chips/">https://www.eetimes.com/pentagon-fears-enemies-could-tamper-with-chips/</a> （2006-06-27）</td>
+			</tr>
+			<tr>
+					<td>2008-03</td>
+					<td><strong>逻辑锁定诞生与恶意硬件实证同年</strong>：Roy、Koushanfar、Markov 在 DATE 2008 发表 EPIC（Ending Piracy of Integrated Circuits），用密钥门随机插入锁定电路功能；同年 King 等在 LEET'08 展示可植入处理器的真实恶意硬件</td>
+					<td>Roy et al., <em>EPIC: Ending piracy of integrated circuits</em>, DATE 2008（2008 年 3 月）；King et al., <em>Designing and implementing malicious hardware</em>, LEET 2008</td>
+			</tr>
+			<tr>
+					<td>2010-10</td>
+					<td><strong>ML 建模攻击攻破强 PUF</strong>：Rührmair 等在 ACM CCS 2010 证明，逻辑回归与进化策略可建模攻破 Arbiter PUF、XOR Arbiter PUF、轻量安全 PUF 等多种强 PUF；2013 年 IEEE TIFS 扩展到硅片实测数据。强 PUF 的「不可预测」假设被证伪</td>
+					<td>Rührmair et al., <em>Modeling attacks on physical unclonable functions</em>, ACM CCS 2010, pp. 237–249；扩展版 <a href="https://eprint.iacr.org/2013/112">https://eprint.iacr.org/2013/112</a> （2013 年）</td>
+			</tr>
+			<tr>
+					<td>2013</td>
+					<td><strong>Trust-Hub 基准与掺杂级木马同年</strong>：Salmani 等在 HOST 2013 提出设计脆弱性分析与 trust benchmark 方法论，Trust-Hub 基准套件成为此后十年木马检测研究的默认评估底座（Shakya 等 2017 年系统整理发表）；同年 CHES 发表掺杂级隐形木马，证明低于门级的修改可绕过多数检测</td>
+					<td>Shakya et al., <em>Benchmarking of hardware trojans and maliciously affected circuits</em>, J. Hardw. Syst. Secur. 1, 85–102（2017 年 4 月 10 日在线发表，DOI: 10.1007/s41635-017-0001-6）；掺杂级木马 <a href="https://dl.acm.org/doi/10.1007/978-3-642-40349-1_12">https://dl.acm.org/doi/10.1007/978-3-642-40349-1_12</a> （CHES 2013）</td>
+			</tr>
+			<tr>
+					<td>2015 → 2016 → 2017-10-30</td>
+					<td><strong>逻辑锁定攻防三连击</strong>：2015 年 Subramanyan 等在 HOST 发表 SAT 攻击，终结第一代锁定；2016 年 Yasin 等在 HOST 发表 SARLock（抗 SAT 锁定），Xie 与 Srivastava 同年发表 Anti-SAT；2017 年 10 月 30 日 Yasin 等在 ACM CCS 发表 SFLL（剥离功能逻辑锁定），在 65nm ARM Cortex-M0 上做硅验证，并称 Mentor Graphics 已推出配套的 TrustChain 框架</td>
+					<td>SAT 攻击：Subramanyan et al., HOST 2015, pp. 137–143；SARLock：Yasin et al., HOST 2016, pp. 236–241；SFLL：<a href="https://acmccs.github.io/papers/p1601-yasinA.pdf">https://acmccs.github.io/papers/p1601-yasinA.pdf</a> （CCS'17，2017-10-30–11-03，美国达拉斯）</td>
+			</tr>
+			<tr>
+					<td>2016-12 → 2017-09 → 2018-01 → 2019-11-05</td>
+					<td><strong>深度学习侧信道攻击与开放信任根</strong>：2016 年 12 月 Maghrebi 等在 SPACE 发表首批深度学习破密码实现工作；2017 年 9 月 Cagli 等在 CHES 发表 CNN + 数据增强的端到端模板攻击，无需预处理即可抗抖动；2018 年 1 月 Prouff 等发布 ASCAD 开放数据库（ePrint 2018/053），期刊版 2019 年 11 月刊于 Journal of Cryptographic Engineering；2019 年 11 月 5 日 Google 与 lowRISC 等宣布 OpenTitan——首个开源硅信任根</td>
+					<td>Maghrebi et al., SPACE 2016, pp. 3–26；Cagli et al., CHES 2017：<a href="https://iacr.org/archive/ches2017/10529193/10529193.pdf">https://iacr.org/archive/ches2017/10529193/10529193.pdf</a> ；ASCAD：<a href="https://eprint.iacr.org/2018/053">https://eprint.iacr.org/2018/053</a> ，数据集 <a href="https://github.com/ANSSI-FR/ASCAD">https://github.com/ANSSI-FR/ASCAD</a> ；OpenTitan：<a href="https://techcrunch.com/2019/11/05/google-opentitan-secure-chip/">https://techcrunch.com/2019/11/05/google-opentitan-secure-chip/</a></td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="研究方法四条方法线">研究方法：四条方法线</h3>
+<p><strong>（1）结构特征 + 传统 ML 的木马检测（2015–2020 年代初）。</strong> Oya 等 DATE 2015 的评分分类法、Shen 等 2017 年 IEEE TVLSI 的 LMDet（「naturalness」统计法）等，从门级网表提取结构/活动特征，用 SVM、随机森林、XGBoost 分类。优点：可解释、训练快、无需金片；局限：特征手工设计，跨电路泛化差。2025 年一项跨 Trust-Hub 家族的复核显示，XGBoost 在随机划分下 F1 为 0.946，<strong>按宿主电路家族隔离划分后跌至 0.464</strong>——这说明多数早期数字衡量的是对宿主电路的记忆，而非对木马的识别。</p>
+<p><strong>（2）图神经网络木马检测（2021 年起）。</strong> Yasaei 等 DATE 2021 的 GNN4TJ（RTL 级 GNN 检测）、Yu 等 2021 年 7 月 arXiv 预印本的 HW2VEC（开源图学习工具，把 RTL/网表转成数据流图、抽象语法树再做图嵌入）、2021 年 HOST 的 GATE-Net（图卷积 + 对比学习，无需金模型）。优点：结构信息利用充分，可定位木马子图；局限：仍依赖 Trust-Hub 小样本训练，对 LLM 生成的新形态木马泛化未经证实——GHOST（2024 年 12 月）生成的木马 100% 绕过了 HW2VEC（单一检测工具上的结果）。</p>
+<p><strong>（3）旁路 + ML 的无金片检测（2010 年代末起）。</strong> 用功耗/电磁迹训练模型，动态刻画芯片行为，异常即告警，代表工作见加州大学学位论文《Golden chip-Free Hardware Trojan Detection through Side-Channel Analysis using Machine Learning》（Trust-Hub 基准的功耗/电磁数据集公开）。优点：不依赖金片、可覆盖制造阶段植入；局限：工艺偏差与环境噪声大，2026 年一项预印本复核指出，旁路 ML 检测在木马级隔离划分下对未见木马家族的 ROC-AUC 仅 0.53，<strong>不能作为通用预训练模型部署</strong>，须逐芯片校准。</p>
+<p><strong>（4）深度学习侧信道攻击与防护评估（2016 年起）。</strong> 从 Maghrebi 2016（SPACE）、Cagli 2017（CHES）到 Benadjila 2018/2019（ASCAD），CNN 把模板攻击变成端到端学习：无需人工选兴趣点、抗失配/抖动。后续工作（Kim 等 TCHES 2019「Make some noise」）进一步用数据增强与正则化把所需迹数压低一个量级以上。防御侧则反向用同一套 DL 攻击做安全评估——这已成为认证评估的事实方法，但代价是评估结果高度依赖攻击者的超参数与算力，存在「评估者越强、芯片越不安全」的循环论证风险。</p>
+<h3 id="方法对比">方法对比</h3>
+<table>
+	<thead>
+			<tr>
+					<th>方法</th>
+					<th>代表工作（年份）</th>
+					<th>输入</th>
+					<th>优点</th>
+					<th>关键局限</th>
+					<th>证据强度</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>旁路指纹/金片对比</td>
+					<td>Agrawal 等 SP'07</td>
+					<td>功耗/时延迹</td>
+					<td>直观、无需理解电路</td>
+					<td>需可信金片；微小木马被工艺偏差淹没</td>
+					<td>经典方法，已知局限</td>
+			</tr>
+			<tr>
+					<td>结构特征 + 传统 ML</td>
+					<td>Oya DATE 2015；LMDet TVLSI 2017</td>
+					<td>门级网表特征</td>
+					<td>可解释、无需金片</td>
+					<td>跨家族泛化差；家族隔离后 F1 0.946→0.464</td>
+					<td>复核证据强（2025）</td>
+			</tr>
+			<tr>
+					<td>GNN 图学习检测</td>
+					<td>GNN4TJ DATE 2021；HW2VEC arXiv:2107.12328</td>
+					<td>RTL/网表图</td>
+					<td>利用结构、可定位木马</td>
+					<td>小样本训练；LLM 生成木马可绕过（GHOST 100% 绕过 HW2VEC，单工具结果）</td>
+					<td>论文自报 + 攻击方复核</td>
+			</tr>
+			<tr>
+					<td>旁路 + ML 无金片检测</td>
+					<td>UC 学位论文及后续工作（2019–2023）</td>
+					<td>功耗/电磁迹</td>
+					<td>不依赖金片、覆盖制造植入</td>
+					<td>未见木马家族 ROC-AUC 仅 0.53；须逐芯片校准</td>
+					<td>2026 预印本复核</td>
+			</tr>
+			<tr>
+					<td>DL 侧信道攻击（CNN 模板攻击）</td>
+					<td>Maghrebi SPACE 2016；Cagli CHES 2017；ASCAD 2018/2019</td>
+					<td>功耗/电磁迹</td>
+					<td>端到端、抗抖动/掩码</td>
+					<td>评估依赖攻击者能力；超参数敏感</td>
+					<td>多数据集可复现</td>
+			</tr>
+			<tr>
+					<td>PUF 建模攻击</td>
+					<td>Rührmair CCS 2010；TIFS 2013</td>
+					<td>挑战-响应对（CRP）</td>
+					<td>线性模型即可破 Arbiter PUF</td>
+					<td>仅适用于强 PUF；弱 PUF/重构 PUF 不适用</td>
+					<td>硅片实测证实</td>
+			</tr>
+			<tr>
+					<td>逻辑锁定攻防</td>
+					<td>EPIC 2008；SAT 攻击 2015；SARLock 2016；SFLL 2017；FALL 2018</td>
+					<td>锁定网表 + 预言机</td>
+					<td>攻防循环推动理论化（可证明抗 SAT）</td>
+					<td>每代「抗 SAT」方案 2–4 年内被结构攻击攻破；真实代工厂威胁模型存疑</td>
+					<td>同行评议 + 2022 批判综述</td>
+			</tr>
+			<tr>
+					<td>LLM 生成/检测木马</td>
+					<td>GHOST arXiv:2412.02816（2024-12）；TrojanGYM arXiv:2601.17178（2026-01）</td>
+					<td>RTL + 自然语言规约</td>
+					<td>自动化生成多样木马、暴露检测盲区</td>
+					<td>攻击侧先行；防御方法仍是预印本</td>
+					<td>预印本，未同行评议</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="两次当时声称-vs-后来共识的清算">两次「当时声称 vs 后来共识」的清算</h3>
+<ul>
+<li><strong>「抗 SAT 锁定已解决逻辑锁定」（2016–2017 年声称）→ 共识：没有解决。</strong> SARLock 与 Anti-SAT 发表时均称抗 SAT 攻击；随后 SPS 攻击（2017）、Bypass 攻击、Double DIP 与 SMT 攻击（2019）相继绕过；SFLL 发表时称「可证明安全」，2018 年 11 月 Sirone 与 Subramanyan 的 FALL 攻击（arXiv:1811.12088）击败了 80 个 SFLL-HD 电路中的 65 个（81%）。2022 年《A critical view on the real-world security of logic locking》（J. Cryptogr. Eng. 12(3), 229–244）进一步指出：多数攻击来自锁定方案自 2008 年以来<strong>从未改变的底层结构</strong>，且真实恶意代工厂的能力模型与学术界的 SAT 预言机模型并不一致。链接：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9464179/">https://pmc.ncbi.nlm.nih.gov/articles/PMC9464179/</a></li>
+<li><strong>「ML 木马检测准确率 87%–100%」（2015–2023 年大量论文声称）→ 共识：数字不可直接采信。</strong> 2025–2026 年的两项复核（Trust-Hub 家族隔离划分；Research Square 预印本「熟悉度而非检测」<a href="https://www.researchsquare.com/article/rs-10872309/v1">https://www.researchsquare.com/article/rs-10872309/v1</a> ）共同证明，随机迹级划分下的高准确率主要来自训练集与测试集共享同一木马；木马级隔离后性能崩塌。今后引用任何木马检测准确率时，必须同时注明划分协议，否则视为无效数字。</li>
+</ul>
+<h3 id="商业产品与工具进展">商业产品与工具进展</h3>
+<ul>
+<li><strong>Synopsys：安全 IP 与安全验证两条线</strong>。2017 年 9 月 19 日发布 DesignWare ARC Secure IP 子系统（ARC SEM 安全处理器 + SecureShield 技术，含侧信道防护、篡改检测、安全调试、NIST 验证密码库），定位 eSIM、智能计量等高价值嵌入式应用（官方新闻稿：<a href="https://news.synopsys.com/2017-09-19-Synopsys-New-ARC-Secure-IP-Subsystem-Addresses-Security-Threats-in-Embedded-SIM-and-Other-High-Value-Embedded-Applications?asPDF=1">https://news.synopsys.com/2017-09-19-Synopsys-New-ARC-Secure-IP-Subsystem-Addresses-Security-Threats-in-Embedded-SIM-and-Other-High-Value-Embedded-Applications?asPDF=1</a> ）。后续 ARC SEM130FS 等车规安全处理器延续同一路线（ASIL D + 侧信道防护，厂商声称）。验证侧，Synopsys 与 Tortuga Logic 合作，用 Radix-S 信息流追踪验证 ARC 处理器的安全调试锁定与 MPU 配置（<a href="https://www.synopsys.com/articles/ensuring-security-processor-socs.html">https://www.synopsys.com/articles/ensuring-security-processor-socs.html</a> ）。需要注意：Synopsys 的 AI EDA 套件（<a href="http://DSO.ai/Cerebrus/Copilot%EF%BC%89%E5%AE%98%E6%96%B9%E6%9D%90%E6%96%99%E4%B8%AD%E6%9C%AA%E8%A7%81%E4%BB%A5">DSO.ai/Cerebrus/Copilot）官方材料中未见以</a> ML 木马检测或 ML 侧信道评估为卖点的独立功能；安全仍以 IP 与验证方法为主，ML 成分未公开披露。</li>
+<li><strong>Mentor Graphics（现 Siemens EDA）：TrustChain（2017 年）</strong>。SFLL 的 CCS'17 论文原文写道：「Mentor Graphics, a major CAD tool provider, has announced the launch of TrustChain, a framework to support logic locking」——这是逻辑锁定从论文走向商用 CAD 框架的唯一公开记录。但 TrustChain 的后续产品化程度、当前在 Siemens Tessent/Questa 产品线中的状态，在公开材料中未见明确记录。</li>
+<li><strong>Cadence</strong>：官网有 Tensilica/处理器安全相关页面与 2021 年前后的安全方案报道，但未见可引用的官方产品页与发布日期，细节未明。</li>
+<li><strong>Riscure / Keysight：侧信道评估工具链</strong>。CHES CTF 2018 数据集由 Riscure（后被 Keysight 收购）发布，是 ASCAD 之外更难攻击的公开基准；其 Inspector 等商用评估工具是认证实验室的事实标准，但具体版本与定价未见公开披露。</li>
+<li><strong>OpenTitan 生态（2019 年至今）</strong>：lowRISC 托管，Google、ETH Zürich、G+D Mobile Security、Nuvoton、Western Digital 等参与；2026 年 3 月 5 日宣布 Nuvoton 实现的 OpenTitan 已出货到商用 Chromebook，成为首个量产的开源信任根，并支持基于 SLH-DSA 的后量子安全启动（项目方声称，见 <a href="https://www.hackster.io/news/opentitan-the-open-source-hardware-root-of-trust-is-shipping-now-in-commercial-chromebooks-af00aaf5a78f.amp">https://www.hackster.io/news/opentitan-the-open-source-hardware-root-of-trust-is-shipping-now-in-commercial-chromebooks-af00aaf5a78f.amp</a> ）。这是本节唯一从「开源项目」走到「量产出货」的安全硬件案例。</li>
+<li><strong>总体判断</strong>：商业侧的安全能力仍以<strong>安全 IP（信任根、密码加速、安全处理器）+ 安全验证方法</strong>为主；学术界的 ML 木马检测、GNN 检测、DLSCA 评估<strong>均未见到三大 EDA 厂商的官方产品化披露</strong>。学术界与工业界在本主题上的距离，比布局布线、时序预测等方法线更大。</li>
+</ul>
+<h3 id="开源与实践路线">开源与实践路线</h3>
+<table>
+	<thead>
+			<tr>
+					<th>项目</th>
+					<th>内容</th>
+					<th>链接/来源</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Trust-Hub</td>
+					<td>木马基准套件（96 个木马植入电路，按植入位置/触发机制分类），十年来的默认评估底座</td>
+					<td>方法论 HOST 2013；整理版 Shakya et al. 2017，DOI: 10.1007/s41635-017-0001-6</td>
+			</tr>
+			<tr>
+					<td>ASCAD</td>
+					<td>ANSSI 开放侧信道数据库（掩码 AES-128 电磁迹，定密钥/变密钥两版），DLSCA 的事实基准</td>
+					<td><a href="https://github.com/ANSSI-FR/ASCAD">https://github.com/ANSSI-FR/ASCAD</a> ；论文 <a href="https://eprint.iacr.org/2018/053">https://eprint.iacr.org/2018/053</a></td>
+			</tr>
+			<tr>
+					<td>HW2VEC</td>
+					<td>开源图学习工具（RTL/网表 → 图嵌入 → 木马检测/IP 盗版检测），2021 年 7 月 arXiv 预印本</td>
+					<td><a href="https://arxiv.org/pdf/2107.12328">https://arxiv.org/pdf/2107.12328</a> ；仓库 <a href="https://github.com/AICPS/hw2vec/">https://github.com/AICPS/hw2vec/</a></td>
+			</tr>
+			<tr>
+					<td>GHOST 基准</td>
+					<td>14 个 LLM 生成的功能可综合木马基准（SRAM/AES/UART），2024 年 12 月</td>
+					<td><a href="https://arxiv.org/pdf/2412.02816">https://arxiv.org/pdf/2412.02816</a> ；仓库 <a href="https://github.com/HSTRG1/GHOST_benchmarks.git">https://github.com/HSTRG1/GHOST_benchmarks.git</a></td>
+			</tr>
+			<tr>
+					<td>TrojanGYM</td>
+					<td>检测器在环的 LLM 木马生成框架（2026 年 1 月预印本），含 Robust-GNN4TJ 检测器实现</td>
+					<td><a href="https://arxiv.org/html/2601.17178">https://arxiv.org/html/2601.17178</a> ；仓库 <a href="https://github.com/DfX-NYUAD/TrojanGYM">https://github.com/DfX-NYUAD/TrojanGYM</a></td>
+			</tr>
+			<tr>
+					<td>OpenTitan</td>
+					<td>开源硅信任根（Ibex RISC-V + 密码协处理器 + 安全启动），Apache 2.0</td>
+					<td><a href="https://github.com/lowRISC/opentitan">https://github.com/lowRISC/opentitan</a></td>
+			</tr>
+			<tr>
+					<td>Trojan Playground</td>
+					<td>RL 木马插入与检测框架（2023 年 5 月），用强化学习自动生成木马基准以减少人工偏差</td>
+					<td><a href="https://arxiv.org/html/2305.09592v2">https://arxiv.org/html/2305.09592v2</a></td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>最小验证实验建议（建议、未运行）</strong>：三选一，建议从实验 A 起步（成本最低、复现链最完整）。</p>
+<ul>
+<li><strong>实验 A：ASCAD 定密钥 CNN 攻击复现</strong>。取 ASCAD v1 定密钥集（50,000 条 profiling 迹 + 10,000 条攻击迹，每迹 700 采样点），按 Benadjila 等 2018/2019 年论文的 VGG 风格 CNN（CNN_best）训练，指标为恢复密钥字节所需的攻击迹数（guessing entropy / rank），而非分类准确率。预期：数十到数百条迹内恢复单字节密钥；若用随机划分以外的协议，需注明。成本：一块消费级 GPU 数小时。</li>
+<li><strong>实验 B：Arbiter PUF 逻辑回归建模攻击复现</strong>。仿真 64 级 Arbiter PUF，生成 10,000 组挑战-响应对，用带后缀奇偶特征变换的逻辑回归建模，测试集预测准确率预期 &gt;99%（Rührmair 2010 路线；2026 年一篇硕士论文复现达 99.33% ± 0.09%）。再换 XOR Arbiter PUF 或重构 PUF 观察准确率跌落，体会「强 PUF 不可建模」假设的边界。</li>
+<li><strong>实验 C：Trust-Hub + HW2VEC 木马检测复现（带隔离划分对照）</strong>。取 Trust-Hub AES 系列木马电路，用 HW2VEC 跑 GNN 检测，先做随机划分、再做木马家族隔离划分，对比 F1/ROC-AUC 跌落幅度，复现 2025–2026 年复核结论。预期：随机划分 F1 &gt;0.9，隔离划分大幅下跌——这个跌落本身就是本节最重要的实验结论。</li>
+</ul>
+<h3 id="工程判断与待追踪问题">工程判断与待追踪问题</h3>
+<p><strong>工程判断：</strong></p>
+<ol>
+<li><strong>安全评估先于安全模型</strong>。在硬件安全上，任何 ML 检测器的论文数字都必须先问三个问题：划分协议是否木马隔离？训练木马是否覆盖目标威胁？评估用的检测器是否就是被攻击的那个？三个问题任一答不上，数字按噪声处理。其他方法线的基准争议是「分数虚高」，本线的基准争议是「分数可能完全不代表检测能力」。</li>
+<li><strong>防御的性价比排序</strong>：对量产芯片，信任根 + 安全启动 + 掩码/隐藏等实现级对策（OpenTitan/ARC 路线）是已验证的投入；GNN 木马检测、LLM 辅助锁定等研究方法目前只适合做设计阶段的辅助筛查，不适合做签核依据。逻辑锁定在真实代工厂威胁模型下的有效性仍无共识，2022 年批判综述的结论（需根本性重新思考）至今未被后续工作推翻。</li>
+<li><strong>LLM 改变的是攻防成本结构，不是攻防本质</strong>：GHOST 与 TrojanGYM 证明 LLM 让木马生成从「专家手工」变成「提示词自动化」，但检测端的根本困难（小样本、分布外泛化）没有变；反而 LLM 生成的木马为检测器提供了急需的多样化训练数据——TrojanGYM 的 Robust-GNN4TJ 把检测率从 0% 提升到 60%（作者自报，预印本），说明「用攻击生成数据、再训练防御」的闭环是当前最有希望的防御路线。</li>
+<li><strong>PUF 选型的一条硬规则</strong>：任何向认证方开放大量 CRP 的强 PUF 设计，默认可被建模攻击克隆；需要认证的场景应选弱 PUF（密钥生成、片上存储）或带速率限制/重构机制的强 PUF，并把「建模攻击测试」写进签核检查单。</li>
+</ol>
+<p><strong>待追踪问题：</strong></p>
+<ul>
+<li>TrojanGYM（2026 年 1 月预印本）与《LLMs for Secure Hardware Design》综述（arXiv:2605.10807，2026 年 5 月预印本）的同行评议状态与后续发表；</li>
+<li>GHOST 100% 绕过 HW2VEC 的结论能否在 Robust-GNN4TJ 之外的检测器上复现；</li>
+<li>木马隔离划分是否会被 HOST/DAC 等会议采纳为强制评估协议；</li>
+<li>OpenTitan 量产后的安全审计结果（公开漏洞、认证进展）与后量子安全启动的实际部署；</li>
+<li>Cadence/Siemens 安全 EDA 功能的一手来源；</li>
+<li>Mentor TrustChain 的现状与 Siemens 产品线中的继承关系；</li>
+<li>2026 年「熟悉度而非检测」预印本（Research Square）的正式发表与社区回应。</li>
+</ul>
+<h3 id="说明">说明</h3>
+<ul>
+<li>历史跨度：核心 1999–2026 年（DPA 至 TrojanGYM/OpenTitan 量产），前史追溯至 2002 年 PUF 起源；逻辑锁定、PUF、侧信道、木马四条线并行叙述，以 2015 年 SAT 攻击与 2024 年 GHOST 为两个转折点。状态截至 2026 年 11 月 11 日；厂商倍数一律标注「厂商声称」。</li>
+<li>主要一手来源：Kocher 等 CRYPTO'99；Pappu 等 Science 2002；Gassend 等 CCS 2002；DARPA TRUST 计划页与 2006 年 BAA 报道；Rührmair 等 CCS 2010 与 ePrint 2013/112；Shakya 等 J. Hardw. Syst. Secur. 2017；Subramanyan 等 HOST 2015；Yasin 等 HOST 2016（SARLock）与 CCS'17（SFLL）；Maghrebi 等 SPACE 2016；Cagli 等 CHES 2017；Prouff 等 ePrint 2018/053（ASCAD）；Yu 等 arXiv:2107.12328（HW2VEC）；Faruque 等 arXiv:2412.02816（GHOST）；TrojanGYM arXiv:2601.17178；OpenTitan 2019 年宣布与 2026 年量产报道；Synopsys ARC Secure IP 2017 年官方稿。</li>
+<li>缺口：Trust-Hub 网站上线确切年份未独立确认（方法论 HOST 2013、基准整理 2017 已确认，上线年份不单独断言）；Cadence、Siemens 的安全相关 EDA 功能无一手来源，未写入具体产品名；Mentor TrustChain 的后续产品化状态未明；早期传统 ML 木马检测论文（Oya DATE 2015、LMDet TVLSI 2017）的数字仅见于引用文献；GHOST 的 100% 逃逸数字针对单一 ML 检测工具（HW2VEC），不可泛化为「所有检测器」；TrojanGYM、《LLMs for Secure Hardware Design》综述及 2026 年「熟悉度而非检测」复核均为预印本，同行评议状态未确认；OpenTitan GitHub 仓库当前 release 号未逐项核对；ARC SEM130FS 等后续安全处理器的推出年份未明；最小验证实验仅为建议、未运行；侧信道认证评估（如 TVLA、Common Criteria 流程）的具体标准版本未系统梳理。</li>
+</ul>
+
+  
+</article>
+</main>
+</div></body>
+</html>

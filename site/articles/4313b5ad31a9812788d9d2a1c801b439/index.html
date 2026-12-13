@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI × EDA 日报｜2026-12-09 · 归档</title>
+<link rel="stylesheet" href="/archive/style.css">
+<script src="/archive/theme.js"></script>
+</head>
+<body><div class="shell">
+<header>
+  <a href="https://xlindo.com/">返回 xlindo.com</a>
+  
+  <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+    <span class="theme-icon sun" aria-hidden="true">☀︎</span>
+  </button>
+</header>
+<main>
+
+
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#要点">要点</a></li>
+    <li><a href="#产业动态">产业动态</a>
+      <ul>
+        <li><a href="#synopsys-q4-fy2026-财报超指引上限autopilot-与-gpt-synopsys-首次披露细节">Synopsys Q4 FY2026 财报：超指引上限，Autopilot 与 GPT Synopsys 首次披露细节</a></li>
+        <li><a href="#其他动态">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#学术研究">学术研究</a>
+      <ul>
+        <li><a href="#hierassert用层次约束组合桥接规约与-rtl-实现的-llm-断言生成补报v1-2026-12-05">HierAssert：用层次约束组合桥接规约与 RTL 实现的 LLM 断言生成（补报，v1 2026-12-05）</a></li>
+        <li><a href="#hls4ml-trainable从-keras-生成片上训练硬件补报v1-2026-12-04">hls4ml-trainable：从 Keras 生成片上训练硬件（补报，v1 2026-12-04）</a></li>
+        <li><a href="#thermoagentmllm-驱动的-3d-floorplanning补报v1-2026-12-06">ThermoAgent：MLLM 驱动的 3D floorplanning（补报，v1 2026-12-06）</a></li>
+        <li><a href="#siliconcoder27b-半导体代码大模型补报v1-2026-12-06">SiliconCoder：27B 半导体代码大模型（补报，v1 2026-12-06）</a></li>
+        <li><a href="#milp-行为综合运行时前沿再分配补报v1-2026-12-06">MILP 行为综合：运行时前沿再分配（补报，v1 2026-12-06）</a></li>
+        <li><a href="#soruagent-编译的-5g-o-ru零手写-rtl补报v1-2026-12-06">SORU：agent 编译的 5G O-RU，零手写 RTL（补报，v1 2026-12-06）</a></li>
+        <li><a href="#harnessarch需求驱动的-agentic-架构-dse补报v1-2026-12-06">HarnessArch：需求驱动的 agentic 架构 DSE（补报，v1 2026-12-06）</a></li>
+        <li><a href="#reproducible-but-not-robust开源流程结果的噪声问题补报v1-2026-12-06christian-pilato-团队">Reproducible but Not Robust：开源流程结果的噪声问题（补报，v1 2026-12-06，Christian Pilato 团队）</a></li>
+        <li><a href="#siliconeye多模态硬件设计理解基准补报v1-2026-12-06">SiliconEye：多模态硬件设计理解基准（补报，v1 2026-12-06）</a></li>
+        <li><a href="#dualsizegpu-批量原对偶门级尺寸缓冲补报v1-2026-12-06">DualSize：GPU 批量原对偶门级尺寸/缓冲（补报，v1 2026-12-06）</a></li>
+        <li><a href="#面向大门级网表的-gnn-逆向工程补报v1-2026-12-06">面向大门级网表的 GNN 逆向工程（补报，v1 2026-12-06）</a></li>
+        <li><a href="#mfl-hls多保真度-gnn-的-hls-qor-预测与-dsev1-2026-12-07">MFL-HLS：多保真度 GNN 的 HLS QoR 预测与 DSE（v1 2026-12-07）</a></li>
+        <li><a href="#libencliberty-原生归纳式单元编码器v1-2026-12-07">LibEnc：Liberty 原生归纳式单元编码器（v1 2026-12-07）</a></li>
+        <li><a href="#evosva进化式-sva-生成与技能学习v1-2026-12-07">EvoSVA：进化式 SVA 生成与技能学习（v1 2026-12-07）</a></li>
+        <li><a href="#four-run-logic-synthesis自适应反馈未胜过固定组合负结果v1-2026-12-07">Four-Run Logic Synthesis：自适应反馈未胜过固定组合（负结果，v1 2026-12-07）</a></li>
+        <li><a href="#其他动态-1">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#开源生态">开源生态</a>
+      <ul>
+        <li><a href="#正式发布">正式发布</a></li>
+        <li><a href="#重点更新">重点更新</a></li>
+        <li><a href="#其他合并">其他合并</a></li>
+        <li><a href="#持续关注">持续关注</a></li>
+      </ul>
+    </li>
+    <li><a href="#产品与开发者">产品与开发者</a>
+      <ul>
+        <li><a href="#ic-studio-v100首个-10迁移路径查明">IC Studio v1.0.0：首个 1.0，迁移路径查明</a></li>
+        <li><a href="#grus-eda-v01820n7-残余扫描的-activity-种子优先级修正">Grus EDA v0.18.20：N7 残余扫描的 activity 种子优先级修正</a></li>
+        <li><a href="#其他动态-2">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#社区热议">社区热议</a>
+      <ul>
+        <li><a href="#其他动态-3">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#本期小结">本期小结</a></li>
+    <li><a href="#历史回顾ai-驱动的功能安全芯片设计自动化iso-26262--汽车电子约-19902026">历史回顾：AI 驱动的功能安全芯片设计自动化（ISO 26262 / 汽车电子，约 1990–2026）</a>
+      <ul>
+        <li><a href="#核心结论">核心结论</a></li>
+        <li><a href="#问题背景与传统路线">问题背景与传统路线</a></li>
+        <li><a href="#历史发展时间线">历史发展时间线</a></li>
+        <li><a href="#方法对比">方法对比</a></li>
+        <li><a href="#商业产品工具进展">商业产品/工具进展</a></li>
+        <li><a href="#开源与实践路线">开源与实践路线</a></li>
+        <li><a href="#工程判断及待追踪问题">工程判断及待追踪问题</a></li>
+        <li><a href="#说明">说明</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </details>
+</aside>
+
+<article>
+  <a href="/archive/channels/ai/">返回 AI</a>
+  <div class="meta">
+  
+    <a class="channel" href="/archive/channels/ai/">AI</a>
+  
+  <time datetime="2026-12-09">2026-12-09</time>
+</div>
+
+  <h1>AI × EDA 日报｜2026-12-09</h1>
+  
+  <ul class="tag-list" aria-label="文章标签">
+    <li><a href="/archive/tags/ai--eda/">AI × EDA</a></li><li><a href="/archive/tags/%E6%97%A5%E6%8A%A5/">日报</a></li>
+  </ul>
+
+
+  <p>覆盖时段：2026-12-08 09:00 至 2026-12-09 09:00（北京时间）</p>
+<h2 id="要点">要点</h2>
+<ol>
+<li><strong>Synopsys Q4 FY2026 财报超指引上限</strong>：Q4 收入 26.12 亿美元（+15.9% YoY）、非 GAAP 稀释 EPS 4.42 美元，FY2026 收入 97.74 亿美元（Ansys 贡献 30.30 亿美元）；电话会首次披露 Autopilot 已有 100+ agent-engineer 合作（Intel、MediaTek、NVIDIA、Renesas）、GPT Synopsys 于 Q4 推出、AMD 旗舰 GPU IP 最高 14% PPA 改善（均为厂商声称）。Autopilot 全面上市（GA）仍未宣布，距 9 月 28 日&quot;计划 2026 年底&quot;的表述剩约 22 天。</li>
+<li><strong>学术 15 篇</strong>：11 篇补报（v1 在 12 月 4 日至 7 日）+ 4 篇当日新论文。LLM 断言生成出现双路线（HierAssert 的 SAT 约束组合、EvoSVA 的进化式技能学习）；SiliconCoder 27B 半导体代码模型声称追平 2.8T 教师模型；SORU 以 agent 编译的 5G O-RU 实现零手写 RTL；Christian Pilato 团队的《Reproducible but Not Robust》以约 1,900 次运行指出开源流程单次运行数字可能被噪声淹没（等效输入噪声最高达 8.7% 时钟周期）；DualSize 以 GPU 批量原对偶法实现门级尺寸 42× 加速。</li>
+<li><strong>开源工具链日常迭代</strong>：CIRCT、Verilator、Icarus、Surelog、OpenROAD、Slang、ABC、Magic 等均有合并，另有正式发布 Magic 8.3.711；Netgen 有 3 项 12 月 7 日的直接提交上期未报道、本期补上；Verilator #9210/#9219 合并后 master 测试失败仍无可认定修复。</li>
+<li><strong>IC Studio 首个 1.0 发布，迁移路径查明</strong>：IC Studio v1.0.0 发布（源码仓私有化、公开仓改为 geniuskey/ic-studio-releases、文档站恢复）；Grus EDA v0.18.20 修正 N7 残余扫描的 activity 种子优先级，CLI-neutral。Moores Lab 投稿 130、entrants 14（波动持续），榜单明细本期未能核实。</li>
+<li><strong>社区无重大事件</strong>：板级 PCB agent 三条新动态（EasyBoard 更新、board-debug-agent、pcb-jlc-design.2.0 新仓）；OpenAI 芯片设计报告帖连续 17 期沉寂；BetterSPICE 第二帖 +1/+1（新评论要求更易用的 SPICE 模型导入）。</li>
+</ol>
+<hr>
+<h2 id="产业动态">产业动态</h2>
+<h3 id="synopsys-q4-fy2026-财报超指引上限autopilot-与-gpt-synopsys-首次披露细节">Synopsys Q4 FY2026 财报：超指引上限，Autopilot 与 GPT Synopsys 首次披露细节</h3>
+<p>Synopsys 于 12 月 8 日发布 Q4 及 FY2026 财报（官方新闻稿及电话会）。财务：Q4 收入 <strong>26.12 亿美元</strong>（+15.9% YoY，高于指引上限 25.3–25.8 亿美元和 Zacks 一致预期 25.6 亿美元）；非 GAAP 稀释 EPS <strong>4.42 美元</strong>（高于指引上限 4.16 美元和 Zacks 预期 4.12 美元）；GAAP EPS 0.84 美元（同比下降，因收购摊销与重组费用）。FY2026 收入 <strong>97.74 亿美元</strong>（+39%，其中 Ansys 贡献 30.30 亿美元）；在手订单约 <strong>140 亿美元</strong>（历史最高，环比 +31 亿美元）。指引：FY27 Q1 收入 28.25–28.75 亿美元、非 GAAP EPS 5.24–5.30 美元；FY27 全年收入 111–112 亿美元、非 GAAP EPS 19.04–19.12 美元、非 GAAP 营业利润率约 44.0%。</p>
+<p>AI EDA 相关（电话会，均为厂商声称）：<strong>Autopilot 已有 100+ active agent-engineer engagements</strong>（Intel、MediaTek、NVIDIA、Renesas 等）；Renesas 验证生产力最高 20×（厂商声称）。<strong>GPT Synopsys 于 Q4 推出</strong>（OpenAI 前沿模型 + Synopsys EDA）。AMD 在旗舰 GPU IP 上取得最高 14% PPA 改善（厂商声称，&ldquo;up to&rdquo; 表述）。与某国防客户签署商业 Agentic AI 协议（Autopilot + SNA agents）。有机 EDA 业务 Q4 +14% / FY +11%；Design IP Q4 +29%（5.23 亿美元）；TSMC A14 首批接口与基础 IP 设计获胜。</p>
+<p><strong>Autopilot GA 仍未宣布</strong>——电话会记录中无 &ldquo;generally available&rdquo; 表述，9 月 28 日&quot;计划 2026 年底&quot;的说法仍然有效，距年底剩约 22 天。</p>
+<p><strong>为什么重要</strong>：Synopsys 首次给出 Autopilot 的量化合作规模（100+）与 GPT Synopsys 的推出时点，财报季的 AI EDA 叙事正在兑现；但 GA 仍未宣布，&ldquo;计划年底&quot;的窗口只剩约三周。</p>
+<p>来源：<a href="https://www.prnewswire.com/news-releases/synopsys-posts-financial-results-for-fourth-quarter-and-fiscal-year-2026-302960900.html">https://www.prnewswire.com/news-releases/synopsys-posts-financial-results-for-fourth-quarter-and-fiscal-year-2026-302960900.html</a></p>
+<h3 id="其他动态">其他动态</h3>
+<ul>
+<li><strong>Cadence Maestro：CEO 称自研模型 83 分 vs 前沿模型 72 分</strong>：CEO Anirudh Devgan 于 12 月 8 日投资者会议发言（单一二手来源，无官方文本）：自研模型修复芯片错误得 83 分、前沿模型 72 分，token 用量约 1/10；评分标准、基准与测试集均未公开，数字无法独立核验。同篇报道称 &ldquo;Voltus InsightAI 于 12-08 发布&quot;为假消息（实际发布 2023-11-02/11-08），已排除。</li>
+<li><strong>ChipNexus</strong>：官网与博客均不可达，连续第二期未能重新确认 NEX v5.89（11 月 28 日）。</li>
+<li><strong>TSMC ADK</strong>：无新官方发布；TSMC Arizona 投资措辞争议未变（公司口径 2,650 亿美元 vs 白宫 3,650 亿美元）。</li>
+<li><strong>Mistral × NVIDIA EDA/CAE 基准</strong>：仍为计划阶段，无新进展。</li>
+</ul>
+<hr>
+<h2 id="学术研究">学术研究</h2>
+<p>本期收录 15 篇论文：11 篇补报（v1 在 12 月 4 日至 7 日，已标注原始 v1 日期）+ 4 篇当日新论文。v1 在 UTC 12-07 19:00–12-08 01:00 的论文属下一公告批次，本期不可见，下期补查。以下数字均为作者报告。</p>
+<h3 id="hierassert用层次约束组合桥接规约与-rtl-实现的-llm-断言生成补报v1-2026-12-05">HierAssert：用层次约束组合桥接规约与 RTL 实现的 LLM 断言生成（补报，v1 2026-12-05）</h3>
+<p>LLM 生成 RTL 断言，SAT 约束组合；6 个基准，语法正确率 99.99%、可证明率 94.46%、变异检测率 34.71%。</p>
+<p><strong>为什么重要</strong>：断言生成从&quot;单条生成&quot;走向&quot;可组合、可证明的约束体系&rdquo;，34.71% 变异检测率仍低，说明生成断言的检错能力是主要瓶颈。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.08845">https://arxiv.org/abs/2612.08845</a></p>
+<h3 id="hls4ml-trainable从-keras-生成片上训练硬件补报v1-2026-12-04">hls4ml-trainable：从 Keras 生成片上训练硬件（补报，v1 2026-12-04）</h3>
+<p>通过 hls4ml 从 Keras 模型生成支持片上训练的硬件，1,946 项测试通过。</p>
+<p><strong>为什么重要</strong>：HLS 工具链从推理加速扩展到训练硬件，边缘自适应学习场景的工程入口。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.08425">https://arxiv.org/abs/2612.08425</a></p>
+<h3 id="thermoagentmllm-驱动的-3d-floorplanning补报v1-2026-12-06">ThermoAgent：MLLM 驱动的 3D floorplanning（补报，v1 2026-12-06）</h3>
+<p>多模态大模型做 3D floorplanning，155 个设计，30 次仿真 vs 300 次仿真，最高 9.2× 加速。</p>
+<p><strong>为什么重要</strong>：热感知布局从数值优化走向&quot;视觉+语言&quot;多模态推理，仿真次数减少一个数量级是 3D-IC 设计周期的直接收益。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.09327">https://arxiv.org/abs/2612.09327</a></p>
+<h3 id="siliconcoder27b-半导体代码大模型补报v1-2026-12-06">SiliconCoder：27B 半导体代码大模型（补报，v1 2026-12-06）</h3>
+<p>27B 参数半导体领域代码 LLM，70.93% vs 基础模型 52.47%，与 2.8T 教师模型 Kimi K3 相当，胜过 Gemini 3.0 Flash 与 Claude Sonnet 5.0（均为作者声称）。</p>
+<p><strong>为什么重要</strong>：领域专用小模型追平超大通用模型的又一证据；若可复现，RTL 生成的部署成本将大幅下降。注意基准与评估口径未独立核验。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.09384">https://arxiv.org/abs/2612.09384</a></p>
+<h3 id="milp-行为综合运行时前沿再分配补报v1-2026-12-06">MILP 行为综合：运行时前沿再分配（补报，v1 2026-12-06）</h3>
+<p>MILP 行为综合的运行时前沿再分配，59/60 最优 vs 基线 48/60，几何均值 8.08× 加速。</p>
+<p><strong>为什么重要</strong>：HLS 调度/绑定的求解器效率直接决定大设计可综合性，8.08× 是显著的工程收益。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.09475">https://arxiv.org/abs/2612.09475</a></p>
+<h3 id="soruagent-编译的-5g-o-ru零手写-rtl补报v1-2026-12-06">SORU：agent 编译的 5G O-RU，零手写 RTL（补报，v1 2026-12-06）</h3>
+<p>Siderix 的 agent 编译 5G O-RU，零手写 RTL，通过 O-RAN 一致性测试，670.7 Mb/s TCP 吞吐。</p>
+<p><strong>为什么重要</strong>：迄今最完整的&quot;agent 生成可部署通信硬件&quot;证据之一；O-RAN 一致性通过是比基准分数更强的工程信号。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.09502">https://arxiv.org/abs/2612.09502</a></p>
+<h3 id="harnessarch需求驱动的-agentic-架构-dse补报v1-2026-12-06">HarnessArch：需求驱动的 agentic 架构 DSE（补报，v1 2026-12-06）</h3>
+<p>agentic、需求驱动的体系结构设计空间探索。</p>
+<p><strong>为什么重要</strong>：DSE 从参数扫描走向&quot;需求—架构&quot;闭环，agent 在架构层面的角色从代码生成扩展到方案探索。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.09503">https://arxiv.org/abs/2612.09503</a></p>
+<h3 id="reproducible-but-not-robust开源流程结果的噪声问题补报v1-2026-12-06christian-pilato-团队">Reproducible but Not Robust：开源流程结果的噪声问题（补报，v1 2026-12-06，Christian Pilato 团队）</h3>
+<p>在 ORFS/LibreLane 上约 1,900 次运行，等效输入噪声最高达 8.7% 时钟周期，28 个已发表结果中有 7 个与噪声不可区分。</p>
+<p><strong>为什么重要</strong>：<strong>方法论冲击</strong>——开源 EDA 流程的单次运行数字（包括本日报常引用的 QoR 数字）可能被运行间噪声淹没；未来引用单次运行结果时应标注重复次数与方差。7/28 的比例值得所有做流程对比的研究者警惕。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.09567">https://arxiv.org/abs/2612.09567</a></p>
+<h3 id="siliconeye多模态硬件设计理解基准补报v1-2026-12-06">SiliconEye：多模态硬件设计理解基准（补报，v1 2026-12-06）</h3>
+<p>多模态硬件设计理解基准，约 80k Verilog 仓库、6,000+ 图像、100 道题，模型得分 55%–90%。</p>
+<p><strong>为什么重要</strong>：硬件理解从&quot;代码补全&quot;走向&quot;读图+读代码&quot;的多模态评估，100 道题规模尚小，但方向值得跟踪。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.09904">https://arxiv.org/abs/2612.09904</a></p>
+<h3 id="dualsizegpu-批量原对偶门级尺寸缓冲补报v1-2026-12-06">DualSize：GPU 批量原对偶门级尺寸/缓冲（补报，v1 2026-12-06）</h3>
+<p>GPU 批量原对偶法做门级尺寸与缓冲，全部 8 个公开 ISPD 2026 基准，平均得分 111.48（377.4 秒）vs IRISLab 111.47（15,989.7 秒）——同等质量下约 42× 加速。MIT 代码。</p>
+<p><strong>为什么重要</strong>：物理设计核心优化的 GPU 化又一例证；得分持平而时间降两个数量级，意味着尺寸优化可进入更频繁的迭代循环。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.10129">https://arxiv.org/abs/2612.10129</a></p>
+<h3 id="面向大门级网表的-gnn-逆向工程补报v1-2026-12-06">面向大门级网表的 GNN 逆向工程（补报，v1 2026-12-06）</h3>
+<p>面向 55K–约 1M 节点处理器网表的 GNN 逆向工程，OoO 核心准确率 24%→97%，电路感知池化带来 57× 运行时缩减。</p>
+<p><strong>为什么重要</strong>：网表理解从手工分析走向可学习的表示；97% 准确率若可复现，对 IP 分析与安全审计有直接价值。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.10103">https://arxiv.org/abs/2612.10103</a></p>
+<h3 id="mfl-hls多保真度-gnn-的-hls-qor-预测与-dsev1-2026-12-07">MFL-HLS：多保真度 GNN 的 HLS QoR 预测与 DSE（v1 2026-12-07）</h3>
+<p>多保真度 GNN 做 HLS QoR 预测与设计空间探索，约 29K 配置的开放数据集，MAPE 较基线降低 38.25%。</p>
+<p><strong>为什么重要</strong>：HLS DSE 的预测模型精度提升直接缩短综合迭代；开放数据集便于复现与对比。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.10283">https://arxiv.org/abs/2612.10283</a></p>
+<h3 id="libencliberty-原生归纳式单元编码器v1-2026-12-07">LibEnc：Liberty 原生归纳式单元编码器（v1 2026-12-07）</h3>
+<p>Liberty 原生归纳式标准单元编码器，28nm→14nm/7nm 迁移无需重训，比 LLM 基线快 40×+。</p>
+<p><strong>为什么重要</strong>：单元库表示从&quot;文本化 Liberty&quot;回到结构化编码，跨工艺迁移无需重训是量产落地的关键属性。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.10689">https://arxiv.org/abs/2612.10689</a></p>
+<h3 id="evosva进化式-sva-生成与技能学习v1-2026-12-07">EvoSVA：进化式 SVA 生成与技能学习（v1 2026-12-07）</h3>
+<p>进化式 SystemVerilog 断言生成，通过技能学习结合形式化与覆盖率反馈。</p>
+<p><strong>为什么重要</strong>：与 HierAssert 形成双路线：EvoSVA 以进化+反馈优化断言质量，HierAssert 以约束组合保证可证明性；两条路线互补，断言生成正在成为 LLM×EDA 的独立子领域。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.10971">https://arxiv.org/abs/2612.10971</a></p>
+<h3 id="four-run-logic-synthesis自适应反馈未胜过固定组合负结果v1-2026-12-07">Four-Run Logic Synthesis：自适应反馈未胜过固定组合（负结果，v1 2026-12-07）</h3>
+<p>逻辑综合中自适应反馈未胜过固定组合（OpenABC-D），ADP 增益 −6.77%，结论不确定。</p>
+<p><strong>为什么重要</strong>：<strong>负结果同样重要</strong>——&ldquo;自适应优于固定&quot;是常见的直觉假设，本工作在 OpenABC-D 上未能证实；提醒对&quot;智能调度&quot;类宣称保持怀疑。</p>
+<p>来源：<a href="https://arxiv.org/abs/2612.11467">https://arxiv.org/abs/2612.11467</a></p>
+<h3 id="其他动态-1">其他动态</h3>
+<ul>
+<li><strong>LIME</strong>（SNN chiplet 相关）：<a href="https://arxiv.org/abs/2612.08612">https://arxiv.org/abs/2612.08612</a></li>
+<li><strong>模拟故障诊断</strong>：<a href="https://arxiv.org/abs/2612.08669">https://arxiv.org/abs/2612.08669</a></li>
+<li><strong>PIM 教程</strong>（存内计算教程类综述）：<a href="https://arxiv.org/abs/2612.09519">https://arxiv.org/abs/2612.09519</a></li>
+<li><strong>AscendLLM</strong>（昇腾相关 LLM 工作）：<a href="https://arxiv.org/abs/2612.09625">https://arxiv.org/abs/2612.09625</a></li>
+<li><strong>Prism</strong>（agent 协同混合成本模型，MAPE 0.86%–7.14%）：<a href="https://arxiv.org/abs/2612.10324">https://arxiv.org/abs/2612.10324</a></li>
+<li><strong>zkInf</strong>（GKR 零知识证明加速）：<a href="https://arxiv.org/abs/2612.11503">https://arxiv.org/abs/2612.11503</a></li>
+<li><strong>版本动态</strong>：此前追踪的预印本中，svlang-sdk（2612.03431）现为 v3（修订于 12 月 6 日；上期&quot;仍为 v2&quot;的记录已过期）、SpecRead（2609.33699）现为 v2（11 月 25 日）、ChipArc（2611.37679）为 v2（12 月 3 日，上期已报）；其余 18 篇仍为 v1，无新版本。</li>
+<li>另有 20 篇边缘相关预印本未收录。</li>
+</ul>
+<hr>
+<h2 id="开源生态">开源生态</h2>
+<p>以下除正式发布外均为已合并、尚未随版本发布的变更。</p>
+<h3 id="正式发布">正式发布</h3>
+<ul>
+<li><strong>Magic 8.3.711</strong>（12 月 8 日）：日常版本递进（8.3.710 → 8.3.711）。<a href="https://github.com/RTimothyEdwards/magic/releases/tag/8.3.711">https://github.com/RTimothyEdwards/magic/releases/tag/8.3.711</a></li>
+<li><strong>Surelog v1.96 / UHDM v1.96</strong> 于本期截稿后发布，下期报道。Verible 最新 release 已确认仍为 v0.0-4306-g230db676（11 月 30 日）；librelane 最新仍为 3.1.0rc1（12 月 7 日，上期已报）；OpenROAD 与 Verilator 不使用 GitHub Releases。</li>
+</ul>
+<h3 id="重点更新">重点更新</h3>
+<p><strong>ABC</strong></p>
+<ul>
+<li><strong>Stop bmc3 before overflowing problem-clause handles</strong>（12 月 8 日提交）：防止 bmc3 溢出 problem-clause 句柄。<a href="https://github.com/berkeley-abc/abc/commit/3994d4c">https://github.com/berkeley-abc/abc/commit/3994d4c</a></li>
+<li><strong>Handle undecided SAT results in backward retiming</strong>（12 月 8 日提交）：处理反向 retiming 中未决 SAT 结果。<a href="https://github.com/berkeley-abc/abc/commit/37be0b7">https://github.com/berkeley-abc/abc/commit/37be0b7</a></li>
+<li><strong>Merge the dprove backward retiming fix</strong>（12 月 8 日提交）：合并 dprove 反向 retiming 修复。<a href="https://github.com/berkeley-abc/abc/commit/29950dc">https://github.com/berkeley-abc/abc/commit/29950dc</a></li>
+</ul>
+<p><strong>CIRCT</strong></p>
+<ul>
+<li><strong>[Synth] TechMapper 时序代价开始使用真实输入电容</strong>（12 月 8 日合并）：此前单位负载近似 1。<a href="https://github.com/llvm/circt/pull/10813">https://github.com/llvm/circt/pull/10813</a></li>
+<li><strong>[Synth] TechMapper 时序代价引入 LinearTimingArcAttr 灵敏度建模</strong>（12 月 8 日合并）：与上条成对。<a href="https://github.com/llvm/circt/pull/10735">https://github.com/llvm/circt/pull/10735</a></li>
+<li><strong>[HW] hw.struct_create 下沉直接转发单字段结构体</strong>（12 月 8 日合并）：空结构体折为 i0 常量，消除冗余 comb.concat。<a href="https://github.com/llvm/circt/pull/10981">https://github.com/llvm/circt/pull/10981</a></li>
+<li><strong>[FIRRTL] 修复零宽整数 mux 折叠导致的崩溃</strong>（12 月 8 日合并）。<a href="https://github.com/llvm/circt/pull/11742">https://github.com/llvm/circt/pull/11742</a></li>
+<li><strong>[ExportVerilog] 修复函数调用结果赋值未被提升出 if 的导出错误</strong>（12 月 8 日合并，修复 #11743）。<a href="https://github.com/llvm/circt/pull/11786">https://github.com/llvm/circt/pull/11786</a></li>
+<li><strong>[arcilator] 修复小整数字面量传给宽（&gt;64 位）JIT 入口参数时少分配字数的越界读</strong>（12 月 8 日合并）。<a href="https://github.com/llvm/circt/pull/11765">https://github.com/llvm/circt/pull/11765</a></li>
+<li><strong>[LLHD] 修复 Mem2Reg 在 llhd.wait 边界提升 slot 后切断投影链/隐藏访存的正确性问题</strong>（12 月 8 日合并）。<a href="https://github.com/llvm/circt/pull/11771">https://github.com/llvm/circt/pull/11771</a></li>
+<li><strong>[Comb] 新增可回调的 computeKnownBits 与 comb.replicate 支持</strong>（12 月 8 日合并）：支持无深度限制的记忆化，concat 改 O(N) APInt::insertBits。<a href="https://github.com/llvm/circt/pull/11777">https://github.com/llvm/circt/pull/11777</a></li>
+<li><strong>[Synth] LowerWordToBits 改用带记忆化的 KnownBits 查询</strong>（12 月 8 日合并）：对宽 concat 做逐位懒缓存，消除重复遍历。<a href="https://github.com/llvm/circt/pull/11778">https://github.com/llvm/circt/pull/11778</a></li>
+<li><strong>[ImportVerilog] 新增单边沿同步/异步时序 UDP 支持</strong>（12 月 8 日合并）：PosEdge/NegEdge。<a href="https://github.com/llvm/circt/pull/11515">https://github.com/llvm/circt/pull/11515</a></li>
+</ul>
+<p><strong>Icarus Verilog</strong></p>
+<ul>
+<li><strong>修复 VHDL 词法器零长度位串字面量导致的堆越界写</strong>（12 月 8 日合并）：如 <code>0O&quot;7&quot;</code>，任意 .vhd 输入在词法阶段即可触发。<a href="https://github.com/steveicarus/iverilog/pull/1956">https://github.com/steveicarus/iverilog/pull/1956</a></li>
+<li><strong>数组方法结果赋给元素类型不同的队列/动态数组时改报 elaboration 错误</strong>（12 月 8 日合并）：此前接受后 vvp 崩溃或符号转换错误。<a href="https://github.com/steveicarus/iverilog/pull/1968">https://github.com/steveicarus/iverilog/pull/1968</a></li>
+<li><strong>静态有符号 $recrem 的延迟控制/时钟绑定到触发器的同一信号</strong>（12 月 8 日合并）：支持负 recovery/removal 限值。<a href="https://github.com/steveicarus/iverilog/pull/1967">https://github.com/steveicarus/iverilog/pull/1967</a></li>
+<li><strong>同时刻多输入上升时按声明输入端口选择 ifnone 默认路径</strong>（12 月 8 日合并）：Y 上升 111ps→103ps，105ps 采样结果由 0 变 1。<a href="https://github.com/steveicarus/iverilog/pull/1971">https://github.com/steveicarus/iverilog/pull/1971</a></li>
+</ul>
+<p><strong>Magic</strong></p>
+<ul>
+<li><strong>新增 <strong><strong><code>gds stripglob &lt;string&gt;</code></strong></strong> 命令</strong>（12 月 8 日提交）：读入 GDS 时按名剔除单元（如去掉 KLayout 输出的 CONTEXT_INFO 元数据单元）。<a href="https://github.com/RTimothyEdwards/magic/commit/0a0690f">https://github.com/RTimothyEdwards/magic/commit/0a0690f</a></li>
+</ul>
+<p><strong>OpenROAD</strong></p>
+<ul>
+<li><strong>修复多边形 core 上 repair_design 把缓冲器插进无行的 core 缺口</strong>（12 月 8 日合并）：新测试 6 个 repeater 此前全落在缺口。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12555">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12555</a></li>
+<li><strong>修正背面宏引脚的遮挡判断方向</strong>（12 月 8 日合并）：此前按正面层号取&quot;上方&rdquo;，背面引脚应取低层号一侧。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12642">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12642</a></li>
+<li><strong>去掉 cutting-plane 循环中对未变化时钟引脚的重复 setClockLatency 调用</strong>（12 月 8 日合并）：降运行时开销。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12598">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12598</a></li>
+<li><strong>修复 journal 分支恢复后 hasMoves 永久为真的状态错乱 bug</strong>（12 月 9 日合并）：后续 repair 会话状态错乱。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12575">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12575</a></li>
+</ul>
+<p><strong>OpenSTA</strong></p>
+<ul>
+<li><strong>修复 142 个 Coverity 缺陷</strong>（12 月 8 日合并）：附带 QoR 变化——<code>read_spef -coupling_reduction_factor</code> 的因子此前因 bool 类型恒为 1.0，现改为 float。<a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/520">https://github.com/The-OpenROAD-Project/OpenSTA/pull/520</a></li>
+</ul>
+<p><strong>OpenROAD-flow-scripts</strong></p>
+<ul>
+<li><strong>修复宏布局后溶解的 regfile 单元全程无供电网的问题</strong>（12 月 8 日合并）：网表/LVS/功耗分析可见其未上电。<a href="https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4935">https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4935</a></li>
+</ul>
+<p><strong>Slang</strong></p>
+<ul>
+<li><strong>SystemVerilog 语义合规诊断批量补齐</strong>（12 月 8 日，32 项直接提交）：首批 25 项系统补齐诊断，含拒绝 nettype 别名上的解析函数、要求电阻双向开关的标量端子、禁止从程序外部引用程序项、拒绝 UDP 输出字段中的大写 B、specify 路径端子常量选择、拒绝复合赋值上的 intra-assignment 时序控制、interconnect net 上的 vectored/scalared 与强度拒绝、端口声明中 net 类型关键字后的 &lsquo;reg&rsquo; 拒绝、重复端口名诊断、引用导入 $unit 名字的包诊断、ref 端口作为 specify 块端子的拒绝、IfNoneEdgeSensitive 改为可降级错误、无数据源的 specify 路径边沿标识符诊断、checker 断言的封闭作用域引用检查、输入 checker 形参修改诊断、重复 timeunits 声明诊断、defparam 目标限制、匿名程序层次引用诊断、程序绑定目标限制、UDP 行冲突检测修复、UDP 初始值诊断、时序检查通知器的类型/宽度/位置检查、modport 导出检查、配置参数覆盖中的用户函数调用禁止、左值赋值模式中流连接的禁止；其后 7 项：修复多线程多驱动诊断的非确定性排序、增加 scanf 与 valueplusargs 格式字符串检查、不再将包中引用 std 包项标记为 $unit 导入、批量诊断质量改进（补参数、修错误详情、去重/去误报）、并行时序路径按位配对去重、混合 for 循环初始化单独报错、错位门级强度/多余延迟值恢复。<a href="https://github.com/MikePopoloski/slang/commits">https://github.com/MikePopoloski/slang/commits</a></li>
+</ul>
+<p><strong>Surelog</strong></p>
+<ul>
+<li><strong>修复 ANSI 端口声明上的属性在 UHDM 中丢失</strong>（12 月 8 日合并）：如 keep、mark_debug、lint 豁免。<a href="https://github.com/chipsalliance/Surelog/pull/4389">https://github.com/chipsalliance/Surelog/pull/4389</a></li>
+<li><strong>$bits(接口端口成员) 现可经端口绑定折叠</strong>（12 月 8 日合并）：此前所有实例下保持未折叠的 $bits 调用。<a href="https://github.com/chipsalliance/Surelog/pull/4390">https://github.com/chipsalliance/Surelog/pull/4390</a></li>
+<li><strong>修复类型参数接口成员的 $bits 折成 1 的错误</strong>（12 月 8 日合并）：在接口定义处按默认类型求值。<a href="https://github.com/chipsalliance/Surelog/pull/4391">https://github.com/chipsalliance/Surelog/pull/4391</a></li>
+<li><strong>修复结构体参数 ==/!= 比较的 generate-if 恒走 else 分支</strong>（12 月 8 日合并）：OpenTitan flash_ctrl_info_cfg 全页误 elaborated 为 gen_normal；依赖 UHDM #1244。<a href="https://github.com/chipsalliance/Surelog/pull/4392">https://github.com/chipsalliance/Surelog/pull/4392</a></li>
+</ul>
+<p><strong>UHDM</strong></p>
+<ul>
+<li><strong>结构体赋值模式按值比较</strong>（12 月 8 日合并）：修复 ==/!= 在结构体参数间无效的问题，与 Surelog #4392 联动。<a href="https://github.com/chipsalliance/UHDM/pull/1244">https://github.com/chipsalliance/UHDM/pull/1244</a></li>
+</ul>
+<p><strong>Verilator</strong></p>
+<ul>
+<li><strong>修复 AstWith 含 AstCReturn 时触发 Internal: Unknown node type</strong>（12 月 8 日合并）。<a href="https://github.com/verilator/verilator/pull/9513">https://github.com/verilator/verilator/pull/9513</a></li>
+<li><strong>修复并发 fork 分支共享局部变量的竞态</strong>（12 月 8 日合并）：V3Task 内联时分支局部变成模块变量，大数组/字符串分支不受 V3Localize 保护。<a href="https://github.com/verilator/verilator/pull/9514">https://github.com/verilator/verilator/pull/9514</a></li>
+<li><strong>类构造/析构/clone() 改为异地生成</strong>（12 月 8 日合并）：不再于每个翻译单元实例化成员模板，缩短构建时间。<a href="https://github.com/verilator/verilator/pull/9478">https://github.com/verilator/verilator/pull/9478</a></li>
+<li><strong>修复 h == null || h.x 类短路敏感表达式的空 guard</strong>（12 月 8 日合并）：此前 h 为 null 时表达式恒判不可求值，wait 永不恢复、@(&hellip;) 漏掉变化。<a href="https://github.com/verilator/verilator/pull/9521">https://github.com/verilator/verilator/pull/9521</a></li>
+<li><strong>SVA NFA 生成代码去冗余时序 guard 求值</strong>（12 月 8 日合并）：同 tick 链路不再重复测试已蕴含的 guard。<a href="https://github.com/verilator/verilator/pull/9471">https://github.com/verilator/verilator/pull/9471</a></li>
+</ul>
+<p><strong>Netgen（补报：以下 3 项为 12 月 7 日的直接提交，上期未报道）</strong></p>
+<ul>
+<li><strong>在缩减串联/并联前匹配可互换的属性记录</strong>（12 月 7 日提交）：修复 1% 容差分组错误导致的 LVS 属性比对误报（netcmp.c）。<a href="https://github.com/RTimothyEdwards/netgen/commit/c282d82">https://github.com/RTimothyEdwards/netgen/commit/c282d82</a></li>
+<li><strong>前一 PR 合并后的跟进修改</strong>（12 月 7 日提交）：代码风格统一、修正整数容差被误读为 double 的问题（VERSION、netcmp.c、tclnetgen.c）。<a href="https://github.com/RTimothyEdwards/netgen/commit/b8ddbd7">https://github.com/RTimothyEdwards/netgen/commit/b8ddbd7</a></li>
+<li><strong>增加 make uninstall</strong>（12 月 7 日提交）：此前 make install 无对应卸载目标。<a href="https://github.com/RTimothyEdwards/netgen/commit/6135d49">https://github.com/RTimothyEdwards/netgen/commit/6135d49</a></li>
+</ul>
+<h3 id="其他合并">其他合并</h3>
+<ul>
+<li>其余合并多为测试、内部重构、依赖升级与 CI 配置调整，未单列，含 ABC 的 WASI 构建改动（#624）、CIRCT 的 pass 改名与测试修复、OpenROAD 的 sta 指针更新与 GRT 准备性重构、ORFS 的 lint 与文档、cocotb 依赖升级、Yosys 文档注释、Slang 的 MSVC 内部编译器错误 workaround。</li>
+</ul>
+<h3 id="持续关注">持续关注</h3>
+<ul>
+<li><strong>Verilator #9210/#9219 合并后 master 测试失败仍无可认定的修复</strong>：#9202 仍 open（更新停留在 2026 年 11 月 18 日）、#9210/#9219/#9227 均无变化；本期 master 提交中无相关修复命中，继续追踪。</li>
+<li><strong>本期零实质动态</strong>：ALIGN、Amaranth、Chipyard、gf180mcu-pdk、iEDA、AiEDA、OpenFASOC、OpenRAM、skywater-pdk、KLayout、LiteX、nextpnr、OpenDB、OpenRCX、sby、Verible、Chisel、LibreLane（无新合并、无新 release）。Chipyard 默认分支最新提交显示为 2021-11-05，疑似仓库迁移或默认分支异常，下期核查。</li>
+</ul>
+<hr>
+<h2 id="产品与开发者">产品与开发者</h2>
+<h3 id="ic-studio-v100首个-10迁移路径查明">IC Studio v1.0.0：首个 1.0，迁移路径查明</h3>
+<p>IC Studio 于 12 月 8 日发布 v1.0.0（首个 1.0）。迁移解决：旧仓库 euiyun/ic-studio 仍 404（连续第 6 期）；源码仓现已私有化，公开仓改为 <strong>geniuskey/ic-studio-releases</strong>，文档站恢复；后续追踪改用新仓地址。内容：Windows x64 桌面应用 + ics CLI + MCP server + 示例项目；修复仿真诊断中的 BSIM4 参数报告；可从 v0.2.23 应用内升级。</p>
+<p><strong>为什么重要</strong>：IC Studio v1.0.0 与 Grus 的持续小版本迭代表明 AI×EDA 桌面工具正在从实验走向可用；迁移路径查明也结束了连续 6 期的来源灭失状态。</p>
+<p>来源：<a href="https://github.com/geniuskey/ic-studio-releases/releases/tag/v1.0.0">https://github.com/geniuskey/ic-studio-releases/releases/tag/v1.0.0</a></p>
+<h3 id="grus-eda-v01820n7-残余扫描的-activity-种子优先级修正">Grus EDA v0.18.20：N7 残余扫描的 activity 种子优先级修正</h3>
+<p>Grus EDA 12 月 8 日发布 v0.18.20（PR #42）。实质内容：<code>resolve_activity</code> 种子梯队重排；OpenSTA <code>set_power_activity -input_ports</code> 与 VCD dump 共享&quot;最后命令获胜&quot;槽位；CLI-neutral（shipped CLI 使用 <code>ActivityOverrides::default()</code>；gcd/picorv32 两条腿字节一致）。</p>
+<p><strong>为什么重要</strong>：N7 残余扫描的 activity 种子优先级修正属功耗分析正确性修复，CLI-neutral 保证现有用户无感知。</p>
+<p>来源：<a href="https://github.com/grus-systems/grus-eda/releases/tag/v0.18.20">https://github.com/grus-systems/grus-eda/releases/tag/v0.18.20</a></p>
+<h3 id="其他动态-2">其他动态</h3>
+<ul>
+<li><strong>Grus v0.18.18</strong>（12 月 8 日）：仅测量/文档改动，ATTACH_EXT_MAX_WINDOWS 改动已回滚，发布树与 v0.18.17 字节一致。</li>
+<li><strong>IC Studio v0.2.23</strong>（12 月 8 日）：最后一个 0.2.x，6 小时后被 v1.0.0 取代。</li>
+<li><strong>Moores Lab</strong>：投稿 130（109→118→130）、entrants 14（13→12→14 波动持续）、rated_dimensions 810、tokens 996,375,478；榜单明细本期未能核实（榜首仍为 Kanishk Sama 98.8，未确认）；主页快照陈旧（12 月 3 日）。竞赛类信号的可信度上限未变。</li>
+<li><strong>vibe-ic</strong> 无新发布（最新 v1.49.31，12 月 7 日）；<strong>BetterSPICE</strong> 无新版（v1.1.0，12 月 6 日）；Yosys v0.71 / KLayout v0.30.14 / Chisel v7.17.0 均无新发布。</li>
+<li><strong>Product Hunt</strong>：12 月 8 日 50 条上架中零相关。ChipAgents / Circuit Mind / CELUS 本期无新闻。Buildstack AgentIC 无日期证据（PyPI 3.0.3 为 2026-04-18）。</li>
+</ul>
+<hr>
+<h2 id="社区热议">社区热议</h2>
+<p>本期无社区重大事件。</p>
+<h3 id="其他动态-3">其他动态</h3>
+<ul>
+<li><strong>EasyBoard 更新</strong>（12 月 8 日）：8 层板支持；stars 15→16（板级 PCB agent，非芯片级 EDA）。</li>
+<li><strong>board-debug-agent 新仓</strong>（创建于 12 月 7 日）：8 stars（板级 PCB agent）。</li>
+<li><strong>pcb-jlc-design.2.0 新仓</strong>（创建于 12 月 8 日）：3 stars（板级 PCB agent）。</li>
+<li><strong>Frostbite</strong>：689 分/372 评论，零变化；博客最新仍为 11 月 18 日首发，四项跟进均未发布。</li>
+<li><strong>OpenAI 芯片设计报告帖</strong>：226 分/171 评论，零变化，连续第 17 期沉寂。</li>
+<li><strong>BetterSPICE 第二帖</strong>：254 分/106 评论（+1/+1）；12 月 8 日新评论要求更易用的 SPICE 模型导入，作者未回复；首帖 4 分/2 评论，零变化。</li>
+<li><strong>RealPCB 帖</strong> 2 分/1 评论、<strong>Vitalik 长文帖</strong> 4 分/0 评论、<strong>FieldForge 帖</strong> 109 分/19 评论、<strong>PED-Bench 帖</strong> 3 分/2 评论、<strong>TSMC A14 转帖</strong> 11 分/5 评论，均零变化。</li>
+<li><strong>2AM Logic Pulse</strong>：无 12 月 8 日新摘要（最新仍为 12 月 7 日，AION/DeltaFlow 已于上期覆盖）。</li>
+<li>Reddit 与 X 未见相关讨论（公开检索未见）。</li>
+</ul>
+<hr>
+<h2 id="本期小结">本期小结</h2>
+<p>财报季的 AI EDA 叙事正在兑现：Synopsys 首次给出 Autopilot 的量化合作规模（100+）与 GPT Synopsys 的推出时点，但 GA 仍未宣布——&ldquo;计划年底&quot;的窗口只剩约三周，值得下期重点追踪。</p>
+<p>断言生成成为 LLM×EDA 的独立子领域：HierAssert 与 EvoSVA 同期出现、路线互补（约束组合 vs 进化反馈），加上 SiliconCoder 的领域小模型路线，验证环节正在从&quot;LLM 写 RTL&quot;向&quot;LLM 保证 RTL 正确&quot;转移。方法论警示比单篇论文更重要：《Reproducible but Not Robust》以 1,900 次运行证明开源流程单次运行数字可能被噪声淹没；本日报引用的 QoR 数字今后应标注重复次数与方差，单次运行结论需降级看待。</p>
+<p>开源 EDA 的日常演进仍以正确性修复为主：Slang 的 32 项合规诊断、CIRCT 的折叠/缓存优化、OpenROAD 的 repair/pdn 修复、OpenSTA 的 142 项 Coverity 缺陷修复均属&quot;把工具做对、做快&quot;的积累型工作；Netgen 的 3 项 12 月 7 日直接提交上期未被报道、本期补上，说明直接提交（非 PR）是容易漏看的一类。产品侧出现&quot;1.0&quot;信号：IC Studio v1.0.0 与 Grus 的持续小版本迭代表明 AI×EDA 桌面工具正在从实验走向可用；但 Moores Lab 榜单明细仍无法独立核实，竞赛类信号的可信度上限未变。</p>
+<hr>
+<h2 id="历史回顾ai-驱动的功能安全芯片设计自动化iso-26262--汽车电子约-19902026">历史回顾：AI 驱动的功能安全芯片设计自动化（ISO 26262 / 汽车电子，约 1990–2026）</h2>
+<p>日报覆盖当日进展；本节每日深挖一个历史主题，补齐 2026 年 10 月 21 日日报开始之前的 AI × EDA 技术脉络。</p>
+<p>本期回顾&quot;安全&quot;这一条线：功能安全方法论（FMEDA、故障注入、SOTIF）如何从手工表格走向工具自动化，再到 AI 尝试介入；以及为什么这条线是 AI×EDA 里最难啃的一块。</p>
+<h3 id="核心结论">核心结论</h3>
+<ol>
+<li><strong>功能安全是 AI×EDA 里最&quot;反 AI&quot;的一条线</strong>。功能安全的核心诉求是&quot;可证明的确定性&rdquo;（这颗芯片在某个故障下一定按预期行为），而 AI 的核心能力是&quot;概率性近似&rdquo;（大概率是对的）。两者在方法论层面直接冲突。所以这条线的历史不是&quot;AI 如何征服功能安全&quot;，而是&quot;功能安全如何把 AI 挡在门外、同时又不得不借用 AI 的算力&quot;。</li>
+<li><strong>&ldquo;锁步 + ECC + 安全岛&quot;三件套在 2011–2023 年间收敛为行业共识</strong>，从 TI Hercules（2011）到英飞凌 AURIX TC4x（2023）、从 Arm Cortex-R52（2016）到 Andes D45-SE（2025），架构答案基本定型。真正的分化发生在&quot;如何证明它安全&rdquo;——也就是 FMEDA 工具链，而这正是 EDA 厂商 2019–2021 年集中发力的战场。</li>
+<li><strong>FMEDA 工具化是这条线唯一成规模的商业化成果</strong>：Synopsys VC FSM（2019）、Siemens Tessent Safety（2019）、Cadence Midas Safety Platform（2021）三款工具在 26 个月内相继发布，标志着&quot;安全分析&quot;从咨询服务变成可购买的 EDA 产品。但三家工具至今没有统一的跨厂商 FMEDA 数据交换格式，安全分析仍是&quot;每个厂商一个孤岛&quot;。</li>
+<li><strong>SOTIF（ISO 21448:2022）是 AI 真正的&quot;主场&quot;</strong>，但也是标准最模糊的地带。ISO 26262 管&quot;已知故障&quot;，SOTIF 管&quot;未知危险场景&quot;——而&quot;未知场景&quot;恰恰是 AI（场景生成、感知验证）最擅长的。但 2026 年 12 月的现状是：没有一家认证机构采纳了 AI 生成的 SOTIF 证据作为认证依据。</li>
+<li><strong>&ldquo;AI 做安全分析&quot;在 2023–2026 年只有三篇可验证的论文</strong>，且全部停留在研究阶段：GPT-4 写安全案例（2023）、LLM 驱动的故障注入（2025）、SafeGen 生成安全关键代码（2026）。三者共同的缺口是：没有一篇证明 LLM 生成的安全分析产物能通过认证机构的审查。</li>
+</ol>
+<h3 id="问题背景与传统路线">问题背景与传统路线</h3>
+<p>功能安全的目标不是&quot;芯片不出错&rdquo;，而是&quot;芯片出错时，系统仍能进入安全状态&quot;。这个目标决定了四个层次的传统解法：</p>
+<table>
+	<thead>
+			<tr>
+					<th>层次</th>
+					<th>传统解法</th>
+					<th>典型代表</th>
+					<th>AI 能否介入</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>架构层</strong></td>
+					<td>冗余：双核锁步（lockstep）、ECC 内存保护、安全岛（safety island）</td>
+					<td>TI Hercules、Infineon AURIX、Arm Cortex-R52</td>
+					<td>否——架构是&quot;设计出来的确定性&quot;，不是&quot;学出来的&quot;</td>
+			</tr>
+			<tr>
+					<td><strong>分析层</strong></td>
+					<td>FMEDA（失效模式、影响与诊断分析）：手工填表，算 SPFM/LFM/DC 三个指标</td>
+					<td>ISO 26262 Part 5 附表、medini analyze</td>
+					<td>部分——工具自动化（2019–2021），AI 辅助生成（2023–）</td>
+			</tr>
+			<tr>
+					<td><strong>验证层</strong></td>
+					<td>故障注入（fault injection）：往设计里注故障，看安全机制是否生效</td>
+					<td>Z01X、Tessent Safety、VC FSM</td>
+					<td>是——LLM 选故障点（2025 论文）</td>
+			</tr>
+			<tr>
+					<td><strong>系统层</strong></td>
+					<td>SOTIF：识别&quot;未知危险场景&quot;，用场景库 + 仿真覆盖</td>
+					<td>ISO 21448:2022、Mobileye RSS</td>
+					<td>是——AI 生成场景（研究阶段）</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>为什么 AI 难进这条线</strong>：功能安全的证据链要求&quot;可追溯、可复现、可审计&quot;。一个工程师在 FMEDA 表里填的每一行，都要能追溯到某个设计决策；一次故障注入的结果，要能在另一台机器上复现。LLM 的输出不满足这三点中的任何一点——它不可追溯（不知道为什么生成这行）、不可复现（同样提示可能得到不同答案）、不可审计（没有中间推理记录）。所以这条线的主流态度是&quot;AI 可以帮忙，但不能签字&quot;。</p>
+<h3 id="历史发展时间线">历史发展时间线</h3>
+<table>
+	<thead>
+			<tr>
+					<th>日期</th>
+					<th>事件</th>
+					<th>意义/后续</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1998</td>
+					<td>IEC 61508 发布</td>
+					<td>功能安全之母标准，所有后续汽车/工业安全标准的源头</td>
+			</tr>
+			<tr>
+					<td>2011-09-07</td>
+					<td>TI 发布 Hercules 安全 MCU</td>
+					<td>首款面向汽车安全的专用 MCU，锁步双核 + ECC 成为模板</td>
+			</tr>
+			<tr>
+					<td>2011-11-14</td>
+					<td>ISO 26262:2011 发布</td>
+					<td>汽车功能安全标准第一版，FMEDA、ASIL 分级、SPFM/LFM/DC 指标体系确立</td>
+			</tr>
+			<tr>
+					<td>2012-05-10</td>
+					<td>英飞凌 AURIX（第一代）发布</td>
+					<td>锁步 TriCore + 安全岛雏形，成为后续十年汽车 MCU 的标杆</td>
+			</tr>
+			<tr>
+					<td>2016-09-20</td>
+					<td>Arm 发布 Cortex-R52</td>
+					<td>首款带锁步的 Arm 实时核，Arm 进入汽车安全主战场</td>
+			</tr>
+			<tr>
+					<td>2016-10-21</td>
+					<td>英飞凌发布 AURIX TC3x</td>
+					<td>第二代 AURIX，安全岛概念成型</td>
+			</tr>
+			<tr>
+					<td>2016-11-08</td>
+					<td>ANSYS 收购 medini</td>
+					<td>安全分析工具进入 EDA 大厂版图</td>
+			</tr>
+			<tr>
+					<td>2017-10-16</td>
+					<td>NXP 发布 S32 系列</td>
+					<td>汽车处理平台，安全与高性能并行</td>
+			</tr>
+			<tr>
+					<td>2017-10-23</td>
+					<td>Mobileye 发布 RSS（责任敏感安全）</td>
+					<td>形式化安全模型，SOTIF 的重要思想来源</td>
+			</tr>
+			<tr>
+					<td>2018-12-17</td>
+					<td>ISO 26262:2018 发布（第二版）</td>
+					<td>扩展半导体章节（Part 11），明确 SOTIF 与 ISO 26262 的分工</td>
+			</tr>
+			<tr>
+					<td>2019-06-21</td>
+					<td>SOTIF 发布为 PAS（公开可用规范）</td>
+					<td>预期功能安全从概念走向标准</td>
+			</tr>
+			<tr>
+					<td>2019-10-07</td>
+					<td>Synopsys 发布 VC FSM</td>
+					<td>FMEDA 工具化第一波</td>
+			</tr>
+			<tr>
+					<td>2019-11-12</td>
+					<td>Siemens 发布 Tessent Safety</td>
+					<td>FMEDA + 故障注入一体化</td>
+			</tr>
+			<tr>
+					<td>2019-12-18</td>
+					<td>NVIDIA 发布 DRIVE Orin</td>
+					<td>汽车 AI 计算平台，安全与算力同框</td>
+			</tr>
+			<tr>
+					<td>2020-09-29</td>
+					<td>Arm 发布 Cortex-A78AE</td>
+					<td>首款带安全增强的 A 系列核，自动驾驶计算平台标配</td>
+			</tr>
+			<tr>
+					<td>2021-06/07</td>
+					<td>地平线发布征程 5（Journey 5）</td>
+					<td>中国汽车 AI 芯片，安全成为本土厂商的必修课</td>
+			</tr>
+			<tr>
+					<td>2021-10-19</td>
+					<td>Cadence 发布 Midas Safety Platform</td>
+					<td>FMEDA 工具化第三波，三大 EDA 厂商齐聚</td>
+			</tr>
+			<tr>
+					<td>2022-06-01</td>
+					<td>ISO 21448:2022（SOTIF）正式发布</td>
+					<td>预期功能安全正式成标，AI 的&quot;主场&quot;确立</td>
+			</tr>
+			<tr>
+					<td>2023</td>
+					<td>英飞凌 AURIX TC4x 发布（确切日期未确认）</td>
+					<td>第三代 AURIX，安全岛 + AI 加速同框</td>
+			</tr>
+			<tr>
+					<td>2023-12</td>
+					<td>GPT-4 安全案例论文（arXiv:2312.05696）</td>
+					<td>首篇 LLM 写功能安全案例的论文</td>
+			</tr>
+			<tr>
+					<td>2025-01-23</td>
+					<td>Andes 发布 D45-SE（ASIL-D）</td>
+					<td>RISC-V 进入 ASIL-D，开放 ISA 的安全故事补齐一环</td>
+			</tr>
+			<tr>
+					<td>2025-11-24</td>
+					<td>LLM 故障注入论文（arXiv:2511.19132）</td>
+					<td>LLM 选故障注入点</td>
+			</tr>
+			<tr>
+					<td>2026-06-23</td>
+					<td>SafeGen 论文（arXiv:2606.25296）</td>
+					<td>LLM 生成安全关键代码</td>
+			</tr>
+			<tr>
+					<td>2026-10-14</td>
+					<td>ISO 26262 第三版 DIS 投票</td>
+					<td>第三版进入投票阶段，AI 相关内容是否入标值得追踪</td>
+			</tr>
+	</tbody>
+</table>
+<p>注：ISO 26262:2011 的发布日期在不同来源中有 2011-11-11 与 2011-11-14 两种说法，本期采用 ISO 官方目录的 2011-11-14。AURIX TC4x 的确切发布日期未确认，仅确认年份为 2023。</p>
+<h3 id="方法对比">方法对比</h3>
+<p><strong>FMEDA 方法的四代演进</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>代</th>
+					<th>方法</th>
+					<th>代表</th>
+					<th>自动化程度</th>
+					<th>局限</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>第一代（2011–2016）</td>
+					<td>手工电子表格</td>
+					<td>ISO 26262 Part 5 附表、咨询公司模板</td>
+					<td>纯手工</td>
+					<td>慢、易错、不可维护</td>
+			</tr>
+			<tr>
+					<td>第二代（2016–2019）</td>
+					<td>专用工具（medini analyze）</td>
+					<td>ANSYS medini</td>
+					<td>半自动：导入设计数据，人工填失效模式</td>
+					<td>工具与设计流程脱节</td>
+			</tr>
+			<tr>
+					<td>第三代（2019–2021）</td>
+					<td>EDA 集成工具</td>
+					<td>VC FSM、Tessent Safety、Midas</td>
+					<td>自动：从网表/RTL 提取失效模式，自动算指标</td>
+					<td>三家工具互不兼容，数据孤岛</td>
+			</tr>
+			<tr>
+					<td>第四代（2023–，研究中）</td>
+					<td>AI 辅助生成</td>
+					<td>GPT-4 安全案例、LLM 故障注入、SafeGen</td>
+					<td>试验性：LLM 生成分析草稿，人工审核</td>
+					<td>无认证机构采纳，证据链断裂</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>三篇可验证的 AI 论文</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>论文</th>
+					<th>日期</th>
+					<th>做了什么</th>
+					<th>局限</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>GPT-4 安全案例（arXiv:2312.05696）</td>
+					<td>2023-12</td>
+					<td>用 GPT-4 生成 ISO 26262 安全案例（safety case）的论证结构</td>
+					<td>生成的论证未经认证机构评审，正确性未验证</td>
+			</tr>
+			<tr>
+					<td>LLM 驱动的故障注入（arXiv:2511.19132）</td>
+					<td>2025-11-24</td>
+					<td>用 LLM 选择故障注入点，提高注入效率</td>
+					<td>仅在小规模设计上验证，未与工业级故障注入流程对比</td>
+			</tr>
+			<tr>
+					<td>SafeGen（arXiv:2606.25296）</td>
+					<td>2026-06-23</td>
+					<td>LLM 生成安全关键代码</td>
+					<td>生成代码的安全性未经过形式化验证</td>
+			</tr>
+	</tbody>
+</table>
+<p>补充：RISC-V 机器学习认证路线图（arXiv:2604.17391）提出了 RISC-V 生态中 ML 组件的认证路径，但同样停留在路线图阶段。</p>
+<p>三处明确缺口（截至 2026-12-09 未找到反例）：</p>
+<ol>
+<li>没有同行评审证据证明 LLM 生成的 FMEDA 可通过认证审查。</li>
+<li>没有厂商在 VC FSM、Midas 或 medini 中集成 LLM 功能。</li>
+<li>没有认证机构采纳 AI 生成的 SOTIF 证据作为认证依据。</li>
+</ol>
+<h3 id="商业产品工具进展">商业产品/工具进展</h3>
+<table>
+	<thead>
+			<tr>
+					<th>产品/厂商</th>
+					<th>发布/关键节点</th>
+					<th>功能安全相关能力</th>
+					<th>状态（截至 2026-12-09）</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>medini analyze（ANSYS）</td>
+					<td>2016-11-08 被 ANSYS 收购</td>
+					<td>FMEDA、安全案例管理</td>
+					<td>在售，版本未核实</td>
+			</tr>
+			<tr>
+					<td>Synopsys VC FSM</td>
+					<td>2019-10-07</td>
+					<td>FMEDA 自动化、故障注入</td>
+					<td>在售，当前版本未核实</td>
+			</tr>
+			<tr>
+					<td>Siemens Tessent Safety</td>
+					<td>2019-11-12</td>
+					<td>FMEDA + 故障注入一体化</td>
+					<td>在售，当前版本未核实</td>
+			</tr>
+			<tr>
+					<td>Cadence Midas Safety Platform</td>
+					<td>2021-10-19</td>
+					<td>FMEDA 自动化</td>
+					<td>在售，当前版本未核实</td>
+			</tr>
+			<tr>
+					<td>Z01X</td>
+					<td>—</td>
+					<td>故障仿真</td>
+					<td>在售（故障注入验证层工具）</td>
+			</tr>
+			<tr>
+					<td>Infineon AURIX（TC3x/TC4x）</td>
+					<td>2016-10-21 / 2023</td>
+					<td>锁步 TriCore、安全岛</td>
+					<td>TC4x 在售</td>
+			</tr>
+			<tr>
+					<td>TI Hercules</td>
+					<td>2011-09-07</td>
+					<td>锁步双核、ECC</td>
+					<td>在售（长生命周期产品）</td>
+			</tr>
+			<tr>
+					<td>Arm Cortex-R52/R82AE/A78AE</td>
+					<td>2016-09-20 / 2020-09-29</td>
+					<td>锁步、Split-Lock</td>
+					<td>在售</td>
+			</tr>
+			<tr>
+					<td>NXP S32</td>
+					<td>2017-10-16</td>
+					<td>汽车处理平台</td>
+					<td>在售</td>
+			</tr>
+			<tr>
+					<td>NVIDIA DRIVE Orin</td>
+					<td>2019-12-18</td>
+					<td>汽车 AI 计算平台</td>
+					<td>在售</td>
+			</tr>
+			<tr>
+					<td>Mobileye EyeQ</td>
+					<td>—</td>
+					<td>自动驾驶视觉芯片</td>
+					<td>在售</td>
+			</tr>
+			<tr>
+					<td>地平线 Journey 5/6</td>
+					<td>2021-06/07 / 后续</td>
+					<td>汽车 AI 芯片</td>
+					<td>在售</td>
+			</tr>
+			<tr>
+					<td>Andes D45-SE</td>
+					<td>2025-01-23</td>
+					<td>ASIL-D RISC-V 核</td>
+					<td>在售</td>
+			</tr>
+	</tbody>
+</table>
+<p>以上&quot;在售&quot;均为厂商公开资料的表述，价格未知；性能与认证级别宣称（如 ASIL-D、&ldquo;最高&quot;等表述）均为厂商声称。</p>
+<h3 id="开源与实践路线">开源与实践路线</h3>
+<p><strong>开源项目</strong></p>
+<ul>
+<li><strong>OpenTitan（lockstep Ibex）</strong>：开源 Root-of-Trust 项目中的 Ibex 核支持锁步配置，是开源硬件里少有的&quot;可验证安全架构&quot;实例。</li>
+<li><strong>FAIL* / LLFI / LLTFI</strong>：学术界故障注入框架（LLVM 层），用于研究故障传播，但与工业级故障注入流程（Z01X、Tessent Safety）不在同一量级。</li>
+<li><strong>ADDT（arXiv:2504.09461）</strong>：面向故障注入的自动化设计调试工具，研究阶段。</li>
+<li><strong>RISC-V 安全生态</strong>：D45-SE（2025）之后，RISC-V 的安全故事从&quot;ISA 开放&quot;转向&quot;证据链完整&rdquo;——Andes 的 ASIL-D 认证是关键一步，但生态整体仍落后于 Arm。</li>
+</ul>
+<p><strong>最小验证实验（建议，未运行）</strong></p>
+<p>在一个开源 RISC-V 核（如 Ibex）上做一次最小闭环：(1) 用 Yosys 综合出网表；(2) 手工写一份 10 行的 FMEDA 表（取 3 个失效模式）；(3) 用 LLFI 注入 100 个随机故障，统计安全机制的检出率；(4) 对比手工 FMEDA 的预测检出率与实测检出率。这个实验的价值不在于数字本身，而在于让读者直观感受到&quot;手工 FMEDA 的预测&quot;与&quot;实测&quot;之间的差距——这正是 AI 辅助 FMEDA 需要填补的鸿沟。</p>
+<h3 id="工程判断及待追踪问题">工程判断及待追踪问题</h3>
+<p><strong>工程判断</strong>：</p>
+<ol>
+<li><strong>确定性 vs 概率是这条线的根本张力</strong>。任何 AI 方案如果不能回答&quot;为什么这个输出是对的&quot;，就进不了认证流程。短期内 AI 在功能安全里的角色只能是&quot;草稿生成器 + 人工审核&quot;，而不是&quot;自动签字机&quot;。</li>
+<li><strong>安全岛是&quot;安全税&quot;</strong>。锁步核 + ECC + 安全岛的代价是面积与功耗，汽车芯片为此付出的成本是真实的。AI 的机会不在替代安全岛，而在降低&quot;证明安全岛有效&quot;的成本（即 FMEDA 与故障注入的自动化）。</li>
+<li><strong>SOTIF 是 AI 真正的家，但没有评分标准</strong>。场景生成、感知验证都是 AI 的长项，但&quot;覆盖了多少未知场景&quot;没有公认的度量。谁先定义 SOTIF 的覆盖率度量，谁就掌握了这条线的标准话语权。</li>
+<li><strong>RISC-V 的安全故事是证据链，不是 ISA</strong>。D45-SE 的 ASIL-D 认证证明开放 ISA 可以做安全芯片，但生态的短板在工具链（没有开源的 FMEDA 工具）而非架构。</li>
+<li><strong>没有统一的跨厂商 FMEDA 数据格式</strong>。VC FSM、Tessent Safety、Midas 各自为政，安全分析结果无法在厂商之间流转。这是标准组织（ISO 26262 第三版）值得推动的一点，也是开源工具的切入机会。</li>
+</ol>
+<p><strong>待追踪问题</strong>：</p>
+<ol>
+<li>ISO 26262 第三版 DIS 投票（2026-10-14）是否纳入 AI 相关内容？投票结果何时公布？</li>
+<li>三大 EDA 厂商是否会在 2027 年发布带 AI 辅助的 FMEDA 功能？</li>
+<li>SafeGen（2026-06-23）之后，是否有 LLM 生成安全关键代码的形式化验证工作？</li>
+<li>SOTIF 覆盖率度量是否有新的提案（学术界或 Mobileye 等厂商）？</li>
+<li>RISC-V 安全生态是否有开源 FMEDA 工具出现？</li>
+</ol>
+<h3 id="说明">说明</h3>
+<ul>
+<li>主要来源：ISO 26262:2011/2018 与 ISO 21448:2022 的公开资料、IEC 61508；厂商官方发布（TI、Infineon、Arm、NXP、NVIDIA、Mobileye、地平线、Andes）与产品文档；Synopsys、Siemens、Cadence 的 FMEDA 工具发布资料；arXiv 论文 2312.05696、2511.19132、2606.25296、2604.17391、2504.09461。</li>
+<li>ISO 标准正文未直接访问（付费墙），标准内容以公开摘要与二手资料为准。</li>
+<li>AURIX TC4x 的确切发布日期未确认，仅确认年份 2023。</li>
+<li>Tessent Safety 与 Midas 的当前版本未核实。</li>
+<li>三处明确缺口（见「方法对比」）：未找到 LLM 生成的 FMEDA 通过认证审查的证据、未找到厂商在 FMEDA 工具中集成 LLM 的证据、未找到认证机构采纳 AI 生成的 SOTIF 证据的记录。</li>
+</ul>
+
+  
+</article>
+</main>
+</div></body>
+</html>

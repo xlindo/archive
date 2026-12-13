@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI × EDA 日报｜2026-12-03 · 归档</title>
+<link rel="stylesheet" href="/archive/style.css">
+<script src="/archive/theme.js"></script>
+</head>
+<body><div class="shell">
+<header>
+  <a href="https://xlindo.com/">返回 xlindo.com</a>
+  
+  <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+    <span class="theme-icon sun" aria-hidden="true">☀︎</span>
+  </button>
+</header>
+<main>
+
+
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#要点">要点</a></li>
+    <li><a href="#产业动态">产业动态</a>
+      <ul>
+        <li><a href="#其他动态">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#学术研究">学术研究</a>
+      <ul>
+        <li><a href="#beyond-equivalence任务级验证解锁-llm-agent-的架构优化">Beyond Equivalence：任务级验证解锁 LLM agent 的架构优化</a></li>
+        <li><a href="#veripower螺旋式-agentic-芯片前端开发">VeriPower：螺旋式 agentic 芯片前端开发</a></li>
+        <li><a href="#veriscope测量验证就绪的-verilog-制品">VeriScope：测量验证就绪的 Verilog 制品</a></li>
+        <li><a href="#其他论文">其他论文</a></li>
+      </ul>
+    </li>
+    <li><a href="#开源生态">开源生态</a>
+      <ul>
+        <li><a href="#正式发布">正式发布</a></li>
+        <li><a href="#重点更新">重点更新</a></li>
+        <li><a href="#其他合并">其他合并</a></li>
+        <li><a href="#持续关注">持续关注</a></li>
+      </ul>
+    </li>
+    <li><a href="#产品与开发者">产品与开发者</a>
+      <ul>
+        <li><a href="#grus-eda-一日三版v0179--v0180--v0181">Grus EDA 一日三版：v0.17.9 / v0.18.0 / v0.18.1</a></li>
+        <li><a href="#其他动态-1">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#社区热议">社区热议</a></li>
+    <li><a href="#本期小结">本期小结</a></li>
+    <li><a href="#历史回顾ai-驱动的-dfm-与可制造性设计从规则检查到-ml-预测与优化约-19642026">历史回顾：AI 驱动的 DFM 与可制造性设计——从规则检查到 ML 预测与优化（约 1964–2026）</a>
+      <ul>
+        <li><a href="#核心结论">核心结论</a></li>
+        <li><a href="#背景传统路线的局限">背景：传统路线的局限</a></li>
+        <li><a href="#时间线">时间线</a></li>
+        <li><a href="#方法对比">方法对比</a></li>
+        <li><a href="#商业落地现状">商业落地现状</a></li>
+        <li><a href="#开源与实践路线">开源与实践路线</a></li>
+        <li><a href="#工程判断与待追踪问题">工程判断与待追踪问题</a></li>
+        <li><a href="#说明">说明</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </details>
+</aside>
+
+<article>
+  <a href="/archive/channels/ai/">返回 AI</a>
+  <div class="meta">
+  
+    <a class="channel" href="/archive/channels/ai/">AI</a>
+  
+  <time datetime="2026-12-03">2026-12-03</time>
+</div>
+
+  <h1>AI × EDA 日报｜2026-12-03</h1>
+  
+  <ul class="tag-list" aria-label="文章标签">
+    <li><a href="/archive/tags/ai--eda/">AI × EDA</a></li><li><a href="/archive/tags/%E6%97%A5%E6%8A%A5/">日报</a></li>
+  </ul>
+
+
+  <p>覆盖时段：2026-12-02 09:00 至 2026-12-03 09:00（北京时间）</p>
+<h2 id="要点">要点</h2>
+<ol>
+<li><strong>学术</strong>：3 篇重点论文（v1 均为 12 月 1 日，公告滞后补报）。任务级验证解锁 LLM agent 架构优化（等价约束下最多降 62%、任务级自由度下最多降 82%）；VeriPower 螺旋式 agentic 芯片前端开发（2/3 任务通过全部验收，对照组 0/3）；VeriScope 验证就绪 Verilog 基准（568+95 题，仿真通过≠验证就绪）。</li>
+<li><strong>产业</strong>：无重大更新。厂商官方新闻室无 AI×EDA 新事件；Synopsys Autopilot 的 GA 仍未宣布，其「2026 年底」承诺进入最后一个月。</li>
+<li><strong>开源</strong>：CIRCT 18 项、Icarus Verilog 15 项、Surelog 8 项、OpenROAD 7 项领衔；核心仓库本期无正式发布。OpenROAD 一项 12 月 1 日的合并上期漏报，本期补录。</li>
+<li><strong>产品</strong>：Grus EDA 一日三版（v0.17.9/v0.18.0/v0.18.1）；IC Studio 仓库已不可访问（404），连续六期的发布纪录因来源消失而中断。</li>
+<li><strong>社区</strong>：Frostbite 原帖完全沉寂，四项跟进仍未发布；ChipAgents 联合创始人披露内部 LDO 实验自报约 14× 提速，为厂商视角的受控实验。</li>
+</ol>
+<hr>
+<h2 id="产业动态">产业动态</h2>
+<p>本期厂商官方新闻室无 AI×EDA 重大新事件：Synopsys 新闻室最新仍为 12 月 1 日 GTC DC 稿，Cadence 新闻室 12 月 2 日无新稿，Ansys、Keysight、TSMC、Google/DeepMind、Intel/Altera 均无新稿。</p>
+<h3 id="其他动态">其他动态</h3>
+<ul>
+<li><strong>Synopsys Autopilot</strong>：GA 仍未宣布，官方口径仍为 9 月 28 日稿的「availability planned for the end of 2026」，50+ engagements 进行中；12 月进入承诺的最后一个月。</li>
+<li><strong>NVIDIA GTC DC 其余发布</strong>：Nemotron 4 系列预览（首款 Nemotron 4 Super 2027 年初）、Nemotron 3.5 Decision（12 月 15 日上线）、Model Risk Bench，属通用 agent 基础设施，无 EDA 专属内容。</li>
+<li><strong>TSMC AI Design Kit</strong>：仍无 TSMC 官方独立通稿。事件本身为 11 月 24 日慕尼黑欧洲 OIP 研讨会；效率倍数（数字设计 3–5×、模拟/RF 最高 6×、18 个月→12 个月）均为厂商声称，无对比基线、无商用时间/价格/授权信息。</li>
+<li><strong>Mistral × NVIDIA</strong>：公开基准/数据集仍仅为计划，无发布。</li>
+<li><strong>Cadence Maestro</strong>：early access 无新客户反馈；30% 质量提升/5× token 效率仍为厂商声称，对比模型未具名。</li>
+<li><strong>ChipNexus NEX Analog Agent</strong>：无新部署客户/成功率披露。</li>
+<li><strong>Cadence CEO UBS 会议纪要</strong>：Seeking Alpha 全文纪要已发布，但为付费墙内容，公开部分仅含开场白，未见 AI/EDA 实质新表述；无二手报道引用其 AI/EDA 内容。回放见 <a href="http://investor.cadence.com">http://investor.cadence.com</a></li>
+<li><strong>Cadence × NVIDIA 工业软件合作</strong>：11 月 30 日 GlobeNewswire 发布，主题边缘。</li>
+<li><strong>Altera 加入 NVIDIA Halos Lab</strong>：12 月 2 日宣布，属物理 AI 安全认证，主题边缘。</li>
+<li>Cadence OrCAD Xplore（11 月 9/10 日发布）的二次报道、Siemens SPS 2026 工业 AI、Google/DeepMind CellGemma（生物医药）均非本期 AI×EDA 新事件。</li>
+</ul>
+<hr>
+<h2 id="学术研究">学术研究</h2>
+<p>本期收录 12 月 1 日提交、12 月 2 日公布的论文；12 月 1 日晚至 12 月 2 日提交的一批论文尚未公布，本期无法收录，将于下期补查。以下数字均为作者报告，未经独立复现。</p>
+<h3 id="beyond-equivalence任务级验证解锁-llm-agent-的架构优化">Beyond Equivalence：任务级验证解锁 LLM agent 的架构优化</h3>
+<p>把 RTL 自动优化的验证契约从逻辑等价放宽到任务级——只要求给定输入下输出数据正确，周期排布、访存顺序与内部架构自由。LLM 优化 agent 在 6 个基准（矩阵乘法到 RISC-V ALU）上以固定工作负载的面积-运行时间乘积为目标：等价约束下最多降低 62%，任务级自由度下最多降低 82%。但优胜设计可能比基线更耗能；矩阵乘法上能量导向优化可比基线省电 28% 且面积-运行时间乘积仍具竞争力；数据搬运计数加权分析表明搬运项指数可作架构设计空间的调节旋钮。</p>
+<p><strong>为什么重要</strong>：验证契约的放松是 LLM 做架构级 RTL 优化的方法论前提——等价性约束把 agent 锁死在「换实现不换架构」，任务级契约才允许它重排流水与访存。但「优胜设计可能更耗能」说明面积-时间目标须与能量目标联合优化，单目标数字不可直接采信为 PPA 改进。</p>
+<p>v1：2026-12-01。<a href="https://arxiv.org/abs/2612.01783">https://arxiv.org/abs/2612.01783</a></p>
+<h3 id="veripower螺旋式-agentic-芯片前端开发">VeriPower：螺旋式 agentic 芯片前端开发</h3>
+<p>面向编码 agent 的芯片前端开发方法，以通用 agent harness 插件实现。基于芯片前端开发的形式模型与分析，采用螺旋式路径——设计与检查在共享需求下随迭代共同演进；领域技能覆盖设计、验证与 PPA 评估，以源于原始需求的早期检查反馈驱动精炼，并通过诊断与变更影响评估指导修订；工作流引擎按制品依赖协调受影响工作、维护检查结论与当前制品的对应关系。在 gateGPT（Transformer 推理核心）、FlashAttention 核心 FSA、Coral-NPU 处理器子系统三任务上评估：用 VeriPower 的 agent 通过全部验收 2/3（无 VeriPower 时 0/3）；Coral-NPU 上 19 项独立功能检查通过 12 项，无 VeriPower 时为 6 项。代码已开源。</p>
+<p><strong>为什么重要</strong>：把「设计—检查共同演进」形式化的 agent 方法论，带对照的验收实验（2/3 vs 0/3）是 agentic 芯片设计少见的硬对照；Coral-NPU 子系统上 12/19 vs 6/19 说明方法在真实处理器子系统上仍有缺口，尚未达到「可交付」水平。</p>
+<p>v1：2026-12-01。<a href="https://arxiv.org/abs/2612.01084">https://arxiv.org/abs/2612.01084</a></p>
+<h3 id="veriscope测量验证就绪的-verilog-制品">VeriScope：测量验证就绪的 Verilog 制品</h3>
+<p>面向 LLM 首版 RTL 的「验证就绪」开放基准与评估套件：568 题（基础组合门到模块级设计）+ 95 题 L4+ 高端切片（92 个 L4 系统任务 + 3 个 L5 压力测试）。开发者 agent 收到自然语言任务简报、返回单份 RTL 草稿，以客观执行 + 结合波形与电路证据的 RTL 级/制品级评审打分。26 个公开模型 + 2 个 32B 校准基线：最佳综合分约 84/100，L3–L4+ 掉到 70 多分；60/40 综合榜基本跟随功能执行（Spearman 0.998）；29.6% 的 L3–L4+ 仿真通过提交制品分低于 6 分、需补充验证证据；100 例分歧人工分类：70% 测试覆盖缺口、12% 真实 RTL 缺陷、18% 评审幻觉。</p>
+<p><strong>为什么重要</strong>：直指「仿真通过≠验证就绪」，为 LLM→RTL 线补上「制品证据」这一判据——29.6% 的仿真通过提交仍需补充验证证据，说明现有 VerilogEval/RTLLM 类基准高估了首版 RTL 的可用性；但 18% 的评审幻觉也提醒「用 LLM 评审 LLM 的 RTL」本身需要校准。</p>
+<p>v1：2026-12-01。<a href="https://arxiv.org/abs/2612.01356">https://arxiv.org/abs/2612.01356</a></p>
+<h3 id="其他论文">其他论文</h3>
+<ul>
+<li><strong>DuoArchitect</strong>（2611.31983）：v2 仅改 1 行（作者 affiliation「Google, USA」→「Google, UK」），无技术变化。<a href="https://arxiv.org/abs/2611.31983">https://arxiv.org/abs/2611.31983</a></li>
+<li><strong>SchGen</strong>（2605.30345）：v2 属实质性修订——摘要去掉「the first」宣称、引言重写并补引同期工作 PCBSchemaGen、新增第二微调 backbone Qwen3.8-27B、对比模型增补 GPT-5.5、Claude Sonnet 5、Claude Haiku 4、Grok-4、新增附录 A.8/A.9/A.13；核心方法与结论未变，仍属板级（PCB）范畴。<a href="https://arxiv.org/abs/2605.30345">https://arxiv.org/abs/2605.30345</a></li>
+<li>NEVA（2611.33346）、TranSAGE（2610.32279）、MOSAIC（2611.31733）、IMPACT（2610.39040）、SentryWard（2611.33817）、DRAM 延迟模型（2611.38375）、AGNN 硬件木马检测（2611.40534）、sail-x86（2611.40606）、SpecRead（2609.33699，最高 v2）本期均无新版。</li>
+</ul>
+<hr>
+<h2 id="开源生态">开源生态</h2>
+<p>以下除注明外均为已合并、尚未随版本发布的变更；性能数字为作者报告。</p>
+<h3 id="正式发布">正式发布</h3>
+<p>本期核心仓库无正式发布。Grus EDA 一日三版见「产品与开发者」；Surelog/UHDM v1.93 仍未发布（见「持续关注」）。</p>
+<h3 id="重点更新">重点更新</h3>
+<p><strong>CIRCT（18 项）</strong></p>
+<ul>
+<li>LowerSeqFIFO 四件套：读延迟 &gt;1 作用于读数据、状态标志寄存器化去冗余保护、占用计数按寄存使能步进、复位不作用于 FIFO 存储写使能。<a href="https://github.com/llvm/circt/pull/11607">https://github.com/llvm/circt/pull/11607</a> <a href="https://github.com/llvm/circt/pull/11608">https://github.com/llvm/circt/pull/11608</a> <a href="https://github.com/llvm/circt/pull/11609">https://github.com/llvm/circt/pull/11609</a> <a href="https://github.com/llvm/circt/pull/11610">https://github.com/llvm/circt/pull/11610</a></li>
+<li>FIRRTL 作用域收紧三件套：IMDeadCodeElim、CreateSiFiveMetadata、InnerSymbolDCE 均锚定/限定到 circuit。<a href="https://github.com/llvm/circt/pull/11705">https://github.com/llvm/circt/pull/11705</a> <a href="https://github.com/llvm/circt/pull/11709">https://github.com/llvm/circt/pull/11709</a> <a href="https://github.com/llvm/circt/pull/11710">https://github.com/llvm/circt/pull/11710</a></li>
+<li>ESI Runtime 复用内存修复堆损坏崩溃（#11703 <a href="https://github.com/llvm/circt/pull/11703%EF%BC%89%EF%BC%9BESI">https://github.com/llvm/circt/pull/11703）；ESI</a> Cosim 在 DPI 接收处打包 host 发来的消息（#11690 <a href="https://github.com/llvm/circt/pull/11690%EF%BC%89%EF%BC%9BPyCDE">https://github.com/llvm/circt/pull/11690）；PyCDE</a> 0.13.1 发布准备（#11712 <a href="https://github.com/llvm/circt/pull/11712%EF%BC%8CPyPI">https://github.com/llvm/circt/pull/11712，PyPI</a> 最新仍为 0.13.0，仅有 tag）。</li>
+<li>FIRRTL 解析混合 Inst/AnyRef 的 prop_eq 操作数（#11708 <a href="https://github.com/llvm/circt/pull/11708%EF%BC%89%EF%BC%9B%E4%B8%BA">https://github.com/llvm/circt/pull/11708）；为</a> sv.macro.def、firrtl.verbatim.expr、firrtl.verbatim.wire 加符号验证（#11695 <a href="https://github.com/llvm/circt/pull/11695">https://github.com/llvm/circt/pull/11695</a> <a href="https://github.com/llvm/circt/pull/11695%E3%80%81#11693">https://github.com/llvm/circt/pull/11695、#11693</a> <a href="https://github.com/llvm/circt/pull/11693%EF%BC%89%E3%80%82">https://github.com/llvm/circt/pull/11693）。</a></li>
+<li>HWToBTOR2：允许 seq.from_clock 结果用于 verif.clocked_assume（#11699 <a href="https://github.com/llvm/circt/pull/11699%EF%BC%89%E3%80%81%E9%80%9A%E9%85%8D%E7%AC%A6%E7%AD%89%E5%BC%8F%E9%99%8D%E4%B8%BA%E6%99%AE%E9%80%9A">https://github.com/llvm/circt/pull/11699）、通配符等式降为普通</a> eq/neq（#11698 <a href="https://github.com/llvm/circt/pull/11698%EF%BC%89%EF%BC%9BMooreToCore%EF%BC%9A%E5%BB%B6%E8%BF%9F">https://github.com/llvm/circt/pull/11698）；MooreToCore：延迟</a> net 赋值降级（#11696 <a href="https://github.com/llvm/circt/pull/11696%EF%BC%89%E3%80%81net">https://github.com/llvm/circt/pull/11696）、net</a> 投影操作新增降级（#11625 <a href="https://github.com/llvm/circt/pull/11625%EF%BC%89%EF%BC%9BLLHD">https://github.com/llvm/circt/pull/11625）；LLHD</a> DelayOp 时间属性改为操作数（#11667 <a href="https://github.com/llvm/circt/pull/11667%EF%BC%89%E3%80%82">https://github.com/llvm/circt/pull/11667）。</a></li>
+</ul>
+<p><strong>Icarus Verilog（15 项）</strong></p>
+<p>类属性与队列批：vvp 队列 append_word 与元素类型无关（#1934 <a href="https://github.com/steveicarus/iverilog/pull/1934%EF%BC%89%E3%80%81%E6%94%AF%E6%8C%81%E5%AE%9E%E6%95%B0%E7%B1%BB%E5%B1%9E%E6%80%A7%E5%BD%92%E7%BA%A6%EF%BC%88#1931">https://github.com/steveicarus/iverilog/pull/1934）、支持实数类属性归约（#1931</a> <a href="https://github.com/steveicarus/iverilog/pull/1931%EF%BC%89%E3%80%81%E7%A9%BA%E9%98%9F%E5%88%97%E5%9B%9E%E9%80%80%E7%BB%99%E5%85%83%E7%B4%A0%E5%AE%BD%E5%BA%A6%EF%BC%88#1930">https://github.com/steveicarus/iverilog/pull/1931）、空队列回退给元素宽度（#1930</a> <a href="https://github.com/steveicarus/iverilog/pull/1930%EF%BC%89%E3%80%81%E4%BF%AE%E5%A4%8D%E7%A9%BA%E7%B1%BB%E5%B1%9E%E6%80%A7%E9%98%9F%E5%88%97%E5%BD%92%E7%BA%A6%EF%BC%88#1921">https://github.com/steveicarus/iverilog/pull/1930）、修复空类属性队列归约（#1921</a> <a href="https://github.com/steveicarus/iverilog/pull/1921%EF%BC%89%E3%80%81%E6%94%AF%E6%8C%81%E5%AF%B9%E7%B1%BB%E5%8F%A5%E6%9F%84%E7%9A%84%E9%9D%9E%E9%98%BB%E5%A1%9E%E8%B5%8B%E5%80%BC%EF%BC%88#1906">https://github.com/steveicarus/iverilog/pull/1921）、支持对类句柄的非阻塞赋值（#1906</a> <a href="https://github.com/steveicarus/iverilog/pull/1906%EF%BC%89%E3%80%81%E6%94%AF%E6%8C%81%E4%BA%8B%E4%BB%B6%E4%BD%9C%E4%B8%BA%E7%B1%BB%E5%B1%9E%E6%80%A7%EF%BC%88#1908">https://github.com/steveicarus/iverilog/pull/1906）、支持事件作为类属性（#1908</a> <a href="https://github.com/steveicarus/iverilog/pull/1908%EF%BC%89%E3%80%82SDF">https://github.com/steveicarus/iverilog/pull/1908）。SDF</a> 与时序检查批：澄清 SDF 延迟回读、时序限制与条件匹配（#1926 <a href="https://github.com/steveicarus/iverilog/pull/1926%EF%BC%89%E3%80%81%E7%BB%9D%E5%AF%B9">https://github.com/steveicarus/iverilog/pull/1926）、绝对</a> SDF CONDELSE 绑定到 HDL ifnone 路径（#1925 <a href="https://github.com/steveicarus/iverilog/pull/1925%EF%BC%89%E3%80%81SDF">https://github.com/steveicarus/iverilog/pull/1925）、SDF</a> 通配符单元在标注作用域内应用（#1924 <a href="https://github.com/steveicarus/iverilog/pull/1924%EF%BC%89%E3%80%81%E9%A9%B1%E5%8A%A8%E6%A0%87%E9%87%8F%E6%97%B6%E5%BA%8F%E6%A3%80%E6%9F%A5%E7%9A%84%E5%B8%B8%E9%87%8F%E4%BD%8D%E9%80%89%E7%9B%AE%E6%A0%87%EF%BC%88#1927">https://github.com/steveicarus/iverilog/pull/1924）、驱动标量时序检查的常量位选目标（#1927</a> <a href="https://github.com/steveicarus/iverilog/pull/1927%EF%BC%89%E3%80%81%E6%94%AF%E6%8C%81%E5%85%B1%E4%BA%AB%E6%A0%87%E9%87%8F">https://github.com/steveicarus/iverilog/pull/1927）、支持共享标量</a> SETUPHOLD 数据的负 HOLD（#1881 <a href="https://github.com/steveicarus/iverilog/pull/1881%EF%BC%89%E3%80%82%E5%85%B6%E4%BD%99%EF%BC%9A%E7%BB%BC%E5%90%88%E5%A4%84%E7%90%86%E6%97%A0%E8%BE%93%E5%85%A5%E7%9A%84">https://github.com/steveicarus/iverilog/pull/1881）。其余：综合处理无输入的</a> always_comb 进程（#1915 <a href="https://github.com/steveicarus/iverilog/pull/1915%EF%BC%89%E3%80%81%E8%BE%93%E5%85%A5%E6%96%87%E4%BB%B6">https://github.com/steveicarus/iverilog/pull/1915）、输入文件</a> file_names 索引读边界检查（#1928 <a href="https://github.com/steveicarus/iverilog/pull/1928%EF%BC%89%E3%80%81%E7%B3%BB%E7%BB%9F%E5%87%BD%E6%95%B0%E5%8F%82%E6%95%B0%E5%8D%A0%E4%BD%8D%E7%AC%A6%E8%B6%8A%E7%95%8C%E8%AF%BB%E4%BF%AE%E5%A4%8D%EF%BC%88#1914">https://github.com/steveicarus/iverilog/pull/1928）、系统函数参数占位符越界读修复（#1914</a> <a href="https://github.com/steveicarus/iverilog/pull/1914%EF%BC%89%E3%80%81vlog95">https://github.com/steveicarus/iverilog/pull/1914）、vlog95</a> 模块路径输出标识符转义（#1923 <a href="https://github.com/steveicarus/iverilog/pull/1923%EF%BC%89%E3%80%82">https://github.com/steveicarus/iverilog/pull/1923）。</a></p>
+<p><strong>Surelog（8 项）</strong></p>
+<ul>
+<li>接口与端口定型批：在所连接口实例中求值接口端口参数（#4356 <a href="https://github.com/chipsalliance/Surelog/pull/4356%EF%BC%89%E3%80%81%E6%B3%9B%E5%9E%8B%E6%8E%A5%E5%8F%A3%E7%AB%AF%E5%8F%A3%E7%BB%91%E5%AE%9A%E5%88%B0%E5%90%84%E5%AE%9E%E4%BE%8B%E6%89%80%E8%BF%9E%E6%8E%A5%E5%8F%A3%EF%BC%88#4355">https://github.com/chipsalliance/Surelog/pull/4356）、泛型接口端口绑定到各实例所连接口（#4355</a> <a href="https://github.com/chipsalliance/Surelog/pull/4355%EF%BC%89%E3%80%81%E4%B8%BA%E7%9C%81%E7%95%A5%E6%96%B9%E5%90%91%E5%85%B3%E9%94%AE%E5%AD%97%E7%9A%84">https://github.com/chipsalliance/Surelog/pull/4355）、为省略方向关键字的</a> ANSI 端口定型（#4354 <a href="https://github.com/chipsalliance/Surelog/pull/4354%EF%BC%89%E3%80%81program">https://github.com/chipsalliance/Surelog/pull/4354）、program</a> 端口定型并保留连续赋值（#4349 <a href="https://github.com/chipsalliance/Surelog/pull/4349%EF%BC%89%E3%80%81%E8%BE%93%E5%87%BA%E7%AB%AF%E5%8F%A3%E5%88%9D%E5%A7%8B%E5%8C%96%E5%99%A8%E4%B8%8D%E8%BF%9E%E6%8E%A5%E5%B9%B6%E8%AE%B0%E5%BD%95">https://github.com/chipsalliance/Surelog/pull/4349）、输出端口初始化器不连接并记录</a> continuation 端口默认值（#4350 <a href="https://github.com/chipsalliance/Surelog/pull/4350%EF%BC%89%E3%80%82">https://github.com/chipsalliance/Surelog/pull/4350）。</a></li>
+<li>解析与类型批：-nobuiltin 下接受内置类方法（#4353 <a href="https://github.com/chipsalliance/Surelog/pull/4353%EF%BC%89%E3%80%81%E8%A7%A3%E6%9E%90%E7%B1%BB">https://github.com/chipsalliance/Surelog/pull/4353）、解析类</a> typedef 限定的类型（MyBaseT::T，#4352 <a href="https://github.com/chipsalliance/Surelog/pull/4352%EF%BC%89%E3%80%81%E6%8E%A5%E5%8F%97">https://github.com/chipsalliance/Surelog/pull/4352）、接受</a> super.pre_randomize()/post_randomize() 调用（#4351 <a href="https://github.com/chipsalliance/Surelog/pull/4351%EF%BC%89%E3%80%82">https://github.com/chipsalliance/Surelog/pull/4351）。</a></li>
+</ul>
+<p><strong>OpenROAD（7 项 + 补录 1 项）</strong></p>
+<ul>
+<li>rsz：fullyRebuffer 中同层驱动树规划并行化（#12528 <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12528%EF%BC%89%EF%BC%9Bdpl%EF%BC%9A%E5%90%88%E6%B3%95%E5%8C%96%E6%90%9C%E7%B4%A2%E6%97%A0%E8%A7%A3%E6%97%B6%E6%95%B0%E7%A7%92%E5%86%85%E5%BF%AB%E9%80%9F%E5%A4%B1%E8%B4%A5%E8%80%8C%E9%9D%9E%E7%A9%BA%E8%BD%AC">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12528）；dpl：合法化搜索无解时数秒内快速失败而非空转</a> 82 分钟（#12122 <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12122%EF%BC%89%E3%80%81%E7%BC%93%E5%AD%98%E5%AE%9A%E5%90%91%E8%BE%B9%E7%9F%A9%E5%BD%A2%E4%B8%8E%E6%9C%80%E5%A4%A7%E8%BE%B9%E8%B7%9D%EF%BC%88#12527">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12122）、缓存定向边矩形与最大边距（#12527</a> <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12527%EF%BC%89%EF%BC%9Bgpl%EF%BC%9AJacobi">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12527）；gpl：Jacobi</a> 线长预条件子按 net 权重加权（#12427 <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12427%EF%BC%89%E3%80%82">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12427）。</a></li>
+<li>Slack 直方图跨路径组对每个端点只计一次（#12041 <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12041%EF%BC%89%EF%BC%9Bpdn">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12041）；pdn</a> 过滤条件化 cut 规则并限定 fixed via 作用域（#12366 <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12366%EF%BC%89%EF%BC%9BWeb">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12366）；Web</a> GUI 选项变化时重建热力图（#12024 <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12024%EF%BC%89%E3%80%82">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12024）。</a></li>
+<li>补录（12 月 1 日合并，上期漏报）：gpl 内联 GCell 访问器——GCell 访问器由 out-of-line 移入头文件内联，Nesterov 循环（密度散布、密度与线长梯度）中每次 GCell 访问不再付函数调用开销，编译器可在循环体内将存储指针保留在寄存器中；返回的 GCell 与算术不变，结果不变（//openroad/gpl/&hellip; 69 通过 4 跳过，与 master 一致）。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12492">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12492</a></li>
+</ul>
+<p><strong>OpenSTA（4 项）</strong></p>
+<ul>
+<li>setAnnotatedSlew 只失效该引脚的顶点，收窄增量 STA 失效范围（#506 <a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/506%EF%BC%89%EF%BC%9B%E6%97%A0%E6%95%88%E9%A1%B6%E7%82%B9%E9%9B%86%E6%94%B9%E7%94%A8%E5%8E%9F%E5%AD%90%E4%BD%8D">https://github.com/The-OpenROAD-Project/OpenSTA/pull/506）；无效顶点集改用原子位</a> + 向量表示（#502 <a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/502%EF%BC%89%EF%BC%9Bwrite_timing_model">https://github.com/The-OpenROAD-Project/OpenSTA/pull/502）；write_timing_model</a> 在扁平图上计时输入（#496 <a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/496%EF%BC%89%EF%BC%9BSim">https://github.com/The-OpenROAD-Project/OpenSTA/pull/496）；Sim</a> 函数组合改按自身端口而非实例引脚（#503 <a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/503%EF%BC%89%E3%80%82">https://github.com/The-OpenROAD-Project/OpenSTA/pull/503）。</a></li>
+</ul>
+<p><strong>Verilator（6 PR + 5 直接提交）</strong></p>
+<ul>
+<li>PR：VPI 函数链接修复（#9300 <a href="https://github.com/verilator/verilator/pull/9300%EF%BC%89%E3%80%81%E5%90%91">https://github.com/verilator/verilator/pull/9300）、向</a> string 的类型转换修复（#9337 <a href="https://github.com/verilator/verilator/pull/9337%EF%BC%89%E3%80%81%E4%BF%9D%E7%95%99%E5%9F%BA%E7%B1%BB%E6%9E%84%E9%80%A0%E5%99%A8%E5%AF%B9%E6%B4%BE%E7%94%9F%E7%B1%BB%E6%88%90%E5%91%98%E7%9A%84%E5%86%99%EF%BC%88#9446">https://github.com/verilator/verilator/pull/9337）、保留基类构造器对派生类成员的写（#9446</a> <a href="https://github.com/verilator/verilator/pull/9446%EF%BC%89%E3%80%81UVM">https://github.com/verilator/verilator/pull/9446）、UVM</a> 方法本地字符串优化（#9447 <a href="https://github.com/verilator/verilator/pull/9447%EF%BC%89%E3%80%81unpacked">https://github.com/verilator/verilator/pull/9447）、unpacked</a> 数组向队列赋值修复（#8856 <a href="https://github.com/verilator/verilator/pull/8856%EF%BC%89%E3%80%81%E8%B7%A8%E8%99%9A%E6%8E%A5%E5%8F%A3%E5%86%99%E7%9A%84%E5%B8%B8%E9%87%8F%E4%BC%A0%E6%92%AD%E4%BF%AE%E5%A4%8D%EF%BC%88#9431">https://github.com/verilator/verilator/pull/8856）、跨虚接口写的常量传播修复（#9431</a> <a href="https://github.com/verilator/verilator/pull/9431%EF%BC%89%E3%80%82">https://github.com/verilator/verilator/pull/9431）。</a></li>
+<li>直接提交：报错位置的实例名错误（1219352 <a href="https://github.com/verilator/verilator/commit/1219352%EF%BC%89%E3%80%81%E6%97%A0%E6%95%8F%E6%84%9F%E5%88%97%E8%A1%A8%E7%9A%84">https://github.com/verilator/verilator/commit/1219352）、无敏感列表的</a> always 不再被误转为组合逻辑（95207ee <a href="https://github.com/verilator/verilator/commit/95207ee%EF%BC%89%E3%80%81%E5%A4%96%E8%81%94%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8%E7%94%9F%E6%88%90%E7%9A%84%E9%94%99%E8%AF%AF">https://github.com/verilator/verilator/commit/95207ee）、外联函数调用生成的错误</a> C++（3a697a2 <a href="https://github.com/verilator/verilator/commit/3a697a2%EF%BC%89%E3%80%81%E4%B8%8D%E5%90%8C%E5%8C%85%E5%90%8C%E5%90%8D%E7%B1%BB%E5%86%B2%E7%AA%81%EF%BC%8876c7183">https://github.com/verilator/verilator/commit/3a697a2）、不同包同名类冲突（76c7183</a> <a href="https://github.com/verilator/verilator/commit/76c7183%EF%BC%89%E3%80%81$ungetc">https://github.com/verilator/verilator/commit/76c7183）、$ungetc</a> 上的类型转换（f7075c6 <a href="https://github.com/verilator/verilator/commit/f7075c6%EF%BC%89%E3%80%82">https://github.com/verilator/verilator/commit/f7075c6）。</a></li>
+</ul>
+<p><strong>Chisel（3 项）</strong>：修正 prop_eq 比较（#5573 <a href="https://github.com/chipsalliance/chisel/pull/5573%EF%BC%89%EF%BC%9B%E4%BF%AE%E5%A4%8D%E5%B8%A6">https://github.com/chipsalliance/chisel/pull/5573）；修复带</a> @public 注解的单独编译类（Scala3，#5565 <a href="https://github.com/chipsalliance/chisel/pull/5565%EF%BC%89%EF%BC%9B%E6%96%B0%E5%A2%9E%E5%8F%AF%E9%80%89%E5%B1%9E%E6%80%A7%E5%B9%B6%E5%9C%A8">https://github.com/chipsalliance/chisel/pull/5565）；新增可选属性并在</a> domain 中暴露（#5563 <a href="https://github.com/chipsalliance/chisel/pull/5563%EF%BC%89%E3%80%82">https://github.com/chipsalliance/chisel/pull/5563）。</a></p>
+<p><strong>Slang（直接提交批，37 提交）</strong>：语义与诊断收紧批，以 covergroup 约束校验为主（bin 计数/transition 重复数/ignore 与 illegal bin、binsof 目标、cross bin 常量），另加 assertion/sequence、常量函数调用、类型引用等诊断收紧；含 mimalloc 3.7.2 bump 与 1 项 pyslang 测试修复。<a href="https://github.com/MikePopoloski/slang/commit/504357c">https://github.com/MikePopoloski/slang/commit/504357c</a></p>
+<p><strong>Yosys（1 项）</strong>：consteval 按名称顺序访问驱动，提高确定性（#6595 <a href="https://github.com/YosysHQ/yosys/pull/6595%EF%BC%89%E3%80%82">https://github.com/YosysHQ/yosys/pull/6595）。</a><strong>librelane（1 项）</strong>：向流程回迁两个 OpenROAD 上游补丁（#1078 <a href="https://github.com/librelane/librelane/pull/1078%EF%BC%89%E3%80%82">https://github.com/librelane/librelane/pull/1078）。</a></p>
+<h3 id="其他合并">其他合并</h3>
+<ul>
+<li>Yosys #6590：常规 ABC 上游同步（ABC 本身零动态）。<a href="https://github.com/YosysHQ/yosys/pull/6590">https://github.com/YosysHQ/yosys/pull/6590</a></li>
+<li>CIRCT #11642：Arc pass 简化改名（LowerClocksToFuncs → ExtractInitialAndFinalFunctions），重构性质。<a href="https://github.com/llvm/circt/pull/11642">https://github.com/llvm/circt/pull/11642</a></li>
+</ul>
+<p>ORFS、ABC、Verible、cocotb、nextpnr、UHDM、KLayout、iEDA、AiEDA、OpenFASOC、skywater-pdk、LiteX、OpenDB、OpenRCX、sby、Magic、Amaranth、openlane2、Netgen、OpenRAM、chipyard、f4pga 等仓库本期无实质动态。</p>
+<h3 id="持续关注">持续关注</h3>
+<ul>
+<li><strong>Verilator #9210/#9219 合并后 master 测试失败仍无可认定的修复</strong>：#9202 仍 open（2026-11-13 创建，11 月 18 日后无变化）；#9227 已关闭未合并；本期提交中无相关修复（#9455/#9452 仅为测试提交）。</li>
+<li><strong>ESIRuntime-0.9.0 为 tag-only 发布</strong>（仅 tag + 自动说明，无 Release 对象），无 published_at 属结构性现象，不是可见性故障；同理 pycde-0.13.1 亦为 tag-only。此项就此结案。</li>
+<li><strong>Surelog/UHDM v1.93 均未发布</strong>：最新仍为 v1.92（2026-11-28）；v1.93 tag 仍在两库 top 位；#4333 注明 v1.93 同样有该 bug，发布后仍需验证。</li>
+<li>RealPCB 与 skywater-pdk 仓库的 updated_at 近期有变化，但均无提交记录，原因未查明。</li>
+</ul>
+<hr>
+<h2 id="产品与开发者">产品与开发者</h2>
+<h3 id="grus-eda-一日三版v0179--v0180--v0181">Grus EDA 一日三版：v0.17.9 / v0.18.0 / v0.18.1</h3>
+<p>12 月 2 日一日三版。v0.17.9 含 DRT 波导引（wave-steer）有界模式与闭合代价（drt-closure-cost）两组实验性布线策略的设计/实现/实测记录；v0.18.0 将 wave-steer 设为默认并记录 JPEG 引导 A/B 对比结果；v0.18.1 为 perf-drt-jpeg-2 性能工作。三版 release notes 均为空壳（仅列 release PR 链接），实质来自提交消息；v0.17.8 不存在（跳号）；v0.18.1 之后无 dev 提交。此前待核验的 drt-wave-steer-bounded 规范提交已确认随 v0.17.9 发版。</p>
+<p><a href="https://github.com/grus-systems/grus-eda/releases/tag/v0.17.9">https://github.com/grus-systems/grus-eda/releases/tag/v0.17.9</a> <a href="https://github.com/grus-systems/grus-eda/releases/tag/v0.18.0">https://github.com/grus-systems/grus-eda/releases/tag/v0.18.0</a> <a href="https://github.com/grus-systems/grus-eda/releases/tag/v0.18.1">https://github.com/grus-systems/grus-eda/releases/tag/v0.18.1</a></p>
+<h3 id="其他动态-1">其他动态</h3>
+<ul>
+<li><strong>Moores Lab 排行榜</strong>：新榜首 95.2 分（Shounak Das，Weighted Round Robin Arbiter，刷新此前 Andy Howe 的 94.1 分）；投稿 40→51、参赛者 9→11、rated_dimensions 245→317、tokens 482,439,108→560,953,572，standings 行数 15→19。本期新增的 2 名参赛者为 Jagadish Rongali 与 Yezir Hasan；另一名此前新增的参赛者仍未定位（51 份投稿中仅 19 行上榜，其余 32 份未上榜）。<a href="https://benchmark.mooreslab.ai/leaderboard">https://benchmark.mooreslab.ai/leaderboard</a></li>
+<li><strong>IC Studio 仓库已不可访问</strong>：仓库页与 releases 均 404（12 月 3 日约 01:05 UTC 确认）；v0.2.19 发布于 12 月 1 日（<a href="https://github.com/geniuskey/ic-studio/releases/tag/v0.2.19">https://github.com/geniuskey/ic-studio/releases/tag/v0.2.19</a> ，现已 404）；作者 geniuskey 的 91 个公开仓库列表中已无 ic-studio；文档站 <a href="https://pages.euiyun.com/ic-studio/">https://pages.euiyun.com/ic-studio/</a> 仍在线。删除、私有化或更名均未证实（第三方快照称最后推送 11 月 29 日、3 stars）。连续六期发布后的中断不是「无更新」，而是来源消失，值得记录。</li>
+<li><strong>vibe-ic</strong>：12 月 2 日自动流水线 19 版（v1.49.2–v1.49.20），批量增量。</li>
+<li>Product Hunt 12 月 2 日上新中无 EDA/芯片设计相关产品；Hacker News 无 AI×EDA 相关原帖。</li>
+<li>eda-ops、plainproof、pylogic-eda、QDA、Ergodex AI、ARTL、RealPCB 等轮换小项目均无动态；ChipNexus Release Notes 索引最新仍为 NEX v5.89（11 月 28 日）；ChipAgents Newsroom 最新为 Renesas 合作（11 月 24 日）；Circuit Mind 无新动态；CELUS 的 agentic 工具综述为 12 月 1 日的非新品内容。</li>
+</ul>
+<hr>
+<h2 id="社区热议">社区热议</h2>
+<p>本期社区无 AI×EDA 重大新事件。</p>
+<ul>
+<li><strong>ChipAgents 联合创始人谈模拟设计的 agentic AI</strong>：Semi IP Hub 专家观点栏目，作者 Kexun Zhang（ChipAgents 联合创始人兼 Head of Research）。论述模拟设计是 agentic AI 的更难考验（闭环、多目标、PVT corners）；介绍 ChipAgents 的 IC-star 平台（推理核心 + 持久工程上下文 + 物理感知模型）；披露一次内部端到端实验：1.2-V LDO 从规格到复核设计约 515 分钟，对比人工流程预算约 7,200 分钟，约 14×；实验中 agent 在 PSR 未达标后自行修改误差放大器并重跑 PVT。作者本人在文中明确限定：「should not be interpreted as a universal speedup」（不应解读为普遍提速）。核心数字（515 vs 7,200 分钟、14×）为厂商自报的内部受控实验，无独立复现、无新产品/版本发布、无可核验的方法细节。<a href="https://semiiphub.com/pulse/expert-perspectives/can-ai-master-the-art-of-analog-design">https://semiiphub.com/pulse/expert-perspectives/can-ai-master-the-art-of-analog-design</a></li>
+<li><strong>Frostbite</strong>：原帖 689 分 / 372 评论，完全沉寂；四项跟进（形式化证明专题帖、RTL/ISA 发布、SPEC/PARSEC 对比、ASL 详述）全部仍未发布，博客索引页最新仍为 2026-11-18 首发。GitHub 首发核查为阴性：frostbite+architectlabs 搜索 0 个仓库，orgs/architectlabs 返回 404，博客全文检索「github」零命中（文中唯一 <a href="http://github.com">github.com</a> 链接指向 SPLASH-2 基准）。截至本期，Frostbite 无可发现的公开 GitHub 首发；残留漏检可能仅限「团队用未关联名称/组织发布且博客未链接」的情形。</li>
+<li><strong>其他追踪帖</strong>：OpenAI 芯片设计报告帖 226 分 / 171 评论（仅 +1 分，连续第十一期沉寂）；RealPCB 帖 2 分 / 1 评论（无变化）；Vitalik 长文帖 4 分 / 0 评论（无变化）；FieldForge 帖 108 分 / 19 评论（仅 +2 分，无新讨论，无 AI 成分）。</li>
+<li>其余社区内容多为无 AI 成分的硬件帖（Verilog→红石 Minecraft RISC-V CPU、Z86 乱序 x86 CPU FPGA 实现）、旧闻转载（DeepMind 量子算法 agent 博客原文为 11 月 23 日、Frostbite 二次报道批）或主题外新闻（Nvidia 芯片走私新闻簇、Neo Semiconductor X-DRAM 存储器件新闻）。</li>
+</ul>
+<hr>
+<h2 id="本期小结">本期小结</h2>
+<p>本期学术三篇共同指向「验证契约」这一主题：任务级验证把 LLM 优化的自由度从等价性约束中解放出来（最多降 82%，但须联合能量目标看），VeriPower 把设计—检查共同演进形式化并给出 2/3 vs 0/3 的硬对照，VeriScope 则证明 29.6% 的仿真通过提交仍不具备验证就绪的证据。三者合起来说明：agent 的能力边界主要由验证契约与证据标准决定，而不是由生成能力决定。</p>
+<p>产业侧进入承诺兑现的观察期：Synopsys Autopilot 的「2026 年底」只剩最后一个月，TSMC AI Design Kit 仍无官方通稿与商用信息。开源侧 CIRCT、Icarus、Surelog 三个前端/编译器仓库批量推进语义收紧，OpenROAD 的 dpl 快速失败（82 分钟→数秒）是少见的直接可感知的工程改进。产品侧最值得注意的是 IC Studio 仓库消失——连续六期发布纪录的中断提醒：小团队开源 EDA 产品的存续风险本身就是采用风险的一部分。</p>
+<hr>
+<h2 id="历史回顾ai-驱动的-dfm-与可制造性设计从规则检查到-ml-预测与优化约-19642026">历史回顾：AI 驱动的 DFM 与可制造性设计——从规则检查到 ML 预测与优化（约 1964–2026）</h2>
+<p>日报覆盖当日进展；本节每日深挖一个历史主题，补齐 2026 年 10 月 21 日日报开始之前的 AI × EDA 技术脉络。</p>
+<h3 id="核心结论">核心结论</h3>
+<ol>
+<li><strong>DFM 的本质是把「制造」变成设计阶段可优化的目标函数，而不是签核后的一道检查。</strong> 从 1964 年 Murphy 良率模型到 2006 年 PrimeYield，再到今天的 ML 热点预测，主线始终是同一件事：让设计师在布线、布局、填充这些还有修改自由度的环节，就能量化「这个版图好不好造」，而不是等流片失败再返工。</li>
+<li><strong>规则型 DFM 的天花板在 28nm 附近被撞破，模式匹配是第一次范式转移，ML 是第二次。</strong> DRC 是一维几何约束的集合，无法表达二维图形的工艺敏感性；GLOBALFOUNDRIES 2011 年的 DRC+ 用二维图形匹配把热点检查加速到接近 DRC 的速度（厂商声称 100 倍），而 2012 年 ICCAD 竞赛基准确立后，ML 方法第一次能检出「库里没有的」新热点——但代价是误报与泛化问题，至今未完全解决。</li>
+<li><strong>CMP/填充是 DFM 里最「工程化」、也最容易被低估的一条线。</strong> 它没有光刻热点那么显眼，却决定了金属厚度均匀性与时序可预测性；1998 年 Kahng 的填充问题定型之后，学界争论了二十多年「最优填充」的定义（固定窗口 vs 浮动窗口），而工业界的答案是 SmartFill 式的「分析驱动、一次成型」——正确性（correct-by-construction）比理论最优更重要。</li>
+<li><strong>「检测—修复」闭环的兑现程度远低于「检测」本身。</strong> 热点检出率 98%、误报 &lt;0.5% 这类数字几乎都来自 ICCAD 2012 这套十三年前的基准；2019 年 Reddy &amp; Makris 的批判指出该基准的测试集既不含「训练集中未见过的新热点」（TNSB），也不适合评估 ML 方法。修复一侧更薄弱：商用工具的自动修复以「边移动/扩孔/调填充」的确定性操作为主，生成式修复与 LLM/agent 修复截至 2026-12-03 仍停留在论文与预印本阶段，没有可核实的量产案例。</li>
+<li><strong>DFM 是数据主权约束最硬的 AI×EDA 方向之一。</strong> 良率模型、热点库、DFM deck 全部来自代工厂的量产数据，且按工艺节点加密下发；公开基准（ICCAD 2012、CircuitNet）只能覆盖 28/32nm 量级的问题，7nm 以下的真实 DFM 问题在公开文献中基本不可见。这决定了学术工作的天花板，也决定了开源 DFM 只能做「方法验证」，不能做「签核替代」。</li>
+</ol>
+<h3 id="背景传统路线的局限">背景：传统路线的局限</h3>
+<h4 id="dfm-要解决的工程问题">DFM 要解决的工程问题</h4>
+<p>传统设计—制造契约是：设计遵守一套制造驱动的约束（设计规则），制造负责达成性能与良率目标。这套契约在 100nm 以下失效，原因有三类：</p>
+<ul>
+<li><strong>光刻热点（lithography hotspot）</strong>：即使经过 OPC/RET，某些版图图形在晶圆上仍会印出桥接（bridging）、颈缩（pinching）、线端回缩等缺陷，导致功能失效或良率损失。45nm 以下节点尤为突出。</li>
+<li><strong>CMP 不均匀性</strong>：化学机械抛光的结果强烈依赖局部图形密度；密度不均导致金属厚度起伏，进而影响电阻、时序与平坦度。解决办法是插入 dummy fill（填充图形），但填充本身又会改变寄生参数。</li>
+<li><strong>随机缺陷与关键面积（critical area）</strong>：颗粒、短路/开路缺陷落在「关键面积」内才会杀死芯片；版图几何决定了关键面积大小，因此布线风格本身就有良率含义。</li>
+</ul>
+<p>三类问题共享一个结构特征：<strong>失效是图形的函数，而不是单个器件的函数</strong>。一维的最小间距、最小线宽规则表达不了「这个二维图形组合在该工艺下是否好印」，这就是 DFM 存在的理由。</p>
+<h4 id="传统路线一良率模型1964-年起">传统路线一：良率模型（1964 年起）</h4>
+<p>Murphy 在 1964 年指出芯片良率不服从简单 Poisson 统计，提出混合 Poisson（compound Poisson）模型；Stapper 等人在 1980 年代把缺陷密度、关键面积与分缺陷类型的良率建模系统化。Poisson 模型 <code>Y = e^(−D₀·A)</code>、Murphy 模型与负二项模型至今仍是良率估算的教科书内容。它们的局限同样清楚：<strong>模型描述的是「一片晶圆平均会坏多少」，回答不了「这个版图的哪一块最危险」</strong>。良率模型是 DFM 的「会计学」，不是 DFM 的「工程学」。</p>
+<h4 id="传统路线二规则型-dfm-检查">传统路线二：规则型 DFM 检查</h4>
+<p>90nm/65nm 节点之后，代工厂在强制 DRC 之外下发 DFM deck：推荐规则（recommended rules，比强制规则更严的间距/包围建议）、DFM 评分（design 满足推荐规则的比例）。设计师的体验是：规则数量爆炸、违反项成千上万、且不知道哪一条真影响良率。Pan 在 2005 年的综述中点明了核心矛盾：规则爆炸会拖慢布线器，过于保守的全局限制规则又会让版图过度悲观（ASICON 2005）。</p>
+<p>GLOBALFOUNDRIES 的 DRC+（2011 年 1 月随 28nm-SLP 设计流程发布）是规则路线的第一次重要改良：<strong>对每条约束关联一个二维图形（pattern），只在该图形出现的地方才执行更严的约束</strong>。例如标准规则要求 ≥60nm，而在 U 形 tip-to-side 图形处要求 ≥80nm。厂商声称 DRC+ 识别已知问题图形的速度比光刻仿真快约 100 倍且不损失精度，并在 32nm 量产设计上验证过。但 DRC+ 的有效性完全依赖规则 deck 的质量——它「严格按几何办事，对底层工艺没有内在理解」，新工艺、新设计风格出现时，deck 必须靠光刻仿真与硅数据重新提炼。</p>
+<h4 id="传统路线三事后检查与人工修复">传统路线三：事后检查与人工修复</h4>
+<p>经典 DFM 流程是「设计完成 → 跑 DFM deck/光刻仿真 → 人工修热点 → 重跑」。SPIE 在 2006 年 6 月 2 日的专文（《A genuine design manufacturability checker》）尖锐地总结了当时方案的不足：基于规则演进的方案已无法捕捉全部工艺复杂性；让设计师直接用 OPC 工具也不现实；真正的 DFM 方案需要「快速、准确、与工艺解耦、保护代工厂 IP」的新建模技术。二十年后回看，这个判断基本应验：<strong>事后检查的成本是「迭代次数 × 单次仿真成本」，而热点越到流程后期越贵修</strong>。这正是后来「DFM-aware 布局布线」与「in-design DFM」的全部动机。</p>
+<h4 id="代价与瓶颈">代价与瓶颈</h4>
+<ul>
+<li><strong>规则爆炸</strong>：二维图形敏感性无法用一维规则穷举；规则越多，布线器越慢，设计师越倾向于忽略 recommended rules。</li>
+<li><strong>仿真太贵</strong>：Pan 2005 年引用的经验数据是，精确模式光刻仿真 5μm×5μm 的区域需要数分钟——全芯片仿真在设计迭代中不可行。</li>
+<li><strong>事后性</strong>：检查发生在布线完成后，修复空间只剩局部边移动；很多热点在布局/布线阶段本可以「不产生」。</li>
+<li><strong>分数不可比</strong>：各家 DFM 评分定义不同，「DFM score 降低」不等于「良率提高」，缺乏硅数据闭环的评分容易变成数字游戏。</li>
+<li><strong>IP 墙</strong>：代工厂的工艺模型与缺陷数据不公开，学术界只能在 28/32nm 量级的老基准上工作。</li>
+</ul>
+<h3 id="时间线">时间线</h3>
+<table>
+	<thead>
+			<tr>
+					<th>年份</th>
+					<th>里程碑</th>
+					<th>首发来源</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1964</td>
+					<td><strong>Murphy 混合 Poisson 良率模型</strong>：首次指出芯片良率不服从简单 Poisson 统计，缺陷密度在晶圆上非均匀分布；后经 Seeds、Stapper 等发展为负二项/关键面积良率建模体系</td>
+					<td>Murphy 1964（经 Stapper, IBM J. Res. Dev. 1983 转述）；<a href="https://archive.org/download/bitsavers_ibmIBMJourelopment203ibmrd2003F_571110/ibmrd2003F.pdf">https://archive.org/download/bitsavers_ibmIBMJourelopment203ibmrd2003F_571110/ibmrd2003F.pdf</a></td>
+			</tr>
+			<tr>
+					<td>1998</td>
+					<td><strong>CMP 填充问题定型</strong>：Kahng 等在 ISPD'98 提出 area fill（dummy fill）优化问题——在密度约束下插入填充图形以均匀化 CMP；此后二十多年，LP、贪心、Monte-Carlo 等填充算法围绕「固定窗口 vs 浮动窗口」的密度定义展开争论（Chen &amp; Kahng 后续工作指出固定窗口最优解在浮动窗口下未必最优）</td>
+					<td>Kahng et al., ISPD 1998（经 Chen &amp; Kahng, &ldquo;Closing the Smoothness and Uniformity Gap in Area Fill Synthesis&rdquo; 转述）；<a href="https://doczz.net/doc/7794978/closing-the-smoothness-and-uniformity-gap-in-area-fill">https://doczz.net/doc/7794978/closing-the-smoothness-and-uniformity-gap-in-area-fill</a></td>
+			</tr>
+			<tr>
+					<td>2005–2006</td>
+					<td><strong>光刻感知物理设计（LAPD）与商用 DFM 套件诞生</strong>：Pan 在 ASICON 2005 提出把光刻度量前馈到布局布线中，主张「在布线/布局阶段建模下游制造效应」；2006 年 DAC 上 Synopsys 发布 PrimeYield 套件（LCC 光刻合规检查 + 模型化 CMP + 关键面积分析，定位 65nm 及以下，单模块标价 22.5 万美元，厂商称可节省 4–6 周），并与 IC Compiler/Star-RCXT/PrimeTime 联动做自动修正；同年 SPIE 专文呼吁「真正的 DFM 检查器」</td>
+					<td>Pan, ASICON 2005：<a href="http://www.cerc.utexas.edu/utda/publications/asicon05-dfm-dpan.pdf">http://www.cerc.utexas.edu/utda/publications/asicon05-dfm-dpan.pdf</a> ；Synopsys PrimeYield 通稿（2006-07）：<a href="https://news.synopsys.com/home?item=122566">https://news.synopsys.com/home?item=122566</a> ；EDN 报道：<a href="https://www.edn.com/synopsys-extends-dfm-with-primeyield/">https://www.edn.com/synopsys-extends-dfm-with-primeyield/</a> ；SPIE 专文（2006-06-02）：<a href="https://spie.org/news/0221-a-genuine-design-manufacturability-checker-for-integrated-circuit-designers">https://spie.org/news/0221-a-genuine-design-manufacturability-checker-for-integrated-circuit-designers</a></td>
+			</tr>
+			<tr>
+					<td>2006–2007</td>
+					<td><strong>工艺热点（process hotspot）的模式匹配路线</strong>：Yao 等提出 range pattern matching，用「范围图形」紧凑表达工艺热点库并全芯片扫描，数分钟内定位全部匹配位置；2007 年前后 SPIE 出现首批 ML 热点检测工作（Nagase、Roseboom 等），标志着「仿真太贵 → 模式/学习替代仿真」的转向</td>
+					<td>Yao et al., &ldquo;Efficient Process-Hotspot Detection Using Range Pattern Matching&rdquo;（ICCAD 2006 前后；年份未逐项核实，见「说明」）</td>
+			</tr>
+			<tr>
+					<td>2011</td>
+					<td><strong>DRC+：规则路线的图形化改良</strong>：GLOBALFOUNDRIES 随 28nm-SLP 流程发布 DRC+，用二维图形匹配定位「需要更严约束」的位置，厂商声称比光刻仿真快约 100 倍；同期提出 Design-Enabled Manufacturing（DEM）概念——把设计信息前馈给制造侧。Cadence 与 Synopsys 的 28nm 流程均集成 DRC+ 支持</td>
+					<td>GF 通稿（2011-01-13）：<a href="https://www.electronicsweekly.com/news/business/finance/glofo-validates-28nm-design-flow-2011-01/">https://www.electronicsweekly.com/news/business/finance/glofo-validates-28nm-design-flow-2011-01/</a> ；SemiWiki 综述：<a href="https://semiwiki.com/semiconductor-manufacturers/globalfoundries/576-a-birds-eye-overview-of-drc/">https://semiwiki.com/semiconductor-manufacturers/globalfoundries/576-a-birds-eye-overview-of-drc/</a></td>
+			</tr>
+			<tr>
+					<td>2012</td>
+					<td><strong>ICCAD 竞赛基准 + SmartFill 双线确立</strong>：Torres 组织的 ICCAD 2012 CAD 竞赛（fuzzy pattern matching）发布 5 套 32/28nm 热点基准，成为此后十年 ML 热点检测的事实标准；同年 5 月，Mentor 与 GLOBALFOUNDRIES、TSMC 先后宣布 Calibre SmartFill（YieldEnhancer）用于 20nm 填充——分析驱动、多层填充、一次成型、时序感知，ST-Ericsson 在 45nm U8500 设计上用 SmartFill 替代传统 dummy fill 后 DFM 评分改善并节省约一周 tapeout 时间（厂商案例声称）</td>
+					<td>Torres, ICCAD 2012（经 Yang et al. SPIE 2017 转引）；GF/SmartFill 通稿（2012-05-29）：<a href="https://www.eejournal.com/industry_news/20120529-01/">https://www.eejournal.com/industry_news/20120529-01/</a> ；Siemens YieldEnhancer 页：<a href="https://www.siemens.com/en-us/products/ic/calibre-design/design-for-manufacturing/yield-enhancer-smartfill/">https://www.siemens.com/en-us/products/ic/calibre-design/design-for-manufacturing/yield-enhancer-smartfill/</a> ；SemiEngineering 案例（2012-01-13）：<a href="http://semiengineering.com/fill-challenge-solved-smartfill-good-sounds/">http://semiengineering.com/fill-challenge-solved-smartfill-good-sounds/</a></td>
+			</tr>
+			<tr>
+					<td>2014–2017</td>
+					<td><strong>ML 热点检测的经典方法线</strong>：Gao、Yu、Pan 在 SPIE 2014 提出 PCA-SVM + 层次聚类热点检测（ICCAD 2012 基准上检出率 &gt;80%）；2017 年 Yang 等在 SPIE 提出深度 CNN 热点检测（不平衡感知），在 ICCAD 2012 基准上达到与当时最优相当或更好的表现；同期 AdaBoost 等传统分类器工作把误报压到接近零。<strong>但 2019 年 Reddy &amp; Makris 在 ICCAD 发文批判</strong>：ICCAD 2012 基准源于模糊模式匹配竞赛，其测试集不含「训练集中未见的新热点」，98%+ 检出率、&lt;0.5% 误报的数字不能外推到真实新工艺</td>
+					<td>Gao et al., SPIE 2014：<a href="https://www.cse.cuhk.edu.hk/~byu/papers/C23-SPIE2014-HSD.pdf">https://www.cse.cuhk.edu.hk/~byu/papers/C23-SPIE2014-HSD.pdf</a> ；Yang et al., SPIE 2017：<a href="https://www.cse.cuhk.edu.hk/~byu/papers/C55-SPIE2017-CNN.pdf">https://www.cse.cuhk.edu.hk/~byu/papers/C55-SPIE2017-CNN.pdf</a> ；AdaBoost 工作：<a href="https://www.cerc.utexas.edu/utda/publications/C170.pdf">https://www.cerc.utexas.edu/utda/publications/C170.pdf</a> ；Reddy &amp; Makris 批判（ICCAD 2019）：<a href="https://personal.utdallas.edu/~gxm112130/papers/iccad19.pdf">https://personal.utdallas.edu/~gxm112130/papers/iccad19.pdf</a></td>
+			</tr>
+			<tr>
+					<td>2023–2026</td>
+					<td><strong>生成式与仿真融合的新一代</strong>：2023 年 DiffPattern（DAC'23）用离散扩散模型生成版图图形，白盒合法化做到 100% 合法率，为 DFM 研究补上了「可控的图形库」这一基础设施；2024 年 9 月 LithoHoD（arXiv:2409.10021）把光刻仿真器 LithoNet 与 RetinaNet 目标检测融合，用「形变预测」检出训练集之外的潜在热点，在真实数据上超过此前 SOTA；2025 年 DAC 出现「单样本元学习」泛化热点检测（异步元学习，DOI 10.1109/DAC63849.2025.11132646），并有 Siemens 在 SPIE 2025 报告引导式合成版图 + ML 缺陷预测（M1 pinching ROC AUC 0.83）；2026 年 6 月出现 VLM（Qwen3-VL + LoRA）光刻缺陷检测预印本（arXiv:2606.08908），但截至 2026-12-03 仍为预印本、无同行评议与硅验证</td>
+					<td>DiffPattern：<a href="https://arxiv.org/abs/2303.13060">https://arxiv.org/abs/2303.13060</a> ；LithoHoD：<a href="https://arxiv.org/abs/2409.10021">https://arxiv.org/abs/2409.10021</a> ；DAC 2025 元学习：<a href="https://doi.org/10.1109/DAC63849.2025.11132646">https://doi.org/10.1109/DAC63849.2025.11132646</a> ；Siemens SPIE 2025 合成版图：<a href="https://resources.sw.siemens.com/nl-NL/technical-paper-guided-random-synthetic-layout-generation-and-machine-learning-based-defect/">https://resources.sw.siemens.com/nl-NL/technical-paper-guided-random-synthetic-layout-generation-and-machine-learning-based-defect/</a> ；VLM 预印本：<a href="https://arxiv.org/abs/2606.08908">https://arxiv.org/abs/2606.08908</a></td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>时间线外的两条暗线</strong>：一是 CMP 建模的起伏——Siemens 2015 年博客回顾，65nm 时 TSMC 曾推出支持 CMP 建模的参考流程、三家 EDA 厂商都投入了 CMP 建模方案，但因 CMP 材料工艺进步与填充改进，28nm 以上节点的 CMP 热点「自然减少」，CMP 建模始终没成为强制流程，只在先进节点有复苏迹象。来源：<a href="https://blogs.sw.siemens.com/calibre/2015/10/20/deja-vu-for-cmp-modeling/">https://blogs.sw.siemens.com/calibre/2015/10/20/deja-vu-for-cmp-modeling/</a> 二是 KAIST AI-EDA 组的工作：ML 热点检测器预测 OPC 后 PV band 并给出修复指引、GAN dummy fill 在密度均匀性与关键路径时序上改进传统方法。来源：<a href="https://aieda.kaist.ac.kr/?p=285">https://aieda.kaist.ac.kr/?p=285</a></p>
+<h3 id="方法对比">方法对比</h3>
+<h4 id="五代方法">五代方法</h4>
+<table>
+	<thead>
+			<tr>
+					<th>代</th>
+					<th>方法</th>
+					<th>代表</th>
+					<th>优点</th>
+					<th>局限</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>规则检查</td>
+					<td>DRC + recommended rules + DFM deck 评分</td>
+					<td>各代工厂 DFM deck、DRC+（2011）</td>
+					<td>快、可解释、与签核同构；DRC+ 只在问题图形处加严，避免全局悲观</td>
+					<td>表达能力上限低；deck 质量决定一切；新图形/新工艺需重提炼；评分与真实良率的对应关系弱</td>
+			</tr>
+			<tr>
+					<td>模式匹配</td>
+					<td>热点库 + 二维图形匹配（精确/模糊）</td>
+					<td>Yao range pattern（2006）、ICCAD 2012 竞赛方案</td>
+					<td>速度接近 DRC；可解释；误报低</td>
+					<td>只能检出库中已有图形；库的维护成本高；对工艺漂移脆弱</td>
+			</tr>
+			<tr>
+					<td>传统 ML 分类器</td>
+					<td>特征工程 + SVM/AdaBoost/随机森林</td>
+					<td>PCA-SVM（SPIE 2014）、AdaBoost（C170）</td>
+					<td>能检出未知热点；比仿真快几个量级；特征可解释</td>
+					<td>特征依赖人工设计；类别极度不平衡（热点 &lt;1%）；跨工艺/跨层泛化差</td>
+			</tr>
+			<tr>
+					<td>深度学习</td>
+					<td>CNN 目标检测、分割、GNN</td>
+					<td>深度 CNN（SPIE 2017）、LithoHoD（2024，仿真器+检测器融合）、DOINN 光学启发网络（2022，arXiv:2203.08616）</td>
+					<td>端到端特征学习；LithoHoD 类「物理+学习」融合开始解决泛化问题</td>
+					<td>需要大量标注数据；ICCAD 2012 基准上的数字有水分（见 2019 年批判）；黑盒不可解释，签核方不接受纯 ML 结论</td>
+			</tr>
+			<tr>
+					<td>生成式与修复</td>
+					<td>扩散模型生成图形库、生成式修复、VLM/agent</td>
+					<td>DiffPattern（DAC 2023，100% 合法率）、DiffPattern-Flex（TCAD 2025）、VLM 缺陷检测预印本（2026-06）</td>
+					<td>解决数据稀缺（合成图形库）；修复从「建议」走向「生成」</td>
+					<td>生成≠可制造（合法性口径需白盒校验）；修复后需 DRC/光刻双重验证；LLM/agent 修复尚无可核实的量产案例</td>
+			</tr>
+	</tbody>
+</table>
+<h4 id="评估指标哪些数字可信哪些要打折">评估指标：哪些数字可信，哪些要打折</h4>
+<ul>
+<li><strong>检出率（accuracy / recall）与误报率（false alarm）</strong>：ICCAD 2012 基准的定义是「检出热点数/全部热点数」，并有「测试时间 + 10s × 误报数」的综合代价（ODST）。但 Reddy &amp; Makris（2019）指出：该基准测试集不含训练集外新热点（TNSB），且「误报」的定义依赖基准自带的标注——<strong>在 ICCAD 2012 上报 98% 检出率，不等于在新工艺上能检出 98% 的真实热点</strong>。跨论文横比时，必须先问「是不是同一基准、同一划分」。</li>
+<li><strong>良率/DFM 评分</strong>：商用案例（如 SmartFill 的 ST-Ericsson 案例）报告的是厂商定义的 DFM score 改善与 tapeout 时间节省，不是独立复现的良率提升。<strong>DFM 评分改善 ≠ 硅良率提高</strong>，除非有硅数据背书。</li>
+<li><strong>修复后 DRC clean</strong>：这是修复类工作最硬的指标——修复不能引入新违例。商用工具（Virtuoso DFM、Pegasus LPA、Calibre DesignEnhancer）都强调「自动修复 + 自动重检」闭环；学术修复工作若只报「修复成功率」而不报「修复后 DRC/光刻重检通过率」，可信度打对折。</li>
+<li><strong>泛化指标</strong>：2025 年 DAC 的单样本元学习工作把评估推向「只给一个样本能否适应新工艺」，这是正确的方向，但其数字仍是基准内评估，未见跨代工厂的独立复现。</li>
+<li><strong>可复现性</strong>：ICCAD 2012 基准公开可用，是本线可复现性最好的部分；但 28nm 以上的真实 DFM 数据（热点库、缺陷图、DFM deck）全部不公开。<strong>本线学术工作的可复现天花板就是 ICCAD 2012 + CircuitNet，7nm 以下无公开基准。</strong></li>
+</ul>
+<h4 id="一个关键区分检测预测修复是三种不同的任务">一个关键区分：检测、预测、修复是三种不同的任务</h4>
+<ul>
+<li><strong>检测</strong>（这个图形是不是热点）：模式匹配与分类器已基本解决「已知图形」问题，未解决「未知图形」问题。</li>
+<li><strong>预测</strong>（这个版图在制造后会变成什么样）：LithoNet/DOINN 类光刻仿真替代模型属于此类，价值在于把「仿真」前移到布局布线阶段；但精度仍以仿真器为真值，ML 只是加速器。</li>
+<li><strong>修复</strong>（怎么改版图消除热点）：最难。确定性修复（移边、加 via、调填充）是商用主流；生成式修复与 LLM/agent 修复仍处于「能修基准、未证量产」阶段。<strong>三类任务的论文数字不可混比。</strong></li>
+</ul>
+<h3 id="商业落地现状">商业落地现状</h3>
+<table>
+	<thead>
+			<tr>
+					<th>厂商 / 工具</th>
+					<th>历史节点</th>
+					<th>当前可证实状态（截至 2026-12-03）</th>
+					<th>适用场景与限制</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Synopsys PrimeYield</strong></td>
+					<td>2006 年 DAC 发布，面向 65nm 及以下；三模块 LCC/模型化 CMP/CAA；与 IC Compiler 联动自动修正</td>
+					<td>已被整合进 Synopsys 的 DFM/签核产品线叙事中，不再作为独立产品主推；当前 DFM 能力主要通过 IC Validator（物理验证，含 DFM/DRC+ 图形支持）与 Fusion Compiler/IC Compiler II 的 in-design DFM 承载。IC Validator 首发年份与当前版本号未逐项核实</td>
+					<td>适用：先进节点签核前 DFM 检查与修复指引。限制：依赖代工厂 DFM deck；定价不公开（2006 年标价 22.5 万美元/模块为历史价，不代表现价）</td>
+			</tr>
+			<tr>
+					<td><strong>Siemens Calibre DFM 套件</strong></td>
+					<td>Calibre YieldEnhancer + SmartFill（2012 年用于 GF/TSMC 20nm 填充）；Calibre DesignEnhancer（签核后 DRC-clean 的版图优化，含 DE Via 最大化过孔、DE Pge 电源网格增强）；Calibre Vision AI（调试层，2025 年 TSMC OIP 展示 AI 驱动 DRC 生产力优化，含 RVE Check Assist 与自动修复）；另有 ML 辅助 DFM 签核检查的公开技术材料（CNN 预测金属-过孔包围弱点，22nm 六个设计、86.1 万弱点样本上准确率比标准 DFM 提升约 20%、减少误报）</td>
+					<td>在售：<a href="https://www.siemens.com/en-us/products/ic/calibre-design/design-for-manufacturing/">https://www.siemens.com/en-us/products/ic/calibre-design/design-for-manufacturing/</a> SmartFill 支持 Calibre RealTime in-design 填充（2022 年 7 月 Calibre 平台更新）</td>
+					<td>适用：填充、过孔/电源网格增强、DFM 弱点筛查。限制：ML-DFM 材料的年份与产品化状态未确认（见「说明」）；定价不公开</td>
+			</tr>
+			<tr>
+					<td><strong>Cadence Pegasus DFM / Virtuoso DFM</strong></td>
+					<td>Pegasus Verification System 获 Samsung 5/7nm 认证（2021-04-19）与 GF 12LP/12LP+/22FDX 认证（2021-09-15），含 DRC/LVS/金属填充/DFM 签核；Pegasus LPA 用模式匹配与 ML 预测检测并自动修复光刻热点，CPA 用 ML/数据分析做版图分析优化；Virtuoso DFM 提供 in-design DRC+ 与模型化光刻热点检测/修复（foundry-golden Litho Physical Analyzer），以及 LDE（版图相关效应）分析</td>
+					<td>在售：<a href="https://www.cadence.com/en_US/home/tools/digital-design-and-signoff/silicon-signoff/pegasus-dfm.html">https://www.cadence.com/en_US/home/tools/digital-design-and-signoff/silicon-signoff/pegasus-dfm.html</a> 与 Virtuoso DFM 数据表：<a href="https://www.cadence.com/en_US/home/resources/datasheets/cadence-virtuoso-dfm-ds.html">https://www.cadence.com/en_US/home/resources/datasheets/cadence-virtuoso-dfm-ds.html</a></td>
+					<td>适用：数字签核 DFM 与定制/模拟 in-design DFM。限制：Pegasus 首发年份未逐项核实；ML 预测的具体模型、精度数字无公开独立复现；定价不公开</td>
+			</tr>
+			<tr>
+					<td><strong>代工厂 DFM 能力</strong></td>
+					<td>TSMC 65nm 参考流程支持 CMP 建模（Siemens 2015 年博客转述）；GF DRC+（2011）与 DEM（2011）</td>
+					<td>DFM deck、热点库、DFM 评分标准由各代工厂按节点下发，是事实上的「标准」；但 deck 内容、评分口径均不公开</td>
+					<td>适用：全部先进节点。限制：设计师只能「按 deck 执行」，无法独立验证 deck 的完备性；跨代工厂不可比</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>不强行凑满品牌数</strong>：三家之外未见可核实的独立 DFM 商用产品线；Ansys 等厂商的 DFM 相关能力无一手来源，本期不列入。<strong>三家厂商均未公开 DFM 功能的单独定价与版本号</strong>，选型时须以代工厂认证清单（foundry certification）为准，而非功能列表。</p>
+<h3 id="开源与实践路线">开源与实践路线</h3>
+<h4 id="可用的开源链截至-2026-12-03">可用的开源链（截至 2026-12-03）</h4>
+<ul>
+<li><strong>KLayout + SKY130</strong>：KLayout 可做 DRC/密度检查与图形查看，SKY130 PDK 含密度与 DRC 规则；可搭建「规则型 DFM 检查」的最小实验。但 SKY130 是 130nm 开源 PDK，<strong>没有先进节点 DFM deck、没有热点库、没有光刻模型</strong>，实验结论只能验证方法，不能外推到先进节点。</li>
+<li><strong>ICCAD 2012 热点基准</strong>：公开可得，是 ML 热点检测最标准的起跑线；配合 Yang 2017 的 CNN 论文与 Gao 2014 的 PCA-SVM 论文，可复现「分类器 vs 仿真」的经典对比。但须同时读 Reddy &amp; Makris 2019 的批判，避免把基准分数当成真实能力。</li>
+<li><strong>CircuitNet</strong>：含 DRC 热点标注的公开版图数据集，可用于热点预测实验；但其 DRC 预测 PR-AUC 仅约 0.63，说明「像素准 ≠ 违例准」，DFM 预测任务的评估口径须谨慎。</li>
+<li><strong>DiffPattern / DiffPattern-Flex</strong>：开源的扩散模型图形生成框架（DAC 2023 / TCAD 2025），可合成合法版图图形库，缓解 DFM 研究的数据稀缺；但其代码仓库现状未逐项核实，使用前须先确认代码可得性。</li>
+<li><strong>OpenROAD</strong>：无原生 DFM 流程；其价值在于提供「布局布线 → 导出 GDS → KLayout 检查」的完整开源链路，可在链路末端挂接自定义的密度/热点检查脚本，做方法验证。</li>
+<li><strong>LithoNet / OPCNet</strong>（Shao et al., 2020）：CNN 光刻形变预测与 OPC 修正建议框架，是「仿真器+学习」路线的早期代表；代码可用性未逐项核实。</li>
+</ul>
+<h4 id="建议的最小验证实验建议不等于已运行">建议的最小验证实验（建议，不等于已运行）</h4>
+<p><strong>实验 A：规则型 DFM 检查的「分数—现实」对照</strong>。用 KLayout + SKY130，对同一小设计（如 OpenROAD 生成的 AES 或 Ibex 布局）跑两件事：(1) SKY130 密度规则检查并统计违反密度窗口的数量；(2) 用 KLayout 的填充功能做一次 dummy fill，再统计密度均匀性（窗口密度标准差）与填充前后寄生变化（可用 OpenRCX 估算）。<strong>成败指标</strong>：填充后窗口密度标准差是否下降、填充是否引入新的 DRC 违反、填充面积占比。预期结果：密度均匀性改善，但填充会增大 GDS 体积与寄生——这正是 SmartFill 要解决的「最优填充」问题在开源尺度上的复现。</p>
+<p><strong>实验 B：ML 热点检测的基准复现与批判复现</strong>。在 ICCAD 2012 基准上训练一个轻量 CNN 热点分类器，报告检出率/误报率；然后按 Reddy &amp; Makris（2019）的思路做一次「留出新图形类别」的划分（训练集不含某一类热点，测试集只含该类），报告检出率的跌落幅度。<strong>成败指标</strong>：随机划分下的检出率 vs 类别留出划分下的检出率之差——这个差值就是「泛化缺口」的量化，也是本线最诚实的数字。</p>
+<p><strong>实验 C：DiffPattern 图形库的合法性检验</strong>。用 DiffPattern（如代码可得）生成 1,000 个版图图形，用 KLayout + SKY130 DRC 检查合法率，并与论文声称的 100% 合法率对照。<strong>成败指标</strong>：KLayout 下的合法率、生成图形的多样性（Shannon 熵口径见原论文）。若代码不可得，实验降级为「用 KLayout 脚本随机生成图形并统计合法率」，以此体会「生成≠合法」的含义。</p>
+<p>三个实验均未实际运行；实验设计本身是建议，结论须以实际运行为准。</p>
+<h3 id="工程判断与待追踪问题">工程判断与待追踪问题</h3>
+<h4 id="方法差异该信谁">方法差异：该信谁</h4>
+<ul>
+<li><strong>签核只信三样东西：代工厂 deck、光刻仿真、硅数据。</strong> ML 预测、DFM 评分、生成式修复都只是「参谋」，结论必须经由这三者之一裁决。DFM 一侧更甚——因为 DFM 的「真值」（良率）只有流片后才知道。</li>
+<li><strong>规则、模式、ML 不是替代关系，是「精度—速度—覆盖」的三边权衡</strong>：规则最快最可解释但覆盖最窄；模式匹配覆盖已知图形；ML 覆盖未知图形但误报与泛化是硬伤。成熟流程是三者叠加（先规则、再模式、最后 ML 筛查），而不是「ML 取代规则」。</li>
+<li><strong>填充优化的教训</strong>：Chen &amp; Kahng 的工作表明，脱离「浮动窗口」定义的「最优填充」可能是伪最优。工程上，<strong>先定义好度量（密度均匀性、时序影响、GDS 体积），再谈算法优劣</strong>；否则不同论文的「最优」不可比。</li>
+</ul>
+<h4 id="部署风险">部署风险</h4>
+<ul>
+<li><strong>误报成本</strong>：热点误报导致设计师逐条排查，误报率 1% 在全芯片尺度上就是数千条无效工作；ML-DFM 的「准确率提升 20%」（Siemens 材料）若不能换算成「设计师少看多少条」，价值存疑。</li>
+<li><strong>deck 漂移</strong>：工艺微调、设计风格变化都会让热点库与 ML 模型过期；没有持续的硅数据回流机制，DFM 模型会静默失效。Siemens SPIE 2025 的「引导式合成版图 + ML 缺陷预测」正是对这一风险的回应——用合成数据补硅数据的缺口，但合成数据的保真度本身未经大规模验证。</li>
+<li><strong>修复引入新问题</strong>：任何自动修复都必须「修复 + 重检」闭环；只报修复成功率、不报重检通过率的修复方案不可直接采用。</li>
+<li><strong>数据主权</strong>：DFM 模型训练需要代工厂缺陷数据，设计公司通常拿不到；「把模型带到数据侧」（foundry 侧训练、加密下发）是现实形态，「把数据带到模型侧」在先进节点基本不可行。</li>
+</ul>
+<h4 id="研究空白">研究空白</h4>
+<ul>
+<li><strong>7nm 以下无公开 DFM 基准</strong>：ICCAD 2012 之后，公开社区再无同等地位的热点基准；EUV、多重图形、High-NA 带来的新 DFM 问题在公开文献中几乎空白。</li>
+<li><strong>修复的评估体系缺失</strong>：检测有 ICCAD 2012，修复没有公认基准；「修复成功率」的定义各家不同，无法横比。</li>
+<li><strong>LVS/电气侧 DFM</strong>：版图相关效应（LDE）对器件电学的影响、以及 DFM 与时序/功耗的联合优化，尚未形成独立的方法线。</li>
+<li><strong>LLM/agent 在 DFM 修复中的应用</strong>：截至 2026-12-03，仅见 VLM 缺陷检测预印本（2026-06）与 agent 修复闭环的早期工作（Rule2DRC/SCALE/PostEDA-Bench，2026）；<strong>没有可核实的「LLM/agent 修 DFM 热点并流片」的案例</strong>。这是 2026–2027 年最值得追踪、也最需要警惕炒作的点。</li>
+<li><strong>DFM 与 DTCO 的接口</strong>：DFM 问题在标准单元架构层面（如 FinFlex/NanoFlex）就已部分决定，但「单元架构—DFM」的联合优化在公开文献中很少被当作 DFM 问题讨论。</li>
+</ul>
+<h4 id="推荐的后续原始资料按优先级">推荐的后续原始资料（按优先级）</h4>
+<ol>
+<li>Reddy &amp; Makris, &ldquo;Machine Learning-Based Hotspot Detection: Fallacies, Pitfalls and Marching Orders,&rdquo; ICCAD 2019（批判性必读，防被基准分数误导）：<a href="https://personal.utdallas.edu/~gxm112130/papers/iccad19.pdf">https://personal.utdallas.edu/~gxm112130/papers/iccad19.pdf</a></li>
+<li>Pan, &ldquo;Lithography-Aware Physical Design,&rdquo; ASICON 2005（DFM-aware 布局布线的纲领性综述）：<a href="http://www.cerc.utexas.edu/utda/publications/asicon05-dfm-dpan.pdf">http://www.cerc.utexas.edu/utda/publications/asicon05-dfm-dpan.pdf</a></li>
+<li>Siemens, &ldquo;Deja Vu for CMP Modeling?&quot;（CMP 建模兴衰的一手回顾，2015-10-20）：<a href="https://blogs.sw.siemens.com/calibre/2015/10/20/deja-vu-for-cmp-modeling/">https://blogs.sw.siemens.com/calibre/2015/10/20/deja-vu-for-cmp-modeling/</a></li>
+<li>Shao et al., &ldquo;LithoHoD,&rdquo; arXiv:2409.10021（2024-09，仿真器+检测器融合的最新代表）：<a href="https://arxiv.org/abs/2409.10021">https://arxiv.org/abs/2409.10021</a></li>
+<li>Wang et al., &ldquo;DiffPattern,&rdquo; DAC 2023 / arXiv:2303.13060（生成式图形库的基础设施意义）：<a href="https://arxiv.org/abs/2303.13060">https://arxiv.org/abs/2303.13060</a></li>
+<li>GLOBALFOUNDRIES DRC+ 综述（SemiWiki）：<a href="https://semiwiki.com/semiconductor-manufacturers/globalfoundries/576-a-birds-eye-overview-of-drc/">https://semiwiki.com/semiconductor-manufacturers/globalfoundries/576-a-birds-eye-overview-of-drc/</a></li>
+<li>Yang et al., &ldquo;Imbalance aware lithography hotspot detection: a deep learning approach,&rdquo; SPIE 2017（深度 CNN 方法线的代表作）：<a href="https://www.cse.cuhk.edu.hk/~byu/papers/C55-SPIE2017-CNN.pdf">https://www.cse.cuhk.edu.hk/~byu/papers/C55-SPIE2017-CNN.pdf</a></li>
+</ol>
+<h3 id="说明">说明</h3>
+<ul>
+<li>文中百分比与倍数（100 倍加速、检出率 &gt;80%、98%+ 检出率、M1 pinching ROC AUC 0.83 等）均为原作者或厂商报告的数字，未经独立复现；跨论文数字因基准与划分不同不可直接比较。</li>
+<li>证据不足处：Yao 等 range pattern matching 的发表年份未逐项核实（暂按 ICCAD 2006 前后表述）；Stapper 良率建模论文的准确年份未确认（暂按 1980 年代表述）；Mentor Calibre LFD 的首发年份未确认，未列入时间线；1990 年代末 CMP 有效密度模型的原始论文（Stine 等）未逐篇打开，未列入时间线；KAIST GAN dummy fill 工作的具体论文未逐篇核实，仅引项目页；DiffPattern 代码仓库现状与 LithoNet/OPCNet 代码可用性未核实；2026 年 VLM 光刻缺陷检测（arXiv:2606.08908）仅为预印本，未同行评议、无硅验证；「LLM/agent 修复 DFM 热点」的量产案例截至 2026-12-03 未找到可核实案例。</li>
+<li>商用产品材料缺口：Synopsys IC Validator 与 Cadence Pegasus 的首发年份、Siemens ML-DFM 技术材料的发表年份未确认；三家厂商 DFM 功能的单独定价均未公开；代工厂 DFM deck 的具体内容不公开，无法独立验证。</li>
+<li>Pan ASICON 2005、Yao range pattern、Stapper 良率建模论文经摘要/转述核验，未通读全文。</li>
+<li>本节只写设计侧的 DFM（DFM 规则检查、可制造性评分、CMP 感知、良率感知布局布线、光刻热点预测与修复、DFM-aware 优化）；光刻工艺模型与 OPC/ILT/SRAF、DRC/LVS 预测方法线、DFT/测试/良率分析、DTCO 与器件—电路协同、生成式版图在其他主题中另有展开，此处不重复。</li>
+</ul>
+
+  
+</article>
+</main>
+</div></body>
+</html>

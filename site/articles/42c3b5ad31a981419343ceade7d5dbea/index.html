@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI × EDA 日报｜2026-12-04 · 归档</title>
+<link rel="stylesheet" href="/archive/style.css">
+<script src="/archive/theme.js"></script>
+</head>
+<body><div class="shell">
+<header>
+  <a href="https://xlindo.com/">返回 xlindo.com</a>
+  
+  <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+    <span class="theme-icon sun" aria-hidden="true">☀︎</span>
+  </button>
+</header>
+<main>
+
+
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#要点">要点</a></li>
+    <li><a href="#产业动态">产业动态</a>
+      <ul>
+        <li><a href="#adi-推出-project-solas模拟工程资源-ai-原生化">ADI 推出 Project Solas：模拟工程资源 AI 原生化</a></li>
+        <li><a href="#ayar-labs--mediatek在-tsmc-coupe-平台完成光引擎组合流片">Ayar Labs × MediaTek：在 TSMC COUPE 平台完成光引擎组合流片</a></li>
+        <li><a href="#其他动态">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#学术研究">学术研究</a>
+      <ul>
+        <li><a href="#svlang-sdkvlsi-前端统一编译器-sdk">svlang-sdk：VLSI 前端统一编译器 SDK</a></li>
+        <li><a href="#gradus以契约引导的-waypoint-闭合难命中功能覆盖率">Gradus：以契约引导的 waypoint 闭合难命中功能覆盖率</a></li>
+        <li><a href="#synerpart系统性能与物理设计引导的-25d-soc-划分">SynerPart：系统性能与物理设计引导的 2.5D SoC 划分</a></li>
+        <li><a href="#tsumiki本地开源-llm-做模拟版图">TSUMIKI：本地开源 LLM 做模拟版图</a></li>
+        <li><a href="#本地-llm-做模拟电路推理组合失效的诊断与缓解">本地 LLM 做模拟电路推理：组合失效的诊断与缓解</a></li>
+        <li><a href="#laserllm-与-sbfl-双向耦合的-rtl-缺陷定位">LASER：LLM 与 SBFL 双向耦合的 RTL 缺陷定位</a></li>
+        <li><a href="#其他论文">其他论文</a></li>
+      </ul>
+    </li>
+    <li><a href="#开源生态">开源生态</a>
+      <ul>
+        <li><a href="#正式发布">正式发布</a></li>
+        <li><a href="#重点更新">重点更新</a></li>
+        <li><a href="#其他合并">其他合并</a></li>
+        <li><a href="#持续关注">持续关注</a></li>
+      </ul>
+    </li>
+    <li><a href="#产品与开发者">产品与开发者</a>
+      <ul>
+        <li><a href="#silvaco-发布-powerveris功率器件-eda-工具">Silvaco 发布 PowerVeris：功率器件 EDA 工具</a></li>
+        <li><a href="#silixon-上线-mcp-插件与一键下单">siliXon 上线 MCP 插件与一键下单</a></li>
+        <li><a href="#itera-发布-loop-远程固件验证平台">Itera 发布 Loop 远程固件验证平台</a></li>
+        <li><a href="#grus-eda-一日三版v0182--v0183--v0184sta-方向">Grus EDA 一日三版：v0.18.2 / v0.18.3 / v0.18.4（STA 方向）</a></li>
+        <li><a href="#moores-lab-榜单新榜首-977-分">Moores Lab 榜单：新榜首 97.7 分</a></li>
+        <li><a href="#其他动态-1">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#社区热议">社区热议</a></li>
+    <li><a href="#本期小结">本期小结</a></li>
+    <li><a href="#历史回顾ai-驱动的低功耗设计与电源意图自动化约-19902026">历史回顾：AI 驱动的低功耗设计与电源意图自动化（约 1990–2026）</a>
+      <ul>
+        <li><a href="#核心结论">核心结论</a></li>
+        <li><a href="#背景为什么低功耗设计需要-ai">背景：为什么低功耗设计需要 AI</a></li>
+        <li><a href="#时间线八个关键节点">时间线：八个关键节点</a></li>
+        <li><a href="#方法对比从手工到-ai">方法对比：从手工到 AI</a></li>
+        <li><a href="#商业落地现状">商业落地现状</a></li>
+        <li><a href="#开源与实践路线">开源与实践路线</a></li>
+        <li><a href="#工程判断与待追踪问题">工程判断与待追踪问题</a></li>
+        <li><a href="#说明">说明</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </details>
+</aside>
+
+<article>
+  <a href="/archive/channels/ai/">返回 AI</a>
+  <div class="meta">
+  
+    <a class="channel" href="/archive/channels/ai/">AI</a>
+  
+  <time datetime="2026-12-04">2026-12-04</time>
+</div>
+
+  <h1>AI × EDA 日报｜2026-12-04</h1>
+  
+  <ul class="tag-list" aria-label="文章标签">
+    <li><a href="/archive/tags/ai--eda/">AI × EDA</a></li><li><a href="/archive/tags/%E6%97%A5%E6%8A%A5/">日报</a></li>
+  </ul>
+
+
+  <p>覆盖时段：2026-12-03 09:00 至 2026-12-04 09:00（北京时间）</p>
+<h2 id="要点">要点</h2>
+<ol>
+<li><strong>学术</strong>：6 篇重点论文（均为公告滞后补报，v1 为 11 月 25 日至 12 月 2 日）。svlang-sdk 把 SV/UPF/SDC/RDL/SystemC 统一到单一增量图并原生带 MCP 服务器；Gradus 以 LLM agent + 仿真 + 局部 BMC 闭合难命中功能覆盖率（RISC-V 目标 94.4%）；TSUMIKI 用本地开源 LLM 做模拟版图（155/164 叶块，跨节点零重训迁移）；另有 SynerPart chiplet 划分闭环、本地 LLM 模拟电路推理的组合失效诊断、LASER 的 LLM+SBFL RTL 缺陷定位。</li>
+<li><strong>产业</strong>：ADI 推出 Project Solas（MCP 服务器 + Skills 注册表 + AI Marketplace，模拟工程资源 AI 原生化）；Ayar Labs × MediaTek 在 TSMC COUPE 平台完成光引擎组合流片（200G/波长 PAM4 CWDM）。三大 EDA 厂商无新发布；Synopsys Autopilot 的 GA 仍未宣布。</li>
+<li><strong>开源</strong>：OpenROAD 13 项领衔（RSZ/DBSta/DPL 批），CIRCT 10 项（Arc LowerContextOps、ESI 运行时批），核心仓库无正式发布。</li>
+<li><strong>产品</strong>：Silvaco 发布 PowerVeris 功率器件 EDA；siliXon 上线 MCP 插件与一键下单；Itera 发布 Loop 远程固件验证平台；Grus EDA 一日三版（STA 方向）；Moores Lab 新榜首 97.7 分。IC Studio 仓库仍 404，文档站本期也已 404。</li>
+<li><strong>社区</strong>：PED-Bench 物理工程设计基准上线，含 6 个 EDA 任务；Frostbite 与 OpenAI 报告帖均无变化。</li>
+</ol>
+<hr>
+<h2 id="产业动态">产业动态</h2>
+<h3 id="adi-推出-project-solas模拟工程资源-ai-原生化">ADI 推出 Project Solas：模拟工程资源 AI 原生化</h3>
+<p>ADI 12 月 2 日正式推出 Project Solas，把自家工程资源从「AI 可读」改为「AI 原生」：MCP 服务器、Skills 注册表（可复用的 ADI 专属工程工作流）、结构化知识库三件套，工程师即日起可在 Claude Code、Cursor、Copilot 中直接调用；同步上线 AI Marketplace（<a href="http://build.analog.com">build.analog.com</a>），含 AI Studio 与约 100 个预优化模型；与 MathWorks（MATLAB/Simulink 模型 + AI 辅助流程）、Antmicro（Renode 全系统仿真、Zephelin、Kenning）合作；首批覆盖便携机器人、智能音频、汽车仿真、AI 辅助射频开发、无人机导航五个 worked example。</p>
+<p><strong>为什么重要</strong>：这是继 AMD Ross、Nordic/IC Manage MCP 化之后，又一家芯片/系统厂商把工程知识库做成 agent 可直接调用的接口；意义在模拟/混合信号与系统级设计侧——AI 不再只读 datasheet，而是能通过 MCP 调工具、跑仿真、走验证；标志着「工具 MCP 化」已从数字 EDA 蔓延到模拟与嵌入式链。证据限制：无客户、无量化收益、无第三方评测；EDN 同步稿标注为 Partner Content。</p>
+<p><a href="https://www.analog.com/en/newsroom/press-releases/2026/12-2-26-project-solas-advancing-ai-native-engineering.html">https://www.analog.com/en/newsroom/press-releases/2026/12-2-26-project-solas-advancing-ai-native-engineering.html</a></p>
+<h3 id="ayar-labs--mediatek在-tsmc-coupe-平台完成光引擎组合流片">Ayar Labs × MediaTek：在 TSMC COUPE 平台完成光引擎组合流片</h3>
+<p>双方联合开发的光引擎组合完成流片（tape-out），建于 TSMC COUPE（Compact Universal Photonic Engine，混合键合电子 + 光子芯片）平台，迈向首批硅片供客户评估。组合含三类：OCI-MSA Gen1 对齐版（优化功耗与 switch radix）、Gen2 目标版（下一代 SerDes）、200 Gbps/波长 PAM4 CWDM 版（面向 IEEE P802.3dj 以太网及未来双向架构）；覆盖近封装光学（NPO）与共封装光学（CPO），面向定制 AI 硅片的 scale-up 互连。</p>
+<p><strong>为什么重要</strong>：共封装光学从演示走向可制造硅片的关键一步：OCI-MSA（2026 年 3 月成立，AMD/Broadcom/Meta/Microsoft/NVIDIA/OpenAI 为创始成员）有了对齐的、可流片的物理实现；对定制 AI 加速器与高 radix 交换芯片，铜互连带宽/能效瓶颈的替代路径开始具备量产形态。证据限制：tape-out ≠ 硅片回片，更非量产；未披露客户名、功耗实测、量产时间表；200G/波长为目标规格而非实测结果。</p>
+<p><a href="https://www.mediatek.com/press-room/ayar-labs-and-mediatek-collaborate-to-tape-out-portfolio-of-optical-engines-on-tsmcs-coupe-platform">https://www.mediatek.com/press-room/ayar-labs-and-mediatek-collaborate-to-tape-out-portfolio-of-optical-engines-on-tsmcs-coupe-platform</a></p>
+<h3 id="其他动态">其他动态</h3>
+<ul>
+<li><strong>巴黎 Tech Creators 峰会</strong>（12 月 2 日）：马克龙与荷兰首相 Rob Jetten 在爱丽舍宫共同主持，Airbus、ASML、BMW、Ericsson、Mistral AI、Nokia、SAP、Siemens 八家公司参与，提出四个旗舰项目：BMW + Mistral + Siemens 开发汽车设计/测试/安全仿真用 Large Industry Models；Airbus + ASML + BMW + Siemens 建欧洲芯片设计中心，开发面向汽车/航空/机器人/国防/航天的 physical AI 高性能半导体；ASML + Mistral 建欧洲算力；Airbus + Mistral 开发下一代低排放飞机。欧洲首次把「芯片设计能力」作为主权级工业 AI 议程提出，且直接点名 Siemens 与 Mistral 做设计/仿真模型；但目前仅为政治宣言层级，无预算、无单项拨款、无工具可用时间表，项目细节依赖 TechXplore/CASRAI 转述。</li>
+<li><strong>EE Times electronica 2026 综述</strong>（12 月 3 日）：TI 的 CCStudio 新增 agentic framework，通过 MCP 服务器摄入器件知识，首次实现跨厂商器件代码迁移并加入硬件在环自检回路；Nordic 已有 MCP 服务器，称 50% 的技术支持请求现由其 AI agent 解决；Celus 把 datasheet 转为自有 CUBO 机器可读格式做选型 agent。与 ADI Solas 相互印证——MCP 服务器 + agent skills 正在成为嵌入式/模拟工具链的共同接口范式。但综述所报道的演示来自 11 月的 electronica 2026，非 12 月新品发布，「50%」为 Nordic 单方说法，无基线与统计口径。</li>
+<li><strong>Synopsys Autopilot</strong>：GA 仍未宣布，官方口径仍为 9 月 28 日稿的「availability planned for the end of 2026」；12 月 1 日 GTC DC 稿亦未宣布 GA，仅展示后训练 Nemotron + Verification AgentEngineer。12 月剩不到一个月。</li>
+<li><strong>TSMC AI Design Kit</strong>：仍无 TSMC 官方独立通稿；最早的 TSMC 声音仍是 EE Times 9 月 24 日访谈，11 月 24 日慕尼黑欧洲 OIP 研讨会仍以二手报道为准。TSMC 亚利桑那奠基 / 2650 亿美元在美投资承诺事件在 12 月 4 日美国白天，下期跟进。</li>
+<li><strong>Mistral × NVIDIA</strong>：公开基准/数据集仍仅为计划；Mistral 文档 release notes 12 月 3 日条目仅为 Vibe Work / Vibe Slides。</li>
+<li><strong>Cadence Maestro</strong>：early access 无新客户反馈。<strong>ChipNexus NEX Analog Agent</strong>：无新部署客户/成功率披露。</li>
+<li><strong>Synopsys Q4 FY2026 财报</strong>：定于 12 月 8 日盘后发布，属未来事件。</li>
+<li>Synopsys × NVIDIA GTC DC 12 月 1 日稿的数字均为厂商声称（后训练 Nemotron 验证任务 11X token 效率、UVM 覆盖通过率 +11%、AMS AgentEngineer 完成率 +25%、PrimeSim SPICE 最高 18X、Ansys Rocky 最高 130X）；Cadence × Google（ChipStack + Gemini，2026-04-15）、Keysight ADS AI 助手（2025-12-16）、Siemens Fuse 自验证工作流（DAC 2026 发布）、Siemens 收购 Breker（11 月 17 日宣布，预计 12 月完成交割，本期无新进展）、AMD Ross（10 月发布）均为旧闻或窗外事件。</li>
+</ul>
+<hr>
+<h2 id="学术研究">学术研究</h2>
+<p>本期收录 12 月 3 日公布的论文（v1 为 11 月 25 日至 12 月 2 日，含审核滞留的补报）；12 月 2 日晚至 12 月 3 日提交的一批论文尚未公布，本期无法收录，将于下期补查。以下数字均为作者报告，未经独立复现。</p>
+<h3 id="svlang-sdkvlsi-前端统一编译器-sdk">svlang-sdk：VLSI 前端统一编译器 SDK</h3>
+<p>VLSI 前端流程要在 SystemVerilog、UPF、SDC、SystemRDL/IP-XACT、SystemC 五种语言间重复解析同一芯片，工具各自维护 elaboration 图，状态易过期。svlang-sdk 是 73,892 行零依赖 C++23 硬件编译器主干 + 冻结 C11 SDK：五层非循环结构分离增量查询宿主、五种可插拔前端、字级 SSA RTL 网表与不可变快照、39 个 C11 符号 + Apache Arrow 接口、LSP 3.17 / MCP / DAP 服务器。作者报告：从自家 88,254 行 sv++ 仿真器中删除 16,351 行重复前端代码；注释编辑命中 early cutoff 仅 10µs；Arrow 导出 53,005 实体 0.9ms（比 JSON 快 37.3×）。</p>
+<p><strong>为什么重要</strong>：首个把 SV/UPF/SDC/RDL/SystemC 统一到单一增量图上的开源前端主干，且原生带 MCP 服务器，AI agent 可直接调用而无需全芯片重 elaboration；对自研 EDA 工具链与 agent 集成是基础设施级进展。</p>
+<p>v1：2026-12-02。<a href="https://arxiv.org/abs/2612.03431">https://arxiv.org/abs/2612.03431</a></p>
+<h3 id="gradus以契约引导的-waypoint-闭合难命中功能覆盖率">Gradus：以契约引导的 waypoint 闭合难命中功能覆盖率</h3>
+<p>RTL 验证的功能覆盖率收敛常卡在长尾难命中交叉覆盖目标上，需要耦合配置状态、时序前置条件与周期精确事件在同一采样点对齐；仿真与 fuzzing 很难对齐，有界模型检查则在深时序界遭遇状态爆炸。Gradus 是半形式化 LLM agent 框架：从静态切片 RTL 上下文制定轻量 agent contract 检测并解决 waypoint 顺序与 RTL guard 的冲突，用仿真实现实片段、用局部 BMC 解决紧转移；经验证的转移存入带反例引导精炼的 Kernel Memory 跨目标复用。作者报告平均闭合 RISC-V 处理器目标 94.4%、IP 目标 92.1%，相对 SOTA agent 基线 token 用量与运行时间最多降 48.5% 与 40.9%。</p>
+<p><strong>为什么重要</strong>：把 LLM agent、仿真与局部 BMC 按「contract + waypoint」分工组合，是覆盖率闭合在纯 fuzzing/纯形式化之外的第三条路；94.4% 的 RISC-V 闭合率若可复现，对验证收敛有直接价值。</p>
+<p>v1：2026-12-02。<a href="https://arxiv.org/abs/2612.03410">https://arxiv.org/abs/2612.03410</a></p>
+<h3 id="synerpart系统性能与物理设计引导的-25d-soc-划分">SynerPart：系统性能与物理设计引导的 2.5D SoC 划分</h3>
+<p>Chiplet 划分决定跨 die 模块分组，影响制造成本与系统性能；联合优化需要建立 RTL 到架构的对应关系，但 RTL 模块无法直接映射到架构仿真模型，现有方法只能用割边尺寸等静态度量。SynerPart 是闭环 SoC 划分框架：自动 RTL-to-gem5 映射识别跨 chiplet 通信、由宏-chiplet 共布局配置 D2D 延迟，架构仿真评估每种划分与物理实现对负载执行时间的影响以指导搜索；CO-SIGNBO 贝叶斯优化在昂贵评估下复用不同 chiplet 数量的评估。作者报告 gem5 模型与 RTL 周期数相关系数 0.979；4 个多 chiplet 基准上 D2D 引入的周期开销几何均值降 65.5–77.1%，预估生产成本降 7.5–11.7%。</p>
+<p><strong>为什么重要</strong>：首次把物理规划与架构仿真闭环进 chiplet 划分搜索，划分决策直接以应用执行时间为目标而非静态割边。属 2.5D/chiplet 划分方法，非 LLM 方法。</p>
+<p>v1：2026-12-02。<a href="https://arxiv.org/abs/2612.03273">https://arxiv.org/abs/2612.03273</a></p>
+<h3 id="tsumiki本地开源-llm-做模拟版图">TSUMIKI：本地开源 LLM 做模拟版图</h3>
+<p>Foundry PDK 保密，LLM 驱动模拟版图必须跑本地开源模型；但 27B 开源模型直接画掩模多边形在 20 个 SKY130 电路上 0 通过。TSUMIKI 让 LLM 只写表达版图意图的短 Python 程序，由确定性编译器与布线器出 GDS，独立验证器只对 GDS 评分（DRC、LVS、模拟约束、后版图仿真）。作者报告：在 3,428 个已验证 SKY130 版图及修复上微调后，27B 模型在两块消费级 GPU 上 4 次验证引导运行内解出 164 个待测叶块中的 155 个（单次 66–76%），与两款前沿闭源模型（157、154）统计无差异，远超非 LLM 布局器（54–55）；58–110 器件子系统上组合已验证子电路恢复 12/16；仅换编译器后端、零重训，SKY130 训练的 checkpoint 迁移到保密商用 65nm 平面 CMOS（32 个中 18 个 Calibre DRC+LVS+density 通过）与 16nm FinFET（11/32）。代码、195 任务 SKY130 评测基准与 9B/27B LoRA 模型已公开。</p>
+<p><strong>为什么重要</strong>：模拟版图 LLM 化的关键瓶颈（PDK 保密 + 多边形直接生成不可靠）被「LLM 写意图、编译器出 GDS、验证器只认 GDS」的架构绕过，且首次实证跨工艺节点零重训迁移；是模拟自动化方向本期最实质的一篇。</p>
+<p>v1：2026-12-02。<a href="https://arxiv.org/abs/2612.03056">https://arxiv.org/abs/2612.03056</a></p>
+<h3 id="本地-llm-做模拟电路推理组合失效的诊断与缓解">本地 LLM 做模拟电路推理：组合失效的诊断与缓解</h3>
+<p>SPICE 网表是文本且专有设计常需本地处理，小型本地 LLM 颇具吸引力，但存在特定组合失效：模型能检索器件事实、也能在事实明示时应用电路规则，却在必须组合两者时失败。受控直流可达性实验中 Qwen3-8B 在元件类型检索 0.924、规则应用 0.987，但两者结合仅 0.585；同一「明示 vs 查表」差距出现在人工手写无源 LTspice 电路的 10 个本地模型（6 个家族）上。普通 SPICE 命名可消除大部分差距，但一层层级结构又把它带回来；中间推理可为 Qwen3-8B 闭合差距，约 1 GPU 小时训练的轻量 LoRA 在人工电路上几乎闭合。</p>
+<p><strong>为什么重要</strong>：揭示本地 LLM 做网表推理的失效模式不在知识而在事实组合与层级表示，并给出「命名规范 + 中间推理 / 轻量 LoRA」的可操作缓解路径；对本地化 EDA agent 的提示与训练设计有直接指导。</p>
+<p>v1：2026-11-30（审核滞留约 3 天，补报）。<a href="https://arxiv.org/abs/2612.02497">https://arxiv.org/abs/2612.02497</a></p>
+<h3 id="laserllm-与-sbfl-双向耦合的-rtl-缺陷定位">LASER：LLM 与 SBFL 双向耦合的 RTL 缺陷定位</h3>
+<p>精确定位功能缺陷对应的 RTL 语句是高效调试的关键；谱缺陷定位（SBFL）依赖测试向量质量，统计分数常分不清根因与结构相关语句；LLM 提供互补语义证据，推理正确时可精确命中，但失败时有严重长尾排序误差。LASER 是双向框架：LLM 语义指导启发式变异配置缺陷揭示测试以构造信息量大的通过/失败执行谱，同时用 SBFL 可疑度作执行 grounded 先验约束 LLM 的语义重排、抑制不稳定预测。摘要未给量化指标。</p>
+<p><strong>为什么重要</strong>：把 LLM 推理与执行证据双向耦合而非二选一，针对 RTL 调试中最耗时的定位环节；方法框架成立，但尚无 headline 数字。</p>
+<p>v1：2026-11-25（审核滞留约 8 天，补报）。<a href="https://arxiv.org/abs/2612.02483">https://arxiv.org/abs/2612.02483</a></p>
+<h3 id="其他论文">其他论文</h3>
+<ul>
+<li><strong>Large Language Models for RTL Design: A Review</strong>（2612.02496）：综述，含原创综合实验——LLM 生成的 PID 控制器从 RTL 走到 GDS，ASIC 映射面积约为参考设计的 5.7 倍，是值得引用的警示数字。<a href="https://arxiv.org/abs/2612.02496">https://arxiv.org/abs/2612.02496</a></li>
+<li><strong>Neural Architecture Search for In-memory Computing-based Deep Learning Accelerators</strong>（2612.03598）：纯综述/路线图，无新方法。<a href="https://arxiv.org/abs/2612.03598">https://arxiv.org/abs/2612.03598</a></li>
+<li><strong>Not All E-Graph Cycles Are Equal</strong>（2612.04180）：e-graph 抽取环处理，通用 PL 理论，方法可迁移至逻辑综合。<a href="https://arxiv.org/abs/2612.04180">https://arxiv.org/abs/2612.04180</a></li>
+<li><strong>No Lease, No Function</strong>（2612.03752）：共享 IP 的硬件运行时授权，lease 检查仅增约 1.01µs、约 3.1%，数字扎实但属硬件安全机制。<a href="https://arxiv.org/abs/2612.03752">https://arxiv.org/abs/2612.03752</a></li>
+<li><strong>NIR2FPGA</strong>（2612.04296）：从神经形态中间表示编译数据流加速器，面向神经形态小众场景，流程本身无 AI 方法。<a href="https://arxiv.org/abs/2612.04296">https://arxiv.org/abs/2612.04296</a></li>
+<li>NEVA（2611.33346）、TranSAGE（2610.32279）、MOSAIC（2611.31733）、IMPACT（2610.39040）、SentryWard（2611.33817）、2611.38375、2611.40534、sail-x86（2611.40606）、SpecRead（2609.33699，最高 v2）本期均无新版。</li>
+</ul>
+<hr>
+<h2 id="开源生态">开源生态</h2>
+<p>以下除注明外均为已合并、尚未随版本发布的变更；性能数字为作者报告。</p>
+<h3 id="正式发布">正式发布</h3>
+<p>本期核心仓库无正式发布。Surelog/UHDM v1.93 仍未发布（见「持续关注」）。</p>
+<h3 id="重点更新">重点更新</h3>
+<p><strong>OpenROAD（13 项）</strong></p>
+<ul>
+<li>rsz：rebuffer 移动时上报插入的缓冲器（#12518 <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12518%EF%BC%89%E3%80%81rebuffer">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12518）、rebuffer</a> 面积恢复松弛因子提至 0.05（#12526 <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12526%EF%BC%8CPPA">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12526，PPA</a> 行为变化）、repair_timing 保留估计寄生参数来源（#11872 <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/11872%EF%BC%89%E3%80%82">https://github.com/The-OpenROAD-Project/OpenROAD/pull/11872）。</a></li>
+<li>dbSta：check_ip 对无 Liberty 时序弧的 LEF 引脚告警（#12485 <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12485%EF%BC%89%E3%80%81%E5%B1%82%E6%AC%A1%E7%BD%91%E9%87%8D%E8%BF%9E%E6%97%B6%E4%BF%9D%E7%95%99">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12485）、层次网重连时保留</a> -through 例外（#12421 <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12421%EF%BC%89%E3%80%82">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12421）。</a></li>
+<li>dpl：修复阻塞层检查（#12496 <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12496%EF%BC%89%E3%80%81%E5%8D%8F%E5%95%86%E5%90%88%E6%B3%95%E5%8C%96%E5%99%A8%E7%BC%93%E5%AD%98%E5%8D%95%E5%85%83%E5%90%88%E6%B3%95%E6%80%A7%EF%BC%88#12529">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12496）、协商合法化器缓存单元合法性（#12529</a> <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12529%EF%BC%8C%E6%80%A7%E8%83%BD%EF%BC%89%EF%BC%9Bmpl%EF%BC%9A%E5%AE%8F%E5%B8%83%E5%B1%80%E8%81%9A%E7%B1%BB%E5%88%86%E7%B1%BB%E6%94%B9%E8%BF%9B%EF%BC%88ClusterKind">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12529，性能）；mpl：宏布局聚类分类改进（ClusterKind</a> 枚举，#12537 <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12537%EF%BC%89%EF%BC%9Best%EF%BC%9A%E5%B8%83%E5%B1%80%E6%A8%A1%E5%BC%8F%E5%AF%84%E7%94%9F%E5%8F%82%E6%95%B0%E6%9B%B4%E6%96%B0%E5%B9%B6%E8%A1%8C%E5%8C%96%EF%BC%88#12552">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12537）；est：布局模式寄生参数更新并行化（#12552</a> <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12552%EF%BC%89%E3%80%82">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12552）。</a></li>
+<li>odb：未用端口/引脚清理改为仅遍历候选端口（#12557 <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12557%EF%BC%89%E3%80%81bloat">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12557）、bloat</a> 系数为 0 时跳过膨胀往返（#12560 <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12560%EF%BC%89%EF%BC%9Bweb%EF%BC%9A%E5%85%A8%E5%B1%80%E8%BF%9E%E6%8E%A5%E8%A7%84%E5%88%99%E5%AF%B9%E7%89%B9%E6%AE%8A%E5%AD%97%E7%AC%A6%E7%9A%84%E5%A4%84%E7%90%86%E4%BF%AE%E5%A4%8D%EF%BC%88#12517">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12560）；web：全局连接规则对特殊字符的处理修复（#12517</a> <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12517%EF%BC%89%E3%80%81%E6%95%B0%E6%8D%AE%E5%BA%93%E6%89%93%E5%BC%80/%E4%BF%9D%E5%AD%98%E8%B7%AF%E5%BE%84%E4%BF%AE%E5%A4%8D%E5%B9%B6%E6%98%BE%E7%A4%BA%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%BB%E6%9C%BA%EF%BC%88#12355">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12517）、数据库打开/保存路径修复并显示服务器主机（#12355</a> <a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12355%EF%BC%89%E3%80%82">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12355）。</a></li>
+</ul>
+<p><strong>CIRCT（10 项）</strong></p>
+<ul>
+<li>Arc：新增 LowerContextOps pass、current_time 降级移入（#11730 <a href="https://github.com/llvm/circt/pull/11730%EF%BC%89%EF%BC%9B%E4%B8%8A%E4%B8%8B%E6%96%87%E7%94%9F%E4%BA%A7%E6%93%8D%E4%BD%9C%E6%8E%92%E9%99%A4%E5%87%BA">https://github.com/llvm/circt/pull/11730）；上下文生产操作排除出</a> arcs（#11719 <a href="https://github.com/llvm/circt/pull/11719%EF%BC%89%EF%BC%9B%E6%B4%BE%E7%94%9F%E6%97%B6%E9%92%9F%E4%B8%8E">https://github.com/llvm/circt/pull/11719）；派生时钟与</a> clocked_terminate 条件降级（#11718 <a href="https://github.com/llvm/circt/pull/11718%EF%BC%89%EF%BC%9B%E6%A8%A1%E5%9E%8B%E5%88%9D/%E7%BB%88%E5%87%BD%E6%95%B0%E8%A7%86%E4%B8%BA%E4%B8%8A%E4%B8%8B%E6%96%87%E6%8F%90%E4%BE%9B%E8%80%85%EF%BC%88#11720">https://github.com/llvm/circt/pull/11718）；模型初/终函数视为上下文提供者（#11720</a> <a href="https://github.com/llvm/circt/pull/11720%EF%BC%89%EF%BC%9B%E4%BB%BB%E6%84%8F%E7%B1%BB%E5%87%BD%E6%95%B0%E6%93%8D%E4%BD%9C%E5%8F%AF%E4%BD%9C%E6%A8%A1%E5%9E%8B%E5%88%9D%E5%A7%8B%E5%8C%96/%E7%BB%88%E7%BB%93%E5%99%A8%EF%BC%88#11727">https://github.com/llvm/circt/pull/11720）；任意类函数操作可作模型初始化/终结器（#11727</a> <a href="https://github.com/llvm/circt/pull/11727%EF%BC%89%E3%80%82">https://github.com/llvm/circt/pull/11727）。</a></li>
+<li>ESI 运行时批：字节对齐位访问按整字节移动（#11713 <a href="https://github.com/llvm/circt/pull/11713%EF%BC%89%E3%80%81%E4%B8%B2%E8%A1%8C%E5%88%97%E8%A1%A8%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%8C%89%E6%95%B4%E5%B8%A7%E5%A4%8D%E5%88%B6%EF%BC%88#11714">https://github.com/llvm/circt/pull/11713）、串行列表反序列化按整帧复制（#11714</a> <a href="https://github.com/llvm/circt/pull/11714%EF%BC%89%E3%80%81%E6%95%B4%E6%95%B0%E7%BB%84%E8%AE%BF%E9%97%AE%E5%99%A8%E6%8C%89%E5%AD%97%E8%8A%82%E5%A4%8D%E5%88%B6%EF%BC%88#11717">https://github.com/llvm/circt/pull/11714）、整数组访问器按字节复制（#11717</a> <a href="https://github.com/llvm/circt/pull/11717%EF%BC%89%E3%80%81PollingBuffer">https://github.com/llvm/circt/pull/11717）、PollingBuffer</a> 在锁外兑现 promise（#11716 <a href="https://github.com/llvm/circt/pull/11716%EF%BC%8C%E5%B9%B6%E5%8F%91%E4%BF%AE%E5%A4%8D%EF%BC%89%E3%80%82">https://github.com/llvm/circt/pull/11716，并发修复）。</a></li>
+<li>ExportVerilog 省略 $unsigned 内冗余 $signed 转换（#11663 <a href="https://github.com/llvm/circt/pull/11663%EF%BC%89%E3%80%82">https://github.com/llvm/circt/pull/11663）。</a></li>
+</ul>
+<p><strong>ORFS（4 项）</strong>：综合变量 UNSET_ABC9_BOX_CELLS 默认值与判值修正（#4927 <a href="https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4927%EF%BC%89%EF%BC%9B%E5%AE%8F%E5%B8%83%E5%B1%80%E9%80%9A%E9%81%93%E5%B0%BA%E5%AF%B8%E9%BB%98%E8%AE%A4%E5%80%BC%E4%B8%8E">https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4927）；宏布局通道尺寸默认值与</a> pin-aware 判定改动（#4925 <a href="https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4925%EF%BC%89%EF%BC%9B%E6%9C%89%E9%BB%98%E8%AE%A4%E5%80%BC%E7%9A%84%E6%B5%81%E7%A8%8B%E5%8F%98%E9%87%8F%E6%97%A0%E4%BF%9D%E6%8A%A4%E8%AF%BB%E5%8F%96%E4%BF%AE%E5%A4%8D%EF%BC%88#4912">https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4925）；有默认值的流程变量无保护读取修复（#4912</a> <a href="https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4912%EF%BC%89%EF%BC%9BDocker">https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4912）；Docker</a> 构建中记录工具版本（#4882 <a href="https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4882%EF%BC%8C%E5%8F%AF%E5%A4%8D%E7%8E%B0%E6%80%A7%EF%BC%89%E3%80%82">https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4882，可复现性）。</a></p>
+<p><strong>Yosys（3 项）</strong>：libfst 升级并新增 vcd2fst 构建脚本（#6586 <a href="https://github.com/YosysHQ/yosys/pull/6586%EF%BC%89%EF%BC%9Bread_verilog">https://github.com/YosysHQ/yosys/pull/6586）；read_verilog</a> 状态削减（#6510 <a href="https://github.com/YosysHQ/yosys/pull/6510%EF%BC%89%EF%BC%9BWire">https://github.com/YosysHQ/yosys/pull/6510）；Wire</a> 新增 hashidx 加速 SigBit 哈希（#6589 <a href="https://github.com/YosysHQ/yosys/pull/6589%EF%BC%89%E3%80%82">https://github.com/YosysHQ/yosys/pull/6589）。</a></p>
+<p><strong>Verilator（3 项）</strong>：跨行续接字符串后的列号修复（#9453 <a href="https://github.com/verilator/verilator/pull/9453%EF%BC%89%EF%BC%9B%E6%94%AF%E6%8C%81%E6%95%B0%E7%BB%84%E4%BD%8D%E6%B5%81%E8%BD%AC%E6%8D%A2%EF%BC%88%E7%9B%B4%E6%8E%A5%E6%8F%90%E4%BA%A4">https://github.com/verilator/verilator/pull/9453）；支持数组位流转换（直接提交</a> d8e16b5 <a href="https://github.com/verilator/verilator/commit/d8e16b5%EF%BC%8C%E6%96%B0%E5%8A%9F%E8%83%BD%EF%BC%89%EF%BC%9B%E5%B8%A6%E6%97%B6%E5%BB%B6%E7%9A%84">https://github.com/verilator/verilator/commit/d8e16b5，新功能）；带时延的</a> -&raquo; 操作修复（直接提交 b42394b <a href="https://github.com/verilator/verilator/commit/b42394b%EF%BC%89%E3%80%82">https://github.com/verilator/verilator/commit/b42394b）。</a></p>
+<p><strong>Surelog（2 项）</strong>：常量函数调用省略参数时取默认值（#4357 <a href="https://github.com/chipsalliance/Surelog/pull/4357%EF%BC%8C%E8%AF%AD%E4%B9%89%E4%BF%AE%E5%A4%8D%EF%BC%89%EF%BC%9BFreeBSD">https://github.com/chipsalliance/Surelog/pull/4357，语义修复）；FreeBSD</a> 程序路径、PythonAPI 初始化顺序、可重定位安装（#4361 <a href="https://github.com/chipsalliance/Surelog/pull/4361%EF%BC%89%E3%80%82">https://github.com/chipsalliance/Surelog/pull/4361）。</a><strong>UHDM（1 项）</strong>：表达式求值中省略的调用参数绑定默认值（#1233 <a href="https://github.com/chipsalliance/UHDM/pull/1233%EF%BC%89%E3%80%82">https://github.com/chipsalliance/UHDM/pull/1233）。</a></p>
+<p><strong>OpenSTA（1 项）</strong>：功耗活动仿真模式新增，时钟门后寄存器采样（#492 <a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/492%EF%BC%89%E3%80%82">https://github.com/The-OpenROAD-Project/OpenSTA/pull/492）。</a><strong>Icarus Verilog（1 项）</strong>：SDF IOPATH 无值时保留模块路径延迟（#1940 <a href="https://github.com/steveicarus/iverilog/pull/1940%EF%BC%89%E3%80%82">https://github.com/steveicarus/iverilog/pull/1940）。</a><strong>Chisel（1 项）</strong>：ClockDomain 源改用 Option 类型（#5566 <a href="https://github.com/chipsalliance/chisel/pull/5566%EF%BC%8C%E6%A0%B8%E5%BF%83">https://github.com/chipsalliance/chisel/pull/5566，核心</a> API 变化）。<strong>LiteX（1 项）</strong>：修复 Zynq7000/ZynqMP BIOS 构建（#2836 <a href="https://github.com/enjoy-digital/litex/pull/2836%EF%BC%89%E3%80%82">https://github.com/enjoy-digital/litex/pull/2836）。</a></p>
+<p><strong>Slang（2 项直接提交）</strong>：避免未实例化泛型类的虚假类型不匹配（d8ec29f <a href="https://github.com/MikePopoloski/slang/commit/d8ec29f%EF%BC%89%EF%BC%9B%E4%B9%B1%E5%BA%8F">https://github.com/MikePopoloski/slang/commit/d8ec29f）；乱序</a> pure/extern 限定符改为默认报错的警告（5cac425 <a href="https://github.com/MikePopoloski/slang/commit/5cac425%EF%BC%89%E3%80%82">https://github.com/MikePopoloski/slang/commit/5cac425）。</a></p>
+<h3 id="其他合并">其他合并</h3>
+<ul>
+<li>ORFS #4926：删除未读的 RTLMP_RPT_FILE/RTLMP_BLOCKAGE_FILE、默认 RTLMP_RPT_DIR。</li>
+</ul>
+<p>librelane、ABC、Verible、cocotb、nextpnr、KLayout、iEDA、AiEDA、OpenFASOC、sby、Magic、Amaranth、OpenDB、OpenRCX、Netgen、chipfoundry/openlane2 等仓库本期无实质动态（skywater-pdk 仅 updated_at 变化，见「持续关注」）。</p>
+<h3 id="持续关注">持续关注</h3>
+<ul>
+<li><strong>Verilator #9210/#9219 合并后 master 测试失败仍无可认定的修复</strong>：#9202 仍 open（2026-11-13 创建，11 月 18 日后无变化）；#9227 已关闭未合并；本期 11 条 master 提交中无相关修复。</li>
+<li><strong>Surelog/UHDM v1.93 仍未发布</strong>：两库 tags 前三仍为 v1.93 / v1.92 / v1.91，最新 release 仍为 v1.92（2026-11-28）；#4333 注明 v1.93 同样有该 bug，发布后仍需验证是否修复。</li>
+<li>skywater-pdk 的 updated_at 又变了（现为 2026-12-03T18:20:39Z），但 12 月 1 日以来零提交、releases 为空、仅 tag v0.0.0，原因仍无证据（stars 3824、forks 498）。</li>
+<li>RealPCB 本期无新变化（仍为 3 stars），此前 updated_at 变化的原因仍无新证据。</li>
+</ul>
+<hr>
+<h2 id="产品与开发者">产品与开发者</h2>
+<h3 id="silvaco-发布-powerveris功率器件-eda-工具">Silvaco 发布 PowerVeris：功率器件 EDA 工具</h3>
+<p>面向垂直结构 Si / SiC / GaN 功率器件的新 EDA 工具；从客户 GDSII 或 OASIS 版图与工艺栈出发，输出管芯级 RDS(on)、内部栅电阻、栅传播延迟的 map 与直方图；支持栅极走线（gate-runner）、管芯尺寸、工艺选项的取舍量化。精度数字均为厂商自称：SiC RDS(on) 与实测偏差 5% 以内，栅电阻/延迟 10% 以内；某硅超结器件三项均 10% 以内；40 倍开关速度目标设计案例。未公布定价与交付形态。</p>
+<p><strong>为什么重要</strong>：把以往依赖 7 个月以上物理晶圆学习周期的版图-工艺学习前移到 tapeout 前软件评估，瞄准功率器件 first-article 成功率；是 Silvaco AI Design 产品线（TCAD+AI 代理建模）的新落地。精度数字无第三方验证。</p>
+<p><a href="https://www.globenewswire.com/news-release/2026/12/03/3414791/0/en/silvaco-launches-powerveris-to-reduce-physical-iterations-and-accelerate-first-article-success-for-power-devices.html">https://www.globenewswire.com/news-release/2026/12/03/3414791/0/en/silvaco-launches-powerveris-to-reduce-physical-iterations-and-accelerate-first-article-success-for-power-devices.html</a></p>
+<h3 id="silixon-上线-mcp-插件与一键下单">siliXon 上线 MCP 插件与一键下单</h3>
+<p>两项新增：(1) siliXon 进驻 AI agent：ChatGPT 插件、Claude/Cursor 等 MCP 客户端接入（<a href="http://app.silixon.io/mcp%EF%BC%89%EF%BC%8C%E5%AF%B9%E8%AF%9D%E5%86%85%E7%9B%B4%E6%8E%A5%E8%A6%81%E6%9D%BF%E5%AD%90%EF%BC%8CRocky">app.silixon.io/mcp），对话内直接要板子，Rocky</a> 设计 agent 选真实可购元器件、布线并检查，2D/3D/原理图实时显示；(2) 一键下单：检查通过后直接向 JLCPCB/PCBWay 下单裸板（约 $5 起）或 JLCPCB 全组装，无需导出 Gerber/BOM。限制仍明确：2/4 层板、主要数字电路，模拟支持仍在完善。对比数据为厂商自称（3 块板：Claude+siliXon 每块 5–8 分钟、0 DRC 错误；Claude 独立 23–44 分钟、每块 1–4 个 DRC 错误），样本仅 3 块板、无独立复核；产品初次发布为 2026-10-14，本次为功能更新。Product Hunt 12 月 3 日榜首。</p>
+<p><strong>为什么重要</strong>：把「自然语言 → 可制造 PCB → 下单」完整链路塞进通用 AI agent（MCP/ChatGPT 插件），是 AI×PCB 方向从演示走向交付闭环的一步。</p>
+<p><a href="https://www.producthunt.com/products/silixon">https://www.producthunt.com/products/silixon</a></p>
+<h3 id="itera-发布-loop-远程固件验证平台">Itera 发布 Loop 远程固件验证平台</h3>
+<p>新平台 Loop，把任意物理设备变为可远程、安全、可自动化的固件验证端点；支持 CI 测试与 agent 化的电源控制、烧录、测量、诊断（经 Claude、ChatGPT 或其他个人 agent）；提供串口/USB/以太网、电源控制与测量接入；支持后量子密码（PQC）与受管访问。Itera 称其「硬件界的 GitHub Actions」。处于 waitlist 阶段（<a href="http://itera.co/loop%EF%BC%89%EF%BC%8C%E6%9C%AA%E5%85%AC%E5%B8%83%E4%BB%B7%E6%A0%BC%E3%80%81%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B8%8E%E4%BA%A4%E4%BB%98%E6%97%B6%E9%97%B4%EF%BC%9B%E6%97%A0%E7%8B%AC%E7%AB%8B%E4%B8%8A%E6%89%8B%E9%AA%8C%E8%AF%81%E3%80%82">itera.co/loop），未公布价格、技术规格与交付时间；无独立上手验证。</a></p>
+<p><strong>为什么重要</strong>：回应「AI 压缩设计时间后，验证成为瓶颈」的判断，把硬件在环（HIL）验证标准化、远程化、agent 化；与 AI EDA 设计侧形成互补（设计快了，验证也要跟上）。</p>
+<p><a href="https://www.businesswire.com/news/home/20261203861500/en/">https://www.businesswire.com/news/home/20261203861500/en/</a></p>
+<h3 id="grus-eda-一日三版v0182--v0183--v0184sta-方向">Grus EDA 一日三版：v0.18.2 / v0.18.3 / v0.18.4（STA 方向）</h3>
+<p>三版合计 24 个提交，均为 STA（静态时序）方向的实质性工作：v0.18.2 实现 sta-spef-strict（SPEF 严格模式）；v0.18.3 实现 sta-pulse-width-row 与 sta-launch-pairing（脉冲宽度行、launch 配对）；v0.18.4 实现 perf-activity-cyclic（为活动传播编译门函数 Shannon 求值器，附性能记录、消除运行时残差）。触及 crates/grus-eda-core/src/sta/<a href="http://analysis.rs">analysis.rs</a>、readers/<a href="http://spef.rs">spef.rs</a>、<a href="http://activity.rs">activity.rs</a> 等核心文件及 docs/<a href="http://e3-sta.md">e3-sta.md</a>、docs/<a href="http://results.md">results.md</a>。各版 release notes 本身只有自动生成的一行，实质内容来自提交记录；未独立验证构建/测试结果。</p>
+<p><strong>为什么重要</strong>：开源 Rust EDA（面向 sky130）持续补齐 STA 能力：SPEF 严格解析、脉冲宽度与 launch 配对是时序签核可信度的关键细节；活动传播性能优化服务于功耗分析。发布节奏极快（继上期一日三版后再度一日三版）。</p>
+<p><a href="https://github.com/grus-systems/grus-eda/releases">https://github.com/grus-systems/grus-eda/releases</a></p>
+<h3 id="moores-lab-榜单新榜首-977-分">Moores Lab 榜单：新榜首 97.7 分</h3>
+<p>本期提交：Jagadish Rongali 97.7 分（Weighted Round Robin Arbiter），新总榜首，取代上期 Shounak Das 的 95.2 分；Yezir Hasan 93.3 分（Serial Data Receiver），总榜第 4，同时是该 sample 的新领先者；Jagadish Rongali 80.9 分（Multi-Channel DMA Controller），总榜第 12，同时是该 sample 的新领先者。平台统计现为 submissions 57（上期 51，+6）、entrants 11（不变）、samples 5、rated_dimensions 359、tokens 613,355,377。榜单只返回前 20 名 standings，57 次投稿中仅 20 条可见，另约 3 次投稿排在 20 名开外、无法逐条列出；评分细则与测试集未披露，分数为平台自评。</p>
+<p><strong>为什么重要</strong>：验证 collateral 基准的竞争仍在升温：同一窗口内出现两个 sample 的新领先者与总榜首易主；Weighted Round Robin Arbiter 连续两期产生高分提交，说明该题目的验证深度仍有挖掘空间。</p>
+<p><a href="https://benchmark.mooreslab.ai/">https://benchmark.mooreslab.ai/</a></p>
+<h3 id="其他动态-1">其他动态</h3>
+<ul>
+<li><strong>IC Studio 仓库与文档站均已不可达</strong>：GitHub 仓库仍 404，作者 91 个公开仓库列表中仍无 ic-studio；文档站 <a href="http://pages.euiyun.com/ic-studio/">pages.euiyun.com/ic-studio/</a> 及 simulation.html 本期也 404（上期文档站仍在线）；<a href="http://euiyun.com">euiyun.com</a> 根域名仍 200；作者名下仍有 klayout-draw-mcp、semi-books 等半导体相关仓库，无 ic-studio 的 fork 或改名线索；第三方缓存仍显示最后推送 2026-11-29，属缓存快照、非复活证据。下架原因仍无一手信源。</li>
+<li><strong>AI Hardware Engineer 发布</strong>（板级 ECAD）：旧金山 AI Hardware Engineer 发布全服务设计公司（从规格到已制造、带电调试、测试过的板子）与浏览器 AI ECAD 工作台（原理图、PCB 布局、AI 摆件与自动布线、ERC/DRC、BOM 实时价格与停产监控、Gerber/ODB++/IPC-2581/STEP 导出、原生 KiCad/Altium 导入导出，以及面向 Claude Code/Codex/Cursor/VS Code 的托管 MCP 服务器）；定价：设计服务 retainer 500 美元/月起，EDA SaaS Pro 149 美元/月（首用户）。属板级 ECAD，非硅片 EDA；通稿为付费发稿渠道（ABNewswire），「数日交付 vs 传统数月」为厂商声称，无独立验证；日期精度仅到日。</li>
+<li><strong>ProtoFlow</strong>：PCD&amp;F 12 月 3 日新品登载，但无版本号、非可证实的新发布——厂商站显示产品至少自 2025 年初已存在，更像贸易杂志新品栏目登载而非当日发布；与 siliXon 同属 AI-PCB 赛道，可作对照。</li>
+<li><strong>vibe-ic</strong>：12 月 3 日自动流水线 3 版（v1.49.21–v1.49.23），每条 release notes 仅一句话；48h 内共 22 版（v1.49.2–v1.49.23）。</li>
+<li>Yosys 最新 v0.71（11 月 12 日）、KLayout v0.30.14（11 月 22 日）、Chisel v7.17.0（11 月 18 日），本期均无新版。</li>
+</ul>
+<hr>
+<h2 id="社区热议">社区热议</h2>
+<p>本期社区无 AI×EDA 重大新事件。</p>
+<ul>
+<li><strong>PED-Bench：物理工程设计基准上线</strong>：Steadyworks 发布的 Physical Engineering Design Benchmark：6 大类、42 个公开任务、1,911 件工程制品、8 个模型。排行榜：Claude Fable 5.2 39.0%±7.5 居首，GPT-6.2 Astra 33.8%、Gemini 4 Neon 28.8%。EDA（PCB, Chip Design）类共 6 题：从描述到 GDSII 设计 RISC-V CPU 核（2 题）、JPEG 编码器核基线（从描述到 GDSII）、14 层 SoC 模块时序收敛、14 层 SoC 模块设计评审、从空白板设计笔记本主板。任务清单与排行榜数字已核对一致；HN 帖 3 分 / 2 条可见评论（均为泛泛赞许与提问，无实质讨论；另 2 条已删除）。基准站本身无发布日期（上线日仅以 HN 帖日期为证）；无分品类 EDA 得分（排行榜仅为总分）；除 HN 帖外未见独立报道、讨论或复现。EDA 仅占 6/42 题、厂商自有基准、无独立验证、社区热度极低。<a href="https://pedbench.com">https://pedbench.com</a></li>
+<li><strong>ChipAgents 模拟设计长文</strong>（Semi IP Hub，12 月 2 日，内部 LDO 实验自报约 14×，厂商视角）：本期唯一新增命中为 EE Times 同文转载（2026-12-02T14:00:00Z），无新数据；未见独立讨论、复现或批评。</li>
+<li><strong>追踪帖</strong>：Frostbite 原帖 689 分 / 372 评论（0 变化，完全沉寂）；OpenAI 芯片设计报告帖 226 分 / 171 评论（0 变化，连续第十二期沉寂）；RealPCB 帖 2 分 / 1 评论（0 变化）；Vitalik 长文帖 4 分 / 0 评论（0 变化）；FieldForge 帖 109 分 / 19 评论（+1 分，评论无变化，无新讨论）。Frostbite 四项跟进（形式化证明专题跟进帖、RTL/ISA 对比、SPEC/PARSEC 对比、ASL 详述）均未发布，博客索引页仍仅 4 篇，最新仍为 2026-11-18 首发；GitHub 首发上期已核查阴性，本期无新信号。</li>
+<li>其余社区内容多为无 AI 成分的硬件帖（z86 乱序 x86 CPU FPGA 实现、Sipeed SPI2HDMI FPGA 模块、Show HN SiliconScope、Purism RISC-V K3 手机、「When the RISC-V ISA Is the Weakest Link」）、硬件/贸易新闻（芯片互连材料、AI 系统级芯片启动时间、CXMT AI 芯片设计、Nvidia 芯片走私新闻簇、Tesla 取消 AI4.5 芯片、Qualcomm HBC、Kioxia×Nvidia SSD-GPU 内存）或旧闻复述（OpenAI 报告二次复述批）。</li>
+</ul>
+<hr>
+<h2 id="本期小结">本期小结</h2>
+<p>本期最值得工程侧注意的三条线：其一，<strong>MCP 正在成为 EDA/嵌入式工具链的共同接口</strong>——ADI Project Solas、siliXon、TI CCStudio、Nordic 四家同日/同周落地，agent 可直接调用的已不再是「演示」，而是带 Skills 注册表、MCP 服务器与一键下单的交付形态；其二，<strong>模拟自动化出现两条可复现的实证路径</strong>——TSUMIKI（LLM 写意图、编译器出 GDS、验证器只认 GDS，跨节点零重训迁移）与 Gradus（LLM agent + 仿真 + 局部 BMC 闭合覆盖率），两者都把「验证/检查」放在 agent 循环的裁决位置，而不是只报生成数字；其三，<strong>开源 EDA 的日常合并仍以性能与正确性修复为主</strong>，OpenROAD 的 RSZ/DBSta/DPL 批与 CIRCT 的 Arc/ESI 运行时批均属此类，没有改变流程形态的单点突破，但合并密度说明上游工具链仍在高速迭代。</p>
+<p>反向提醒：Silvaco PowerVeris、ADI Solas、TSUMIKI、Gradus、SynerPart 的 headline 数字全部是厂商/作者自报，无一有独立第三方复现，引用时须保留限定。</p>
+<hr>
+<h2 id="历史回顾ai-驱动的低功耗设计与电源意图自动化约-19902026">历史回顾：AI 驱动的低功耗设计与电源意图自动化（约 1990–2026）</h2>
+<p>日报覆盖当日进展；本节每日深挖一个历史主题，补齐 2026 年 10 月 21 日日报开始之前的 AI × EDA 技术脉络。</p>
+<h3 id="核心结论">核心结论</h3>
+<ul>
+<li><strong>低功耗设计从「专家经验 + 工具辅助」演变为「工具自动化 + AI 优化」</strong>：1990 年代的时钟门控、MTCMOS、多阈值电压是手工设计方法；2000 年代 DVFS、电源门控、电压岛进入商业 EDA 工具（Power Compiler、RTL Compiler）；2010 年代 UPF/CPF 标准化电源意图，功耗感知验证成为流程标配；2020 年代 ML 开始介入功耗预测与优化，2024–2026 年 LLM 尝试生成与优化低功耗 RTL，但<strong>LLM 生成 IEEE 1801 UPF 电源意图的系统性工作截至 2026-12-04 仍未见可验证案例</strong>。</li>
+<li><strong>技术演进的三条主线</strong>：(1) 结构级优化：时钟门控（1994 年综合方法）、多 Vt 单元库、电源门控（1995 年 MTCMOS）、电压岛（2002–2006 年）；(2) 动态管理：DVFS（2000 年 SpeedStep）、AVS、自适应电压调节；(3) 意图与验证：UPF 1.0（2006 年）与 CPF（2007 年）之争，IEEE 1801-2009 统一标准，功耗感知仿真与形式验证。</li>
+<li><strong>AI 介入的三个阶段</strong>：2015–2020 年 ML 用于功耗建模与预测（回归、决策树、神经网络）；2021–2023 年强化学习用于 DVFS 策略与电源门控插入；2024–2026 年 LLM 尝试 RTL 级功耗优化（AutoGate、Chang 等，2026 年 6 月与 11 月），但<strong>效果仍局限于小规模电路，生产级设计上的收益有限</strong>（AutoGate 在生产设计上仅 7.96%，Chang 等的 23.6% 平均值基于小规模基准）。</li>
+<li><strong>商业工具的 AI 集成仍以「传统算法 + ML 增强」为主</strong>：Synopsys PrimePower（2018 年重构，ML 功耗分析）、Cadence Joules（2015 年，ML 功耗优化）、Ansys PowerArtist（ML 功耗分析）均未公开 LLM 集成；<strong>Palladium DPA（动态功耗分析）是仿真加速侧的代表</strong>，与本回顾的设计优化侧互补。</li>
+<li><strong>开源生态的空白</strong>：开源 EDA（OpenROAD、Yosys、OpenSTA）<strong>至今没有 UPF 驱动的综合与布局实现</strong>（电源门控插入、多电压实现）；UPF 相关开源工作仅限于验证与建模（upf-insight，2026 年 8 月），且不含 LLM。</li>
+</ul>
+<h3 id="背景为什么低功耗设计需要-ai">背景：为什么低功耗设计需要 AI</h3>
+<h4 id="功耗墙与设计复杂度">功耗墙与设计复杂度</h4>
+<ul>
+<li><strong>功耗墙</strong>：2000 年代初，芯片功耗增长速度超过散热能力，Dennard 缩放失效（2005 年前后），功耗成为与性能、面积并列的第一类设计约束。</li>
+<li><strong>设计复杂度</strong>：现代 SoC 包含数十亿晶体管、数百个电源域，手工优化已不可能；电源意图（UPF）文件常达数千行，人工编写与维护成本高、易出错。</li>
+<li><strong>验证复杂度</strong>：功耗感知验证需要覆盖电源状态转换、隔离单元、level shifter、电平转换等 corner case，传统仿真难以穷举。</li>
+</ul>
+<h4 id="ai-的切入点">AI 的切入点</h4>
+<ul>
+<li><strong>预测</strong>：ML 模型从 RTL/网表特征预测功耗，避免昂贵的门级仿真。</li>
+<li><strong>优化</strong>：强化学习搜索时钟门控、电源门控、DVFS 策略的最优组合。</li>
+<li><strong>生成</strong>：LLM 从自然语言或高层描述生成低功耗 RTL 或 UPF 电源意图。</li>
+<li><strong>验证</strong>：LLM 辅助生成功耗感知测试向量与断言。</li>
+</ul>
+<h3 id="时间线八个关键节点">时间线：八个关键节点</h3>
+<table>
+	<thead>
+			<tr>
+					<th>时间</th>
+					<th>事件</th>
+					<th>意义</th>
+					<th>来源</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1992–1995</td>
+					<td>低功耗设计方法论奠基：Chandrakasan 等 JSSC 1992 低功耗数字设计综述；时钟门控综合方法（1994）；MTCMOS 电源门控（1995）；首届低功耗电子与设计国际研讨会 ISLPD-95</td>
+					<td>从「性能优先」转向「功耗优先」，确立时钟门控、多 Vt、电源门控三大技术路线</td>
+					<td>Chandrakasan et al., JSSC 1992；MTCMOS 1995</td>
+			</tr>
+			<tr>
+					<td>1996</td>
+					<td>Synopsys 发布 Power Compiler，售价 $55,000，声称可降低功耗 10–15%</td>
+					<td>首个商业 RTL 级功耗优化工具，时钟门控自动化进入主流流程</td>
+					<td>Synopsys 1996 年产品发布（厂商声称）</td>
+			</tr>
+			<tr>
+					<td>2000</td>
+					<td>DVFS 进入商用：Intel SpeedStep（2000）；Synopsys PrimePower 首版（2000，第三方页面记载；2018 年重构后沿用至今）</td>
+					<td>动态功耗管理从学术走向产品；PrimePower 成为功耗分析的行业标准工具之一</td>
+					<td>Intel SpeedStep 2000；PrimePower 第三方页面</td>
+			</tr>
+			<tr>
+					<td>2002–2006</td>
+					<td>电压岛（2002–2006）、RTL 功耗工具成熟：PowerArtist（Sequence Design，2002 年前后）、SpyGlass Power（Atrenta，2004 年前后）</td>
+					<td>多电压设计成为 SoC 标配；功耗分析从门级前移到 RTL 级</td>
+					<td>厂商产品史（首发年份未完全确认）</td>
+			</tr>
+			<tr>
+					<td>2007–2009</td>
+					<td>UPF 与 CPF 标准之争：Accellera UPF 1.0（2006–2007）、Si2 CPF 1.0（2007）；IEEE 1801-2009（2009-03-27）统一为 UPF 标准</td>
+					<td>电源意图标准化，结束双标准分裂；UPF 成为 IEEE 标准，CPF 逐步退出</td>
+					<td>IEEE 1801-2009 标准文档</td>
+			</tr>
+			<tr>
+					<td>2011</td>
+					<td>ARM big.LITTLE（2011-10）；CPF 2.0（2011）；OpenLPM（2011，低功耗建模库）</td>
+					<td>异构多核成为移动 SoC 的低功耗架构范式；电源意图标准持续演进</td>
+					<td>ARM big.LITTLE 2011</td>
+			</tr>
+			<tr>
+					<td>2015</td>
+					<td>Cadence 发布 Joules（2015）；Atrenta 被 Synopsys 收购（2012）、Calypto 被 Mentor 收购（2015）</td>
+					<td>功耗分析工具整合进三大 EDA 厂商产品线；Joules 成为 Cadence 的 RTL 功耗分析主力</td>
+					<td>Cadence Joules 2015</td>
+			</tr>
+			<tr>
+					<td>2018–2026</td>
+					<td>PrimePower 重构（2018）；IEEE 1801-2024 发布（2024-09 获批、2025-03 出版）；Palladium DPA Z2（2024-01）与 Z3（2025-08）；2026 年三篇关键论文：AutoGate（2026-06-16）、Chang 等（2026-11-22）、systemc-lp（2026-11-26）</td>
+					<td>功耗分析进入 ML 时代；LLM 首次在时钟门控优化上取得可量化的（小规模）收益；SystemC 层级电源意图建模开源化</td>
+					<td>厂商发布；arXiv:2606.17461、arXiv:2611.29461、arXiv:2611.36723</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="方法对比从手工到-ai">方法对比：从手工到 AI</h3>
+<table>
+	<thead>
+			<tr>
+					<th>方法</th>
+					<th>时期</th>
+					<th>原理</th>
+					<th>优点</th>
+					<th>局限</th>
+					<th>代表工具/论文</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>手工时钟门控</td>
+					<td>1990 年代</td>
+					<td>设计师手动插入使能信号</td>
+					<td>直观、可控</td>
+					<td>规模受限、易遗漏</td>
+					<td>—</td>
+			</tr>
+			<tr>
+					<td>自动时钟门控综合</td>
+					<td>1994–2000</td>
+					<td>综合工具自动识别可门控寄存器</td>
+					<td>规模化、与综合流程集成</td>
+					<td>仅覆盖寄存器级，粒度粗</td>
+					<td>Power Compiler（1996）</td>
+			</tr>
+			<tr>
+					<td>多 Vt 单元库</td>
+					<td>1990 年代末</td>
+					<td>关键路径用低 Vt、非关键路径用高 Vt</td>
+					<td>漏电与速度的精细权衡</td>
+					<td>依赖库特征化质量</td>
+					<td>各厂商标准单元库</td>
+			</tr>
+			<tr>
+					<td>电源门控（MTCMOS）</td>
+					<td>1995–2005</td>
+					<td>睡眠晶体管切断闲置模块电源</td>
+					<td>漏电降低显著</td>
+					<td>唤醒延迟、状态保持复杂</td>
+					<td>Power Compiler、RTL Compiler</td>
+			</tr>
+			<tr>
+					<td>DVFS/AVS</td>
+					<td>2000–2010</td>
+					<td>动态调整电压频率</td>
+					<td>运行时自适应</td>
+					<td>需要硬件支持（稳压器、频率合成器）</td>
+					<td>SpeedStep、ARM Intelligent Energy Manager</td>
+			</tr>
+			<tr>
+					<td>UPF/CPF 电源意图</td>
+					<td>2006–2009</td>
+					<td>声明式描述电源域、隔离、保持策略</td>
+					<td>意图与实现分离、可验证</td>
+					<td>学习曲线陡峭、工具支持不一</td>
+					<td>IEEE 1801、Synopsys/Cadence/Mentor 工具链</td>
+			</tr>
+			<tr>
+					<td>ML 功耗预测</td>
+					<td>2015–2020</td>
+					<td>回归/神经网络从 RTL 特征预测功耗</td>
+					<td>避免门级仿真、速度快</td>
+					<td>依赖训练数据、泛化性有限</td>
+					<td>PrimePower ML、Joules ML</td>
+			</tr>
+			<tr>
+					<td>RL 功耗优化</td>
+					<td>2021–2023</td>
+					<td>强化学习搜索门控/DVFS 策略</td>
+					<td>自动发现非直观策略</td>
+					<td>训练成本高、收敛不稳定</td>
+					<td>学术论文（多篇）</td>
+			</tr>
+			<tr>
+					<td>LLM 时钟门控优化</td>
+					<td>2024–2026</td>
+					<td>LLM + ML 模型生成/优化时钟门控逻辑</td>
+					<td>自然语言接口、可解释</td>
+					<td>小规模有效、生产设计收益有限</td>
+					<td>AutoGate（2026-06）、Chang 等（2026-11）</td>
+			</tr>
+			<tr>
+					<td>SystemC 电源建模</td>
+					<td>2026</td>
+					<td>C++17 IEEE 1801 引擎，SystemC 3.0.3 之上</td>
+					<td>系统级电源意图仿真</td>
+					<td>新兴、生态待建</td>
+					<td>systemc-lp（2026-11）</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="商业落地现状">商业落地现状</h3>
+<table>
+	<thead>
+			<tr>
+					<th>产品</th>
+					<th>厂商</th>
+					<th>首发</th>
+					<th>现状（截至 2026-12-04）</th>
+					<th>AI 集成</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Power Compiler</td>
+					<td>Synopsys</td>
+					<td>1996</td>
+					<td>仍为 Synopsys 低功耗综合主力，现为 Fusion Compiler 流程一部分</td>
+					<td>传统算法为主，未公开 LLM 集成</td>
+			</tr>
+			<tr>
+					<td>PrimePower</td>
+					<td>Synopsys</td>
+					<td>2000（2018 重构）</td>
+					<td>功耗分析行业标准，支持 RTL 到签核全流程</td>
+					<td>ML 功耗分析（厂商声称）</td>
+			</tr>
+			<tr>
+					<td>Joules</td>
+					<td>Cadence</td>
+					<td>2015</td>
+					<td>Cadence RTL 功耗分析主力，集成于 Genus/Innovus 流程</td>
+					<td>ML 功耗优化，声称 20× 速度提升、15% 功耗降低（厂商声称）</td>
+			</tr>
+			<tr>
+					<td>PowerArtist</td>
+					<td>Ansys（原 Apache Design）</td>
+					<td>2002 年前后</td>
+					<td>Ansys 功耗分析产品线，面向 RTL 到门级</td>
+					<td>ML 功耗分析（厂商声称）</td>
+			</tr>
+			<tr>
+					<td>PowerPro</td>
+					<td>Ansys（原 Sequence Design）</td>
+					<td>2002 年前后</td>
+					<td>RTL 功耗优化，声称最高降低 60%（厂商声称）</td>
+					<td>传统算法为主</td>
+			</tr>
+			<tr>
+					<td>SpyGlass Power</td>
+					<td>Synopsys（原 Atrenta）</td>
+					<td>2004 年前后</td>
+					<td>功耗感知 lint 与验证，Atrenta 2012 年被 Synopsys 收购后整合</td>
+					<td>未公开 AI 集成</td>
+			</tr>
+			<tr>
+					<td>Palladium DPA</td>
+					<td>Cadence</td>
+					<td>2016 年前后（Z2 于 2024-01、Z3 于 2025-08）</td>
+					<td>动态功耗分析，声称 5× 速度提升、97% 精度（厂商声称）</td>
+					<td>仿真加速侧，非设计优化侧</td>
+			</tr>
+			<tr>
+					<td>VC LP</td>
+					<td>Synopsys</td>
+					<td>首发年份未确认</td>
+					<td>低功耗静态验证（UPF 检查）</td>
+					<td>未公开 AI 集成</td>
+			</tr>
+			<tr>
+					<td>Verdi UPF Architect</td>
+					<td>Synopsys</td>
+					<td>首发年份未确认</td>
+					<td>UPF 可视化与调试</td>
+					<td>未公开 AI 集成</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>注</strong>：VC LP、PowerArtist、SpyGlass Power 的首发年份未完全确认；Palladium DPA 2016 年首发的精确月份未确认；Calypto 创立年份存在 2002 与 2003 两种说法。厂商声称的倍数（如 Power Compiler 10–15%、PowerPro 最高 60%、Joules 20×/15%、Palladium DPA 5×/97%）均为厂商单方说法，无独立第三方验证。</p>
+<h3 id="开源与实践路线">开源与实践路线</h3>
+<h4 id="2026-年的三篇关键论文">2026 年的三篇关键论文</h4>
+<ul>
+<li><strong>AutoGate</strong>（arXiv:2606.17461，2026-06-16 提交）：ML + LLM 细粒度时钟门控。小型设计上平均降低功耗 49.31%，NVDLA 上 19.34%，BlackParrot 上 7.96%，生产设计上最高 6.86%（作者自报）。意义：首次在时钟门控优化上系统性结合 ML 预测与 LLM 生成；局限：生产设计收益有限，规模扩展性未验证。<a href="https://arxiv.org/abs/2606.17461">https://arxiv.org/abs/2606.17461</a></li>
+<li><strong>Chang 等</strong>（arXiv:2611.29461，2026-11-22 提交）：LLM 辅助 Verilog 细化实现时钟门控。平均降低功耗 23.6%，最高 59.3%，而商用工具仅 4.1%（作者自报，商用工具未具名）。意义：LLM 在小规模基准上显著优于商用工具；局限：基准规模小、商用工具未具名、未独立复现。<a href="https://arxiv.org/abs/2611.29461">https://arxiv.org/abs/2611.29461</a></li>
+<li><strong>systemc-lp</strong>（arXiv:2611.36723，2026-11-26 提交）：C++17 IEEE 1801 引擎，运行于 SystemC 3.0.3 之上。969/969 内核测试通过，70ms 形式化证明，误差 5% 以内（作者自报）。意义：系统级电源意图建模的开源实现；局限：仓库地址未确认，无独立复现。<a href="https://arxiv.org/abs/2611.36723">https://arxiv.org/abs/2611.36723</a></li>
+</ul>
+<h4 id="开源-upf-工具upf-insight">开源 UPF 工具：upf-insight</h4>
+<ul>
+<li><strong>upf-insight</strong>（GitHub，2026-08-17 创建）：确定性 UPF 验证、建模与 diff 工具 + MCP 服务器；0 stars、0 forks（截至 2026-12-04），MIT 协议。<strong>不含 LLM</strong>，是纯确定性工具。意义：UPF 验证的开源尝试，且原生带 MCP 服务器；局限：影响力极小，无社区采用证据。<a href="https://github.com/upf-insight/upf-insight">https://github.com/upf-insight/upf-insight</a></li>
+</ul>
+<h4 id="开源-eda-的空白">开源 EDA 的空白</h4>
+<ul>
+<li><strong>OpenROAD、Yosys、OpenSTA 至今没有 UPF 驱动的综合与布局实现</strong>（电源门控插入、多电压实现均缺失）。这是开源 EDA 与商业工具在低功耗领域最显著的差距之一。</li>
+<li><strong>实践建议</strong>：如需在开源流程中做低功耗设计，当前可行路径是 (1) 用 Yosys 做时钟门控综合（abc 与 opt 的时钟门控相关 pass）；(2) 用 OpenSTA 做多 Vt 时序分析；(3) 用 upf-insight 做 UPF 验证；(4) 电源门控插入与多电压实现仍需商业工具或手工完成。</li>
+</ul>
+<h3 id="工程判断与待追踪问题">工程判断与待追踪问题</h3>
+<h4 id="本回顾的判断">本回顾的判断</h4>
+<ul>
+<li><strong>低功耗设计的 AI 化仍处于早期</strong>：ML 预测与 RL 优化已有商用落地（PrimePower、Joules），但 LLM 生成与优化仍停留在论文阶段，且效果局限于小规模电路。<strong>2026 年的三篇论文是重要信号，但不是转折点</strong>——生产设计上的收益（AutoGate 6.86%）尚未达到改变流程的阈值。</li>
+<li><strong>UPF 是 AI 介入低功耗设计的最大机会，也是最大空白</strong>：UPF 文件的编写、验证与维护是人工密集型工作，LLM 的自然语言理解与代码生成能力理论上高度匹配；但<strong>截至 2026-12-04，未见 LLM 生成/检查 IEEE 1801 UPF 的可验证案例</strong>，这是值得持续追踪的空白。</li>
+<li><strong>开源 EDA 的低功耗短板是结构性的</strong>：UPF 驱动的综合与布局需要全流程的电源意图支持（综合、布局、布线、验证），单一工具难以独立实现；需要 OpenROAD、Yosys、OpenSTA 等项目的协同，或新的开源项目填补。</li>
+<li><strong>商业工具的 AI 叙事与实际落地的差距</strong>：厂商声称的倍数（10–15%、60%、20×、5×）均为单方说法，无独立验证；实际的 AI 集成仍以传统算法 + ML 增强为主，LLM 集成未公开。</li>
+</ul>
+<h4 id="值得追踪的后续问题">值得追踪的后续问题</h4>
+<ul>
+<li>AutoGate、Chang 等、systemc-lp 三篇论文是否有独立复现或代码公开（截至 2026-12-04，systemc-lp 仓库地址未确认，AutoGate 与 Chang 等的代码可用性未确认）。</li>
+<li>是否有 LLM 生成 UPF 的首个可验证案例出现。</li>
+<li>开源 EDA 是否有 UPF 驱动的综合/布局实现启动。</li>
+<li>Synopsys、Cadence 是否公开 LLM 在低功耗工具中的集成。</li>
+<li>IEEE 1801 标准的下一版本是否纳入 AI 相关内容。</li>
+</ul>
+<h3 id="说明">说明</h3>
+<ul>
+<li>文中量化数字均为作者或厂商报告，未经独立复现：AutoGate（49.31%/19.34%/7.96%/6.86%）、Chang 等（23.6%/59.3% vs 商用工具 4.1%）、systemc-lp（969/969、70ms、误差 5% 以内）均为作者自报；Power Compiler 10–15%、PowerPro 最高 60%、Joules 20×/15%、Palladium DPA 5×/97% 均为厂商单方说法。</li>
+<li>未确认项：LLM 生成/检查 IEEE 1801 UPF 的可验证案例（截至 2026-12-04 未见）；AutoGate、Chang 等、systemc-lp 的代码可用性与独立复现；VC LP、PowerArtist、SpyGlass Power 的首发年份；Palladium DPA 2016 年首发的精确月份；Verdi UPF Architect 的首发日期；Calypto 创立年份（2002 vs 2003）；PrimePower 2000 年首版的说法仅见第三方页面。</li>
+<li>本节聚焦设计与优化侧的低功耗技术（时钟门控、多阈值电压、电源门控与状态保持、DVFS/AVS、UPF/CPF 电源意图、功耗感知验证、ML 指导的功耗优化、LLM 生成 UPF 的尝试）；功率/热/IR-drop 分析预测、PDN 设计、库特征化、仿真加速仅作背景引用，不重复展开。</li>
+<li>建议的验证实验（在开源流程中复现 AutoGate 的时钟门控优化；尝试用 LLM 生成简单设计的 UPF 并验证；对比 Yosys 时钟门控与商业工具的效果）均未实际运行，仅作方法记录。</li>
+</ul>
+
+  
+</article>
+</main>
+</div></body>
+</html>

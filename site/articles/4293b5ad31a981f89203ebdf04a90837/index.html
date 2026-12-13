@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI × EDA 日报｜2026-12-01 · 归档</title>
+<link rel="stylesheet" href="/archive/style.css">
+<script src="/archive/theme.js"></script>
+</head>
+<body><div class="shell">
+<header>
+  <a href="https://xlindo.com/">返回 xlindo.com</a>
+  
+  <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+    <span class="theme-icon sun" aria-hidden="true">☀︎</span>
+  </button>
+</header>
+<main>
+
+
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#要点">要点</a></li>
+    <li><a href="#产业动态">产业动态</a>
+      <ul>
+        <li><a href="#其他动态">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#学术研究">学术研究</a>
+      <ul>
+        <li><a href="#from-bounded-to-unbounded-rtl-proofs-via-agentic-construction-of-helper-assertions">From Bounded to Unbounded RTL Proofs via Agentic Construction of Helper Assertions</a></li>
+        <li><a href="#secrtl-bench">SecRTL-Bench</a></li>
+        <li><a href="#power-aware-simulation-and-formal-equivalence-for-unmodified-systemc-and-systemverilog-rtl">Power-Aware Simulation and Formal Equivalence for Unmodified SystemC and SystemVerilog RTL</a></li>
+        <li><a href="#qimeng-theoremv">QiMeng-TheoremV</a></li>
+        <li><a href="#pilot-agent-phase-aware-mcts-with-llm-guided-proposal-for-multi-objective-physical-design-tuning">PILOT-Agent: Phase-Aware MCTS with LLM-Guided Proposal for Multi-Objective Physical Design Tuning</a></li>
+        <li><a href="#nop-generator-package-aware-co-design-of-chiplet-systems">NoP Generator: Package-Aware Co-Design of Chiplet Systems</a></li>
+        <li><a href="#chiparc">ChipArc</a></li>
+        <li><a href="#reforge-llm-assisted-rtl-bug-repair-with-structured-context-and-verification-feedback">REFORGE: LLM-Assisted RTL Bug Repair with Structured Context and Verification Feedback</a></li>
+        <li><a href="#其他论文">其他论文</a></li>
+      </ul>
+    </li>
+    <li><a href="#开源生态">开源生态</a>
+      <ul>
+        <li><a href="#正式发布">正式发布</a></li>
+        <li><a href="#重点更新">重点更新</a></li>
+        <li><a href="#其他动态-1">其他动态</a></li>
+        <li><a href="#持续关注">持续关注</a></li>
+      </ul>
+    </li>
+    <li><a href="#产品与开发者">产品与开发者</a>
+      <ul>
+        <li><a href="#grus-eda-v0171">Grus EDA v0.17.1</a></li>
+        <li><a href="#其他动态-2">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#社区热议">社区热议</a>
+      <ul>
+        <li><a href="#其他动态-3">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#本期小结">本期小结</a></li>
+    <li><a href="#历史回顾ai-驱动的-eda-求解器从-satsmt-到学习引导的组合优化约-19602026">历史回顾：AI 驱动的 EDA 求解器：从 SAT/SMT 到学习引导的组合优化（约 1960–2026）</a>
+      <ul>
+        <li><a href="#核心结论">核心结论</a></li>
+        <li><a href="#背景求解器的问题定义与传统路线">背景：求解器的问题定义与传统路线</a></li>
+        <li><a href="#时间线">时间线</a></li>
+        <li><a href="#研究方法与技术对比">研究方法与技术对比</a></li>
+        <li><a href="#商业产品与工具进展">商业产品与工具进展</a></li>
+        <li><a href="#开源与实践路线">开源与实践路线</a></li>
+        <li><a href="#工程判断与待追踪问题">工程判断与待追踪问题</a></li>
+        <li><a href="#说明">说明</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </details>
+</aside>
+
+<article>
+  <a href="/archive/channels/ai/">返回 AI</a>
+  <div class="meta">
+  
+    <a class="channel" href="/archive/channels/ai/">AI</a>
+  
+  <time datetime="2026-12-01">2026-12-01</time>
+</div>
+
+  <h1>AI × EDA 日报｜2026-12-01</h1>
+  
+  <ul class="tag-list" aria-label="文章标签">
+    <li><a href="/archive/tags/ai--eda/">AI × EDA</a></li><li><a href="/archive/tags/%E6%97%A5%E6%8A%A5/">日报</a></li>
+  </ul>
+
+
+  <p>覆盖时段：2026-11-30 09:00 至 2026-12-01 09:00（北京时间）</p>
+<h2 id="要点">要点</h2>
+<ol>
+<li><strong>学术补报 8 篇</strong>：感恩节延期公告的论文已上线收录（v1 为 11 月 25–27 日）——agentic helper assertion 无界 RTL 证明、SecRTL-Bench、QiMeng-TheoremV、ChipArc、PILOT-Agent 等；下一批论文尚未公告，严格窗口内的新论文将于下期收录。</li>
+<li><strong>开源 45 项</strong>：Verible 滚动发布 v0.0-4306-g230db676；Surelog 12 项领衔 SystemVerilog 语义收紧潮；OpenROAD/ORFS 在 nangate45、gt2n、ihp-sg13g2 上切换 CUGR 全局布线；Yosys 与 nextpnr 联手修复 Gowin BSRAM 硅 bug。</li>
+<li><strong>产品：Grus EDA v0.17.1 发布</strong>（上期提到的 12 条 dev 提交随版发布）；IC Studio 本期无动态；vibe-ic 自动流水线 12 个微版本。</li>
+<li><strong>产业连续第五期无重大更新，社区无热点</strong>：11 月 30 日的二手文多为 11 月 18 日 OpenAI×AMD 与 11 月 10 日 Siemens HyperLynx 的延迟复述；HN 仅 FieldForge 一项值得一提（开源 GPU 优先 EM 仿真，无 AI 成分）。</li>
+</ol>
+<hr>
+<h2 id="产业动态">产业动态</h2>
+<p>本期没有重大更新。十家厂商新闻室（Cadence、Synopsys、Siemens EDA、NVIDIA、Ansys、Keysight、TSMC、Google/DeepMind、AMD、Intel/Altera）均无 AI×EDA 新稿，感恩节静默延续至第五期，周一未见恢复。</p>
+<h3 id="其他动态">其他动态</h3>
+<ul>
+<li><strong>Synopsys Autopilot</strong>：仍为「计划 2026 年底 GA」（9 月 28 日原稿表述），进入最后一个月。</li>
+<li><strong>Cadence Maestro</strong>：early access 无新客户反馈。</li>
+<li><strong>ChipNexus NEX Analog Agent</strong>：无部署客户与成功率披露。</li>
+<li><strong>Mistral × NVIDIA</strong>：公开基准/数据集仍仅为计划。</li>
+<li><strong>TSMC AI Design Kit</strong>：仍无 TSMC 官方独立通稿；11 月 27–30 日的二次报道均复述 11 月 24 日慕尼黑 OIP 事件。</li>
+<li><strong>Harmonic Aristotle</strong>：仅 11 月 25 日的分析文补充了厂商声称的规模细节（20–30M 门、目标 2027 年中晚期整颗 CPU 规模），底层宣布仍为 10 月 27/28 日。</li>
+<li>本期多篇 11 月 30 日二手文的底层事件实际更早：OpenAI×AMD 为 11 月 18 日（Brockman 称模型带来「一年进展/五个月」、14% PPA、已 tape-out；DealBook Summit 日期为 11 月 18 日）；Siemens HyperLynx Agentic Verification Toolkit 官方稿为 11 月 10 日、博客 11 月 9 日；Siemens 收购 Breker 官方稿为 11 月 17 日；华为×Phlexing Tau EDA 底层为 11 月 24 日论坛。</li>
+<li>Synopsys Q3 FY2026 财报实际发布于 2026 年 8 月 26 日，Q4 FY2026 定于 12 月 8 日（未来事件）；NVIDIA 11 月 30 日仅有 Fleet Intelligence（出口管制主题）；Siemens SPS 2026 为工业自动化，与芯片设计无关。</li>
+</ul>
+<hr>
+<h2 id="学术研究">学术研究</h2>
+<p>本期收录感恩节延期公告的论文（v1 为 11 月 25–27 日，逐篇标注）；下一批论文尚未公告，严格窗口内的新论文将于下期收录。以下数字均为作者报告。</p>
+<h3 id="from-bounded-to-unbounded-rtl-proofs-via-agentic-construction-of-helper-assertions">From Bounded to Unbounded RTL Proofs via Agentic Construction of Helper Assertions</h3>
+<p>RTL 形式验证 agent 自动构造 helper assertion，把有界证明推广到无界。587 个目标性质、13 个设计族，平均证明 80.5%（最强基线 36.4%），是唯一证明 68.4K 行量产设计全部 104 个目标的方法；中位检查时间 7.3 分钟。（v1：2026-11-25）</p>
+<p><a href="https://arxiv.org/abs/2611.35233">https://arxiv.org/abs/2611.35233</a></p>
+<h3 id="secrtl-bench">SecRTL-Bench</h3>
+<p>IP 级 RTL 漏洞检测/定位/修复基准：413 个漏洞实例、31 类硬件 CWE；评测 9 个先进 LLM，最佳总分 59.83/100。（v1：2026-11-26）</p>
+<p><a href="https://arxiv.org/abs/2611.35437">https://arxiv.org/abs/2611.35437</a></p>
+<h3 id="power-aware-simulation-and-formal-equivalence-for-unmodified-systemc-and-systemverilog-rtl">Power-Aware Simulation and Formal Equivalence for Unmodified SystemC and SystemVerilog RTL</h3>
+<p>systemc-lp：C++17 IEEE 1801（UPF）功耗感知引擎，RTL 不改动；Btor2 与 SystemVerilog 形式证明；969/969 SystemC 内核测试通过。单作者 Mayur Kubavat。（v1：2026-11-26）</p>
+<p><a href="https://arxiv.org/abs/2611.36723">https://arxiv.org/abs/2611.36723</a></p>
+<h3 id="qimeng-theoremv">QiMeng-TheoremV</h3>
+<p>Lean 4 定理证明做 RTL 与高级参考模型端到端功能等价：Speculated IRs + 基于 Yosys 的 RTL-to-Lean 编译器；证明 XiangShan Fudian、NVDLA CMAC 的等价性及 PicoRV32 对 RISC-V Sail 规范，发现一个真实的 FENCE 指令规范 bug。（v1：2026-11-27）</p>
+<p><a href="https://arxiv.org/abs/2611.36857">https://arxiv.org/abs/2611.36857</a></p>
+<h3 id="pilot-agent-phase-aware-mcts-with-llm-guided-proposal-for-multi-objective-physical-design-tuning">PILOT-Agent: Phase-Aware MCTS with LLM-Guided Proposal for Multi-Objective Physical Design Tuning</h3>
+<p>多目标物理设计调参，Phase-Aware MCTS + LLM 引导提议；超体积误差降 31%、覆盖误差降 52%（相对最强基线）。（v1：2026-11-27）</p>
+<p><a href="https://arxiv.org/abs/2611.37032">https://arxiv.org/abs/2611.37032</a></p>
+<h3 id="nop-generator-package-aware-co-design-of-chiplet-systems">NoP Generator: Package-Aware Co-Design of Chiplet Systems</h3>
+<p>Chiplet 边界/工艺/互连拓扑/布图联合综合；封装成本几何均值降 26.9%。属封装/Chiplet 级协同设计，非 die 内 EDA 流程。（v1：2026-11-27）</p>
+<p><a href="https://arxiv.org/abs/2611.37169">https://arxiv.org/abs/2611.37169</a></p>
+<h3 id="chiparc">ChipArc</h3>
+<p>可审计多 agent RTL 生成/修复/优化，verifier-gated 全局记忆；Kimi K3，CVDP 非商业子集 89/92，ChipBench 43 个可验证任务均值 38 个（ACE-RTL 34、MAGE 27）；并做 GCD/RSA 加速器物理优化。（v1：2026-11-27）</p>
+<p><a href="https://arxiv.org/abs/2611.37679">https://arxiv.org/abs/2611.37679</a></p>
+<h3 id="reforge-llm-assisted-rtl-bug-repair-with-structured-context-and-verification-feedback">REFORGE: LLM-Assisted RTL Bug Repair with Structured Context and Verification Feedback</h3>
+<p>LLM 辅助 RTL 缺陷修复，跨迭代累积结构化验证证据；CirFix 可核查修复从 32/63 提升至 51/63，全部配置修复 Hack@DAC OpenTitan 缺陷；多阶段核查（语法、仿真、形式分析、安全重扫、综合 PPA）。工程意义：仅凭 testbench 通过会高估修复率 3.9 倍，RTL 修复须以多阶段验证证据为准。（补报，v1：2026-11-25）</p>
+<p><a href="https://arxiv.org/abs/2611.33748">https://arxiv.org/abs/2611.33748</a></p>
+<h3 id="其他论文">其他论文</h3>
+<ul>
+<li>此前提到的 7 篇论文均无新版：NEVA（2611.33346）、TranSAGE（2610.32279）、SpecRead v2（2609.33699）、DuoArchitect（2611.31983）、MOSAIC（2611.31733）、IMPACT（2610.39040）、SentryWard（2611.33817，GPU 内核形式验证）。</li>
+<li>会议渠道：ICCAD 2026 已于 11 月 8–12 日结束；ASP-DAC 2026 为 1 月会议内容；DAC 2026 相关 Synopsys 新闻为 2026 年 7 月 27 日旧闻。本期未发现六会（DAC/ICCAD/DATE/ISPD/MLCAD/ASP-DAC）与 AI×EDA 相关的新接收或发布。</li>
+</ul>
+<hr>
+<h2 id="开源生态">开源生态</h2>
+<p>以下除正式发布外均为已合并、尚未随版本发布的变更。</p>
+<h3 id="正式发布">正式发布</h3>
+<ul>
+<li><strong>Verible v0.0-4306-g230db676</strong>（11 月 30 日）：滚动发布，正文为空，目标 master，HEAD 即当日 #2662 的合并提交 230db676。<a href="https://github.com/chipsalliance/verible/releases/tag/v0.0-4306-g230db676">https://github.com/chipsalliance/verible/releases/tag/v0.0-4306-g230db676</a></li>
+</ul>
+<h3 id="重点更新">重点更新</h3>
+<p><strong>OpenROAD（4 项）</strong></p>
+<ul>
+<li>L-IR 系列新模块：Module/Design IR 表示、有序 builder、遍历查询与不变式校验器（#12365，接 #12066 核心类型、#12190 design pools）。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12365">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12365</a></li>
+<li>修复 DRT 端线间距检查误用 <code>PARALLELEDGE</code> 的 <code>TWOEDGES</code> 标志，改读 OpenDB 的 <code>TWOSIDES</code>；<code>MINLENGTH ... TWOSIDES</code> 场景下两侧边均须满足最小长度（#12502）。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12502">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12502</a></li>
+<li><code>makeWireParasitic()</code> 改按时钟层 RC 估算时钟网（与 <code>estimateWireParasiticSteiner</code> 对齐）；sky130 上信号层电阻约为时钟层 50 倍，此前时钟网寄生估算用错金属层（#12493）。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12493">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12493</a></li>
+<li>修复共线连接点可变 extension（如 300→800）重编码时丢失 reset、读回错误 extension 的正确性问题（#12511）。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12511">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12511</a></li>
+</ul>
+<p><strong>openroad-flow-scripts（2 项）</strong></p>
+<ul>
+<li>nangate45 默认全局布线切换为 CUGR（#4909）；16 个设计对比 FastRoute：11 个 finish WNS 变好、4 个变差，中位变化 +0.4（单位未完整显示）。<a href="https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4909">https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4909</a></li>
+<li>gt2n 与 ihp-sg13g2 同样切 CUGR（#4907）；两平台全部设计 finish WNS 均改善、无回归。<a href="https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4907">https://github.com/The-OpenROAD-Project/openroad-flow-scripts/pull/4907</a></li>
+</ul>
+<p><strong>Yosys（4 项）</strong></p>
+<ul>
+<li>Gowin BSRAM 的 don&rsquo;t-care 位实际会影响相邻 tile 数据输出（硬件在环测试发现，UG285 称可忽略实则不然），改写 1 规避，两块板验证有效；与 nextpnr #1962 同一硅 bug 的另一半（#6579）。<a href="https://github.com/YosysHQ/yosys/pull/6579">https://github.com/YosysHQ/yosys/pull/6579</a></li>
+<li>新增 Gowin DLL 原语黑盒，<code>synth_gowin -family gw2a</code> 做 DDR3 控制器时不再因缺 DLL 报错（#6577）。<a href="https://github.com/YosysHQ/yosys/pull/6577">https://github.com/YosysHQ/yosys/pull/6577</a></li>
+<li>为 GateMate 仿真单元库加 whitebox；linux-litex-evb 用例 CPE_LT 由 21505 降至 20785，Fmax 略升；仅影响实验性 abc_new 流程（#6580）。<a href="https://github.com/YosysHQ/yosys/pull/6580">https://github.com/YosysHQ/yosys/pull/6580</a></li>
+<li><code>hierarchy -chparam</code> 接受带引号字符串（与 <code>chparam -set</code> 对齐，修 #2741）；附带：孤立引号传给 setattr/setparam/chparam -set 现为错误而非空串（#6578）。<a href="https://github.com/YosysHQ/yosys/pull/6578">https://github.com/YosysHQ/yosys/pull/6578</a></li>
+</ul>
+<p><strong>Verilator（6 项 PR + 5 项直接提交）</strong></p>
+<ul>
+<li>修复 <code>if (c) disable blk;</code> 后语句未被 V3LinkJump 访问、后续循环在 V3Width 触发内部错误的问题；修复块体原地替换逻辑（#9422）。<a href="https://github.com/verilator/verilator/pull/9422">https://github.com/verilator/verilator/pull/9422</a></li>
+<li><code>foreach</code> 支持 packed struct（按位从 MSB 到 bit 0 迭代，单维；packed union 与 unpacked struct 仍拒绝），Antmicro 在商用代码中见过该写法（#9415）。<a href="https://github.com/verilator/verilator/pull/9415">https://github.com/verilator/verilator/pull/9415</a></li>
+<li>修复接口端口的 modport 解析（#9407，修复 #8126）。<a href="https://github.com/verilator/verilator/pull/9407">https://github.com/verilator/verilator/pull/9407</a></li>
+<li>FSM 覆盖率支持部分 <code>coverage_off</code>（#9406，#9396 的后续）。<a href="https://github.com/verilator/verilator/pull/9406">https://github.com/verilator/verilator/pull/9406</a></li>
+<li>修复 <code>always_comb</code> 对部分写入变量的敏感度（#9314，修复 #9052）。<a href="https://github.com/verilator/verilator/pull/9314">https://github.com/verilator/verilator/pull/9314</a></li>
+<li>新增 <code>ALWNIWAIT</code> 警告：含时序控制的 <code>always @*</code> 永不等输入，会循环不推进时间导致仿真挂死或内存耗尽（#9196/#8845 背景），此前连 <code>-Wall</code> 也不报（#9405）。<a href="https://github.com/verilator/verilator/pull/9405">https://github.com/verilator/verilator/pull/9405</a></li>
+<li>直接提交：赋值模式中支持空 unpacked 数组拼接（fee61e9，<a href="https://github.com/verilator/verilator/commit/fee61e9%EF%BC%89%EF%BC%9B%E4%BF%AE%E5%A4%8D">https://github.com/verilator/verilator/commit/fee61e9）；修复</a> DFG 断环逻辑对常量有符号右移的处理错误（ffd9f8d，#9376，<a href="https://github.com/verilator/verilator/commit/ffd9f8d%EF%BC%89%EF%BC%9B%E4%BF%AE%E5%A4%8D%E9%9D%9E%E5%B8%B8%E9%87%8F%E5%9F%BA%E5%9D%80%E7%9A%84%E8%8C%83%E5%9B%B4%E9%80%89%E6%8B%A9%EF%BC%88891ee83%EF%BC%8C#9409%EF%BC%8Chttps://github.com/verilator/verilator/commit/891ee83%EF%BC%89%EF%BC%9B%E6%96%B0%E5%A2%9E%E5%8A%A8%E6%80%81%E6%95%B0%E7%BB%84">https://github.com/verilator/verilator/commit/ffd9f8d）；修复非常量基址的范围选择（891ee83，#9409，https://github.com/verilator/verilator/commit/891ee83）；新增动态数组</a> <code>[a:b]</code> 切片支持（dd76495，#9410/#9411，<a href="https://github.com/verilator/verilator/commit/dd76495%EF%BC%89%EF%BC%9B%E4%BF%AE%E5%A4%8D%E9%9D%9E%E6%B3%95%E5%B5%8C%E5%A5%97%E6%B5%81%E6%93%8D%E4%BD%9C%E7%AC%A6%EF%BC%88ced21b3%EF%BC%8C#9414%EF%BC%8Chttps://github.com/verilator/verilator/commit/ced21b3%EF%BC%89%E3%80%82">https://github.com/verilator/verilator/commit/dd76495）；修复非法嵌套流操作符（ced21b3，#9414，https://github.com/verilator/verilator/commit/ced21b3）。</a></li>
+</ul>
+<p><strong>CIRCT（2 项）</strong></p>
+<ul>
+<li>FIRRTL/OM Option 类型补 CAPI 与 Python 求值（含专用 Python 类处理嵌套 option 语义）（#11658）。<a href="https://github.com/llvm/circt/pull/11658">https://github.com/llvm/circt/pull/11658</a></li>
+<li>ImportVerilog 新增 <code>$past(expr, tick 数)</code> 支持；未处理的采样值元数改为明确报错（#11548）。<a href="https://github.com/llvm/circt/pull/11548">https://github.com/llvm/circt/pull/11548</a></li>
+</ul>
+<p><strong>cocotb</strong></p>
+<ul>
+<li>修复 LogicArray 由 L/H 解析出的整数被缓存后比较失真的问题（#5953）。<a href="https://github.com/cocotb/cocotb/pull/5953">https://github.com/cocotb/cocotb/pull/5953</a></li>
+</ul>
+<p><strong>Surelog（12 项）</strong></p>
+<ul>
+<li>按 LRM 8.25.1 例：类自身 out-of-class 方法内未特化的类名合法（此前 #4341 的豁免只覆盖方法名作用域，误拒返回类型与方法体内用法）（#4345）。<a href="https://github.com/chipsalliance/Surelog/pull/4345">https://github.com/chipsalliance/Surelog/pull/4345</a></li>
+<li>修复隐式实例化嵌套模块的层次路径解析（#4344，UHDM #1230）。<a href="https://github.com/chipsalliance/Surelog/pull/4344">https://github.com/chipsalliance/Surelog/pull/4344</a></li>
+<li>接口端口上别名的 typedef 解析到被别名类型（#4343）。<a href="https://github.com/chipsalliance/Surelog/pull/4343">https://github.com/chipsalliance/Surelog/pull/4343</a></li>
+<li>类型参数定型声明的成员路径解析（#4342，UHDM #1229）。<a href="https://github.com/chipsalliance/Surelog/pull/4342">https://github.com/chipsalliance/Surelog/pull/4342</a></li>
+<li>未特化参数化类加 <code>::</code> 作用域现报错 <code>COMP_UNSPECIALIZED_CLASS_SCOPE</code>（LRM 8.25.1）（#4341）。<a href="https://github.com/chipsalliance/Surelog/pull/4341">https://github.com/chipsalliance/Surelog/pull/4341</a></li>
+<li>两处解析修复：换行前转义标识符可词法化（LRM 5.6.1），以及简单路径上的边沿标识符（#4340）。<a href="https://github.com/chipsalliance/Surelog/pull/4340">https://github.com/chipsalliance/Surelog/pull/4340</a></li>
+<li>新增三项编译期检查（LRM 18.5/18.17）：<code>randc</code> 变量不得带分布/soft 约束/solve-before 排序等（#4337）。<a href="https://github.com/chipsalliance/Surelog/pull/4337">https://github.com/chipsalliance/Surelog/pull/4337</a></li>
+<li>文法修复：randsequence case 项以分号结尾（此前所有 randsequence case 解析失败）（#4336）。<a href="https://github.com/chipsalliance/Surelog/pull/4336">https://github.com/chipsalliance/Surelog/pull/4336</a></li>
+<li>新增两项检查：纯虚方法须在虚类中、继承的纯约束须实现（LRM 8.21/18.5.2）（#4335）。<a href="https://github.com/chipsalliance/Surelog/pull/4335">https://github.com/chipsalliance/Surelog/pull/4335</a></li>
+<li>修复误报：<code>wire [3:0] w [$clog2(N)]</code> 被误判为队列维度而报 <code>COMP_INVALID_NET_TYPE</code>（#4333；v1.93 同样有此 bug）。<a href="https://github.com/chipsalliance/Surelog/pull/4333">https://github.com/chipsalliance/Surelog/pull/4333</a></li>
+<li>新增 UDP 表项检查（LRM 29.3.6）：每输入恰一个符号、输出/现态次态各一个符号（#4330）。<a href="https://github.com/chipsalliance/Surelog/pull/4330">https://github.com/chipsalliance/Surelog/pull/4330</a></li>
+<li>修复 packed 数组 typedef 上的队列被 elaborated 成 net（<code>q_tst.pop_back</code> 报 UH0725）；含 UHDM 绑定修复（#4329）。<a href="https://github.com/chipsalliance/Surelog/pull/4329">https://github.com/chipsalliance/Surelog/pull/4329</a></li>
+</ul>
+<p><strong>UHDM（2 项）</strong></p>
+<ul>
+<li>解析到隐式实例化嵌套模块内的路径（#1230）。<a href="https://github.com/chipsalliance/UHDM/pull/1230">https://github.com/chipsalliance/UHDM/pull/1230</a></li>
+<li>解析穿过类型参数定型声明的成员路径（#1229）。<a href="https://github.com/chipsalliance/UHDM/pull/1229">https://github.com/chipsalliance/UHDM/pull/1229</a></li>
+</ul>
+<p><strong>nextpnr（3 项）</strong></p>
+<ul>
+<li>两块 Tang Primer 20K 板上不同 BSRAM tile 因 don&rsquo;t-care 位实际起作用而硬件测试失败（厂商比特流亦然）；未用位改接 VCC 是唯一可靠解法；与 Yosys #6579 同一硅 bug（#1962）。<a href="https://github.com/YosysHQ/nextpnr/pull/1962">https://github.com/YosysHQ/nextpnr/pull/1962</a></li>
+<li>厂商拒绝 SOA 在 pair 0 的 DSP 布局；nextpnr 在 9x9 与 18x18 间行为不一致，现统一约束到 pair 1（#1961）。<a href="https://github.com/YosysHQ/nextpnr/pull/1961">https://github.com/YosysHQ/nextpnr/pull/1961</a></li>
+<li>router2 QoR 与运行时改进：中点重访、既有布线代价改进、时序驱动 rip-up 期间 <code>crit_weight</code> 归一化（防两关键 net 因近零拥塞权重互斗），时序驱动 rip-up 略有改善（#1956）。<a href="https://github.com/YosysHQ/nextpnr/pull/1956">https://github.com/YosysHQ/nextpnr/pull/1956</a></li>
+</ul>
+<p><strong>Icarus Verilog</strong></p>
+<ul>
+<li>修复 extern 构造函数端口类型检查（#1919，#1907 的后续修正）。<a href="https://github.com/steveicarus/iverilog/pull/1919">https://github.com/steveicarus/iverilog/pull/1919</a></li>
+</ul>
+<p><strong>KLayout（2 项）</strong></p>
+<ul>
+<li>64 位序列化为 <code>#l.../#ul...</code>、32 位为 <code>#.../#u...</code>，Windows 与 Linux 统一；新文件可被旧版 Windows/Linux 读取，解决跨平台文件互读问题（#2567，修复 #2566）。<a href="https://github.com/KLayout/klayout/pull/2567">https://github.com/KLayout/klayout/pull/2567</a></li>
+<li>修复 Circuit 对象析构顺序错误导致的 bug（#2561，修复 #2560）。<a href="https://github.com/KLayout/klayout/pull/2561">https://github.com/KLayout/klayout/pull/2561</a></li>
+</ul>
+<h3 id="其他动态-1">其他动态</h3>
+<ul>
+<li>ORFS #4891：<code>RECOVER_POWER=0</code> 且 <code>OPT_POST_GRT_WNS=0</code> 时跳过无操作 <code>recover_power_helper</code> 前后的增量重布包裹，省掉无意义的增量布线。ORFS #4892：仅 GUI 启用时才在 <code>open.tcl</code> 里预热 OpenSTA <code>find_timing/find_requireds</code>，批处理不再强制两次全图传播。</li>
+<li>Yosys #6515：<code>prep</code> 新增 formal flag（sby 语义保留选项，#6475/#6514 后续）。</li>
+<li>Verilator #9387：RTMD 支持描述 string 变量（只描述、不追踪），#7945 的前置 PR。Verilator #9380：优化掉空 class package（不再生成 <code>&lt;class&gt;__Vclpkg.h</code>）。Verilator 直接提交 a9aab71：IEEE Annex D 系统任务报错更具体。</li>
+<li>CIRCT #11688：为带时序的 Verilated 模型启用 C++ 协程的 esi-cosim Verilator 构建支持。</li>
+<li>Surelog #4339/#4338/#4334/#4332/#4331：UHDM lint 诊断类 5 项（单值建动态数组、门阵列端子位宽、ANSI 输出端口过程写、类成员外部访问、generate 区域嵌套报错）。UHDM #1228/#1227/#1226/#1225：与之配对的 UhdmLint 诊断分类修正。</li>
+<li>nextpnr 直接提交 a6838a1：router2 时序驱动 rip-up 时打印 WNS。</li>
+<li>Verible #2662：格式化器把 <code>kTimeunitsDeclaration</code> 拆到独立非折叠行。</li>
+<li>LibreLane #1079「codebase-wide: use ruff for linting/formating」已于 11 月 29 日合并（全库 ruff 格式化）。</li>
+</ul>
+<h3 id="持续关注">持续关注</h3>
+<p>Verilator #9210/#9219 合并后 master 测试失败仍无可认定的修复：#9202 仍 open，#9227 仍为 closed 且未合并；本期 Verilator master 共 20 个提交，无一提及 #9202/#9210/#9219/#9227 或 t_cover_toggle/cover_toggle；最接近的 #9406「Support partial FSM coverage_off」为 #9396 的后续功能，与该追踪事项无可认定的关联。</p>
+<p>Surelog/UHDM v1.93 均未发布：最新仍为 v1.92（Surelog 2026-11-28T06:46:14Z、UHDM 2026-11-28T05:39:03Z）；代码版本已升至 1.93（Surelog #4325、UHDM #1222，11 月 29 日合并），但 release 尚未切割。Surelog #4333 修复的 bug 在 v1.93 同样存在，待发布后验证是否修复。</p>
+<p>Slang（自 11 月 29 日的 22 项直接提交批后静默）、ABC、OpenSTA、OpenDB、OpenRCX、Chisel、Amaranth、LiteX、Chipyard、google/skywater-pdk、iEDA、AiEDA、OpenFASOC、f4pga、openlane2、Magic 本期无实质动态。SymbiYosys 的实际仓库为 <code>YosysHQ/sby</code>（旧地址已不存在），本期无合并与提交。martoast/OpenRAM、librelane/openlane、The-OpenROAD-Project/LibreLane、chipsalliance/chipyard 四个旧地址均为 404。</p>
+<hr>
+<h2 id="产品与开发者">产品与开发者</h2>
+<h3 id="grus-eda-v0171">Grus EDA v0.17.1</h3>
+<p>Grus EDA 发布 v0.17.1（11 月 30 日）：合并 PR #19（release/v0.17.1），含 13 条 main 分支提交——drt-attach-probes 的设计与实现、drt-res-hist（maze router 引入逐资源拥塞历史）、drt-provisional-attach 的设计与实现。上期提到的 12 条 dev 分支提交本次随版合并发版。Release 正文为自动生成，仅含 Full Changelog 链接（compare 基线 v0.1.72 写法异常）。仓库仍为 0 star / 0 fork 的单人研究原型，性能数字均为作者自报。</p>
+<p><a href="https://github.com/grus-systems/grus-eda/releases/tag/v0.17.1">https://github.com/grus-systems/grus-eda/releases/tag/v0.17.1</a></p>
+<h3 id="其他动态-2">其他动态</h3>
+<ul>
+<li><strong>Grus EDA</strong>：发版后 dev 分支又有 10 条未发版提交（11 月 30 日）：STA corner sweep 与 sta-spef-coverage 的设计+实现、sta-latch-borrow-prop 规范、drt-attach-refusal-census 规范及 review follow-up 规范。</li>
+<li><strong>IC Studio</strong>：无动态——无新 release（最新仍为 v0.2.18，11 月 29 日），本期 0 提交。</li>
+<li><strong>vibe-ic</strong>：自动流水线本期 12 版（v1.48.42–v1.48.53），48 小时内共 52 版，正文仍为一句话 commit 式备注。</li>
+<li><strong>RealPCB</strong>：无代码动态（最新提交仍为 2026-11-24T19:07:06Z，0 release、0 tag）；stars 由 2 增至 3，此前仓库更新时间的变化高度可能源于新增 1 star（star 事件会改 updated_at 而不改 pushed_at，且无其他可见变化），但 star 精确时间无法验证，故为「高度可能」而非证实；排行榜数字未变（GPT-6.2 Astra 69.8%、Fable 5.2 60.4%）。</li>
+<li><strong>ESIRuntime-0.9.0</strong>：API 可见性本期未能确认；发布页本身仍可达，发布事实以 Atom feed（2026-11-17T20:11:59Z）与发布页为证。</li>
+<li><strong>ChipNexus NEX v5.89</strong>：精确发布时间已确认——RSS 显示仍为最新一篇，pubDate 为 2026-11-27T23:00:00Z，现已超出本期时段约 26 小时。</li>
+<li><strong>Moores Lab</strong>：计数无变化（5 samples、6 dimensions、38 submissions、7 entrants、245 rated dimensions、482,439,108 tokens），leaderboard 仍为 13 行 standings，最新提交 2026-11-17T07:36:51Z，榜首 94.1% 未变。</li>
+<li>eda-ops、plainproof、pylogic-eda、QDA（LLM 量化，主题边缘）、Ergodex AI、ARTL 均无动态；Hacker News 无直接相关原帖；Product Hunt 11 月 30 日上新中无 EDA/芯片设计相关产品。</li>
+</ul>
+<hr>
+<h2 id="社区热议">社区热议</h2>
+<p>本期无 AI×EDA 相关热帖。HN 上一项 EDA 相关但无 AI 成分的内容值得一提：</p>
+<ul>
+<li><strong>FieldForge：开源 GPU 优先 EM 仿真 + KiCad 自动网格化</strong>（HN 11 月 30 日，97 分 / 14 评论；仓库创建于 2026 年 7 月 27 日，85 stars）。属 PCB 电磁仿真，仓库描述与评论均无 AI/LLM/agent 宣称，评论确认其基于 openEMS 与 Palace 求解器，工作量在自动网格化与 KiCad 直读。HN 评论中有 agent 相关旁支讨论（一条用 Claude 做 USB hub 的个人经验、一条关于 agent 缺乏物理测试能力的讨论），可作社区素材，不构成 AI×EDA 事件。<a href="https://news.ycombinator.com/item?id=50698780">https://news.ycombinator.com/item?id=50698780</a> ；<a href="https://github.com/0xSufi/fieldforge">https://github.com/0xSufi/fieldforge</a></li>
+</ul>
+<p>追踪帖全部无变化：Frostbite 原帖 687 分 / 372 评论；OpenAI 芯片设计报告帖 225 分 / 171 评论（连续第九期沉寂）；RealPCB 帖 2 分 / 1 评论；Vitalik 长文帖 4 分 / 0 评论。Frostbite 四项跟进（跟进帖、RTL/ISA 发布、SPEC/PARSEC 对比、ASL 详述）均未发布：Architect Labs 博客索引页仅 4 篇，最新仍为 2026-11-18《Introducing Frostbite》；11 月 30 日更新的二次报道一致确认 RTL/ISA 发布为 &ldquo;planned / not yet&rdquo;、SPEC/PARSEC 对比为 &ldquo;will come later&rdquo;。</p>
+<h3 id="其他动态-3">其他动态</h3>
+<ul>
+<li>Show HN Ventium（Verilog Pentium 复现跑 Win95/Quake，6 分，无 AI）；Grain（从人类意图到开源 RISC-V 硅片的公开计算机模板，2 分，README 无 AI 宣称）；《AI Formal Verification Went Mainstream for Me》（软件形式化验证，非芯片 EDA）；《What formal verification is in reality》（原文 2026-11-28）；NextSilicon Arbel RISC-V CPU at SC26；中国芯片扩产受阻；RISC-V Vector Bit Compress/Expand；Comma AI PCB Golf / Project 7999 origami PCB；Vitalik《Contra Scott on SURA》——均主题外或无 AI 成分。</li>
+<li>Reddit 与 X 的原生内容本期未能覆盖，社区结论限于公开搜索可见范围；可见内容仅 11 月 18 日 OpenAI 报告的旧讨论与 11 月 26/27 日 <a href="http://vlsi.kr">vlsi.kr</a> 文章（已报）。</li>
+</ul>
+<hr>
+<h2 id="本期小结">本期小结</h2>
+<p>本期是感恩节假期后的第一个「补报期」：学术 8 篇全部来自感恩节延期公告的论文，内容上形成一条清晰的主线——<strong>AI 正在把 RTL 验证从「跑测试」推向「做证明」</strong>。agentic helper assertion 把有界证明推广到无界、QiMeng-TheoremV 用 Lean 4 做 RTL 等价证明并发现真实 FENCE bug，同属「agent 猜、证明器判」的路线；REFORGE 的工程教训最值得引用：仅凭 testbench 通过会高估 RTL 修复率 3.9 倍，修复须以多阶段验证证据为准。SecRTL-Bench（413 个漏洞实例、31 类硬件 CWE）与 ChipArc（可审计多 agent RTL 生成）则分别补齐了「安全基准」与「可审计性」两块拼图。PILOT-Agent 把 LLM 引导的 MCTS 带进多目标物理设计调参，超体积误差降 31%，是本期唯一进入物理设计环节的学术进展。</p>
+<p>开源侧延续了上期的语义收紧潮：Surelog/UHDM/Icarus/Verilator 的合并大多是「让非法代码报错、让合法代码通过」的正确性工作，直接影响 RTL 编写与仿真验证环节的工具可信度。两处值得工程团队注意的例外：<strong>Gowin BSRAM 硅 bug</strong>（Yosys #6579 + nextpnr #1962，同一 bug 的两半——厂商文档称 don&rsquo;t-care 位可忽略，实测会影响相邻 tile 输出，硬件在环测试才发现）提醒我们，FPGA 厂商文档的「可忽略」未必可信；<strong>ORFS 三平台切 CUGR</strong>（nangate45、gt2n、ihp-sg13g2）是全局布线默认引擎的实质性迁移，nangate45 上 16 个设计中有 4 个 WNS 变差，升级前需自行回归。Grus EDA v0.17.1 仍是单人研究原型（0 star），其 maze router 拥塞历史与 STA corner sweep 值得跟踪，但工程采用前需独立验证。产业连续五期无重大更新是假期排期所致，不代表行业停滞；12 月内 Synopsys Autopilot GA 承诺到期，是本月最大的待兑现项。</p>
+<hr>
+<h2 id="历史回顾ai-驱动的-eda-求解器从-satsmt-到学习引导的组合优化约-19602026">历史回顾：AI 驱动的 EDA 求解器：从 SAT/SMT 到学习引导的组合优化（约 1960–2026）</h2>
+<p>日报覆盖当日进展；本节每日深挖一个历史主题，补齐 2026 年 10 月 21 日日报开始之前的 AI × EDA 技术脉络。</p>
+<h3 id="核心结论">核心结论</h3>
+<ol>
+<li><strong>求解器是 EDA 的「裁判层」，不是「参谋层」。</strong> 从 1962 年 DPLL 到 2024 年 Kissat 横扫 SAT Competition，六十年的主线是「完备性 + 可验证性」：CDCL 求解器给出的是数学上可证明的 SAT/UNSAT 结论（UNSAT 还可附 DRAT/LRAT 证明供独立 checker 复核）。这一点与布局布线、时序预测等「ML 做参谋」的路线有本质区别——在求解器里，ML 至今没有取得「裁决权」，只在启发式、分支、参数、组合四个外围位置活动。</li>
+<li><strong>三次范式转移都由「工程」而非「理论」驱动。</strong> CDCL（GRASP 1996 → Chaff 2001）靠冲突学习与二监视字面量把 SAT 从学术玩具变成工业工具；MiniSat（2003）靠「不到千行、清晰可读」的工程化让全世界都能改求解器；Z3（2007–2008）靠 DPLL(T) 架构把 SAT 引擎扩展为多理论 SMT 平台。每次转移的标志都是一次可复现的工程交付，而非一个新定理。</li>
+<li><strong>ML 进入求解器走了三条互不相同的路，成色差异极大。</strong> （a）神经求解器（NeuroSAT，2018）：概念上惊人（单比特监督学出求解行为），但作者自己承认「不与 SOTA 求解器竞争」，至今仍是研究演示；（b）学习引导分支（Gasse 等，NeurIPS 2019）：在 MILP 分支上首次跑赢 SOTA 求解器内置专家规则，但评估在合成基准上，工业迁移未证实；（c）LLM 演化启发式（AutoSAT 2024 → AESAT，2025）：第一次由 LLM 改写的求解器在 SAT Competition 主赛道夺冠（AE-Kissat-MAB，2025），是本线 2024–2026 年最硬的节点——但夺冠的是「LLM 改写的 Kissat」，不是「LLM 本人做求解」。</li>
+<li><strong>竞赛制度是求解器进步的真正基础设施。</strong> SAT Competition（首届 1992，常规系列自 2002）、SMT-COMP（自 2005）、SMT-LIB 基准库（2025 年版 495,180 条）共同构成了「同一硬件、同一基准、公开代码」的评估闭环。没有这个闭环，就没有 MiniSat→Glucose→CaDiCaL→Kissat 的可比较进步，也就没有 2025 年 LLM 夺冠的可验证性。</li>
+<li><strong>对 EDA 的直接启示：求解器选型比求解器发明更重要。</strong> ABC 的 <code>cec</code>/<code>&amp;sat</code>、形式验证的 BMC、逻辑锁定的 SAT 攻击、布局布线的 CP-SAT/ILP 建模，用的都是同一批开源引擎（MiniSat/Glucose/CaDiCaL/Kissat/Z3/cvc5）。对芯片团队而言，跟踪 SAT/SMT 竞赛结果、保持求解器版本更新、理解「增量求解 + 假设」接口，比追逐神经求解器论文更有回报。</li>
+</ol>
+<h3 id="背景求解器的问题定义与传统路线">背景：求解器的问题定义与传统路线</h3>
+<p><strong>问题定义</strong>。布尔可满足性问题（SAT）：给定合取范式（CNF）公式，判定是否存在一组真值赋值使其为真。SAT 是第一个被证明为 NP 完全的问题（Cook，1971）。它的 EDA 意义在于「归约枢纽」地位：等价性检查、bounded model checking（BMC）、ATPG、逻辑锁定攻击、乃至布局布线的部分建模，都可以编码为 SAT/SMT/ILP 再交给求解器。求解器强，则整个 EDA 工具链的推理能力强。</p>
+<p><strong>传统路线（ML 进入之前）分三条支线</strong>：</p>
+<ul>
+<li><strong>完备搜索线（DPLL → CDCL）</strong>：DPLL（1962）= 回溯搜索 + 单位传播；CDCL（1996–2001）= DPLL + 冲突学习 + 非时序回跳 + VSIDS 启发式 + 重启 + 子句删除。这是今天所有工业 SAT 求解器的骨架。</li>
+<li><strong>局部搜索线（GSAT → WalkSAT）</strong>：GSAT（Selman, Levesque &amp; Mitchell，1992）与 WalkSAT（Selman, Kautz &amp; Cohen，AAAI 1994）用随机翻转在赋值空间里爬山：快，但不完备——找不到解不等于 UNSAT，只能用于可满足实例（如规划、部分电路综合）。在 EDA 里是配角，但在「求解器组合」里一直占一席之地。</li>
+<li><strong>符号表示线（BDD）</strong>：Bryant 1986 年提出有序 BDD（OBDD）的规范表示与 Apply/Reduce 算法（IEEE Trans. Computers, C-35(8):677–691；初版 DAC 1985），使等价性检查化为图同构检查。BDD 在 1990 年代是形式验证的主力表示，后因变量序敏感、图规模爆炸而让位于 SAT；但 BDD 思想并未消失——它活在 ABC 的多表示协同、乘法器验证等专用场景里（2025 年 SAT Competition 仍有 Split-BDD 乘法器验证基准投稿）。</li>
+</ul>
+<p><strong>SMT 线</strong>：在 SAT 引擎之上叠加理论求解器（位向量、算术、数组、未解释函数），即 DPLL(T) 架构。Z3（2008）之前，SMT 是分散的学术原型；Z3 之后，SMT 成为软件验证与硬件验证共用的基础设施。EDA 语境下，SMT 主要服务于带算术/字级语义的验证（如字级 BMC、固件-硬件协同验证），纯门级组合问题仍以 SAT 为主。</p>
+<p><strong>为什么 ML 很晚才进来</strong>：求解器的核心是「完备 + 可证」，而神经网络的输出不可证、不可复现解释。ML 能动的只能是求解器内部「不影响正确性、只影响速度」的决策点：下一个分支变量选谁（VSIDS 的替代）、学到的子句留谁删谁、重启何时触发、以及「这道题交给哪个求解器」。这一定位决定了后面三节的叙事：ML 在求解器里是「启发式供应商」，不是「求解器替代者」。</p>
+<h3 id="时间线">时间线</h3>
+<p><strong>1960｜Davis–Putnam 程序。</strong> 用归结消元判定命题可满足性（Davis &amp; Putnam, JACM 1960）。奠基性工作；但归结消元内存爆炸，无法实用化——这一失败直接催生了 1962 年的回溯式 DPLL。</p>
+<p><strong>1962｜DPLL 算法。</strong> Davis, Logemann &amp; Loveland 放弃归结消元，改用分裂 + 回溯搜索（&ldquo;A Machine Program for Theorem-Proving&rdquo;, <em>CACM</em> 5(7):394–397, doi:10.1145/368273.368557）。当时只是一个定理证明程序；后来成为此后 40 年几乎所有 SAT 求解器的骨架。2026 年的共识：DPLL 的「判定 + 传播」循环仍在每个 CDCL 求解器里运行。</p>
+<p><strong>1971｜Cook 证明 SAT 是第一个 NP 完全问题</strong>（STOC 1971）。当时的解读是「SAT 本质上难解」；后来的实际结果是：NP 完全≠工业实例难解，CDCL 在百万变量工业实例上 routinely 取胜——理论最坏情况与工业平均情况的分裂，是求解器史的核心张力。</p>
+<p><strong>1986｜BDD。</strong> Bryant 提出 OBDD 规范表示与高效操作算法（<em>IEEE Trans. Computers</em>, C-35(8):677–691, 1986-08；原文 <a href="http://aima.eecs.berkeley.edu/~russell/classes/cs289/f04/readings/Bryant:1986.pdf%EF%BC%89%E3%80%82%E5%BD%93%E6%97%B6%E5%A3%B0%E7%A7%B0">http://aima.eecs.berkeley.edu/~russell/classes/cs289/f04/readings/Bryant:1986.pdf）。当时声称</a> BDD 使大量 CAD 任务可表为布尔函数操作；后来共识：BDD 在 1990 年代形式验证中大放异彩，但变量序与规模爆炸使其在 2000 年后让位于 SAT，退守专用场景。</p>
+<p><strong>1992｜GSAT 与首届 SAT 竞赛。</strong> GSAT 随机局部搜索进入 SAT（Selman, Levesque &amp; Mitchell, AAAI 1992）；同年首届 SAT 竞赛（DIMACS challenge）。GSAT 证明了「不完备也可以很有用」；竞赛则埋下了此后三十年「公开基准 + 同台比较」的制度种子。来源：<a href="https://froleyks.de/assets/pdf/Biere%20et%20al.%20-%202023%20-%20The%20SAT%20museum.pdf">https://froleyks.de/assets/pdf/Biere%20et%20al.%20-%202023%20-%20The%20SAT%20museum.pdf</a></p>
+<p><strong>1994｜WalkSAT。</strong> GSAT + 随机游走噪声（Selman, Kautz &amp; Cohen, &ldquo;Local Search Strategies for Satisfiability Testing&rdquo;, AAAI-94）。当时声称随机游走显著提升鲁棒性；后来成为 SLS 求解器的基准架构，至今仍是 SATzilla 等组合里的 SAT 实例专家。</p>
+<p><strong>1996｜GRASP 与 CDCL 诞生。</strong> Marques-Silva &amp; Sakallah 提出冲突驱动子句学习与非时序回溯（ICCAD 1996, pp. 220–227；技术报告 CSE-TR-292-96，1996-04-10：<a href="http://www.cs.cmu.edu/%7Emtschant/15414-f07/resources/CSE-TR-292-96.pdf">http://www.cs.cmu.edu/%7Emtschant/15414-f07/resources/CSE-TR-292-96.pdf</a> ；期刊版 IEEE Trans. Computers 48(5):506–521, 1999）。当时是「又一个搜索框架」；后来被公认为现代 SAT 求解器的最大突破。Bayardo &amp; Schrag 的 RelSAT（AAAI 1997）独立提出了类似的冲突驱动学习。</p>
+<p><strong>2001｜Chaff / zChaff。</strong> 二监视字面量（2WL）+ VSIDS 启发式，求解器工程化（Moskewicz, Madigan, Zhao, Zhang &amp; Malik, &ldquo;Chaff: Engineering an Efficient SAT Solver&rdquo;, DAC 2001）。当时声称工程优化带来数量级加速；后来共识：2WL 与 VSIDS 是 CDCL 从「能跑」到「工业可用」的关键一跃，至今仍在 Kissat/CaDiCaL 中服役。</p>
+<p><strong>2002｜SAT Competition 常规系列启动</strong>（Le Berre &amp; Simon），年度竞赛制度化。竞赛使求解器进步变得可度量、可复现；副作用是「过拟合竞赛基准」的质疑长期存在。</p>
+<p><strong>2003｜MiniSat。</strong> Eén &amp; Sörensson 发布不到千行、可读可改的 CDCL 求解器，引入增量求解（&ldquo;An Extensible SAT-solver&rdquo;, SAT 2003）。当时定位是「教学型极简求解器」；后来成为全世界改求解器的起点：Glucose、CryptoMiniSat 均派生于 MiniSat，ABC 等工具内嵌其变体。MiniSat 的真正贡献是「可 hack 性」。</p>
+<p><strong>2005｜SMT-COMP 首届</strong>（CAV 2005 卫星会议）；SMT-LIB 倡议始于 2003（SMT-COMP 2025 介绍页 <a href="https://smt-comp.github.io/2025/introduction/">https://smt-comp.github.io/2025/introduction/</a> ；SMT-LIB 基准库 2025 年版含 495,180 条基准）。竞赛推动各家 SMT 求解器采用统一 SMT-LIB 输入格式；2007–2012 年竞赛结果因服务器迁移丢失，后由斯坦福团队以 SQLite 数据库抢救性归档（TACAS 2026 论文）。</p>
+<p><strong>2007–2008｜Z3。</strong> 首个外部发布 2007-09，TACAS 2008 论文；SMT-COMP'07 获 4 项第一、7 项第二（de Moura &amp; Bjørner, &ldquo;Z3: An Efficient SMT Solver&rdquo;, TACAS 2008, LNCS 4963, pp. 337–340；<a href="https://www.microsoft.com/en-us/research/publication/z3-an-efficient-smt-solver/">https://www.microsoft.com/en-us/research/publication/z3-an-efficient-smt-solver/</a> ；<a href="https://doi.org/10.1007/978-3-540-78800-3_24%EF%BC%89%E3%80%82%E5%BD%93%E6%97%B6%E5%A3%B0%E7%A7%B0%E3%80%8C%E6%96%B0%E7%9A%84%E9%AB%98%E6%95%88">https://doi.org/10.1007/978-3-540-78800-3_24）。当时声称「新的高效</a> SMT 求解器」；后来共识：Z3 成为部署最广的 SMT 求解器，2015 年初以 MIT 协议开源，获 2015 年 ACM SIGPLAN 编程语言软件奖、2018 年 ETAPS Test of Time 奖，作者获 2019 年 Herbrand 奖。Z3 的 DPLL(T) + 模型驱动理论组合架构成为 SMT 事实标准。</p>
+<p><strong>2008｜SATzilla。</strong> 首个用机器学习做「逐实例求解器选择」的组合系统（Xu, Hutter, Hoos &amp; Leyton-Brown, &ldquo;SATzilla: Portfolio-based Algorithm Selection for SAT&rdquo;, <em>JAIR</em> 32:565–606, 2008；<a href="https://www.jair.org/index.php/jair/article/view/10556%EF%BC%89%E3%80%82%E5%BD%93%E6%97%B6%E5%A3%B0%E7%A7%B0%E3%80%8C%E6%8C%89%E5%AE%9E%E4%BE%8B%E9%80%89%E6%B1%82%E8%A7%A3%E5%99%A8%E4%BC%98%E4%BA%8E%E5%9B%BA%E5%AE%9A%E9%80%89%E4%B8%80%E4%B8%AA%E3%80%8D%EF%BC%9B%E5%90%8E%E6%9D%A5%E5%85%B1%E8%AF%86%EF%BC%9ASATzilla07">https://www.jair.org/index.php/jair/article/view/10556）。当时声称「按实例选求解器优于固定选一个」；后来共识：SATzilla07</a> 在 2007 年 SAT Competition 独立验证获 3 金 1 银 1 铜，2009 年版包揽三大赛道金牌。这是 ML 第一次在求解器顶级竞赛中以「选择者」身份夺冠——注意：赢的是组合策略，不是单个求解器。</p>
+<p><strong>2009｜Glucose 与 CryptoMiniSat 同年出现。</strong> Glucose（LBD/胶水子句，Audemard &amp; Simon，基于 MiniSat；源码 <a href="https://raw.githubusercontent.com/audemard/glucose/fbf47723e7f2f03847bef3418e9a3df90dacc34b/core/Solver.cc">https://raw.githubusercontent.com/audemard/glucose/fbf47723e7f2f03847bef3418e9a3df90dacc34b/core/Solver.cc</a> ）；CryptoMiniSat（XOR 子句，2010 年赢得 SAT Competition）。Glucose 的 LBD 质量度量成为此后所有 CDCL 求解器子句数据库管理的标准；CryptoMiniSat 的 XOR 处理则服务于密码分析与逻辑锁定攻击等特殊实例。</p>
+<p><strong>2015｜SAT 攻击终结第一代逻辑锁定</strong>（求解器能力外溢到硬件安全；Subramanyan et al., &ldquo;Evaluating the Security of Logic Encryption Algorithms&rdquo;, DAC 2015）。当时证明「所有已有的逻辑加密都可被 SAT 攻击攻破」；后来共识：催生 SARLock、SFLL 等抗 SAT 锁定方案与 SMT 攻击，攻防至今未收敛。本节点只记求解器一侧。</p>
+<p><strong>2016｜Boolean Pythagorean Triples。</strong> 200 TB 的 DRAT 证明，求解器算力展示（Heule, Kullmann &amp; Marek, SAT 2016）。当时是「最大规模的数学证明」；后来成为 DRAT 证明格式与可验证 UNSAT 的标杆案例：求解器可以错，但证明可以被独立 checker 复核。</p>
+<p><strong>2018｜NeuroSAT。</strong> 首个用图神经网络「学出」SAT 求解行为的工作（Selsam, Lamm, Bünz, Liang, de Moura &amp; Dill, &ldquo;Learning a SAT Solver from Single-Bit Supervision&rdquo;, arXiv:1802.03685，2018-02；ICLR 2019 正式发表；<a href="https://arxiv.org/abs/1802.03685%EF%BC%89%E3%80%82%E5%BD%93%E6%97%B6%E5%A3%B0%E7%A7%B0%EF%BC%9A%E5%8F%AA%E7%94%A8%E3%80%8C%E5%8F%AF%E6%BB%A1%E8%B6%B3/%E4%B8%8D%E5%8F%AF%E6%BB%A1%E8%B6%B3%E3%80%8D%E5%8D%95%E6%AF%94%E7%89%B9%E7%9B%91%E7%9D%A3%E8%AE%AD%E7%BB%83%E5%88%86%E7%B1%BB%E5%99%A8%EF%BC%8C%E7%BD%91%E7%BB%9C%E5%8D%B4%E8%87%AA%E5%8F%91%E5%AD%A6%E4%BC%9A%E6%B1%82%E8%A7%A3%EF%BC%8CSR(40)">https://arxiv.org/abs/1802.03685）。当时声称：只用「可满足/不可满足」单比特监督训练分类器，网络却自发学会求解，SR(40)</a> 上可满足实例 73% 猜对、70% 可解码出满足赋值，且能泛化到比训练更大、更难的实例与图着色等新分布。作者原文同时明确：「not competitive with state-of-the-art SAT solvers」。后来共识：概念突破、实用未兑现——NeuroSAT 是「神经求解器」路线的起点与天花板参照物。</p>
+<p><strong>2019｜学习分支（Gasse 等）。</strong> GCNN 模仿强分支，首次在 MILP 上跑赢 SOTA 求解器内置规则（Gasse, Chételat, Ferroni, Charlin &amp; Lodi, &ldquo;Exact Combinatorial Optimization with Graph Convolutional Neural Networks&rdquo;, NeurIPS 2019；<a href="https://arxiv.org/abs/1906.01629">https://arxiv.org/abs/1906.01629</a> ；代码 <a href="https://github.com/ds4dm/learn2branch%EF%BC%89%E3%80%82%E5%BD%93%E6%97%B6%E5%A3%B0%E7%A7%B0%EF%BC%9A%E5%9C%A8%E9%9B%86%E5%90%88%E8%A6%86%E7%9B%96%E3%80%81%E7%BB%84%E5%90%88%E6%8B%8D%E5%8D%96%E3%80%81%E8%AE%BE%E6%96%BD%E9%80%89%E5%9D%80%E3%80%81%E6%9C%80%E5%A4%A7%E7%8B%AC%E7%AB%8B%E9%9B%86%E5%9B%9B%E7%B1%BB">https://github.com/ds4dm/learn2branch）。当时声称：在集合覆盖、组合拍卖、设施选址、最大独立集四类</a> NP 难问题上，学到的分支策略「首次在大型问题上优于 SOTA 求解器（SCIP）中专家设计的分支规则」，且泛化到比训练大得多的实例。后来共识：该路线成为「ML 引导分支」的标准范式（Ecole/DGL 工具链），但评估限于合成 MILP 基准，EDA 布局布线级 ILP 实例上的迁移未见系统验证。</p>
+<p><strong>2020｜Kissat 问世并赢得 SAT Competition 2020 主赛道第一</strong>（Biere, Fazekas, Fleury &amp; Heisinger, &ldquo;CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling Entering the SAT Competition 2020&rdquo;, Proc. SAT Competition 2020, pp. 50–53；<a href="https://fmv.jku.at/kissat/%EF%BC%89%E3%80%82Kissat">https://fmv.jku.at/kissat/）。Kissat</a> 是 CaDiCaL 的 C 语言精简重实现，靠内存布局优化（内联二元子句、紧凑 watcher 栈）取胜；后来共识：Kissat 在 2024 年包揽主赛道全部三项第一，成为当代 CDCL 性能标杆。</p>
+<p><strong>2022｜cvc5 系统论文</strong>（TACAS 2022）：CVC4 代码基上的新一代工业级 SMT 求解器（Barbosa et al., &ldquo;cvc5: A Versatile and Industrial-Strength SMT Solver&rdquo;, TACAS 2022, LNCS 13243, pp. 415–442）。cvc5 在 SMT-LIB 全库评估中求解数最多（作者自评，与 CVC4/Z3 同条件对比）；后来共识：cvc5 1.3.0 成为 SMT-COMP 2025 参赛分支，是 Z3 之外最活跃的开源 SMT 引擎。</p>
+<p><strong>2024｜AutoSAT。</strong> 首个用 LLM 自动优化 CDCL 求解器启发式的工作（Sun et al., &ldquo;AutoSAT: Automatically Optimize SAT Solvers via Large Language Models&rdquo;, arXiv:2402.10705，2024-02-16，v3 修订 2024-11-13；<a href="https://arxiv.org/abs/2402.10705%EF%BC%89%E3%80%82%E4%BD%9C%E8%80%85%E8%87%AA%E8%AF%84%EF%BC%9A%E5%9C%A8%E8%BD%BB%E9%87%8F">https://arxiv.org/abs/2402.10705）。作者自评：在轻量</a> CDCL 求解器 EasySAT（约 Kissat 体量的 1/50）上，AutoSAT 优化版在 12 个数据集中的 9 个上优于 MiniSat、4 个上超过 Kissat。注意：这是「LLM 改轻量求解器启发式」的首证，不是「LLM 打败 Kissat 本体」；评估数据集与统计口径均为作者自选。</p>
+<p><strong>2025｜AE-Kissat-MAB 夺得 SAT Competition 2025 主赛道冠军。</strong> LLM 演化的求解器首次统治顶级 SAT 竞赛（据 AESAT 论文摘要与 CaDiCaL 3.0 系统描述，SAT 2026，<a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol377-sat2026/html/LIPIcs.SAT.2026.40/LIPIcs.SAT.2026.40.html">https://drops.dagstuhl.de/storage/00lipics/lipics-vol377-sat2026/html/LIPIcs.SAT.2026.40/LIPIcs.SAT.2026.40.html</a> ，其中称 &ldquo;AE Kissat MAB sc2025&rdquo; 为 2025 年优胜者）。当时（2025 年竞赛现场）的结果是 Kissat 的一个 LLM 演化变体夺冠；后来由 AESAT 论文确认为 LLM 启发式演化框架的产物。这是本线 2024–2026 年最硬的节点。</p>
+<p><strong>2025–2026｜AESAT（IJCAI-26）与 LLM agent 调 SMT 求解器配置（arXiv:2611.20484）。</strong> AESAT: &ldquo;Bridging LLMs and SAT Solving: Automated Evolution of High-Performance Heuristics&rdquo;, Proc. IJCAI-26（<a href="https://www.ijcai.org/proceedings/2026/0257.pdf%EF%BC%89%EF%BC%9BAgent-Guided">https://www.ijcai.org/proceedings/2026/0257.pdf）；Agent-Guided</a> SMT Tuning: Wang et al., arXiv:2611.20484，提交 2026-11-16（<a href="https://arxiv.org/abs/2611.20484%EF%BC%89%E3%80%82AESAT">https://arxiv.org/abs/2611.20484）。AESAT</a> 摘要自称「LLM 增强求解器首次统治世界顶级 SAT 竞赛」；SMT 调参工作自称 9 周、4,545 次提议调 cvc5，测试集几何平均增益 7.8%（2026 年基准）/6.8%（2025 年基准）。两者均为作者自评预印本/刚发表论文，第三方复现尚未出现（截至 2026-12-01）。</p>
+<h3 id="研究方法与技术对比">研究方法与技术对比</h3>
+<p><strong>ML 进入求解器的四种位置（按「离裁决核心的距离」排序）：</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>位置</th>
+					<th>代表工作</th>
+					<th>ML 角色</th>
+					<th>是否影响正确性</th>
+					<th>评估基准</th>
+					<th>局限</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>求解器选择/组合</td>
+					<td>SATzilla（2008）</td>
+					<td>回归模型预测每个候选求解器在该实例上的运行表现，逐实例选最优</td>
+					<td>否（任一候选求解器本身完备）</td>
+					<td>SAT Competition 实例集；2007 年竞赛 3 金 1 银 1 铜（独立验证）</td>
+					<td>特征计算本身耗时（大工业实例上曾达数十秒）；模型需随求解器换代重训</td>
+			</tr>
+			<tr>
+					<td>分支变量选择</td>
+					<td>Khalil 等（2016，AAAI）→ Gasse 等（NeurIPS 2019）</td>
+					<td>GCNN 模仿强分支（strong branching）专家规则，在 MILP 的变量-约束二分图上做节点分类</td>
+					<td>否（分支选谁都不破坏 B&amp;B 完备性）</td>
+					<td>集合覆盖/组合拍卖/设施选址/最大独立集；与 SCIP 默认混合分支规则对比</td>
+					<td>合成基准；GNN 推理开销在小实例上可能抵消分支收益；EDA 级 ILP 实例迁移未验证</td>
+			</tr>
+			<tr>
+					<td>启发式/参数演化</td>
+					<td>AutoSAT（2024）、SolSearch（2025-02）、AESAT（2025–2026）、Agent-Guided SMT Tuning（2026-11）</td>
+					<td>LLM 生成/改写启发式代码或调参，确定性 harness 实测筛选</td>
+					<td>否（改的是启发式代码，求解器仍完备；调参亦然）</td>
+					<td>SAT Competition 基准、SMT-COMP ModelValidation 基准；AESAT 的 AE-Kissat-MAB 赢 2025 主赛道</td>
+					<td>评估多为作者自选数据集；LLM 生成代码的可解释性与可维护性存疑；存在「过拟合竞赛基准」的风险</td>
+			</tr>
+			<tr>
+					<td>端到端神经求解</td>
+					<td>NeuroSAT（2018）及后续 NeuroUNSAT、DeepSAT 等</td>
+					<td>MPNN 直接对 CNF 图做消息传递，输出 SAT/UNSAT 判定与满足赋值</td>
+					<td><strong>是</strong>（无完备性保证、无证明；UNSAT 判定不可信）</td>
+					<td>随机 SAT（SR(10,40) 等）、图着色/团/支配集/点覆盖编码</td>
+					<td>作者自认不敌 SOTA；仅在小规模随机实例上验证；工业 CNF 规模下未见可用报告</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>评估指标与口径提醒</strong>：SAT 领域标准指标是 PAR-2（惩罚平均运行时间，超时按 2× 计）与「限时内求解实例数」，均须注明超时（如 SAT Competition 主赛道常用 5000 秒）与硬件。NeuroSAT 类工作报告的是「分类准确率/可解码率」，与 PAR-2 <strong>不可横比</strong>；Gasse 类工作报告的是「相对 SCIP 的求解时间/节点数」，与 SATzilla 的「奖牌数」也不可横比。凡跨工作比较数字而未统一基准、超时、硬件的，一律按无效处理。</p>
+<p><strong>三条路线的「当时声称 vs 后来共识」对照：</strong></p>
+<ul>
+<li><strong>神经求解器</strong>：2018 年的惊人之处是「单比特监督学出求解行为」，不是性能。八年后（截至 2026-12-01）的共识是：神经求解器仍是研究演示，没有任何一款进入 SAT Competition 主赛道或 EDA 工具链。它的遗产在方法论（CNF 图表示、消息传递）而非产品。</li>
+<li><strong>学习分支</strong>：2019 年的「首次跑赢专家规则」在 MILP 社区站住了（后续 Ecole、RL 分支等工作沿用同一范式），但「跑赢」的前提是「在 SCIP 里换掉分支规则」——求解器其余部分仍是经典算法。共识：这是 ML 在求解器里最扎实的落点，但收益天花板受 GNN 推理开销制约。</li>
+<li><strong>LLM 演化启发式</strong>：2024 年 AutoSAT 还是「轻量求解器上的首证」，2025 年 AESAT 的 AE-Kissat-MAB 已直接赢下 SAT Competition 主赛道。共识尚未形成：这是范式转移（「LLM 写启发式」成为求解器开发新常态），还是一次「竞赛过拟合 + 强基线 Kissat」的偶然，需要 2026 年竞赛（已有 CaDiCaL 3.0 等回应）与第三方复现来裁决。</li>
+</ul>
+<h3 id="商业产品与工具进展">商业产品与工具进展</h3>
+<p><strong>求解器在商业 EDA 里的存在方式是「内嵌引擎」，不是「独立产品」</strong>。三大厂商均不单独售卖 SAT/SMT 求解器，也不公开其形式验证工具内部用的是哪一款开源求解器（或自研变体）。以下按可核实程度分层写：</p>
+<ul>
+<li><strong>逻辑综合与等价性检查（可核实）</strong>：Berkeley ABC 是开源参照：AIG 表示 + 内嵌 SAT 求解器（MiniSat 派生）做 <code>cec</code>/<code>dsec</code> 等价性检查与 <code>&amp;sat</code> 系列命令；ABC 被收入 SPEC CPU 2026 基准（<a href="http://729.abc">729.abc</a>_r），其官方描述确认 ABC 可在一分钟内优化/映射 10 万门级工业电路。商业综合工具（Design Compiler、Genus 等）的等价性检查与 LEC（Formality、Conformal）走同一技术路线（SAT/BDD 混合引擎），但内部求解器选型不公开——本处只记「引擎角色」，不展开厂商内部实现。</li>
+<li><strong>形式验证</strong>：BMC（1999 年 SAT-BMC 起源）把有界模型检查归约为 SAT；JasperGold、VC Formal、Questa Formal 等工具的 SAT/SMT 引擎是其核心。「模型负责猜、检查器负责判」；检查器一侧的求解器在 2020 年后随 Kissat/CaDiCaL 的竞赛进步而持续换代，但厂商换代节奏不公开。</li>
+<li><strong>布局布线的约束求解（部分可核实）</strong>：Google OR-Tools 的 CP-SAT 求解器（SAT 引擎 + 懒子句生成 + 单纯形松弛 + 并行组合，2017 年 MiniZinc Challenge 首秀即多枚金牌）是「SAT 引擎做优化求解」的标杆实现；在芯片领域，CP-SAT/ILP 更多出现在学术界的宏布局、布线建模与 PCB 布线中，商用 P&amp;R 工具（Innovus、Fusion Compiler）内部是否用 CP-SAT/ILP 做核心优化<strong>无公开来源</strong>，不作断言。</li>
+<li><strong>硬件安全</strong>：SAT 攻击（2015）之后，逻辑锁定防御与攻击的军备竞赛本质上是「求解器能力」的军备竞赛；2024 年 DAC 仍有 SAT 攻击变体论文。商业上无独立的「SAT 攻击产品」，相关能力内嵌于安全评估流程。</li>
+<li><strong>商用求解器本体</strong>：值得注意的是，SAT/SMT 求解器本身几乎没有成功的商业化产品——Z3、cvc5、Kissat、MiniSat 全部开源免费。商业价值全部体现在「内嵌进 EDA/验证工具」之后。这是求解器线与 <a href="http://DSO.ai/Cerebrus">DSO.ai/Cerebrus</a> 等 AI EDA 产品线的根本不同：<strong>求解器是公共基础设施，产品化发生在它的上层</strong>。</li>
+</ul>
+<h3 id="开源与实践路线">开源与实践路线</h3>
+<p><strong>可下载的求解器（均为开源）：</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>求解器</th>
+					<th>类型</th>
+					<th>获取</th>
+					<th>备注</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>MiniSat</td>
+					<td>SAT（CDCL）</td>
+					<td>官方仓库（Eén &amp; Sörensson）</td>
+					<td>学习 CDCL 的最佳起点；ABC 内嵌其变体</td>
+			</tr>
+			<tr>
+					<td>Glucose 4.1</td>
+					<td>SAT（CDCL + LBD）</td>
+					<td><a href="https://raw.githubusercontent.com/audemard/glucose/">https://raw.githubusercontent.com/audemard/glucose/</a> （源码，MIT 协议；并行版参赛受限）</td>
+					<td>子句质量管理的标准实现</td>
+			</tr>
+			<tr>
+					<td>CryptoMiniSat</td>
+					<td>SAT（CDCL + XOR）</td>
+					<td>官方仓库</td>
+					<td>密码分析与逻辑锁定攻击常用</td>
+			</tr>
+			<tr>
+					<td>CaDiCaL 3.0 / Kissat</td>
+					<td>SAT（CDCL）</td>
+					<td>Kissat：<a href="https://github.com/arminbiere/kissat">https://github.com/arminbiere/kissat</a> （MIT）；CaDiCaL 3.0 系统描述见 SAT 2026</td>
+					<td>当代性能标杆；Kissat 2024 年包揽 SAT Competition 主赛道三金</td>
+			</tr>
+			<tr>
+					<td>Z3</td>
+					<td>SMT（DPLL(T)）</td>
+					<td>微软研究院项目页 <a href="https://www.microsoft.com/en-us/research/publication/z3-an-efficient-smt-solver/">https://www.microsoft.com/en-us/research/publication/z3-an-efficient-smt-solver/</a> ；MIT 协议开源（2015 年初）</td>
+					<td>部署最广的 SMT 求解器；Python API（z3-solver）最易上手</td>
+			</tr>
+			<tr>
+					<td>cvc5 1.3.0</td>
+					<td>SMT（CDCL(T)）</td>
+					<td><a href="https://github.com/cvc5/cvc5">https://github.com/cvc5/cvc5</a> （SMT-COMP 2025 分支即 1.3.0）</td>
+					<td>支持全部 SMT-LIB 标准理论；SMT-COMP 2025 全赛道参赛</td>
+			</tr>
+			<tr>
+					<td>OR-Tools CP-SAT</td>
+					<td>CP-SAT（SAT + CP + LP）</td>
+					<td><a href="https://github.com/google/or-Tools">https://github.com/google/or-Tools</a> （Apache 2.0）</td>
+					<td>布局布线/调度类整数优化建模的首选开源入口</td>
+			</tr>
+			<tr>
+					<td>learn2branch</td>
+					<td>学习分支（Gasse 2019）</td>
+					<td><a href="https://github.com/ds4dm/learn2branch">https://github.com/ds4dm/learn2branch</a></td>
+					<td>复现 ML 引导 MILP 分支的官方代码</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>基准与数据</strong>：DIMACS CNF 格式（事实标准输入格式）、SMT-LIB 基准库（2025 年版 495,180 条）、SAT Competition 历年基准与求解器描述集。ABC 的 IWLS/EPFL 基准套件可作 EDA 侧的等价性检查输入。</p>
+<p><strong>最小验证实验（建议、未运行）</strong>：</p>
+<ol>
+<li>安装 Kissat 与 Z3（<code>apt/brew</code> 或从源码编译，均 MIT 协议）；</li>
+<li>取 ISCAS'85 c6288（8×8 乘法器，EPFL/IWLS 基准可得）做两件事：(a) 用 ABC <code>cec</code> 对综合前/后网表做等价性检查，观察求解器调用耗时；(b) 把 c6288 编码为 CNF（ABC <code>write_cnf</code>）后分别用 Kissat 与 MiniSat 求解，对比 PAR-2 口径下的运行时间；</li>
+<li>用 Z3 Python API 写一个 20 行以内的字级 BMC 小实验（如 4 位计数器 10 步内可达性），体会 SMT 相对纯 SAT 的表达力差异；</li>
+<li>（进阶）跑通 learn2branch 在集合覆盖小实例上的训练-评估，复现「GCNN 分支 vs SCIP 默认分支」的节点数对比——注意：此为作者自选基准，结论不可外推到 EDA 实例。</li>
+</ol>
+<p>以上均为建议，未实际运行；运行结果应以「实验记录」而非「论文数字」为准。</p>
+<h3 id="工程判断与待追踪问题">工程判断与待追踪问题</h3>
+<p><strong>工程判断</strong>：</p>
+<ol>
+<li><strong>求解器选型清单（给芯片团队）</strong>：门级等价性/BMC 优先 Kissat 或 CaDiCaL（当代竞赛标杆，且支持增量求解与证明输出）；字级/算术验证优先 Z3 或 cvc5（理论覆盖最全、Python API 最成熟）；整数优化建模优先 CP-SAT（SAT+CP+LP 三合一，并行组合开箱即用）；教学与改造优先 MiniSat（代码量最小、可读性最高）。不要为「神经求解器」分配工程预算——截至 2026-12-01，它没有可部署的形态。</li>
+<li><strong>2025 年 LLM 夺冠的正确解读</strong>：AE-Kissat-MAB 赢的是「启发式演化」，不是「LLM 求解」。它的工程含义是：求解器的启发式调参工作可以部分自动化，调参成本下降；不是「以后不用求解器了」。恰恰相反，它强化了 Kissat 这类经典求解器的地位——LLM 演化需要一个强基线才能演化。</li>
+<li><strong>「ML 做参谋、求解器做裁判」在本线是最硬的版本</strong>：在布局布线线这句话是经验总结，在求解器线它是数学要求——UNSAT 结论必须附带可独立复核的证明（DRAT/LRAT），ML 模型给不出证明，就永远当不了裁判。任何声称「神经网络替代 SAT 求解器」的产品或论文，都应先问一句：UNSAT 时证明在哪里？</li>
+<li><strong>竞赛是求解器唯一的硬通货</strong>：评估求解器只认三样东西——SAT Competition / SMT-COMP 的官方成绩、同一硬件与超时下的 PAR-2、以及证明可复核性。厂商声称、论文自选数据集、单实例 anecdote，一律按弱证据处理。</li>
+</ol>
+<p><strong>待追踪问题</strong>：</p>
+<ul>
+<li>AESAT/AE-Kissat-MAB 的第三方复现与 2026 年 SAT Competition 结果：LLM 演化是范式转移还是竞赛过拟合？（2026 年竞赛已有 CaDiCaL 3.0 等回应，待官方成绩发布后复核。）</li>
+<li>Agent-Guided SMT Tuning（arXiv:2611.20484，2026-11-16 预印本）：LLM agent 调 cvc5 配置的 7.8%/6.8% 几何平均增益能否在 SMT-COMP 2026 官方配置下复现？同行评议状态待追踪。</li>
+<li>Gasse 路线向 EDA 级 ILP 实例的迁移：布局布线、PDN decap 分配等真实 ILP 规模下，GCNN 分支是否仍优于 SCIP/CP-SAT 内置规则？目前无系统验证。</li>
+<li>神经-符号结合的下一形态：LLM 生成 SMT-LIB 约束 + Z3/cvc5 求解的 agent 模式（如 2023 年 CEGIS+LLM+Z3 工作）在 EDA 验证任务上的落地案例，截至 2026-12-01 仍停留在规划/程序综合个案，未见芯片验证级部署。</li>
+<li>证明格式演进：DRAT 之后，LRAT/LRAT-style 证明在 CaDiCaL 3.0 中的落地情况，以及形式验证工具链对证明复核的实际采纳率。</li>
+</ul>
+<h3 id="说明">说明</h3>
+<ul>
+<li>历史年份跨度约 1960–2026；状态核验日期为 2026-12-01。核心结论与时间线以一手/官方来源为准：Davis, Logemann &amp; Loveland 1962（CACM 论文）；Bryant 1986（IEEE Trans. Computers 原文）；Marques-Silva &amp; Sakallah 1996（ICCAD 论文与 CMU 技术报告 CSE-TR-292-96）；Moskewicz 等 DAC 2001（经 Waterloo 课程讲义与 SAT Museum 论文转述）；Eén &amp; Sörensson SAT 2003（经 SAT Museum 论文与 MiniSat 版权头核验）；de Moura &amp; Bjørner TACAS 2008（微软研究院项目页与 Springer 章节）；Xu 等 JAIR 2008（<a href="https://www.jair.org/index.php/jair/article/view/10556%EF%BC%89%EF%BC%9BSelsam">https://www.jair.org/index.php/jair/article/view/10556）；Selsam</a> 等 arXiv:1802.03685（2018-02，ICLR 2019）；Gasse 等 NeurIPS 2019（<a href="https://arxiv.org/abs/1906.01629%EF%BC%89%EF%BC%9BBiere">https://arxiv.org/abs/1906.01629）；Biere</a> 等 SAT Competition 2020/2024/2025 系统描述（<a href="https://fmv.jku.at/kissat/">https://fmv.jku.at/kissat/</a> 与 <a href="https://cca.informatik.uni-freiburg.de/sat24medals/%EF%BC%89%EF%BC%9Bcvc5">https://cca.informatik.uni-freiburg.de/sat24medals/）；cvc5</a> TACAS 2022 系统论文；Sun 等 arXiv:2402.10705（AutoSAT，2024-02-16）；AESAT，IJCAI-26（<a href="https://www.ijcai.org/proceedings/2026/0257.pdf%EF%BC%89%EF%BC%9BWang">https://www.ijcai.org/proceedings/2026/0257.pdf）；Wang</a> 等 arXiv:2611.20484（2026-11-16）；SMT-COMP 2025 介绍页（<a href="https://smt-comp.github.io/2025/introduction/%EF%BC%89%EF%BC%9BSMT-LIB">https://smt-comp.github.io/2025/introduction/）；SMT-LIB</a> 基准库 2025 年版数据；SAT Museum 论文 Biere &amp; Heule 等，PoS 2023（<a href="https://froleyks.de/assets/pdf/Biere%20et%20al.%20-%202023%20-%20The%20SAT%20museum.pdf%EF%BC%89%E3%80%82">https://froleyks.de/assets/pdf/Biere%20et%20al.%20-%202023%20-%20The%20SAT%20museum.pdf）。</a></li>
+<li>证据类型：多数为会议/期刊论文与竞赛官方记录（一手）；Bryant 1986、GRASP 技术报告、Z3 论文为原文或官方项目页；Chaff 2001、SAT 攻击 2015、Boolean Pythagorean Triples 2016 经课程讲义/综述/后续论文引用核验；AESAT 与 Agent-Guided SMT Tuning 为刚发表/预印本，结论为作者自评，无第三方复现。</li>
+<li>缺口：Chaff（DAC 2001）原文未逐项打开，2WL/VSIDS 的细节描述引自 Waterloo 讲义与二手综述；Boolector 首发年份未确认（仅知其为 2009 年前后、后继者为 Bitwuzla），CaDiCaL 首次发布精确年份未确认（仅确认 2018 年首次参加 SAT Competition）；MiniSat/Glucose/CryptoMiniSat/Z3/cvc5 各仓库的当前 release 号与最后提交时间未逐项核对（Z3 除外：开源协议与奖项已核实）；商业 EDA 工具内部求解器选型（Design Compiler/Genus/Innovus/Fusion Compiler/Formality/Conformal/JasperGold/VC Formal）无公开一手来源，只写「引擎角色」，未断言具体求解器；Boolean Pythagorean Triples（2016）年份据 SAT 2016 会议记录，200 TB 证明规模引自二手综述；AutoSAT/AESAT/SolSearch/Agent-Guided SMT Tuning 的实验数字均为作者自评、自选数据集，未见第三方复现，AESAT「首次统治顶级 SAT 竞赛」的表述为论文摘要原话，独立验证仅限竞赛官方成绩本身；MaxSAT、QBF、#SAT、MUS 枚举等求解器近亲未系统展开，IPASIR 增量接口年份未确认，未写入时间线；最小验证实验为建议、未运行，Gasse 路线在 EDA 级 ILP 实例上的表现无公开验证。</li>
+<li>本回顾覆盖至 2026-12-01；SAT Competition 2026 官方成绩与 SMT-COMP 2026 结果发布后需复核待追踪问题中的两项。</li>
+</ul>
+
+  
+</article>
+</main>
+</div></body>
+</html>

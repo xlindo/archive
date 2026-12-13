@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI × EDA 日报｜2026-11-06 · 归档</title>
+<link rel="stylesheet" href="/archive/style.css">
+<script src="/archive/theme.js"></script>
+</head>
+<body><div class="shell">
+<header>
+  <a href="https://xlindo.com/">返回 xlindo.com</a>
+  
+  <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+    <span class="theme-icon sun" aria-hidden="true">☀︎</span>
+  </button>
+</header>
+<main>
+
+
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#要点">要点</a></li>
+    <li><a href="#产业动态">产业动态</a>
+      <ul>
+        <li><a href="#synopsys-高管访谈autopilot-处编排式-agent阶段全流程自主未来数年内成形">Synopsys 高管访谈：Autopilot 处「编排式 agent」阶段，全流程自主「未来数年内成形」</a></li>
+        <li><a href="#欧盟委员会正式启动欧洲芯片设计平台-eurocdp动员-525-亿欧元">欧盟委员会正式启动欧洲芯片设计平台 EuroCDP，动员 5.25 亿欧元</a></li>
+        <li><a href="#其他动态">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#学术研究">学术研究</a>
+      <ul>
+        <li><a href="#reshpart用反馈重塑谱嵌入的超图划分v1-2026-11-03">RESHPart：用反馈重塑谱嵌入的超图划分（v1 2026-11-03）</a></li>
+        <li><a href="#神经网络-fefet-紧凑建模从实测数据到可用的-spice-模型v1-2026-11-04">神经网络 FeFET 紧凑建模：从实测数据到可用的 SPICE 模型（v1 2026-11-04）</a></li>
+        <li><a href="#其他论文">其他论文</a></li>
+      </ul>
+    </li>
+    <li><a href="#开源生态">开源生态</a>
+      <ul>
+        <li><a href="#正式发布">正式发布</a></li>
+        <li><a href="#重点更新">重点更新</a></li>
+        <li><a href="#其他合并">其他合并</a></li>
+        <li><a href="#持续关注">持续关注</a></li>
+      </ul>
+    </li>
+    <li><a href="#产品与开发者">产品与开发者</a>
+      <ul>
+        <li><a href="#其他动态-1">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#社区热议">社区热议</a>
+      <ul>
+        <li><a href="#其他动态-2">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#本期小结">本期小结</a></li>
+    <li><a href="#历史回顾ai-驱动的时钟树综合与时钟网络优化约-19902026">历史回顾：AI 驱动的时钟树综合与时钟网络优化（约 1990–2026）</a>
+      <ul>
+        <li><a href="#核心结论">核心结论</a></li>
+        <li><a href="#背景传统路线的局限">背景：传统路线的局限</a></li>
+        <li><a href="#时间线">时间线</a></li>
+        <li><a href="#方法对比">方法对比</a></li>
+        <li><a href="#商业落地现状">商业落地现状</a></li>
+        <li><a href="#开源与实践路线">开源与实践路线</a></li>
+        <li><a href="#工程判断与待追踪问题">工程判断与待追踪问题</a></li>
+        <li><a href="#说明">说明</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </details>
+</aside>
+
+<article>
+  <a href="/archive/channels/ai/">返回 AI</a>
+  <div class="meta">
+  
+    <a class="channel" href="/archive/channels/ai/">AI</a>
+  
+  <time datetime="2026-11-06">2026-11-06</time>
+</div>
+
+  <h1>AI × EDA 日报｜2026-11-06</h1>
+  
+  <ul class="tag-list" aria-label="文章标签">
+    <li><a href="/archive/tags/ai--eda/">AI × EDA</a></li><li><a href="/archive/tags/%E6%97%A5%E6%8A%A5/">日报</a></li>
+  </ul>
+
+
+  <p>覆盖时段：2026-11-05 09:00 至 2026-11-06 09:00（北京时间）</p>
+<h2 id="要点">要点</h2>
+<ol>
+<li><strong>学术</strong>：RESHPart/FRESHPart 超图划分（v1 2026-11-03）在 Titan23 基准上相对 hMETIS 平均割减少 13.09%（ε=2%）和 25.21%（ε=20%），超越此前最强已报结果，全部基准在单 GPU 上 120 秒内完成。数字均为作者报告，未经独立复现。<a href="https://arxiv.org/abs/2611.05729">https://arxiv.org/abs/2611.05729</a></li>
+<li><strong>学术</strong>：神经网络紧凑模型用于 28nm FeFET 的 SPICE 仿真（v1 2026-11-04）：无需求导的神经网络训练框架基于实测铁电器件数据建模，已部署于商用 SPICE 软件，可仿真高达 512×512 规模、含寄生效应的存取阵列读写操作。<a href="https://arxiv.org/abs/2611.06127">https://arxiv.org/abs/2611.06127</a></li>
+<li><strong>产业</strong>：Synopsys 高管访谈首次给出 Autopilot 成熟度分期——当前为单域内分工的「编排式 agent」，多域 agent 协调与 AI 统筹整个工程流程「将在未来数年内成形」。Fujitsu 称用其验证 AI agent 后 RTL 代码生成生产力提升 10%–30%，为客户自述，无基准方法与样本说明。</li>
+<li><strong>产业</strong>：欧盟委员会 11 月 4 日正式启动欧洲芯片设计平台 EuroCDP，动员 5.25 亿欧元支持欧洲芯片设计初创——其中 4.4 亿欧元为初创企业补助、8500 万欧元用于平台本身。该金额为动员投资目标，并非已拨付资金。</li>
+<li><strong>开源</strong>：41 项重点合并、8 项其他合并与 2 项正式发布。OpenROAD 13 项、Verilator 10 项、CIRCT 8 项为大头；CIRCT firtool 1.163.0 与 KLayout 0.30.13 正式发布。以下除正式发布外均为已合并、尚未随版本发布的变更。</li>
+<li><strong>覆盖说明</strong>：11 月 6 日新公布的 arXiv 论文截至本期成稿时尚未发布，提交日期落在 11 月 5 日的论文将于下期收录；这不等于当日无新论文。</li>
+</ol>
+<hr>
+<h2 id="产业动态">产业动态</h2>
+<h3 id="synopsys-高管访谈autopilot-处编排式-agent阶段全流程自主未来数年内成形">Synopsys 高管访谈：Autopilot 处「编排式 agent」阶段，全流程自主「未来数年内成形」</h3>
+<p>Synopsys 系统方案战略项目副总裁 Frank Schirrmeister 在接受 The Elec 采访时（2026 年 11 月 5 日）首次给出 Autopilot 成熟度分期：当前为单域内分工的「orchestrated agents」（编排式 agent），例如验证中的规格解读、RTL 生成、测试规划、修 bug 与验证收敛；下一阶段为跨设计、验证与仿真的「multi-domain agents」（多域 agent）；而 AI 统筹整个工程流程「将在未来数年内成形」。他同时把「验证 AI 输出是否准确安全」定义为芯片工程师在 AI 时代的新核心竞争力，即工程师须成为「系统验证者」。</p>
+<p>文中数字均为厂商或客户自述，未经独立验证。NVIDIA 技术驱动的自主验证流程「验证覆盖率 +20%、获得已验证 RTL 的时间最高 50×」，以及 50+ 客户项目、参与方三星、TSMC、Intel、Microsoft、MediaTek，均为 9 月 28 日官方稿口径的重复，并非新数字。唯一较新的具名数据点是 Fujitsu 称用 Synopsys 验证 AI agent 后「RTL 代码生成生产力提升 10%–30%」，为 Fujitsu 自述，无基准方法与样本说明。本条为媒体访谈，非官方新闻稿。</p>
+<p><strong>为什么重要</strong>：这是 Synopsys 官方口径首次把全流程自主设计的时间表明确拉长到数年，对「2026 年底 GA」的期待构成降温信号。对工程团队的实际含义是：验证环节仍是人必须守住的关口，agent 的采用应以可验证的单域任务为先，Fujitsu 的 10%–30% 不宜作为采购依据。</p>
+<p>来源：<a href="https://www.thelec.net/news/articleView.html?idxno=15302">https://www.thelec.net/news/articleView.html?idxno=15302</a></p>
+<h3 id="欧盟委员会正式启动欧洲芯片设计平台-eurocdp动员-525-亿欧元">欧盟委员会正式启动欧洲芯片设计平台 EuroCDP，动员 5.25 亿欧元</h3>
+<p>欧盟委员会 11 月 4 日在布鲁塞尔正式启动欧洲芯片设计平台（EuroCDP），宣布动员 5.25 亿欧元支持欧洲芯片设计初创：其中 4.4 亿欧元为初创企业补助、8500 万欧元用于平台本身。早期初创最高可获 10 万欧元补助，较成熟初创最高 1600 万欧元。平台向初创与中小企业开放设计工具、IP 模块、制造产能与技术支持，属欧盟《芯片法案》框架，由 imec 协调的 12 方联盟开发。Synopsys 已于同日签约经该平台提供 EDA 软件（见 11 月 5 日日报），本次新信息为平台启动本身与资金结构。</p>
+<p>需要留意的是：5.25 亿欧元为「动员投资目标」而非已拨付资金；另有欧洲媒体指出欧委会文件页另列 5 亿欧元公共投资，两数关系未解释；尚无具体获资企业名单。细节据路透社报道，多家媒体口径一致，欧委会官方公告的完整文本仍待核对。</p>
+<p><strong>为什么重要</strong>：对欧洲小团队是真实的工具可及性变化——此前需单独谈判的商用 EDA 流程获得简化入口，降低的是「拿到生产级流程」的门槛，不是流程本身的能力上限。现有设计流程本身无新能力增量；选型时仍需核对覆盖的工艺节点、IP 清单与支持条款，相关协议稿未披露这些细节。</p>
+<p>来源（路透社转载）：<a href="https://wnflsports.com/2026/11/04/europe-to-invest-e525-million-in-chip-startups-to-catch-up-with-us-and-china/">https://wnflsports.com/2026/11/04/europe-to-invest-e525-million-in-chip-startups-to-catch-up-with-us-and-china/</a></p>
+<h3 id="其他动态">其他动态</h3>
+<ul>
+<li><strong>AMD 收购 Taalas 对价披露</strong>：AMD 10-Q 披露收购 Taalas 总价约 29 亿美元（含最高约 14 亿美元或有对价），交易尚未完成、预计 2026 年底交割。Taalas 是 AI 推理芯片公司而非 EDA 厂商，本条为并购价格披露，非 EDA 工具或流程发布。</li>
+<li><strong>Synopsys 以色列技术研讨会</strong>：会后第二天仍无官方稿或回顾发布，延迟发布的回顾仍待追踪。</li>
+<li><strong>GDPx 榜单</strong>：官网目前仅呈现总榜（Claude Opus 5.5 以 12.0% 居首），未见芯片设计分领域的单独分数。</li>
+<li>Cadence、Siemens EDA、NVIDIA、Keysight、Ansys、Altera 本期均无新的一手披露。Mistral × NVIDIA 公开基准、Synopsys Autopilot 正式发布表态、Cadence Maestro 客户反馈、ChipNexus 具名客户与成功率均无新进展；Keysight 在 11 月 10–13 日 electronica 2026 现场是否给 Agentic AI 方案命名、华大九天与奇捷科技股权转让协议签署与交割进展，仍待追踪。</li>
+</ul>
+<hr>
+<h2 id="学术研究">学术研究</h2>
+<p>本期收录 11 月 5 日公布、此前各期未收录的两篇论文，均标注原始提交日期，不作为当日新事件。11 月 6 日新公布的论文截至成稿时尚未发布，提交日期落在 11 月 5 日的论文将于下期优先收录；同批 <a href="http://cs.AI/cs.LG">cs.AI/cs.LG</a> 方向论文仍有待补查部分。以下数字均为作者报告，未经独立复现。</p>
+<h3 id="reshpart用反馈重塑谱嵌入的超图划分v1-2026-11-03">RESHPart：用反馈重塑谱嵌入的超图划分（v1 2026-11-03）</h3>
+<p>超图划分是布局与划分环节的基础算法，直接影响线长与时序。RESHPart 从谱嵌入几何视角重访谱超图划分：分析电路超图与合成超图后，识别出有助于解释投影式划分有效性的射线状嵌入结构，并通过拉普拉斯设计与超边重加权系统性地影响嵌入几何。据此提出的 FRESHPart 框架用几何反馈与搜索反馈重塑谱嵌入，使其更适配投影式划分。</p>
+<p>作者报告在 Titan23 基准上相对 hMETIS 平均割减少 13.09%（ε=2%）与 25.21%（ε=20%），超越此前最强已报结果（12.16% 与 22.53%），全部基准在单 GPU 上 120 秒内完成。对比基线为 hMETIS、Titan23 为公开基准，未见独立复现。</p>
+<p><strong>为什么重要</strong>：若该结果可复现，对物理设计流程的划分质量有实质意义；但单点基准数字不可直接外推为 PPA 收益，须先在自有设计与流程上复现 Titan23 口径的割改善。</p>
+<p><a href="https://arxiv.org/abs/2611.05729">https://arxiv.org/abs/2611.05729</a></p>
+<h3 id="神经网络-fefet-紧凑建模从实测数据到可用的-spice-模型v1-2026-11-04">神经网络 FeFET 紧凑建模：从实测数据到可用的 SPICE 模型（v1 2026-11-04）</h3>
+<p>新兴器件的早期电路评估长期受困于物理紧凑模型建模成本高、实测数据噪声大难以直接训练神经网络模型。作者提出无需求导的神经网络紧凑模型训练框架，用谱归一化平滑导数行为并过滤测量噪声；基于实测 28nm 铁电 FeFET 器件的漏电流数据建模，覆盖全极化幅度谱，并支持瞬态仿真中的动态极化切换。模型已部署于商用 SPICE 软件，可仿真高达 512×512 规模、含寄生效应的存取阵列读写操作。</p>
+<p>全部能力描述均为作者报告；模型泛化到其他器件结构与工艺节点尚未证实，未见独立复现。</p>
+<p><strong>为什么重要</strong>：该框架若成立，可缩短新兴器件从实测数据到可用 SPICE 模型的时间，对 FeFET 存储与存内计算的电路级原型验证有参考价值。</p>
+<p><a href="https://arxiv.org/abs/2611.06127">https://arxiv.org/abs/2611.06127</a></p>
+<h3 id="其他论文">其他论文</h3>
+<ul>
+<li><strong>AWS EC2 F2 云 FPGA 工作流</strong>（2611.06829，v1 2026-11-04）：补齐 Vitis HLS→HDK→AFI 的完整工作流，作者称学界文献中缺失已八年；验证仅实现 TinyBERT 的 embedding 层与 4 个编码器层中的第 1 层，且因 host DRAM 流式传输权重，性能差于 CPU/GPU 实现。以下数字均为作者报告。<a href="https://arxiv.org/abs/2611.06829">https://arxiv.org/abs/2611.06829</a></li>
+<li><strong>TauLang</strong>（2611.06079，v1 2026-11-04）：面向 Groq TSP 类静态调度加速器的核语言与编译器，联合搜索较 space-first 流程平均延迟加速 1.40×；属 ML 编译器层，证据仅为周期精确模型而非硅片，数字为作者报告。<a href="https://arxiv.org/abs/2611.06079">https://arxiv.org/abs/2611.06079</a></li>
+</ul>
+<hr>
+<h2 id="开源生态">开源生态</h2>
+<p>以下除正式发布外均为已合并、尚未随版本发布的变更；性能数字为作者报告。</p>
+<h3 id="正式发布">正式发布</h3>
+<ul>
+<li><strong>CIRCT firtool 1.163.0</strong>（11 月 5 日）：正式发布，更新日志涵盖 1.162.0 之后约百项改动，包括 ESI 数据延迟通道、Moore net 类型、LLHD 改进等，其中多项已在本周日报以合并形式报道过，本条只计发布本身。<a href="https://github.com/llvm/circt/releases/tag/firtool-1.163.0">https://github.com/llvm/circt/releases/tag/firtool-1.163.0</a></li>
+<li><strong>KLayout 0.30.13</strong>（11 月 5 日）：正式发布，发布说明见官网。<a href="https://github.com/KLayout/klayout/releases/tag/v0.30.13">https://github.com/KLayout/klayout/releases/tag/v0.30.13</a></li>
+</ul>
+<h3 id="重点更新">重点更新</h3>
+<p><strong>OpenROAD（13 项，均合并于 11 月 5 日）</strong></p>
+<ul>
+<li>不创建空扫描链（#12130）：<code>set_dft_config -max_chains</code> 可能留下空扫描链，现不创建空链。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12130">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12130</a></li>
+<li>scan_opt 局部搜索改为近线性（#12129）：2-Opt/3-Opt 每步重建前缀和导致二次复杂度，现改为近线性局部搜索。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12129">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12129</a></li>
+<li>fullyRebuffer() 提速（#12128）：<code>-rebuffer_size_driver</code> 模式下减少 sta/est 失效频率。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12128">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12128</a></li>
+<li>gpl 忽略镜像跟随引脚的 region（#12118）：<code>global_placement -place_ios</code> 遇到仅 master 有 -region 的镜像引脚时不再报 GPL-0178。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12118">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12118</a></li>
+<li>RSZ 排除已禁用 Liberty 弧（#12109）：Resizer::driveResistance 排除已禁用 Liberty 弧，避免 MBIST 等禁用模式下的过度悲观时序。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12109">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12109</a></li>
+<li>新增 scan_opt 扫描链线长优化（#12097）：在布局后重排每条扫描链内单元顺序以缩短扫描线长。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12097">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12097</a></li>
+<li>综合新增进位链拆解规则（#12080）：拆解进位链，并在输入位被 tie-off 或 tie 在一起时做常量传播。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12080">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12080</a></li>
+<li>ACD 时序上下文提取提速（#12079）：syn::acd_resynth 避免重复遍历 cut 出边，提速约 30%（作者报告）。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12079">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12079</a></li>
+<li>时序驱动后正确复位溢出计数器（#12068）：修复高压设计中时序驱动布局后单元面积异常增大 82% 的问题。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12068">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12068</a></li>
+<li>PSM 电压/电源改变时清除求解结果、保留网络（#12056）。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12056">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12056</a></li>
+<li>修复 ScanStitch deque 解引用崩溃（#11995）。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/11995">https://github.com/The-OpenROAD-Project/OpenROAD/pull/11995</a></li>
+<li>GRT 增强 FastRoute NDR 处理（#11963）：二维阶段中 NDR 线网无单层可容纳时的处理得到增强。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/11963">https://github.com/The-OpenROAD-Project/OpenROAD/pull/11963</a></li>
+<li>所有构建都提供 gui:: 命令（#11942）：无 Qt 构建也提供 gui:: Tcl 命令，为 ORFS 网页查看器 save_images.tcl 做准备（9 步中的第 1 步）。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/11942">https://github.com/The-OpenROAD-Project/OpenROAD/pull/11942</a></li>
+</ul>
+<p><strong>OpenSTA（1 项，合并于 11 月 5 日）</strong></p>
+<ul>
+<li>check_setup 上报 launch 边无时钟到达的寄存器（#455）：此前只报时钟网络完全缺失的情况。<a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/455">https://github.com/The-OpenROAD-Project/OpenSTA/pull/455</a></li>
+</ul>
+<p><strong>Yosys（2 项）</strong></p>
+<ul>
+<li>opt_clean 修复并行竞态（#6459，11 月 5 日）：并行内存索引访问改为 const 查找，修复竞态（#6418）。<a href="https://github.com/YosysHQ/yosys/pull/6459">https://github.com/YosysHQ/yosys/pull/6459</a></li>
+<li>newcelltypes 增加副作用与确定性语义（#6449，11 月 6 日）：引入带副作用与确定性语义的新单元类型（关联 sv-elab #413）。<a href="https://github.com/YosysHQ/yosys/pull/6449">https://github.com/YosysHQ/yosys/pull/6449</a></li>
+</ul>
+<p><strong>Verilator（9 项合并 + 1 项直接提交，均于 11 月 5 日）</strong></p>
+<ul>
+<li>修复升序 packed 向量赋值模式顺序（#9033）：赋值模式中隐式索引项按声明最左元素优先排列，符合 IEEE 1800-2023 10.9.1。<a href="https://github.com/verilator/verilator/pull/9033">https://github.com/verilator/verilator/pull/9033</a></li>
+<li>修复无序 NBA 执行顺序错误（#9030）：V3Order 未排序的 NBA（可挂起进程、fork、initial/static 块、虚接口句柄）按正确顺序执行。<a href="https://github.com/verilator/verilator/pull/9030">https://github.com/verilator/verilator/pull/9030</a></li>
+<li>非法拼接新增报错（#9029）：动态数组/队列拼接或模式中非法元素类型现在报错，此前静默接受并生成不可编译 C++。<a href="https://github.com/verilator/verilator/pull/9029">https://github.com/verilator/verilator/pull/9029</a></li>
+<li>修复类成员 UNUSEDSIGNAL 误报（#9019）：类成员经对象成员选择读写时不再被误报。<a href="https://github.com/verilator/verilator/pull/9019">https://github.com/verilator/verilator/pull/9019</a></li>
+<li>宽位强制变量位范围释放优化（#9017）：释放宽位强制变量的位范围时只回读被释放的位，Caliptra RTLMeter 场景提速约 1.05–1.06×（作者报告）。<a href="https://github.com/verilator/verilator/pull/9017">https://github.com/verilator/verilator/pull/9017</a></li>
+<li>非常量端口连接选择新增报错（#9011）：输出/inout 端口连接中的非常量选择现在报错，保留合法常量函数索引等。<a href="https://github.com/verilator/verilator/pull/9011">https://github.com/verilator/verilator/pull/9011</a></li>
+<li>输出端口驱动冲突告警（#8998）：线网同时被输出端口驱动与初值/连续赋值驱动时告警，此类驱动冲突此前未被检出。<a href="https://github.com/verilator/verilator/pull/8998">https://github.com/verilator/verilator/pull/8998</a></li>
+<li>V3Broken 增加无四态检查（#8787）：新增检查确保 V3Unknown 之后不存在四态结构，并新增 visitor 做类型转换。<a href="https://github.com/verilator/verilator/pull/8787">https://github.com/verilator/verilator/pull/8787</a></li>
+<li>修复参数覆盖中继承类成员解析（#8539）：参数覆盖前先对特化基类解析继承的类型参数/typedef/值参数，派生类可传递继承类型与常量。<a href="https://github.com/verilator/verilator/pull/8539">https://github.com/verilator/verilator/pull/8539</a></li>
+<li>直接提交 e10a623：修复函数内 typedef 声明的内部错误（改动 src/V3Begin.cpp，附回归测试）。<a href="https://github.com/verilator/verilator/commit/e10a623">https://github.com/verilator/verilator/commit/e10a623</a></li>
+</ul>
+<p><strong>Slang（2 项，均合并于 11 月 5 日）</strong></p>
+<ul>
+<li>修复接口自身虚接口递归（#2094）：接口实例的类型标识只用其非局部参数。<a href="https://github.com/MikePopoloski/slang/pull/2094">https://github.com/MikePopoloski/slang/pull/2094</a></li>
+<li>缺失全局时钟错误可抑制（#2070）：并重命名警告标志，避免 -Wno-no-global-clocking 这种别扭名字。<a href="https://github.com/MikePopoloski/slang/pull/2070">https://github.com/MikePopoloski/slang/pull/2070</a></li>
+</ul>
+<p><strong>CIRCT（8 项，均合并于 11 月 5 日）</strong></p>
+<ul>
+<li>Moore concat_ref 可作用于 net（#11493，推广 ref 操作到 net 的一组变更之一）。<a href="https://github.com/llvm/circt/pull/11493">https://github.com/llvm/circt/pull/11493</a></li>
+<li>Moore dyn_extract_ref 可作用于 net（#11490）。<a href="https://github.com/llvm/circt/pull/11490">https://github.com/llvm/circt/pull/11490</a></li>
+<li>Moore extract_ref 可作用于 net（#11489，该组变更的首项）。<a href="https://github.com/llvm/circt/pull/11489">https://github.com/llvm/circt/pull/11489</a></li>
+<li>LowerDomains 改用 class wire（#11487）：域类型线网改用 class wire，简化 lowering。<a href="https://github.com/llvm/circt/pull/11487">https://github.com/llvm/circt/pull/11487</a></li>
+<li>MooreToCore 降低 moore.wait_level（#11486）：将 moore.wait_level 降为检查块（detect_level 条件满足则执行体、否则挂起恢复）。<a href="https://github.com/llvm/circt/pull/11486">https://github.com/llvm/circt/pull/11486</a></li>
+<li>SpecializeLayers 清除残留仿真/形式化操作（#11474）：删除被禁用层模块后，残留的 firrtl.simulation/formal 操作一并清除。<a href="https://github.com/llvm/circt/pull/11474">https://github.com/llvm/circt/pull/11474</a></li>
+<li>Arc 把 !hw.inout 迁移到 SV handle（#11365，长寿变更）。<a href="https://github.com/llvm/circt/pull/11365">https://github.com/llvm/circt/pull/11365</a></li>
+<li>HW 把 bitcast/concat 解包进 array_create（#11233，长寿变更）：HW 在聚合类型转换时把 BitcastOp/ConcatOp 操作数递归解包进 array_create。<a href="https://github.com/llvm/circt/pull/11233">https://github.com/llvm/circt/pull/11233</a></li>
+</ul>
+<p><strong>Icarus Verilog（3 项，均合并于 11 月 5 日）</strong></p>
+<ul>
+<li>SDF 保留转义标识符边界（#1694）：SDF 词法器保留转义标识符边界，层次查找时不再混淆本地名与层次分隔符。<a href="https://github.com/steveicarus/iverilog/pull/1694">https://github.com/steveicarus/iverilog/pull/1694</a></li>
+<li>FST 输出标量枚举名（#1689）：FST 波形中标量枚举变量显示枚举名而非纯数值。<a href="https://github.com/steveicarus/iverilog/pull/1689">https://github.com/steveicarus/iverilog/pull/1689</a></li>
+<li>修复静态函数返回值行为（#1687）：函数同名隐式变量的行为。<a href="https://github.com/steveicarus/iverilog/pull/1687">https://github.com/steveicarus/iverilog/pull/1687</a></li>
+</ul>
+<p><strong>LiteX（2 项，均合并于 11 月 5 日）</strong></p>
+<ul>
+<li>HyperRAM 读路径挂死修复（#2762）：HyperRAM 读路径在 Efinix Titanium 上挂死的问题修复，含 DDR 感知校准与相位覆盖（200MHz Ti60 开发板实测背景）。<a href="https://github.com/enjoy-digital/litex/pull/2762">https://github.com/enjoy-digital/litex/pull/2762</a></li>
+<li>仿真器语句编译为 Python 函数（#2761）：组合逻辑事件驱动传播，单元仿真提速约 50–100×（作者报告）。<a href="https://github.com/enjoy-digital/litex/pull/2761">https://github.com/enjoy-digital/litex/pull/2761</a></li>
+</ul>
+<h3 id="其他合并">其他合并</h3>
+<ul>
+<li>ORFS #4723（11 月 5 日）：把 rapidusc18 加入 designs 的 git 排除列表。</li>
+<li>CIRCT #11495（11 月 5 日）：FIRRTL 缺失域字段时给出更好的报错。</li>
+<li>ORFS #4772：依赖版本更新。</li>
+<li>CIRCT #11492：纯测试变更。</li>
+<li>cocotb #5892：文档变更。</li>
+<li>Chisel #5546：内部重命名。</li>
+<li>Verilator 直接提交 c338bab：仅改 Changes 与测试注释。</li>
+<li>Verilator 直接提交 df07615：注释类变更。</li>
+</ul>
+<h3 id="持续关注">持续关注</h3>
+<p>librelane、ABC、verible、Surelog、nextpnr、iEDA、AiEDA、OpenFASOC、OpenRAM、ALIGN-public、Chipyard、Amaranth、skywater-pdk、gf180mcu-pdk 共 14 个仓库本期无合并与提交。其中 OpenFASOC 最新提交为 2025 年 10 月 22 日，已休眠逾一年。KLayout 本期无合并与直接提交，但有 0.30.13 正式发布，见上文。</p>
+<hr>
+<h2 id="产品与开发者">产品与开发者</h2>
+<p>本期无硅片 EDA 新工具版本或正式发布事件；Synopsys Autopilot 相关动态计入产业动态，不在此重复。产品判断以公开信息为准，厂商客户门户内的更新未纳入本期覆盖。</p>
+<h3 id="其他动态-1">其他动态</h3>
+<ul>
+<li><strong>Azure Cobalt 200 上的 EDA 负载</strong>：微软称在 Azure Cobalt 200（Arm Neoverse CSS V3）上跑 EDA 负载较 Cobalt 100 快 1.30–4.15×，测试工具包括 Cadence Xcelium、Synopsys PrimeTime、Siemens Calibre。属「云上跑 EDA 更快」的算力侧进展，不改变任何 EDA 工具或 agent 工作流本身，无 AI agent 成分。倍数为微软自报；目前仅见二手聚合页（<a href="http://CloudExpo.nl">http://CloudExpo.nl</a> ，标注 2026 年 11 月 5 日），微软原文落款日期与测试细节均未披露；Cobalt 200 芯片本身发布于 2025 年 11 月。</li>
+<li><strong>eda-ops</strong>：最新提交为 2026 年 11 月 1 日（v0.2.0，新增 search_eda_docs 文档检索 MCP 工具），为 10 月 31 日已报产品的后续小步提交，非新事件；其对真实 RTL 块的审查误报率实测仍无披露。</li>
+</ul>
+<hr>
+<h2 id="社区热议">社区热议</h2>
+<p>本期 Hacker News 无经证实的 AI×EDA 热点。X 与 Reddit 的讨论未纳入本期覆盖，社区判断以公开来源为准。</p>
+<h3 id="其他动态-2">其他动态</h3>
+<ul>
+<li><strong>「Claude 帮自家芯片设计」说法仍未经证实</strong>：Anthropic 尚无一手披露；相关 Hacker News 帖子均为 IPO 整体议题（估值质疑等），无芯片设计一手披露。新增核查点：Anthropic 修订版 S-1/A 将「第三方芯片设计公司」列为定制加速器的依赖项，而「Claude 帮芯片团队提速」的说法未进入招股文件（S-1 于 10 月 26 日提交、11 月 2 日修订）。维持「未经证实」的判断，Anthropic IPO 路演说法是否出现一手披露仍待追踪。</li>
+<li><strong>METR 独立评估（相邻观察）</strong>：METR 发布 Anthropic 2026 年 10 月 AI 研发加速独立评估（Hacker News 帖，11 月 5 日），内容为模型研发加速评估，非芯片设计流程本身。</li>
+<li><strong>First Silicon 基准</strong>：本期无后续讨论、无官方回应。</li>
+</ul>
+<hr>
+<h2 id="本期小结">本期小结</h2>
+<p>对物理设计工程师：RESHPart 若可复现，是布局与划分基础算法的实质改进——但须先在自有设计与流程上复现 Titan23 口径的割改善，单点基准数字不可直接外推为 PPA 收益。FeFET 紧凑建模框架对新兴器件早期电路评估有参考价值，但模型泛化到其他器件与工艺尚未证实。</p>
+<p>对验证与流程负责人：Synopsys 把全流程自主拉长到「未来数年」，等于把 agent 采用的合理预期锚定在可验证的单域任务；Fujitsu 的 10%–30% 为客户自述，无基准方法与样本说明，不宜作为采购依据。</p>
+<p>对欧洲中小设计团队：EuroCDP 与 Synopsys 准入降低的是「拿到生产级流程」的门槛，不是流程本身的能力上限；5.25 亿欧元为动员目标而非已拨付资金，选型时仍需核对覆盖的工艺节点、IP 清单与支持条款，协议稿未披露这些细节。</p>
+<p>对开源工具用户：本期合并以 DFT 扫描链系列（OpenROAD scan_opt 新增与近线性优化）、Verilator 语义与断言修复、CIRCT Moore net 推进为主。firtool 1.163.0 的更新日志多项内容已在本周日报以合并形式报道过，升级前重点看 ESI 数据延迟通道与 Moore net 的兼容性变化；KLayout 0.30.13 发布说明见官网。</p>
+<hr>
+<h2 id="历史回顾ai-驱动的时钟树综合与时钟网络优化约-19902026">历史回顾：AI 驱动的时钟树综合与时钟网络优化（约 1990–2026）</h2>
+<p>日报覆盖当日进展；本节每日深挖一个历史主题，补齐 2026 年 10 月 21 日日报开始之前的 AI × EDA 技术脉络。</p>
+<h3 id="核心结论">核心结论</h3>
+<ol>
+<li><strong>主线是「从零偏斜到有用偏斜，再到多目标」</strong>：1992 年 DME 把零偏斜做到「给定拓扑下线长最优」，1995 年 BST/DME 把偏斜放宽为可调预算，1996 年 UST 把偏斜本身变成时序/功耗优化变量。此后三十年，时钟综合的目标函数一直在变，几何算法的骨架却长期未变。</li>
+<li><strong>功耗是与偏斜并列的第一约束，不是附带项</strong>：时钟网络常占芯片动态功耗的 30%–50%，叶级驱动约占时钟网络动态功耗的 ~80%（TI/ISLPED 2008 讲义口径）。门控时钟、偏斜调度、mesh 剪裁，本质上都是在为这部分功耗付费或省钱。</li>
+<li><strong>Mesh/多源是高性能路线的分水岭，树不是唯一答案</strong>：纯树线长短、功耗低，但对工艺偏差（OCV/PVT）脆弱；纯 mesh 偏斜鲁棒但功耗与布线代价高；2012 年前后产业界确立的「多源 CTS/混合 mesh+树」是主流折中，至今仍是高端设计的默认形态。</li>
+<li><strong>AI 在 CTS 的真实位置是「预测与调参」，不是「替代综合」</strong>：2019 年 GAN-CTS、2023 年 RL-CCD、2025 年 GATMesh、2026 年 SwiftCTS/CTS-Bench 的共同点是：不直接生成可签核的时钟树，而是预测偏斜/功耗/线长、推荐 CTS 参数、或在商用工具内做端点优先级排序。凡声称「端到端替代商用 CTS」的结果，都应先问基准、PDK 与可复现性。</li>
+<li><strong>开源可复现路径已经闭环，但精度天花板仍在</strong>：OpenROAD TritonCTS + OpenSTA 构成唯一可从零复现的完整 CTS 实验链；2024 年 DAC 的 SLLT 在 28nm 上对 OpenROAD 与商用工具同时取得延迟改进，说明开源基线仍有可测的改进空间，也说明「商用工具即最优」不是定论。</li>
+</ol>
+<h3 id="背景传统路线的局限">背景：传统路线的局限</h3>
+<p>本节聚焦时钟网络本身（拓扑、偏斜、缓冲器插入、功耗、mesh/多源、3D 时钟）；RC/时序预测、布线/拥塞预测、DFT/良率等只在与时钟直接交汇处点到为止。</p>
+<p>时钟树综合（CTS）要解决的问题很单纯、约束很苛刻：把一个时钟源的信号，分发到成千上万个时序单元（触发器/锁存器）的 CK 端，要求到达时间差（偏斜，skew）足够小、插入延迟（latency）可控、信号边沿（slew）合规，同时功耗、面积、布线资源不过载。偏斜过大导致建立/保持违例；偏斜为零也不一定最优——若有意让某条路径的捕获沿晚到，可以「借」到建立时间，这就是有用偏斜（useful skew）。</p>
+<p>传统路线可分为三代：</p>
+<ul>
+<li><strong>几何对称路线（1990 年代初）</strong>：H-tree、fishbone 等对称结构。理想均匀分布下可得近零偏斜，但真实布局中寄存器分布不均，纯 H-tree 不可实现，只能作局部结构或参考。</li>
+<li><strong>算法化零/有界偏斜路线（1992–2002）</strong>：以 DME 及其派生（BST/DME、UST/DME）为代表，把「拓扑生成 + 嵌入 + 缓冲器插入」形式化为可证明的优化问题，见下文时间线。这是本节的学术主干。</li>
+<li><strong>工程化多目标路线（2000 年代至今）</strong>：在 DME 骨架之外叠加门控时钟、线宽/缓冲器尺寸优化、OCV/PVT 鲁棒性、mesh/多源结构、3D TSV 约束与签核 STA 闭环。商用工具的竞争力主要在此层，而非某一篇论文的算法。</li>
+</ul>
+<p>关键术语界定：<strong>偏斜</strong>是同一时钟不同接收端到达时间之差；<strong>插入延迟</strong>是源到接收端的绝对延迟；<strong>有用偏斜</strong>是为改善时序而主动保留的非零偏斜；<strong>多源 CTS</strong> 是先用稀疏 mesh/全局分布网把时钟送到多个抽头，再由各抽头驱动局部树的混合结构；<strong>时钟 mesh</strong> 是末级用金属网格短接多驱动的冗余分布网。</p>
+<h3 id="时间线">时间线</h3>
+<table>
+	<thead>
+			<tr>
+					<th>年份</th>
+					<th>里程碑</th>
+					<th>首发/关键来源</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>1990</td>
+					<td>自顶向下时钟布线成为显学；Jackson–Srinivasan–Kuh DAC'90 的自顶向下方法被后世综述列为与自底向上并列的两大早期路线之一</td>
+					<td>Purdue 课程讲义对早期路线的归纳：<a href="https://engineering.purdue.edu/~vlsi/courses/ee695kr/s2001/ee695kr_notes/lecture9-clock.pdf">讲义 PDF</a></td>
+			</tr>
+			<tr>
+					<td>1992</td>
+					<td><strong>DME（Deferred-Merging Embedding）</strong>：Chao、Hsu、Ho（DAC'92）与 Boese、Kahng（ASIC'92）独立提出；给定拓扑下实现精确零偏斜，线性延迟模型下线长最优，当时声称相对此前方法线长减少约 8%–16%。同年 Edahiro 亦独立提出零偏斜聚类方法</td>
+					<td>Chao 等期刊版全文：<a href="https://vlsicad.ucsd.edu/Publications/Journals/j8.pdf">j8.pdf</a>；会议版：<a href="http://vlsicad.ucsd.edu/Publications/Conferences/20/c20.pdf">c20.pdf</a></td>
+			</tr>
+			<tr>
+					<td>1995</td>
+					<td><strong>BST/DME（有界偏斜）</strong>：Cong、Koh 把 DME 从「零偏斜」推广为「给定偏斜上界下线长最小」，用最短距离可行域（SDFR）/合并域替代合并段，给出偏斜–线长权衡曲线。技术报告 1995 年 1 月，ISCAS'95 发表 1995 年 5 月，期刊版 TODAES 1998 年 7 月</td>
+					<td>技术报告/论文：<a href="https://citeseerx.ist.psu.edu/document?doi=3264bcb4c9b487218ff21fd9d28d5bc56c7c0a5c&amp;repid=rep1&amp;type=pdf">CiteSeerX</a>；期刊版：<a href="https://vlsicad.ucsd.edu/Publications/Journals/j32_pub.pdf">j32_pub.pdf</a></td>
+			</tr>
+			<tr>
+					<td>1996</td>
+					<td><strong>UST（有用偏斜树）</strong>：Xi、Dai（DAC'96，1996 年 6 月，拉斯维加斯）首次把「一般偏斜约束下的布线 + 门尺寸优化」联合求解，当时声称实验中总功耗降低 11%–22%；偏斜从约束变为设计变量</td>
+					<td>DAC'96 全文：<a href="https://www.cecs.uci.edu/~papers/compendium94-03/papers/1996/dac96/pdffiles/26_1.pdf">26_1.pdf</a></td>
+			</tr>
+			<tr>
+					<td>1998</td>
+					<td><strong>门控零偏斜布线</strong>：Oh、Pedram（ASPDAC'98）把门控单元插在时钟树内部节点上，按模块激活频率与位置构造门控树，用动态规划定节点位置；同年 ISLPED 讲义给出「时钟网络占动态功耗 30%–50%」的产业口径</td>
+					<td>Oh-Pedram 全文：<a href="https://cecs.uci.edu/~papers/compendium94-03/papers/1998/aspdac98/pdffiles/05c_4.pdf">05c_4.pdf</a>；功耗口径：<a href="https://islped.org/X2008/Jairam.pdf">Jairam.pdf</a></td>
+			</tr>
+			<tr>
+					<td>2000–2002</td>
+					<td><strong>偏斜调度成书、UST/DME 成型</strong>：Kourtev、Friedman 专著《Timing Optimization Through Clock Skew Scheduling》2000 年 3 月 31 日由 Springer 出版，系统总结非零偏斜调度（LP/QP、图论方法）；Tsao、Koh 的 UST/DME（TODAES 2002）把偏斜调度与 DME 布线同时做，相对 BST/DME 进一步省线长</td>
+					<td>专著：<a href="https://link.springer.com/book/10.1007/978-1-4615-4411-1">Springer</a>；UST/DME 全文：<a href="https://cecs.uci.edu/~papers/compendium94-03/papers/2000/iccad00/pdffiles/09a_1.pdf">09a_1.pdf</a>；DOI 记录：<a href="https://api.crossref.org/works/10.1145%2F567270.567271">Crossref</a></td>
+			</tr>
+			<tr>
+					<td>2008</td>
+					<td><strong>MeshWorks</strong>：Rajaram、Pan（ASP-DAC 2008 年 1 月）给出首个系统的时钟 mesh 规划–综合–优化框架：网格尺寸与偏斜的关系、最优网格、mesh 约简、改进的缓冲器插入。此后 mesh 从高性能处理器的手工技艺变为可自动化综合的对象</td>
+					<td>ISPD 综述对 MeshWorks 的引用与总结：<a href="https://ispd.cc/ispd2026/slides/2011/6.4_Lu.pdf">6.4_Lu.pdf</a></td>
+			</tr>
+			<tr>
+					<td>2011–2013</td>
+					<td><strong>3D 时钟综合起步</strong>：Lung 等 DAC 2011 提出 TSV 容错 3D 时钟网络（用冗余树做预键合测试，当时声称相对双 TSV 面积减少 61%）；2013 年 ISQED 的 TSV 感知拓扑生成把 TSV 数量、寄生与耦合纳入拓扑生成，当时声称 TSV 数最多减少 89.6%、功耗最多减少 40.16%（以 2D 折叠基准计）</td>
+					<td>DAC 2011 摘要页：<a href="https://scholarsmine.mst.edu/ele_comeng_facwork/6387/">Scholars&rsquo; Mine</a>；ISQED 2013 全文：<a href="https://nicsefc.ee.tsinghua.edu.cn//nics_file/pdf/publications/2013/ISQED13_61.pdf">ISQED13_61.pdf</a></td>
+			</tr>
+			<tr>
+					<td>2012</td>
+					<td><strong>多源 CTS 进入产业主流叙事</strong>：Electronic Design 2012 年 2 月 10 日与 3 月 14 日两篇教程把「常规 CTS—多源 CTS—时钟 mesh」定义为三档方案，明确多源 CTS 是填补两者空白的混合技术；多家高频设计开始流片采用</td>
+					<td>教程（上）：<a href="https://www.electronicdesign.com/news/products/article/21796135/introduction-to-multisource-clock-tree-systems">Electronic Design</a>；对比篇：<a href="https://www.electronicdesign.com/news/products/article/21765665/whats-the-difference-between-cts-multisource-cts-and-clock-mesh">Electronic Design</a></td>
+			</tr>
+			<tr>
+					<td>2018–2019</td>
+					<td><strong>开源 CTS 闭环与 GAN-CTS</strong>：OpenROAD 项目 2018 年 6 月作为 DARPA IDEA 项目启动，TritonCTS 为其 CTS 引擎；DAC'19（2019 年 6 月 2–6 日）论文首次系统介绍该流程。2019 年 11 月 ICCAD，Lu 等发表 GAN-CTS：用 50 层 CNN 提空间特征、条件 GAN + 回归监督器推荐商用 CTS 参数，优化功耗与线长</td>
+					<td>OpenROAD DAC'19 全文：<a href="https://vlsicad.ucsd.edu/Publications/Conferences/370/c370.pdf">c370.pdf</a>；GAN-CTS 引用与评价见 SwiftCTS 综述：<a href="https://arxiv.org/html/2606.11348">arXiv:2606.11348</a></td>
+			</tr>
+			<tr>
+					<td>2021–2023</td>
+					<td><strong>RL 进入偏斜工程与商用工具内优化</strong>：Beheshti-Shirazi 等 GLSVLSI 2021（2021 年 6 月 18 日）用 RL 调偏斜降峰值电流；扩展版 IEEE Access 2023 年 1 月（Vol. 11, pp. 87869–87886）当时声称峰值电流降低 35%，改进 Q 表更新后再提升 10%。2023 年 DAC，RL-CCD 用端点 GNN + 自监督注意力 RL 为 Synopsys ICC2 的并发时钟–数据优化（CCD）做端点优先级排序，在 19 个 5–12nm 工业设计上当时声称 TNS 最多减少 64%（平均 23%）、违例端点数最多减少 66.5%（平均 19%）</td>
+					<td>IEEE Access（DOAJ 记录）：<a href="https://doaj.org/article/3d5a986d3df242e0887f8d9c462fbfea">DOAJ</a>；DOI：<a href="https://doi.org/10.1109/access.2023.3304534">10.1109/access.2023.3304534</a>；RL-CCD 全文：<a href="https://gtcad.gatech.edu/www/papers/yi-chen_DAC23_RL-CCD.pdf">yi-chen_DAC23_RL-CCD.pdf</a></td>
+			</tr>
+			<tr>
+					<td>2024</td>
+					<td><strong>SLLT：层次化 CTS 再提速</strong>：DAC 2024（2024 年 6 月 26 日）论文提出偏斜–延迟–负载树（SLLT），结合有界偏斜树与 Steiner 浅–轻树优点，在 28nm 上当时声称相对 OpenROAD 延迟降低 29.45%、相对商用工具降低 6.75%，且偏斜、缓冲器数、时钟电容均更优</td>
+					<td>DAC 2024 议程页：<a href="https://61dac.conference-program.com/presentation/?id=RESEARCH1369&amp;sess=sess144">RESEARCH1369</a></td>
+			</tr>
+			<tr>
+					<td>2025</td>
+					<td><strong>GATMesh：GNN 做时钟 mesh 时序分析</strong>：Khan、Guthaus，arXiv:2507.05681（2025 年 7 月）。把 mesh 建模为图（线/抽头/缓冲器/接收端节点 + 辅助连接），在 SPICE 数据上训练，当时声称未见基准平均延迟误差 5.27ps、相对多线程 SPICE 加速 47146 倍；自称首个 GNN 时钟 mesh 时序分析方法</td>
+					<td>全文：<a href="https://arxiv.org/html/2507.05681v1">arXiv:2507.05681</a></td>
+			</tr>
+			<tr>
+					<td>2026</td>
+					<td><strong>CTS 的 ML 基准化与轻量代理模型</strong>：CTS-Bench（arXiv:2602.19330，2026 年 2 月；ML Bench'26 @ ASPLOS 2026 年 3 月 22 日录用）发布 4860 个已收敛物理设计解、5 种架构的 CTS 基准，指出通用图粗化会破坏 CTS 学习目标（零样本下常出现负 R²）。SwiftCTS（arXiv:2606.11348，2026 年 6 月）用物理特征 + 梯度提升树做 CTS 度量代理模型，CPU 上 &lt;5 秒训练、亚毫秒推理，1–2 次物理参考运行校准后当时声称未见宏的功耗误差从 24.5% 降至 3.3%、线长误差从 56.6% 降至 &lt;1%，闭环验证称功耗/线长误差 &lt;0.5%、偏斜在 5ps 内；代码已开源</td>
+					<td>CTS-Bench：<a href="https://arxiv.org/html/2602.19330">arXiv:2602.19330</a>；SwiftCTS：<a href="https://arxiv.org/html/2606.11348">arXiv:2606.11348</a></td>
+			</tr>
+	</tbody>
+</table>
+<p>上表中的百分比与倍数均为原作者当时报告的数字，未经独立复现；多项早期百分比（如 DME 的 8%–16%、UST 的 11%–22%）的基准是 ISCAS89 等小规模基准与当时的对比算法，不可直接外推到现代商用流程。后来共识对这些早期声称的主要修正见下文方法对比。</p>
+<h3 id="方法对比">方法对比</h3>
+<p><strong>四代方法：机制、指标与局限</strong></p>
+<table>
+	<thead>
+			<tr>
+					<th>方法家族</th>
+					<th>代表工作</th>
+					<th>核心机制</th>
+					<th>优化目标/评估指标</th>
+					<th>实验条件</th>
+					<th>开放可复现性</th>
+					<th>主要局限</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>精确/有界偏斜几何算法</td>
+					<td>DME（1992）、BST/DME（1995）、UST/DME（2002）</td>
+					<td>自底向上算合并段/合并域、自顶向下定点；偏斜预算作为约束或变量</td>
+					<td>线长、偏斜、（UST）总功耗；ISCAS89 等小基准</td>
+					<td>Elmore/线性延迟模型；小规模基准电路</td>
+					<td>高：算法描述完整，多篇有公开 PDF；但原始代码未随论文开源，复现需自行实现</td>
+					<td>延迟模型简化（Elmore/线性），未建模真实 STA、OCV、串扰与布线拥塞；拓扑与嵌入解耦</td>
+			</tr>
+			<tr>
+					<td>门控与低功耗 CTS</td>
+					<td>Oh–Pedram（1998）、后续门控聚类</td>
+					<td>在树内插门控单元，按激活概率剪掉空闲子树开关电容</td>
+					<td>开关电容/动态功耗、偏斜、门控单元数</td>
+					<td>模块级激活频率 + 位置信息</td>
+					<td>中：方法可复现，但激活概率需真实 workload trace，公开数据少</td>
+					<td>门控引入额外偏斜与时序风险；逻辑门控与物理聚类不一致时省的功耗会被多余线长抵消</td>
+			</tr>
+			<tr>
+					<td>Mesh/多源综合</td>
+					<td>MeshWorks（2008）、非均匀 mesh LP（DAC 2010）、二元 LP mesh（ICCAD 2010）、Cross-Mesh（Electronics 2023）</td>
+					<td>网格规划 + 缓冲器分配/尺寸 + 接收端绑定；mesh 约简删冗余段</td>
+					<td>最坏偏斜、mesh 线长、缓冲器总尺寸、mesh 功耗（含短路功耗）</td>
+					<td>ISPD 2010 等基准；SPICE/Elmore 混合评估</td>
+					<td>中：MeshWorks 等有论文无公开代码；2023 年 Cross-Mesh 称四阶段流程可复现，但未见开源实现</td>
+					<td>Mesh 功耗高、布线资源占用大；时序分析需处理多驱动收敛路径，传统 STA 难以直接签核</td>
+			</tr>
+			<tr>
+					<td>ML/RL/GNN 辅助 CTS</td>
+					<td>GAN-CTS（2019）、RL 偏斜工程（2021/2023）、RL-CCD（2023）、GATMesh（2025）、SwiftCTS/CTS-Bench（2026）</td>
+					<td>CNN 看布局图像、GNN 看时钟图、RL 调偏斜/选端点、代理模型扫参数空间</td>
+					<td>偏斜、功耗、线长、插入延迟、TNS/NVE、预测误差（ps/%）</td>
+					<td>商业工具闭环（GAN-CTS/RL-CCD）、SPICE（GATMesh）、OpenROAD（SwiftCTS）</td>
+					<td>分化：SwiftCTS 与 CTS-Bench 代码已开源；GAN-CTS、RL-CCD 依赖商用工具与非公开工业设计，不可直接复现</td>
+					<td>泛化是最大短板：跨设计、跨工艺节点性能骤降；GAN-CTS 在 NOVA 基准上被 SwiftCTS 引文指出近 45% 失败率与「假成功」；多数结果是单点改进，非可签核的完整 CTS</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>三个需要区分的「AI 角色」</strong></p>
+<ul>
+<li><strong>参数推荐</strong>（GAN-CTS、SwiftCTS）：不改综合算法，只猜一组更好的 CTS 配置。优点是可插进现有流程、失败可回退到默认配置；缺点是「推荐错了」本身就是风险，需闭环验证。</li>
+<li><strong>偏斜/端点优化</strong>（RL 偏斜工程、RL-CCD）：在已有时钟树或 CCD 流程内调到达时间、排端点优先级。这是目前最接近落地的形态，因为它不碰拓扑生成，只动优化顺序与裕量分配，且 2023 年 RL-CCD 已在商用工具内验证。</li>
+<li><strong>时序分析代理</strong>（GATMesh）：不综合，只预测 mesh 延迟/slew。价值在「把 SPICE 级精度带进探索循环」，而非替代 STA 签核；47146 倍加速的对比对象是多线程 SPICE，不是 STA，不可误读为「比 STA 快四万倍」。</li>
+</ul>
+<p><strong>「当时的声称」与「后来的共识」</strong></p>
+<ul>
+<li>DME 的「线长最优」只在<strong>给定拓扑 + 线性延迟模型</strong>下成立；换 Elmore 模型或换拓扑，最优性即失效。后世 BST/UST 的价值正在于承认这一点，把偏斜预算与拓扑选择重新打开。</li>
+<li>有用偏斜在 1990 年代是学术亮点，但产业落地是渐进的：只有当 STA、OCV 建模与 CCD 流程成熟后，商用工具才敢把有用偏斜作为默认优化手段之一；此前它更多是手工调优。</li>
+<li>GAN-CTS 2019 年的声称（功耗/线长改进）在当时是新颖的，但后续工作（SwiftCTS 2026 的对比）指出其单次推荐的失败率与假成功问题。这不是否定 GAN 路线，而是说明「一次推荐」范式需要被「可验证的搜索」范式取代——这正是 SwiftCTS 用 10 万次代理评估替代 1 次 GAN 推荐的逻辑。</li>
+</ul>
+<h3 id="商业落地现状">商业落地现状</h3>
+<p>以下只写可证实的状态，不杜撰版本号、定价与未公开功能。</p>
+<ul>
+<li><strong>Cadence Innovus + CCOpt（Clock Concurrent Optimization）</strong>：Cadence 官方博客明确，CCOpt 把时序优化与 CTS 合并，在 CTS 过程中利用有用偏斜做时序优化，并提供时钟树调试器（trial/cluster 模式）定位未达标原因；时钟网络若不优化可占设计功耗的 30%–40%（Cadence 口径）。适用场景：需要快速收敛 PPA 的数字后端流程。限制：CCOpt 的具体算法、版本演进时间线未在公开博客中完整披露，本节不编造首发版本年份。来源：<a href="https://community.cadence.com/cadence_blogs_8/b/di/posts/ccopt_5f00_clock_5f00_tree_5f00_synthesis">https://community.cadence.com/cadence_blogs_8/b/di/posts/ccopt_5f00_clock_5f00_tree_5f00_synthesis</a></li>
+<li><strong>Synopsys IC Compiler II / Fusion Compiler + PrimeTime</strong>：ICC2/Fusion Compiler 的 CTS 引擎支持时钟 mesh 流程（如 2019 年用 IC Compiler 实现 clock mesh 的论文所示：<code>split_clock_net</code>、<code>create_clock_mesh</code>、pre-mesh 树等命令级流程），并与 PrimeTime 签核 STA 闭环；<code>clock_opt</code> 支持跨时钟平衡等选项。适用场景：先进节点 SoC 的完整 RTL-to-GDS 流程。限制：具体版本的功能差异与许可细节属于商用文档，未核实到可引用的公开版本页，不展开。另，RL-CCD 2023 年以 ICC2 为参考工具，说明商用 CTS 引擎已可作为 RL 优化的宿主环境，而非被替代对象。</li>
+<li><strong>Siemens EDA（Olympus-SoC 等）</strong>：在多篇第三方综述中被列为与 Innovus、ICC2 并列的 CTS 引擎，但未找到 Siemens 官方关于其 CTS/时钟签核能力的、可直接引用的公开技术页，故<strong>不展开功能描述</strong>，列入下文说明的缺口。</li>
+<li><strong>Cadence Tempus / Synopsys PrimeTime（签核侧）</strong>：CTS 的「对错」最终由 STA 签核定义；Tempus 与 PrimeTime 是两家对应的签核 STA 工具。CTS 工具内部的延迟估计与签核 STA 之间的偏差，是所有 ML 代理模型必须跨过的鸿沟——GATMesh 选择对标 SPICE 而非 STA，正是这一鸿沟的体现。</li>
+<li><strong>历史小众路线</strong>：Cyclos Semiconductor 的谐振时钟 mesh（约 2011–2012 年 SemiWiki 报道）曾声称在 ARM926 首颗硅片上降低总功耗 25%–35%，但其工具链当时未商业化，需以设计服务方式交付；此后未见其成为主流 CTS 产品线。本节将其记为「有产品尝试、无主流化」的案例，不作当前状态判断。</li>
+</ul>
+<p>总体判断：商用 CTS 的竞争不在某一算法，而在<strong>CTS + 布局 + 布线 + STA 的并发闭环</strong>（Cadence 叫 CCOpt，Synopsys 叫 CCD/ICC2 集成优化）。任何 ML 方法若不能嵌入这个闭环、接受 STA 签核，就只能停留在论文基准上。</p>
+<h3 id="开源与实践路线">开源与实践路线</h3>
+<p><strong>可直接用的开源链</strong></p>
+<ul>
+<li><strong>OpenROAD + TritonCTS</strong>：OpenROAD 项目 2018 年 6 月启动（DARPA IDEA），TritonCTS 是其 CTS 引擎，默认求零偏斜、最小延迟的缓冲时钟树，支持 H-tree/混合树，可通过 Tcl 调整最大 slew、负载电容等参数；命令为 <code>clock_tree_synthesis</code>。项目论文（DAC'19）明确 TritonCTS 输出带缓冲的 DEF、带缓冲的网表与时钟树全局布线指引。来源：<a href="https://vlsicad.ucsd.edu/Publications/Conferences/370/c370.pdf%EF%BC%9B%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D%EF%BC%9Ahttps://par.nsf.gov/servlets/purl/10171025">https://vlsicad.ucsd.edu/Publications/Conferences/370/c370.pdf；项目介绍：https://par.nsf.gov/servlets/purl/10171025</a></li>
+<li><strong>OpenSTA</strong>：OpenROAD 流程内的 STA 引擎（仓库见 DAC'19 论文引用：<code>github.com/abk-openroad/OpenSTA</code>），CTS 后用 <code>set_propagated_clock [all_clocks]</code> 做真实时钟时序分析，替代理想时钟估计。这是验证任何 CTS 结果的最低门槛。</li>
+<li><strong>SwiftCTS / CTS-Bench（2026）</strong>：SwiftCTS 代码已开源（论文内链接 <code>github.com/BarsatKhadka/SwiftCTS</code>），输入为 DEF、SAIF 与时序路径报告，输出 CTS 配置的 Pareto 前沿；CTS-Bench 代码亦开源（<code>github.com/BarsatKhadka/CTS-Bench</code>），提供 4860 个 CTS 解的成对图表示，适合做 GNN 粗化与偏斜预测的对照实验。两者均在 OpenROAD 流程内验证，是目前最适合复现的 ML-CTS 入口。</li>
+<li><strong>注意</strong>：TritonCTS 早期独立仓库（<code>github.com/abk-openroad/TritonCTS</code>）现已并入 OpenROAD 主仓，实践时以 OpenROAD 主仓与 <code>openroad.readthedocs.io</code> 的当前文档为准。</li>
+</ul>
+<p><strong>最小验证实验建议（建议，不等于已运行）</strong></p>
+<ol>
+<li>取 OpenROAD-flow-scripts（ORFS）内一个公开小设计（如 <code>gcd</code> 或 <code>aes</code> 级别，需以 ORFS 当前设计列表为准），跑通 placement → <code>clock_tree_synthesis</code> → OpenSTA propagated-clock 分析，记录三项基线：最大偏斜、插入延迟、时钟功耗/缓冲器数。</li>
+<li>只改一个变量重跑（如最大 slew 或最大扇出），看三项指标如何移动，画一条你自己的「偏斜–功耗」权衡点；不要一次改多个参数。</li>
+<li>用 SwiftCTS 的开源代码在同一设计上跑一次参数扫描，对比它推荐的配置与你的手工扫描结果是否一致，记录「推荐失败/假成功」的实例（若有）。</li>
+<li>若想碰 mesh：在同一设计上对比纯树与「稀疏 mesh + 局部树」的偏斜与功耗，验证 MeshWorks 以来的经典结论在你的 PDK/规模下是否成立；mesh 实验需额外关注布线拥塞，不只看偏斜。</li>
+</ol>
+<p>输入输出：输入为 RTL + SDC + Liberty/LEF（ORFS 公开 PDK）；输出为 CTS 后 DEF/网表 + OpenSTA 时序报告。以上实验均未在本节运行，仅为可复现的路线建议。</p>
+<h3 id="工程判断与待追踪问题">工程判断与待追踪问题</h3>
+<ul>
+<li><strong>选树还是 mesh，先问三个数</strong>：目标频率、偏斜预算占时钟周期的比例、时钟功耗预算占总功耗的比例。高频 + 偏斜预算占比小 + 对 PVT 敏感 → 倾向 mesh/多源；中低频 + 功耗敏感 → 倾向纯树 + 门控。没有这三个数，任何「mesh 更好/树更好」的结论都是空谈。</li>
+<li><strong>有用偏斜不是免费午餐</strong>：它把建立裕量从一条路径挪到另一条路径，收益取决于关键路径的分布；若设计本身时序裕量分布均匀，有用偏斜的收益会很小，且会放大对 OCV 建模误差的敏感度。工程上应先看 TNS 分布，再决定是否开有用偏斜。</li>
+<li><strong>ML-CTS 的采用门槛</strong>：目前可进生产流程的只有两类——（a）商用工具内的优化排序（如 RL-CCD 的端点优先级），（b）可回退的参数推荐（如 SwiftCTS 的 Pareto 扫描 + 闭环验证）。直接生成拓扑的 GNN/RL 方法在 2026 年 11 月前未见可签核的量产证据，不应作为主流程。</li>
+<li><strong>待追踪问题</strong>：
+<ol>
+<li>SwiftCTS/CTS-Bench 的跨 PDK、跨规模泛化在独立第三方复现中是否成立？（2026 年刚发布，需等复现。）</li>
+<li>GATMesh 的 5.27ps 误差在更大规模、非均匀 mesh 上是否保持？其训练数据（SPICE 网表）的公开程度如何？</li>
+<li>3D/Chiplet 时代：TSV/混合键合的时钟如何跨 die 做偏斜预算分配？Chiplet 间时钟是各 die 独立 CTS 还是全局协同？目前公开文献仍以 TSV 3D 为主，Chiplet 时钟的系统性工作是空白点。</li>
+<li>背面供电（BSPDN）与双面 CTS：时钟是否可走背面？这会改变 CTS 的布线层假设，需追踪 3nm 以下的实际流片报道。</li>
+<li>Siemens CTS 能力的公开材料缺口（见下文说明）——若后续补到官方文档，应更新商业落地现状一节。</li>
+</ol>
+</li>
+</ul>
+<h3 id="说明">说明</h3>
+<ul>
+<li>历史跨度约 1990–2026 年，核心时间线 1992–2026 年；1990 年前的时钟分布工作（如更早的 H-tree 工程实践）未系统覆盖。本节状态以 2026 年 11 月 6 日为准；商用工具的版本与功能以厂商公开文档为准，未核实的不写。</li>
+<li>文中所有百分比、误差与加速倍数（8%–16%、11%–22%、61%、89.6%/40.16%、35%、64%/66.5%、29.45%/6.75%、5.27ps/47146 倍等）均为原作者报告的数字，未经独立复现；跨论文数字因数据与划分不同不可直接比较。</li>
+<li>文献可信度分层：顶会/期刊全文与厂商官方博客（DME、BST、UST、MeshWorks、OpenROAD、RL-CCD、GATMesh 全文）可信度最高；SwiftCTS、CTS-Bench 为预印本（尚未见期刊录用记录，CTS-Bench 仅见研讨会录用），数字应作方向参考。GAN-CTS 原文未直接查阅，其 ICCAD 2019 出处与失败率评价转述自 SwiftCTS 等后续综述，不直接引用其原始实验数字。若干无可核实会议/期刊出处与作者单位的聚合页声称具体百分比，本节未予采信。</li>
+<li>产品材料缺口：Cadence CCOpt 的首发版本年份、Synopsys ICC2/Fusion Compiler 各版本的 CTS 功能差异、Siemens Olympus-SoC 的 CTS 能力，均未找到可直接引用的官方公开页，故未写入具体版本断言；定价信息全篇未写。</li>
+<li>正文未直接引用的两项来源：Cross-Mesh（Electronics 2023 年 8 月 11 日）<a href="https://www.mdpi.com/2079-9292/12/16/3410/pdf%EF%BC%9BGNN">https://www.mdpi.com/2079-9292/12/16/3410/pdf；GNN</a> CTS（Wu 等，2025，DOI 10.54254/2755-2721/2025.22281）<a href="https://ace.ewapub.com/article/view/22281.pdf%E3%80%82%E5%90%8E%E8%80%85%E4%BC%9A%E8%AE%AE%E4%B8%BA%E7%AC%AC">https://ace.ewapub.com/article/view/22281.pdf。后者会议为第</a> 3 届软件工程与机器学习国际会议（非 EDA 顶会），文中 8.7%/6.3%/56.2% 的改进声称未经顶会同行评议背书，本节仅在方法对比中提及方向，未将其列入时间线里程碑。</li>
+<li>尚未确认的细节：Jackson–Srinivasan–Kuh DAC'90 仅通过 Purdue 讲义的路线归纳确认其为 1990 年自顶向下代表作，未核实到原文，故时间线中不贴原文链接；Edahiro 零偏斜方法多篇后世论文称其 1992 年独立提出 DME 思想、1993 年 DAC 发表延迟最小化版本，未直接查阅其原文，故正文只写「同年亦独立提出」；Zhao–Lim 3D 时钟功耗/slew 论文的准确年份未确认（<a href="http://academia.edu">academia.edu</a> 副本未显示年份），3D 一节以 2011/2013 两篇已核实年份的工作为准；以 Chiplet 时钟为主题的、有明确出处的综述或代表作尚未找到，列为待追踪空白。</li>
+</ul>
+
+  
+</article>
+</main>
+</div></body>
+</html>

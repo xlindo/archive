@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI × EDA 日报｜2026-11-01 · 归档</title>
+<link rel="stylesheet" href="/archive/style.css">
+<script src="/archive/theme.js"></script>
+</head>
+<body><div class="shell">
+<header>
+  <a href="https://xlindo.com/">返回 xlindo.com</a>
+  
+  <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+    <span class="theme-icon sun" aria-hidden="true">☀︎</span>
+  </button>
+</header>
+<main>
+
+
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#要点">要点</a></li>
+    <li><a href="#产业动态">产业动态</a>
+      <ul>
+        <li><a href="#其他动态">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#学术研究">学术研究</a>
+      <ul>
+        <li><a href="#search-guided-reasoning-trace-curation-for-verilog-generationmcts-引导的-verilog-生成推理轨迹筛选补报v1-于-2026-10-26-提交">Search-Guided Reasoning Trace Curation for Verilog Generation：MCTS 引导的 Verilog 生成推理轨迹筛选（补报，v1 于 2026-10-26 提交）</a></li>
+        <li><a href="#其他动态-1">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#开源生态">开源生态</a>
+      <ul>
+        <li><a href="#重点更新">重点更新</a></li>
+        <li><a href="#其他动态-2">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#产品与开发者">产品与开发者</a>
+      <ul>
+        <li><a href="#eda-ops让-claude-code-用真实-eda-工具证据做芯片设计审查的开源插件">eda-ops：让 Claude Code 用真实 EDA 工具证据做芯片设计审查的开源插件</a></li>
+        <li><a href="#其他动态-3">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#社区热议">社区热议</a></li>
+    <li><a href="#本期小结">本期小结</a></li>
+    <li><a href="#历史回顾aieda-基准与可复现性体系的演进">历史回顾：AI×EDA 基准与可复现性体系的演进</a>
+      <ul>
+        <li><a href="#核心结论">核心结论</a></li>
+        <li><a href="#背景传统路线的局限">背景：传统路线的局限</a></li>
+        <li><a href="#时间线">时间线</a></li>
+        <li><a href="#方法对比">方法对比</a></li>
+        <li><a href="#商业产品与工具进展">商业产品与工具进展</a></li>
+        <li><a href="#开源与实践路线">开源与实践路线</a></li>
+        <li><a href="#工程判断与待追踪问题">工程判断与待追踪问题</a></li>
+        <li><a href="#说明">说明</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </details>
+</aside>
+
+<article>
+  <a href="/archive/channels/ai/">返回 AI</a>
+  <div class="meta">
+  
+    <a class="channel" href="/archive/channels/ai/">AI</a>
+  
+  <time datetime="2026-11-01">2026-11-01</time>
+</div>
+
+  <h1>AI × EDA 日报｜2026-11-01</h1>
+  
+  <ul class="tag-list" aria-label="文章标签">
+    <li><a href="/archive/tags/ai--eda/">AI × EDA</a></li><li><a href="/archive/tags/%E6%97%A5%E6%8A%A5/">日报</a></li>
+  </ul>
+
+
+  <p>覆盖时段：2026-10-31 09:00 至 2026-11-01 09:00（北京时间）</p>
+<h2 id="要点">要点</h2>
+<ol>
+<li><strong>学术</strong>：补报一篇 MCTS 引导的 Verilog 生成推理轨迹筛选工作（arXiv:2610.37706，v1 于 2026-10-26 提交）。用验证器反馈的蒙特卡洛树搜索筛选 SFT 推理轨迹、保留显式硬件设计 plan 做监督，VerilogEval-v2 上 pass@10 从 52.56% 升至 57.7%，生成长度约减半。以下数字均为作者报告，未经独立复现。</li>
+<li><strong>产品</strong>：开源 agent 工具链出现「证据优先」的新插件 eda-ops（2026-10-31 发布）。Claude Code 插件以 MCP 跑 Verilator、Icarus、Yosys、OpenSTA，并结构化解析时序报告、SDC 与 EDA 日志，让 agent 先跑工具再下结论；商业工具目前只读输出、不直接驱动，OpenROAD flow 集成仍在计划中。</li>
+<li><strong>开源</strong>：29 项合入。OpenROAD 9 项（FSV 的 ITF 解析继续补齐、DRT/GRT 两处崩溃与非确定性修复、UPF 异常改可捕获 Tcl 错误）、CIRCT list_contains 新算子三件套、Verilator 枚举类型保留修复、Icarus 堆溢出修复与 defparam 扩展、Slang、OpenSTA、nextpnr、cocotb 各有增量。</li>
+<li><strong>产业与社区</strong>：本期产业、社区均无经核验的重大新发布；八家厂商官方新闻室无新 AI×EDA 发布。社区的 X、Reddit 存在访问限制，相关结论为未验证，而非确认无动态。</li>
+</ol>
+<hr>
+<h2 id="产业动态">产业动态</h2>
+<p>本期没有经核验的重大更新。Cadence、Synopsys、Siemens EDA、NVIDIA、Google/DeepMind、Ansys、Keysight、Altera 的官方发布方向均无新官方稿；命中项多为 10-26 至 10-30 旧闻的转载、财报解读或股价分析，已按正文日期排除。公开网页搜索未必收录 10-31 当日全部更新，厂商新闻室的当日增量可能存在遗漏。</p>
+<h3 id="其他动态">其他动态</h3>
+<ul>
+<li><strong>International Business Settlement Holdings 拟收购 QuantumCompute Solutions</strong>（原始日期 2026-10-30，非工具发布）：香港上市公司 International Business Settlement Holdings（<a href="http://0147.HK">0147.HK</a>）拟以 5.63 亿港元收购 AI 芯片设计资产 QuantumCompute Solutions 全部股权，标的间接持有上海天景富联约 85.94% 权益（AI SoC 与边缘计算产品设计开发，自称 MediaTek 授权独立芯片设计公司）。交易仍附条件（需完成目标集团内部重组）、尚未完成，关键财务数据未披露；这是 AI 芯片设计并购，不是 EDA 工具发布，与 EDA 的关联仅为设计能力。<a href="https://technode.global/2026/10/31/ibs-quantumcompute-ai-chip-acquisition/">https://technode.global/2026/10/31/ibs-quantumcompute-ai-chip-acquisition/</a></li>
+<li><strong>追踪线索无进展</strong>：Synopsys Autopilot 仍为「2026 年底 GA」计划表述，无提前或新客户名单；Cadence Maestro early access 无新客户反馈；ChipNexus NEX Analog Agent 无部署客户与成功率新披露；Mistral×NVIDIA 公开 EDA/CAE 基准数据集仍无发布迹象；Anthropic 形式化验证 GitHub 上游仓库据二手整理为 Theorem 名下的 <code>theorem-labs/oss-verify-proofs</code>（公开子集 60 个 entry point、25 个库），该说法未经直接核验，正式引用前须另行验证。</li>
+</ul>
+<hr>
+<h2 id="学术研究">学术研究</h2>
+<p>本期无当日新公布的重点论文；v1 于 2026-10-30 提交的论文预计 11-02 公布。以下为此前漏检的补报条目，保留 v1 日期标注。以下数字均为作者报告，未经独立复现。<a href="http://cs.AI">cs.AI</a>、cs.LG、cs.DC、<a href="http://eess.SY">eess.SY</a> 等方向未做标题级穷尽筛查，存在漏检可能；另有一篇自然语言到电力电子原理图合成工作（arXiv:2610.38201，v1 于 2026-10-28 提交）尚未核验，暂不收录。</p>
+<h3 id="search-guided-reasoning-trace-curation-for-verilog-generationmcts-引导的-verilog-生成推理轨迹筛选补报v1-于-2026-10-26-提交">Search-Guided Reasoning Trace Curation for Verilog Generation：MCTS 引导的 Verilog 生成推理轨迹筛选（补报，v1 于 2026-10-26 提交）</h3>
+<p>多数 Verilog 生成训练管线蒸馏的自然语言推理轨迹，中间设计决策弱结构，且只按最终 RTL 正确性筛选。本文把轨迹构造表述为中间推理状态上的搜索：用 MCTS 把完整 Verilog rollout 的功能反馈传播回早期设计决策，并引入 Plan-MCTS，搜索显式表示接口、时序、状态、行为与更新规则的紧凑硬件设计 plan。条目编号为 arXiv:2610.37706-v1，v1 提交时刻为 2026-10-26T18:47:49Z（北京时间 10-27 02:47）。</p>
+<p>作者报告，保留显式 plan 做监督时，相同轨迹与输出下 VerilogEval-v2 pass@10 从 52.56% 升至 57.7%；6,000 条轨迹研究中，MCTS 筛选监督比全响应 CoT 蒸馏高至 3.7 个百分点，生成长度约减半。同时，84.2% 的轨迹正确率仍意味着约 1/6 的监督轨迹带错。</p>
+<p><strong>为什么重要</strong>：RTL 生成的瓶颈可能不在模型规模而在训练数据的「决策结构」——显式 plan 监督是可复用的数据构造方法，这是「数据质量重于数据量」在 RTL 生成训练上的直接证据。但全部结果限于作者自有流程与单一基准，未经独立复现。</p>
+<p><a href="https://arxiv.org/abs/2610.37706">https://arxiv.org/abs/2610.37706</a></p>
+<h3 id="其他动态-1">其他动态</h3>
+<ul>
+<li><strong>IMPACT：面向不完美因子化加速器映射的约束感知搜索</strong>（arXiv:2610.39040，v1 于 2026-10-28 提交）：遗传算法加约束感知修复算子搜索 DNN 加速器映射空间，作者称 CIM 加速器上 EDP 降 66%、延迟降 47%，并承诺开源。对象是加速器映射（张量 tiling/并行化搜索），属硬件设计空间探索的相邻领域，不是 RTL/综合/布局布线/芯片验证流程；数字为作者报告。<a href="https://arxiv.org/abs/2610.39040">https://arxiv.org/abs/2610.39040</a></li>
+<li><strong>多智能体核优化循环学习新 AI 加速器</strong>（arXiv:2610.38329，v1 于 2026-10-28 提交）：LLM agent 循环为 FuriosaAI RNGD NPU（Rust DSL，文档稀疏）优化 Gemma-4-12B 解码核，作者称相对官方基线几何平均提速 9.293 倍。对象是 NPU 内核代码优化（非 RTL/EDA 流程），为单案例研究、设备时间稀缺下的噪声测量；其自建目标知识、廉价检查先行的方法论对 agentic 硬件设计有借鉴意义。<a href="https://arxiv.org/abs/2610.38329">https://arxiv.org/abs/2610.38329</a></li>
+<li>其余相关论文多为体系结构与加速器应用主题，未收录，包括 2610.40000（3D FeNOR 存内主存架构）、2610.39797（Caerus 预取器）、2610.39638（MRUD 冗余数制算术）、2610.39420（忆阻器抑郁检测加速器）、2610.39268（余弦域 CNN 的 FPGA HLS 实现）、2610.38575（Vivado 流程策略实测，无 AI 成分）、2610.37710（zk SumCheck GPU 核表征）、2610.39337（硅光编码平台）、2610.38968（推测解码 draft 长度表调优，LLM 服务侧）、2610.39723（加权编程可数非确定性）、2610.39491（量子哈密顿模拟验证）、2610.37673（ComfyUI 类型系统，v1 于 2026-10-03 提交）。</li>
+</ul>
+<hr>
+<h2 id="开源生态">开源生态</h2>
+<p>以下均为已合并、尚未随版本发布的变更，本期无新 release。合并时刻为 UTC。</p>
+<h3 id="重点更新">重点更新</h3>
+<p><strong>OpenROAD</strong></p>
+<ul>
+<li><strong>#12085：FSV 的 ITF SIDE_TANGENT 改告警而非拒绝</strong>（合并 2026-10-31T01:03:59Z）。非零 SIDE_TANGENT 意味着导体斜侧壁（fsv 不建模），此前直接拒绝导致真实工艺文件不可读，现改为告警并按垂直侧壁处理。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12085">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12085</a></li>
+<li><strong>#11887：GRT 增量布线结束前暂缓 pin access 更新</strong>（合并 2026-10-31T04:45:21Z）。修复增量修复过程中对未合法化单元算 access point 导致的非确定性（含 swapMaster 撤销后 access point 丢失的连带修复）；ORFS 从相同 post-CTS 结果重跑 5 个设计全部 0 DRC，WNS/TNS/面积/线长变化在 run-to-run 噪声内。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/11887">https://github.com/The-OpenROAD-Project/OpenROAD/pull/11887</a></li>
+<li><strong>#12087：FSV 的 ITF 在 gate spacer 上跳过 SPACER_ER_VS_WIDTH_AND_SPACING</strong>（合并 2026-10-31T05:21:53Z）。器件级关键字出现在晶体管 spacer 上时此前导致整个文件不可读，现按其他器件级关键字同样跳过。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12087">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12087</a></li>
+<li><strong>#11938：DRT 使 instance pin access 不超出顶层布线层</strong>（合并 2026-10-31T16:50:12Z）。修复顶层布线层之上 pin 形状产生无 maze 索引 access 点导致的 <code>routeNet</code> 段错误；无其他 access 点的 pin 改报 DRT-1232 具名错误。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/11938">https://github.com/The-OpenROAD-Project/OpenROAD/pull/11938</a></li>
+<li><strong>#12057：UPF 的 SWIG 异常改为可捕获 Tcl 错误</strong>（合并 2026-10-31T22:59:20Z）。缺库单元/缺 cell terminal 此前使进程 SIGABRT，现改为带诊断 ID 的 Tcl 错误，回归测试 15/15 通过。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12057">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12057</a></li>
+<li><strong>#12083：SAIF 解析器接受转义字符「/</strong>」（合并 2026-10-31T23:10:26Z，北京时间 11-01 07:10）。同时 bump STA 以纳入 OpenSTA #450。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12083">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12083</a></li>
+</ul>
+<p><strong>OpenSTA</strong></p>
+<ul>
+<li><strong>#450：read_saif 接受 SAIF 标识符中的转义字符</strong>（合并 2026-10-31T16:28:29Z）。与 OpenROAD #12083 配对的解析修复。<a href="https://github.com/The-OpenROAD-Project/OpenSTA/pull/450">https://github.com/The-OpenROAD-Project/OpenSTA/pull/450</a></li>
+</ul>
+<p><strong>Slang</strong></p>
+<ul>
+<li><strong>#2080：允许复数驱动的动态尺寸数组的标志</strong>（合并 2026-10-31T16:03:03Z）。语言语义能力扩展。<a href="https://github.com/MikePopoloski/slang/pull/2080">https://github.com/MikePopoloski/slang/pull/2080</a></li>
+</ul>
+<p><strong>CIRCT</strong></p>
+<ul>
+<li><strong>list_contains 新算子三件套</strong>（3 秒内连续合入）：OM 定义 #11429（合并 2026-10-31T04:17:33Z）、OM fold/elab #11396（04:17:34Z）、FIRRTL 到 OM 的转换 #11397（04:17:36Z）。为 FIRRTL/OM 增加列表成员查询算子，用于涉及时序域偏序（如 warm/cold 复位域）的断言类场景。<a href="https://github.com/llvm/circt/pull/11429">https://github.com/llvm/circt/pull/11429</a></li>
+</ul>
+<p><strong>Icarus Verilog</strong></p>
+<ul>
+<li><strong>#1684：vvp 修复 invoke_command() argv 分配的堆溢出</strong>（合并 2026-10-31T16:39:11Z）。内存安全修复。<a href="https://github.com/steveicarus/iverilog/pull/1684">https://github.com/steveicarus/iverilog/pull/1684</a></li>
+<li><strong>#1681：defparam 赋值允许 min:typ:max 表达式</strong>（合并 2026-10-31T16:40:20Z）。语言能力扩展。<a href="https://github.com/steveicarus/iverilog/pull/1681">https://github.com/steveicarus/iverilog/pull/1681</a></li>
+</ul>
+<p><strong>Verilator</strong></p>
+<ul>
+<li><strong>#8982：条件表达式保留枚举类型</strong>（合并 2026-10-31T19:34:51Z）。两分支类型一致时保留公共枚举类型，修复参数覆盖与嵌套条件下的 ENUMVALUE 误报（#8507 引入的回归）。<a href="https://github.com/verilator/verilator/pull/8982">https://github.com/verilator/verilator/pull/8982</a></li>
+</ul>
+<p><strong>nextpnr</strong></p>
+<ul>
+<li><strong>#1888：ecp5 允许常量来自任意 tile</strong>（合并 2026-10-31T14:04:28Z）。<a href="https://github.com/YosysHQ/nextpnr/pull/1888">https://github.com/YosysHQ/nextpnr/pull/1888</a></li>
+</ul>
+<p><strong>cocotb</strong></p>
+<ul>
+<li><strong>#5882：尝试修复 GPI 内存泄漏</strong>（合并 2026-10-31T20:31:31Z）。<a href="https://github.com/cocotb/cocotb/pull/5882">https://github.com/cocotb/cocotb/pull/5882</a></li>
+</ul>
+<h3 id="其他动态-2">其他动态</h3>
+<ul>
+<li><strong>OpenROAD #12086</strong>：pex 改用 2D 探针选 cover 层，作者报告 GT2 上默认容差 2% 时最差总误差 0.3%、最差平面误差 0.5%，层数从 36/56 降至 21/30。</li>
+<li><strong>OpenROAD #12061</strong>：Web 查看器按 die 独立控制各层显示。</li>
+<li><strong>CIRCT #11373</strong>：FIRRTL 引入 FObjectLike 接口，为值式对象创建做准备。</li>
+<li><strong>Slang #2086</strong>：tidy 新增 UserClassDerivesFromUVMBase 检查。</li>
+<li><strong>KLayout #2528</strong>：dup 文件描述符修复 #2524。</li>
+<li><strong>KLayout #2527</strong>：#2525 bugfix。</li>
+<li><strong>Slang 直接提交 04eb061</strong>：多语句子程序含非法嵌套块时的内部断言修复。</li>
+<li><strong>Icarus 直接提交 d62a606</strong>：specparam 非常量修正。</li>
+<li><strong>OpenROAD #12058</strong>：纯重构。</li>
+<li><strong>OpenSTA #419</strong>：bazel 导出。</li>
+<li><strong>KLayout #2529</strong>：文档提案。</li>
+<li><strong>Verilator 直接提交 dd8a7d5</strong>：文档更新。</li>
+<li><strong>Verilator 直接提交 c29a6e3</strong>：CI 更新。</li>
+<li>openroad-flow-scripts、Yosys、ABC、Verible、LibreLane、Chisel、iEDA、AiEDA、OpenFASOC 本期无合并与提交。</li>
+</ul>
+<hr>
+<h2 id="产品与开发者">产品与开发者</h2>
+<h3 id="eda-ops让-claude-code-用真实-eda-工具证据做芯片设计审查的开源插件">eda-ops：让 Claude Code 用真实 EDA 工具证据做芯片设计审查的开源插件</h3>
+<p>eda-ops 是独立研究者 Subhendra Basu（自述 24 年 EDA 经历）发布的 Claude Code 开源插件，2026-10-31 发布（Published 2026-10-31T23:06:35Z，北京时间 11-01 07:06），MIT 许可，仓库为 <code>bosons14/eda-ops</code>。结构分四层：MCP 服务器（9 个工具，跑 Verilator、Icarus Verilog、Yosys、OpenSTA，结构化解析时序报告、EDA 日志、SDC 文件）；6 个 skill（RTL 审查、时序收敛、SDC 审查、日志分流、综合 QoR、自检 testbench）；2 个独立 agent（<code>rtl-reviewer</code>、<code>timing-closure-engineer</code>）；1 个 hook（编辑 Verilog/SystemVerilog 时即时 lint）。</p>
+<p>作者演示包括：Verilator 与 Yosys 联合确认 <code>case</code> 缺 default 导致 latch 推断；OpenSTA 报告解析示例（WNS -0.175 ns）并区分逻辑/物理/约束三类根因；SDC 静态检查与多 GB 日志分流（识别 Vivado、Synopsys、Cadence、OpenROAD、Questa、Xcelium、VCS、UVM、Verilator、Yosys 日志格式）。全部演示均为作者自有示例，未经独立验证；商业工具目前只读输出、不直接驱动，OpenROAD flow 集成、CDC 结构检查、Liberty 感知功耗估计均在计划中、尚未发布。作者演示未披露审查误报率。</p>
+<p><strong>为什么重要</strong>：它把「工具输出即事实」做成 agent harness 的硬约束，是 agentic EDA 从「生成代码」走向「证据驱动审查」的可用增量；落地时应先评估其解析器对自家工具版本日志格式的覆盖度，再谈 agent 自主改 RTL。</p>
+<p><a href="https://medium.com/@subhendra.one/i-taught-claude-code-to-think-like-a-chip-designer-meet-eda-ops-c8877b76d49e">https://medium.com/@subhendra.one/i-taught-claude-code-to-think-like-a-chip-designer-meet-eda-ops-c8877b76d49e</a></p>
+<p>Product Hunt 与 Hacker News 未做站内穷尽检索，产品侧结论仅基于公开搜索与第三方榜单镜像节选。</p>
+<h3 id="其他动态-3">其他动态</h3>
+<ul>
+<li><strong>Phinity Labs</strong>：10-31 宣布 520 万美元种子轮并退出 stealth，自称用 AI agent 从文本提示架构计算芯片；为二手报道、无产品细节。</li>
+<li><strong>CopperPilot Epsilon</strong>：板级 ECAD agent，原始发布为 10-27，10-31 仅为转载；属板级产品，不计入硅片 EDA 条目。</li>
+</ul>
+<hr>
+<h2 id="社区热议">社区热议</h2>
+<p>本期无经核验的 AI×EDA 新讨论帖。X、Reddit、Hacker News 的公开检索均未见可核验的 AI×EDA 新讨论帖；由于 X 存在登录墙、Reddit 仅能通过公开搜索查看且有报道称其公开 API 于 2026-10-31 停止接受新请求、RSS 于 11-13 结束，社区结论为未验证，而非确认无动态。</p>
+<hr>
+<h2 id="本期小结">本期小结</h2>
+<p>RTL 生成训练的数据观正在变化：MCTS 轨迹筛选个案表明，保留中间设计决策结构的监督数据比「只看最终 RTL 对错」的蒸馏更有效。对工程团队的直接启示是：自建 RTL 微调数据时，应把 plan、接口、时序等中间表示写进监督目标，而不只收集最终代码。</p>
+<p>agent harness 的「证据层」开始产品化：eda-ops 把 lint、综合、STA 的输出变成 agent 决策的硬约束，与「模型负责猜、检查器负责判」的分工一致。开源侧则是可用增量而非范式变化：OpenROAD 的 FSV、DRT、UPF 修复与 Slang、CIRCT、Icarus 的小步能力增量均可直接从主分支取用；eda-ops 的发布意味着开源 agent 工具链已进入可下载、可复现演示的阶段，值得在 Claude Code 上实测其对真实 RTL 块的审查误报率。</p>
+<hr>
+<h2 id="历史回顾aieda-基准与可复现性体系的演进">历史回顾：AI×EDA 基准与可复现性体系的演进</h2>
+<p>日报覆盖当日进展；本节每日深挖一个历史主题，补齐 2026 年 10 月 21 日日报开始之前的 AI × EDA 技术脉络。</p>
+<p>本节覆盖 1985 年至 2026 年 10 月，状态截至 2026-11-01。2026-10-14 的 Build-A-Chip-Bench 发布属于近期历史，在本节中讨论。</p>
+<h3 id="核心结论">核心结论</h3>
+<ol>
+<li><strong>基准的每一次换代，都是对上一代「作弊空间」的修补，而不是单纯扩大规模。</strong> 从只算线长的 ISPD 2005，到加密度与运行时间的 ISPD 2006，再到要求功能加时序加 DRC 硬门控的 Build-A-Chip-Bench，主线始终是：单指标越漂亮，越容易被「刷分」而非真正改进设计。</li>
+<li><strong>芯片领域的可复现性危机比软件领域更结构性。</strong> 原因不在研究者态度，而在资产本身：真实设计、商用 PDK、商用工具链大多不能公开。于是 2021 年 Google 的 Nature 布局论文可以发表时不带公开基准、不共享 TPU 模块，事后复现争议持续数年——这在软件基准世界几乎不可想象。</li>
+<li><strong>2022—2024 年是转折点：开源数据集第一次把「跨阶段、多任务、可下载」做成标配。</strong> CircuitNet（2022）→ CircuitNet 2.0（2024）→ VerilogEval / RTLLM（2023）→ RTLLM 2.0 与 AssertEval（ICCAD 2024）构成了一套分工：后端预测有数据，前端生成有判题器，验证开始有断言基准。但三者至今仍未拼成一条从规格到 GDS 的完整证据链。</li>
+<li><strong>2026 年的 agent 级基准把「能不能跑完流程」变成了第一性问题，但其首批数字仍是厂商自评。</strong> Build-A-Chip-Bench（2026 年 10 月）报告的最佳 agent 硬门控通过率 65%、综合分仅 16.6%，功能通过约 40% 而 PPA 达标仅约 10%——这个「落差」本身比绝对分更有信息量，但它尚未经过独立复现，不能当作全行业的通行分数线。</li>
+<li><strong>厂商倍数与单点分数在芯片基准里几乎从不直接可比。</strong> ChipNeMo 的「5 倍模型缩小」、NeMo Gym 案例的「55%→95%」、各类「超越 GPT-4」宣称，口径分别是内部专家打分、厂商自建验证器、几十个小样本任务；离开口径谈数字，就是误读。读 AI×EDA 论文时，应先问三件事：基准多大、判题器是否公开、基线是否同等调优。</li>
+</ol>
+<h3 id="背景传统路线的局限">背景：传统路线的局限</h3>
+<p>在 ML 进入 EDA 之前，领域早有基准传统，但它服务的是「算法竞赛」，不是「学习任务」：</p>
+<ul>
+<li><strong>传统路线一：竞赛基准。</strong> 由 ISPD、ICCAD 等会议组织，工业界提供脱敏后的真实设计，参赛者提交可执行程序，主办方统一评分。优点是任务真实、评分统一；缺点是数据格式往往是简化的 Bookshelf 式抽象，跑不出最终 PPA，且评分指标常被简化为线长或割边。</li>
+<li><strong>传统路线二：论文自带小数据集。</strong> 每个新方法用自己的几个电路、私有工具版本、私有参数验证，结论无法横向比较。CircuitNet 论文指出：缺乏公开数据集导致难以基准化与复现先前工作、研究范围受限、新研究者门槛高。</li>
+<li><strong>传统路线三：工业内部评测。</strong> 最接近真实签核，但数据与工具链不公开，外部无法验证。ChipNeMo 是典型：方法公开、数据与专家评分不公开，结论只能部分采信。</li>
+</ul>
+<p>ML 与 LLM 的进入把矛盾放大了三倍：第一，模型需要成千上万样本训练，而芯片数据生成一个样本可能要跑数小时商用流程；第二，LLM 生成的 RTL 需要「仿真＋综合＋布局」三级判题，任何一级缺失都会高估能力；第三，agent 需要在长流程中做几十上百次工具调用，单次 pass/fail 掩盖了中间失败的传播。基准演进史，本质上就是这三重压力下不断补判题器的历史。</p>
+<h3 id="时间线">时间线</h3>
+<p><strong>1985—1993｜MCNC 基准：领域第一次有「公共考题」。</strong> 北卡微电子中心定期发布电路基准，成为设计自动化社区十余年的默认比较集。ISPD98 论文回顾称，在此之后五年内没有新电路引入，而当时最大的公开电路仅约 10 万模块、第二大仅 2.5 万模块，已远小于工业实际。来源：<a href="https://www.cecs.uci.edu/~papers/compendium94-03/papers/1998/ispd98/pdffiles/04_2.pdf">https://www.cecs.uci.edu/~papers/compendium94-03/papers/1998/ispd98/pdffiles/04_2.pdf</a></p>
+<p><strong>1998｜ISPD98：18 个电路，13,000—210,000 模块。</strong> Alpert 发布的套件含 18 个电路，规模 13,000 至 210,000 模块，源自 IBM 的总线仲裁器、存储控制器、处理器、图形芯片等真实类型设计。当时声称是为划分与布局提供「现代规模」的公共集；后来共识是它确实统一了比较口径，但仍是逻辑级抽象，缺少物理签核信息；且该论文后来还发布过勘误，纠正了 hMETIS 划分结果的面积界与脚本错误——早期基准连「标准答案」本身都曾算错。来源：同上；勘误：<a href="https://vlsicad.ucsd.edu/UCLAWeb/cheese/errata.html">https://vlsicad.ucsd.edu/UCLAWeb/cheese/errata.html</a></p>
+<p><strong>2005 年 4 月｜ISPD 2005 布局竞赛：第一次用真实工业 ASIC 衍生基准。</strong> 发布 8 个新基准（后续统计两届共 16 个），均源自真实工业 ASIC 设计，规模 21 万至 210 万可放置对象，保留了物理结构。组织者 Gi-Joon Nam（IBM 奥斯汀）当时直言 MCNC 与 ISPD98 已「相当过时」。竞赛冠军为 UCSD 的 APlace。关键局限当时即已承认：唯一质量指标是半周长线长（HPWL），不评可布线性、不评时序——一个线长最短但布不通的布局也能赢。来源：<a href="https://www.eetimes.com/benchmark-suite-tests-ic-placement-algorithms/">https://www.eetimes.com/benchmark-suite-tests-ic-placement-algorithms/</a> ；<a href="https://users.ece.utexas.edu/~dpan/EE382V_PDA/notes/UT-October-2006-d.pdf">https://users.ece.utexas.edu/~dpan/EE382V_PDA/notes/UT-October-2006-d.pdf</a></p>
+<p><strong>2006｜ISPD 2006：评分函数第一次加入密度与运行时间。</strong> 套件的可移动宏更多、利用率范围更宽，评分改为 HPWL＋运行时间＋密度目标约束。组织者的意图写得很直白：用运行时间「温和地鼓励更快的布局器」，用密度约束「鼓励更可布通的布局」。这是一次方法论升级：基准设计者开始承认，单指标会诱导过拟合，必须用约束把「真实世界」写进评分函数。来源：<a href="https://research.ibm.com/publications/ispd-2006-placement-contest-benchmark-suite-and-results">https://research.ibm.com/publications/ispd-2006-placement-contest-benchmark-suite-and-results</a></p>
+<p><strong>2012—2015｜ICCAD CAD 竞赛制度化，2015 年走向时序驱动布局。</strong> ICCAD CAD 竞赛自 2012 年起成为年度国际赛事，每年发布工业基准与评测器。2015 年的增量时序驱动布局竞赛明确要求：基准源自工业 ASIC（含层次信息）、数百万标准单元、大量布局阻塞，并使用开源学术时序分析器统一评分。同期 ISPD 2015 与 ICCAD 2015 的基准开始附带网表、库与设计交换文件，比 Bookshelf 抽象更接近真实流程，但后续研究仍指出：它们仍缺少跑通 OpenROAD 等开源工具所需的完整设计套件，端到端 PPA 依然测不全。来源：<a href="https://www.iccad-contest.org/2015/problem_C/default.html">https://www.iccad-contest.org/2015/problem_C/default.html</a> ；<a href="https://arxiv.org/html/2407.15026v1">https://arxiv.org/html/2407.15026v1</a></p>
+<p><strong>2021 年 6 月｜Google Nature 布局论文：高光发表，零公开基准。</strong> Google 研究者发表《A Graph Placement Methodology for Fast Chip Design》（Nature 594, pp. 207–212），声称强化学习宏布局在 5 个 TPU 模块上取得突破。当时声称是方法优于人类与已有方法；后来实际结果是该文未在公开基准上报告结果，也未共享 TPU 模块，源代码在发表约 7 个月后才发布。2022 年起，内部复核者与外部独立评估相继指出：在补齐缺失步骤后，RL 方法落后于人类设计者、落后于经典模拟退火、落后于商用工具，且运行更慢；2023 年的一项公开研究竞赛中 RL 方法未进前五。Nature 随后公开同行评审文件、发布勘误与编者注，并说明研究中使用了此前未披露的商用工具坐标数据。口径提醒：再评估论文作者与原论文批评方存在立场关联，其「落后于……」的结论应理解为「在补齐方法下未能复现原声称」，而非对 RL 布局方法本身的最终判决。至今 Google 与分拆公司 Ricursive 仍未在现代公开基准上发布该算法的对照结果——这是最值得追踪的未决项。来源：<a href="https://arxiv.org/html/2306.09633v9">https://arxiv.org/html/2306.09633v9</a> ；<a href="https://en.wikipedia.org/wiki/AlphaChip_(controversy)">https://en.wikipedia.org/wiki/AlphaChip_(controversy)</a></p>
+<p><strong>2022 年 9 月｜CircuitNet 1.0：第一个面向 ML 的开源芯片数据集。</strong> 北京大学团队在《Science China Information Sciences》发表 CircuitNet，含 10,000＋样本、54 个综合网表、源自 6 个开源 RISC-V 设计，基于商用工具与 28nm 商用 PDK 生成，支持拥塞预测、DRC 违例预测、IR drop 预测三项跨阶段任务，特征预处理为 NumPy 数组并去除受限信息。作者自称「首个」此类开源数据集；后来共识是这一「首个」定位基本成立，且它把「数据集＋任务＋指标」打包的做法变成了后续工作的模板。但其局限同样明显：仅 6 个基础设计、仅 28nm、仅后端预测任务，且特征是预处理后的数组而非完整流程可复现的原始数据。来源：<a href="https://ar5iv.labs.arxiv.org/html/2208.01040">https://ar5iv.labs.arxiv.org/html/2208.01040</a> ；<a href="https://techxplore.com/news/2022-09-open-source-dataset-machine-applications-fast.html">https://techxplore.com/news/2022-09-open-source-dataset-machine-applications-fast.html</a></p>
+<p><strong>2023 年 8 月｜RTLLM v1：30 个设计，三级递进目标。</strong> 香港科技大学团队提出 RTLLM，含 30 个手工设计，覆盖不同复杂度与规模（HDL 总行数约 2.5K、综合后网表约 11.8K 单元），并提出三级递进评测目标：语法目标、功能目标、设计质量目标（综合与布局后的 PPA）。它支持 Verilog / VHDL / Chisel 等多种 HDL，前提是支持逻辑综合与 RTL 仿真。当时声称是比此前 Chip-Chat（8 个设计）、Thakur 等（17 个设计）的工作「明显更全面」；后来共识是规模优势属实，但 30 个样本的统计功效仍然很弱——单个模型的通过率波动几个百分点就可能只是抽样噪声。来源：<a href="https://zhiyaoxie.com/files/Arxiv23_RTLLM.pdf">https://zhiyaoxie.com/files/Arxiv23_RTLLM.pdf</a></p>
+<p><strong>2023 年 9 月／11 月｜VerilogEval：156 题，照搬 HumanEval 的沙箱判题思想。</strong> NVIDIA 团队的 VerilogEval（arXiv:2309.07544，2023 年 9 月提交、11 月发布）从教学网站 HDLBits 取 156 道题，覆盖组合逻辑到复杂有限状态机，明确对标 Python 的 HumanEval：沙箱环境、自动仿真比对黄金解、报告 pass@k（k=1,5,10）。它分 machine（143 题测试集＋8,502 训练题）与 human（156 题）两个子集。这是 LLM→RTL 评测第一次有「可一键重跑」的判题器。但局限也随之固定下来：题目源自教学网站，难度与工业模块差距大；且「仿真通过」不等于「可综合、可布局」。来源：<a href="https://arxiv.org/pdf/2309.07544">https://arxiv.org/pdf/2309.07544</a> ；<a href="https://research.nvidia.com/index.php/publication/2023-09_verilogeval-evaluating-large-language-models-verilog-code-generation">https://research.nvidia.com/index.php/publication/2023-09_verilogeval-evaluating-large-language-models-verilog-code-generation</a></p>
+<p><strong>2023 年 10 月 31 日｜ChipNeMo：工业评测的「半公开」范式。</strong> NVIDIA 在 ICCAD 2023 期间发布 ChipNeMo（arXiv:2311.00176，10 月 31 日提交 v1）：在 LLaMA2 7B/13B 基础上做领域自适应分词、领域继续预训练、指令微调与领域检索模型，评估三类任务：工程助手聊天、EDA 脚本生成、Bug 摘要与分析。当时声称（作者自评）是领域自适应带来显著提升，「13B 模型可匹敌甚至超过 70B 通用模型」，即「5 倍模型缩小、同等或更好性能」。口径与局限必须标注：该结论基于 NVIDIA 内部数据与内部专家评分（聊天 7 分制约 6.0 分、脚本简单任务正确率 70% 以上、Bug 任务 7 分制 5 分以上），并辅以内部多选题 AutoEval 基准；数据、评分细节与基线调优均不公开，外部无法独立复现，只能视为「工业内部评测方法论的公开描述」，而非可验证的性能纪录。ChipNeMo 同时把 VerilogEval 纳入通用能力对照，说明即使工业团队也需要公开基准来锚定通用能力。来源：<a href="https://arxiv.org/abs/2311.00176v2">https://arxiv.org/abs/2311.00176v2</a></p>
+<p><strong>2024 年 2 月｜CircuitNet 2.0：从 28nm 教学级走向 14nm 真实级。</strong> CircuitNet 2.0（ICLR 2024）在 14nm FinFET 商用全流程下收集 10,000＋样本，设计类型扩展到 CPU、GPU、AI 芯片，数据覆盖可布线性、时序、功耗，支持更多后端 ML 任务。相比 1.0 的 6 个 RISC-V 设计、28nm、3 项任务，这是一次「真实度」升级。但作者团队自己在后续材料中也承认：2.0 的 RTL 条目仍不足——这直接引出了 3.0 的多模态补齐方向。来源：<a href="https://ICLR.cc/virtual/2024/poster/17860">https://ICLR.cc/virtual/2024/poster/17860</a></p>
+<p><strong>2024 年 8 月—10 月｜VerilogEval 复访与 RTLLM 2.0 / AssertEval：基准开始自我修正。</strong> 2024 年 8 月 20 日提交的《Revisiting VerilogEval》（arXiv:2408.11053）用 GPT-4o、GPT-4 Turbo、Llama 3.1 等新模型重测改进后的 VerilogEval，结论是「一年内确有进步」，同时发布了改进版基准以适配指令微调模型——基准本身也需要版本管理，否则新旧分数不可比。同年 ICCAD 的 OpenLLM-RTL 邀请论文把 RTLLM 扩到 50 个手工设计（RTLLM 2.0），并新增 AssertEval：18 个设计，评测 LLM 生成形式验证断言的能力，每个设计提供规格、信号定义与正确 RTL 及形式验证脚本。这是验证侧第一次有与生成侧对等的公开小基准，但 18 个样本只能算「概念验证」，远未到可区分模型优劣的规模。来源：<a href="https://arxiv.org/abs/2408.11053">https://arxiv.org/abs/2408.11053</a> ；<a href="https://arxiv.org/html/2503.15112v1">https://arxiv.org/html/2503.15112v1</a></p>
+<p><strong>2024｜ICCAD 门尺寸竞赛：把 ML 友好格式写进竞赛规则。</strong> 2024 年 ICCAD CAD 竞赛问题 C（可扩展逻辑门尺寸优化）明确提供标准 EDA 文件格式与 ML 友好的 CircuitOps 格式双轨数据，使用 ASAP7 FinFET 工艺与 OpenROAD 流程，并把 legalization 与全局布线纳入评分，目标是「降低非 EDA 专家的参赛门槛」。这是竞赛基准向「ML 可直接消费」演进的关键一步：以前是给 EDA 研究者出题，现在是给 ML 研究者出题。来源：<a href="https://github.com/ASU-VDA-Lab/2024_ICCAD_Contest_Gate_Sizing_Benchmark/raw/refs/heads/main/ICCAD_Contest_Problem_C.pdf">https://github.com/ASU-VDA-Lab/2024_ICCAD_Contest_Gate_Sizing_Benchmark/raw/refs/heads/main/ICCAD_Contest_Problem_C.pdf</a></p>
+<p><strong>2026 年 1 月｜ChipBench（注意同名混淆）：从「生成」扩到「调试＋参考模型」。</strong> Yu 等人的 ChipBench（arXiv:2601.21448，2026 年 1 月）含 44 个带复杂层次结构的真实模块、89 个系统化调试案例、132 个参考模型样本（Python / SystemC / CXXRTL），评测生成、调试、参考模型生成三类任务。作者报告：Claude-4.5-opus 在 Verilog 生成上仅 30.74%、Python 参考模型生成仅 13.33%，与「已有饱和基准上 SOTA 超 95%」形成反差。口径提醒有二：其一，「超 95%」指的是旧小基准上的分数，与本基准的难度不可直接对比；其二，存在同名混淆——另有一个独立的 Chip-Bench（<a href="http://chipbench.ai">chipbench.ai</a>）是让 agent 设计 RISC-V CPU 并优化的公开榜单，两者任务、作者、口径完全不同，引用时必须区分，不得混用分数。来源：<a href="https://arxiv.org/html/2601.21448">https://arxiv.org/html/2601.21448</a></p>
+<p><strong>2026 年 10 月 14 日｜Build-A-Chip-Bench：从规格到 GDS 的端到端硬门控。</strong> ChipAgents 与 NVIDIA 合作发布 Build-A-Chip-Bench：评测 agent 从工作负载规格出发，经架构、微架构、RTL、验证、综合、布图规划、布局、时钟树综合、布线、时序功耗签核、物理验证，直至 verified GDS 的完整流程；使用开源工具与开源 PDK；每个设计必须先过硬门控（隐藏验证 IP 的功能正确性＋可布线性＋保持时序＋DRC），通过后才按任务约束计 PPA 分。厂商自报的首批结果（未独立复现）：最佳 agent 硬门控通过率 65%、综合分 16.6%；平均功能验证通过约 40%，而 PPA 目标达标仅约 10%。该基准同时宣称 CVDP 已 plateau 在 65—70% pass@3、ChipBench 已从发布时的 30.7% 升至 90.6% 而「几无 headroom」——但做出「饱和」判断的正是新基准的发布方，存在明显的利益相关性，饱和结论需第三方用同口径重测确认。来源：<a href="https://chipagents.ai/research/build-a-chip-bench">https://chipagents.ai/research/build-a-chip-bench</a> ；<a href="https://www.semiconductor-digest.com/chipagents-nvidia-launch-benchmark-for-autonomous-chip-design/">https://www.semiconductor-digest.com/chipagents-nvidia-launch-benchmark-for-autonomous-chip-design/</a></p>
+<p><strong>2026｜CircuitNet 3.0 与模拟侧 LOADBench：多模态与模拟基准补齐。</strong> CircuitNet 3.0（ICLR 2026）从 8,659 个验证过的开源设计出发，生成 15,000＋实例，补齐 RTL→网表→版图的多阶段、多模态映射，聚焦时序与功耗预测，并用任务导向增强刻意加入难闭合场景以避免「简单样例偏差」。模拟侧，LOADBench（MLCAD 2026，arXiv:2610.21591，2026 年 10 月 15 日提交）则针对模拟 ML 长期「各论文用各自封闭数据、各自指标、无法横向比较」的顽疾，发布 100＋运放拓扑（SkyWater130 PDK）、每拓扑约 10³ 帕累托最优解与 10⁶ 中间 sizing—性能对，并定义 6 项标准任务与度量实现。作者自称「四十余年模拟自动化中最全面的数据集」——这是作者宣称，尚未经独立大规模复用验证；但它点出了模拟基准落后的结构性原因：模拟性能依赖仿真器与 PDK，标准化比数字更难。来源：<a href="https://proceedings.iclr.cc/paper_files/paper/2026/file/2e0f5561c1553a97cee5fa64575358c9-Paper-Conference.pdf">https://proceedings.iclr.cc/paper_files/paper/2026/file/2e0f5561c1553a97cee5fa64575358c9-Paper-Conference.pdf</a> ；<a href="https://arxiv.org/abs/2610.21591">https://arxiv.org/abs/2610.21591</a> ；<a href="https://arxiv.org/html/2601.19439v1/">https://arxiv.org/html/2601.19439v1/</a></p>
+<p><strong>2026 年 10 月 14 日｜NeMo Gym 西门子案例：评测即调试工具。</strong> NVIDIA 技术博客（经 2026 年 10 月 14 日发布、10 月 30 日再传播）称，西门子 Fuse EDA 团队用 NeMo Gym 对标准单元表征 agent 做端到端验证：以 GF180MCU 开源 PDK、229 个标准单元、36 个 PVT 角为全集，但每轮调优仅在 2 个单元上跑约 25 次 rollout（Claude Opus 4.8 固定），用领域验证器检查 Liberty 文件的覆盖、有效性、精度与完整性，任一门控失败即零分；经简化工具接口与 JSON schema 后，综合分从约 55% 升至约 95%，agent 轮次从 155 降至 53、输出 token 从约 81K 降至 29K。口径提醒：这是厂商博客经二次报道转述的单一合作案例，调优点（2 单元子集）与全集（229 单元）不可等同，且验证器本身由合作方定义——它证明的是「好的验证器能驱动 agent 改进」，不是「该 agent 已达 95% 通用水平」。来源：<a href="https://blockchain.news/news/nvidia-nemo-gym-chip-design-agent-reliability">https://blockchain.news/news/nvidia-nemo-gym-chip-design-agent-reliability</a></p>
+<h3 id="方法对比">方法对比</h3>
+<table>
+	<thead>
+			<tr>
+					<th>范式</th>
+					<th>代表</th>
+					<th>判题方式</th>
+					<th>最大优点</th>
+					<th>致命弱点</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>竞赛评分</td>
+					<td>ISPD 2005/2006、ICCAD 2015/2024</td>
+					<td>主办方统一跑参赛程序，按公式计分</td>
+					<td>任务真实、横向可比</td>
+					<td>指标易被简化；早期格式跑不出 PPA</td>
+			</tr>
+			<tr>
+					<td>数据集＋离线指标</td>
+					<td>CircuitNet 1.0/2.0/3.0</td>
+					<td>预处理特征＋预测误差（PCC/MAPE 等）</td>
+					<td>样本量大、可快速迭代模型</td>
+					<td>预测准≠设计好；与真实流程脱节</td>
+			</tr>
+			<tr>
+					<td>代码沙箱判题</td>
+					<td>VerilogEval、RTLLM、AssertEval</td>
+					<td>仿真／形式验证／综合后 PPA</td>
+					<td>可一键重跑、自动评分</td>
+					<td>样本小（18—156）；教学题≠工业模块；仅仿真通过会高估</td>
+			</tr>
+			<tr>
+					<td>端到端 agent 评测</td>
+					<td>Build-A-Chip-Bench、NeMo Gym 案例</td>
+					<td>硬门控（功能＋时序＋DRC）＋PPA 计分</td>
+					<td>最接近真实交付标准</td>
+					<td>成本高、运行慢、首批结果为厂商自报、尚未独立复现</td>
+			</tr>
+	</tbody>
+</table>
+<p>三条反复出现的方法论教训：</p>
+<ol>
+<li><strong>先定判题器，再谈模型。</strong> RTLLM 的三级目标（语法→功能→质量）与 Build-A-Chip-Bench 的硬门控是同一思想的两次实现：不设门控的「通过率」会被不可综合、不可布通的取巧解法注水。</li>
+<li><strong>基线必须同等调优，否则「超越」毫无意义。</strong> AlphaChip 争议的核心指控正是基线不公：内部复核者认为简单方法在公平比较下并不输 RL。任何 AI×EDA 论文若只与「默认参数的旧方法」比、而不与「调优后的强基线」比，其倍数都应打折。</li>
+<li><strong>小样本＋作者自评＝不可比。</strong> 30、50、156 都是小样本；18 个断言样本更小。在这种量级上，±5 个百分点完全可能是题目抽样与提示词波动。负责任的读法是看「区间与失败模式」，而非「谁第一」。</li>
+</ol>
+<h3 id="商业产品与工具进展">商业产品与工具进展</h3>
+<p>商业侧的基准叙事经历了三次位移：</p>
+<ul>
+<li><strong>从「工具更快」到「AI 更准」：</strong> 早期竞赛基准服务于传统布局器之间的比较；2015 年后 ICCAD 竞赛开始为 ML 方法设题；2023 年后 NVIDIA、ChipAgents 等把基准本身做成产品叙事的一部分（ChipNeMo、Build-A-Chip-Bench 均由厂商或厂商合作方主导）。</li>
+<li><strong>从「公开分数」到「内部评测方法论公开」：</strong> ChipNeMo 不公开数据却公开了领域自适应＋专家评分＋AutoEval 的方法组合；NeMo Gym 则把「验证器＋rollout 轨迹分析」做成可复用的开源库。这是一种折中：数据不能公开时，至少把「怎么测」公开，让别人能在自己的数据上复现方法。</li>
+<li><strong>风险：基准发布方与模型供给方正在合流。</strong> 当同一家公司既提供模型、又定义基准、又发布首批分数时，分数的独立性天然受损。Build-A-Chip-Bench 承诺与 Analog Devices、MediaTek、NVIDIA 等合作推出实时榜单——榜单是否真正独立、多方复现，是它能否从「发布稿」升级为「行业标准」的唯一试金石。</li>
+</ul>
+<h3 id="开源与实践路线">开源与实践路线</h3>
+<p>开源侧是本轮演进真正的压舱石：CircuitNet 系列、VerilogEval、RTLLM、OpenROAD 流程、SkyWater130 / GF180MCU / ASAP7 等开源 PDK，共同把「可下载、可重跑」从口号变成了默认配置。2024 年 ICCAD 竞赛同时提供标准格式与 ML 友好格式，标志着竞赛组织者已接受「让 ML 研究者零 EDA 背景也能参赛」是扩大基准影响力的前提。</p>
+<p><strong>最小验证实验（建议，未运行）</strong>：用一个下午验证「仿真通过≠可综合可布局」这一核心论断，复现成本控制在开源工具链内。取 RTLLM 2.0 中 3 个不同复杂度设计（1 个组合逻辑、1 个时序逻辑、1 个含 FSM 的设计），用同一固定提示词、同一温度（如 0.2）向 1 个开源模型各采样 5 次；三级判题分开记分，绝不合并成一个总分：① Icarus Verilog 仿真通过率；② Yosys 综合通过率与警告数；③ OpenROAD（Sky130 或 GF180MCU）布局后 DRC／时序是否通过；记录三级之间的「漏斗损耗」，并保存全部日志与失败 RTL；对照：同一 3 个设计用人工参考 RTL 跑同一流程，确认判题器本身不是瓶颈。预期价值不在「证明某模型好坏」，而在得到一张属于自己的漏斗图——此后读任何厂商分数时，都能先问一句「它过的是哪一级门」。</p>
+<h3 id="工程判断与待追踪问题">工程判断与待追踪问题</h3>
+<p><strong>判断：</strong></p>
+<ul>
+<li>选基准时，优先看「判题器离签核的距离」，而非「榜单上的名次」。做前端生成，看 RTLLM 2.0＋VerilogEval v2 的组合；做后端预测，看 CircuitNet 2.0/3.0；做 agent，看 Build-A-Chip-Bench 的方法论而非首批分数。</li>
+<li>引用厂商倍数时，必须同时引用口径：样本量、是否作者自评、是否独立复现、基线是否同等调优。缺一不可，缺一即按「未验证宣称」处理。</li>
+<li>对小基准（＜200 题）上的所有「超越」，默认按噪声处理；只有当同一结论在两个独立基准、两种判题器上同时成立时，才升级为「趋势」。</li>
+</ul>
+<p><strong>待追踪：</strong></p>
+<ol>
+<li>Build-A-Chip-Bench 的实时榜单何时上线、是否有非合作方独立复现其 65%／16.6% 的首批结果？</li>
+<li>Google / Ricursive 是否会在现代公开基准（如 ISPD 系列或 CircuitNet 衍生集）上发布 AlphaChip 的对照结果？若始终不发布，RL 布局的原始声称应如何定性？</li>
+<li>CircuitNet 3.0 的多模态数据是否会被后续工作真正复用，还是重蹈「数据集发布后无人复用」的覆辙？其「任务导向增强」是否引入了新的分布偏差？</li>
+<li>模拟侧 LOADBench 的 6 项标准任务能否形成像 VerilogEval 那样的「默认引用集」，还是继续各论文各用各的指标？</li>
+<li>形式验证侧何时出现规模超过百题的公开断言／等价性基准？AssertEval 的 18 题只是起点。</li>
+<li>ChipBench 的同名混淆（Yu 等人的调试＋参考模型基准 vs. <a href="http://chipbench.ai">chipbench.ai</a> 的 CPU 优化榜单）是否会在后续引用中造成分数张冠李戴？</li>
+</ol>
+<h3 id="说明">说明</h3>
+<ul>
+<li>较强来源包括 ISPD 竞赛基准与回顾讲义、ICCAD 竞赛页面、CircuitNet 系列论文、VerilogEval、RTLLM、ChipNeMo、ChipBench 预印本、Build-A-Chip-Bench 官方页面、LOADBench 预印本；EE Times 竞赛报道、TechXplore 数据集报道、Semiconductor Digest 发布报道、NeMo Gym 西门子案例二次报道、AlphaChip 争议综述（Wikipedia）为二手来源，引用时已按二手处理。</li>
+<li>CVDP 基准未检索到原始论文链接，本节对其 65—70% plateau 的描述完全转述自 Build-A-Chip-Bench 发布方，属二手信源，需补一手来源。</li>
+<li>形式验证侧除 AssertEval（18 题）外，未纳入 HWMCC 等硬件模型检查竞赛的系统梳理；模拟侧除 LOADBench、OSIRIS 外，未逐项核对 AnalogGym、AMSBench 的原始指标。</li>
+<li>CircuitNet 3.0 与 LOADBench 的细节主要来自会议论文与摘要页，未逐项核对全部实验表；其作者自称的「最全面」等表述已标注为宣称，未作独立验证。</li>
+<li>最小验证实验未运行，Yosys／OpenROAD 在具体 PDK 下的通过率、运行时间均为空白，需实测后才能作为证据引用。</li>
+<li>2007—2020 年间 ISPD／ICCAD 各届竞赛的逐届演进未穷尽，本节以 2005／2006／2015／2024 为代表性节点，存在以点代线的简化。</li>
+<li>本节只讨论历史脉络，不涵盖当日新进展。</li>
+</ul>
+
+  
+</article>
+</main>
+</div></body>
+</html>

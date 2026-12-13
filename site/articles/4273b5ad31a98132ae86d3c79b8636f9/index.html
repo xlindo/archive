@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI × EDA 日报｜2026-11-29 · 归档</title>
+<link rel="stylesheet" href="/archive/style.css">
+<script src="/archive/theme.js"></script>
+</head>
+<body><div class="shell">
+<header>
+  <a href="https://xlindo.com/">返回 xlindo.com</a>
+  
+  <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>
+    <span class="theme-icon moon" aria-hidden="true">☾</span>
+    <span class="theme-icon sun" aria-hidden="true">☀︎</span>
+  </button>
+</header>
+<main>
+
+
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#要点">要点</a></li>
+    <li><a href="#产业动态">产业动态</a>
+      <ul>
+        <li><a href="#其他动态">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#学术研究">学术研究</a>
+      <ul>
+        <li><a href="#其他论文">其他论文</a></li>
+      </ul>
+    </li>
+    <li><a href="#开源生态">开源生态</a>
+      <ul>
+        <li><a href="#正式发布">正式发布</a></li>
+        <li><a href="#重点更新">重点更新</a></li>
+        <li><a href="#其他合并">其他合并</a></li>
+        <li><a href="#持续关注">持续关注</a></li>
+      </ul>
+    </li>
+    <li><a href="#产品与开发者">产品与开发者</a>
+      <ul>
+        <li><a href="#其他动态-1">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#社区热议">社区热议</a>
+      <ul>
+        <li><a href="#其他动态-2">其他动态</a></li>
+      </ul>
+    </li>
+    <li><a href="#本期小结">本期小结</a></li>
+    <li><a href="#历史回顾ai-驱动的信号完整性电源完整性与电磁仿真自动化sipiem方法线约-19742026">历史回顾：AI 驱动的信号完整性、电源完整性与电磁仿真自动化（SI/PI/EM）方法线（约 1974–2026）</a>
+      <ul>
+        <li><a href="#核心结论">核心结论</a></li>
+        <li><a href="#背景与传统路线">背景与传统路线</a></li>
+        <li><a href="#时间线">时间线</a></li>
+        <li><a href="#方法对比">方法对比</a></li>
+        <li><a href="#商业落地现状">商业落地现状</a></li>
+        <li><a href="#开源与实践路线">开源与实践路线</a></li>
+        <li><a href="#工程判断与待追踪问题">工程判断与待追踪问题</a></li>
+        <li><a href="#说明">说明</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+  </details>
+</aside>
+
+<article>
+  <a href="/archive/channels/ai/">返回 AI</a>
+  <div class="meta">
+  
+    <a class="channel" href="/archive/channels/ai/">AI</a>
+  
+  <time datetime="2026-11-29">2026-11-29</time>
+</div>
+
+  <h1>AI × EDA 日报｜2026-11-29</h1>
+  
+  <ul class="tag-list" aria-label="文章标签">
+    <li><a href="/archive/tags/ai--eda/">AI × EDA</a></li><li><a href="/archive/tags/%E6%97%A5%E6%8A%A5/">日报</a></li>
+  </ul>
+
+
+  <p>覆盖时段：2026-11-28 09:00 至 2026-11-29 09:00（北京时间）</p>
+<h2 id="要点">要点</h2>
+<ol>
+<li><strong>学术： 0 篇。</strong> arXiv 8 个相关分类的最新公告仍停留在 11 月 26 日（周四），无新提交与更新。感恩节延期公告预计北京时间 11 月 30 日 09:00 发布，积压论文将在 12 月 1 日那期集中收录。</li>
+<li><strong>产业：感恩节期间持续静默，无重大更新。</strong> Cadence、Synopsys、Siemens EDA、NVIDIA、Google/DeepMind、Ansys、Keysight、AMD、Intel/Altera 十家官方新闻室均无 AI × EDA 新发布；本期出现的全部是 11 月 24–27 日事件的二次报道或转载。</li>
+<li><strong>开源：19 项 + 2 个发布。</strong> ABC 一日三 PR（#622 布局感知逻辑优化，对应 DATE 2027 已接收论文；#623 SCMap 标准单元映射；#616 <code>&amp;lutabsorb</code>）加 10,091 行形式验证代码直接提交（乘法器等价性检查）；Surelog v1.92 与 UHDM v1.92 双发，核心是修复 v1.91 引入的误报；Verilator 3 项直接提交修复、Icarus Verilog 2 项合并、OpenROAD #12376 修复时序修复组 bug。</li>
+<li><strong>产品：无重大更新。</strong> IC Studio 有 1 条大修复提交（10,858 行，尚未发版）；Grus EDA 一日四版后归零、vibe-ic 自动发布流水线继续静默。</li>
+<li><strong>社区：无重大更新。</strong> 追踪五帖分数/评论数全部零变化；Frostbite 团队承诺的形式化证明专题跟进帖仍未发布。</li>
+</ol>
+<hr>
+<h2 id="产业动态">产业动态</h2>
+<p>本期产业渠道无重大更新。2026 年 11 月 26 日为美国感恩节、11 月 27 日为感恩节后一日、11 月 28 日为周六，Cadence、Synopsys、Siemens EDA、NVIDIA、Google/DeepMind、Ansys、Keysight、AMD、Intel/Altera 的官方新闻室本期均无 AI×EDA 新发布。</p>
+<h3 id="其他动态">其他动态</h3>
+<ul>
+<li>TSMC AI Design Kit（ADK）与 A14 PDK v0.9：事件仍为 11 月 24 日慕尼黑欧洲 OIP 研讨会（与 A14 PDK v0.9 同场），Tom&rsquo;s Hardware 11 月 26 日报道；11 月 28 日仅有二次转载/聚合（如 TechNews、ChipDispatch）与一条 HN 转帖（id 50683380，2 分/0 评论），无新事实。截至 11 月 28 日仍无 TSMC 官方独立通稿。&ldquo;数字设计效率 3–5 倍、模拟/RF 达 6 倍、开发周期约 18 个月压缩至 12 个月或更短&quot;均为厂商自称的预测值，无实测 PPA、无商用时间表、无客户命名；A14&quot;较 N2P 性能 +14% 或功耗 −23%&ldquo;同样为厂商声称（基线为 N2P + NanoFlex），无实测硅片数据。二手来源：<a href="https://chipdispatch.com/articles/tsmc-unveils-ai-design-kit-to-automate-chip-design-at-a14%E3%80%82">https://chipdispatch.com/articles/tsmc-unveils-ai-design-kit-to-automate-chip-design-at-a14。</a></li>
+<li>Synopsys Autopilot 仍未 GA。</li>
+<li>Cadence Maestro 仍无 early-access 客户反馈或可复现评测（官方稿 10 月 26 日，11 月 28 日仅有转载/改写）。</li>
+<li>ChipNexus NEX Analog Agent 仍无部署客户/成功率新披露。</li>
+<li>Mistral×NVIDIA 公开 EDA/CAE agent benchmark 仍仅为计划（无分数、无数据集、无时间表）。</li>
+<li>Harmonic Aristotle 本期无芯片客户新披露（唯一具名芯片客户仍为 Tensordyne）。</li>
+<li>华为×Phlexing Tau EDA 本期仅有 11 月 26–27 日报道的转载/复述，无可核验的设计案例或 PPA 数据新增。</li>
+<li>TSMC A14 PDK v0.9 仍无 TSMC 官方独立通稿（事件发生于 11 月 24 日）。</li>
+<li>Siemens 收购 Breker（11 月 17 日）与 Lauterbach（11 月 10 日）为验证/调试资产整合，与 AI×EDA 仅间接相关。</li>
+<li>ChipAgents×Renesas 全球扩展（BusinessWire 11 月 23 日）无具体 PPA 数据。</li>
+</ul>
+<hr>
+<h2 id="学术研究">学术研究</h2>
+<p>arXiv 感恩节延期公告尚未到来，本期无新论文收录；延期公告将于北京时间 11 月 30 日 09:00 发布，积压论文将于 12 月 1 日那期收录。会议方面，ICCAD 2026 已于 11 月 8–12 日在 San Jose 结束，本期无会议新发布。</p>
+<h3 id="其他论文">其他论文</h3>
+<ul>
+<li>DuoArchitect / MOSAIC / IMPACT 仍无以该标题命名的可核验 AI × EDA 论文（DuoArchitect 唯一全文命中为缓存预取器论文 arXiv:2611.31983，与本日报主题无关）。</li>
+</ul>
+<hr>
+<h2 id="开源生态">开源生态</h2>
+<p>以下除正式发布外均为已合并的变更；性能数字为作者报告。</p>
+<h3 id="正式发布">正式发布</h3>
+<ul>
+<li><strong>Surelog v1.92</strong>（11 月 28 日）：相对 v1.91 不再误拒三类合法代码（#4312），UHDM 升至 v1.92。<a href="https://github.com/chipsalliance/Surelog/releases/tag/v1.92">https://github.com/chipsalliance/Surelog/releases/tag/v1.92</a></li>
+<li><strong>UHDM v1.92</strong>（11 月 28 日）：配套 Surelog 1.92 的版本发布。<a href="https://github.com/chipsalliance/UHDM/releases/tag/v1.92">https://github.com/chipsalliance/UHDM/releases/tag/v1.92</a></li>
+</ul>
+<h3 id="重点更新">重点更新</h3>
+<p><strong>ABC</strong></p>
+<ul>
+<li>#623 SCMap：shared-cover 标准单元映射，考虑缓冲与尺寸（<code>&amp;scmap</code>）：新增 <code>&amp;scmap</code> 命令，用 Liberty 时序弧拟合的电气模型做带缓冲树与精确共享面积计价的标准单元映射。<a href="https://github.com/berkeley-abc/abc/pull/623">https://github.com/berkeley-abc/abc/pull/623</a></li>
+<li>#622 新增 placement-aware 逻辑优化（pa_*）与自适应几何重构（agr）：新增 <code>src/opt/pa</code> 等两个包，用全局布局优化 AIG 以同时降低线长；PR 正文称对应论文 &ldquo;Placement-aware logic optimization&rdquo;，DATE 2027（已接收）。<a href="https://github.com/berkeley-abc/abc/pull/622">https://github.com/berkeley-abc/abc/pull/622</a></li>
+<li>#616 新增 ABC9 命令 <code>&amp;lutabsorb</code>：为 LUT 映射的 GIA 增加 <code>&amp;lutabsorb</code>，把多扇出 LUT 吸收进其扇出 LUT。<a href="https://github.com/berkeley-abc/abc/pull/616">https://github.com/berkeley-abc/abc/pull/616</a></li>
+<li>直接提交 <code>46cefcef0463</code>｜Experiment with formal：直接推送到 master：新增形式验证代码 <code>src/proof/acec/acecMulCut.cpp</code>、<code>acecMulMatch.cpp</code>、<code>acecMulWeight.cpp</code>（乘法器等价性检查）。需要留意的是：提交信息仅为 &ldquo;Experiment with formal&rdquo;，属实验性代码直接推送，未经 PR 审查；只认功能存在，不认正确性结论。<a href="https://github.com/berkeley-abc/abc/commit/46cefcef0463">https://github.com/berkeley-abc/abc/commit/46cefcef0463</a></li>
+</ul>
+<p><strong>OpenROAD</strong></p>
+<ul>
+<li>#12376 rsz：<code>repair_timing -path_group</code> 接受 SDC 定义的组：修复 bug：此前除 6 个内置组名外任意组名都会报 RSZ-0227 并修复全部路径，现在按 <code>group_path</code> 定义的组定域修复。<a href="https://github.com/The-OpenROAD-Project/OpenROAD/pull/12376">https://github.com/The-OpenROAD-Project/OpenROAD/pull/12376</a></li>
+</ul>
+<p><strong>Verilator</strong></p>
+<ul>
+<li><code>664f8840ee9f</code>｜Fix <code>std::randomize with</code> lambda error (#9391)：修复 <code>std::randomize with</code> lambda 报错。<a href="https://github.com/verilator/verilator/commit/664f8840ee9f">https://github.com/verilator/verilator/commit/664f8840ee9f</a></li>
+<li><code>a34b23ee3240</code>｜Fix <code>iff</code> condition inconsistent assignment of non-bool (#9395)：修复 <code>iff</code> 条件对非 bool 信号的不一致赋值。<a href="https://github.com/verilator/verilator/commit/a34b23ee3240">https://github.com/verilator/verilator/commit/a34b23ee3240</a></li>
+<li><code>0ac0b0576e16</code>｜Fix <code>iff</code> conditions are ignored when sensitivity items are merged (#9393)：修复敏感度项合并时 <code>iff</code> 条件被忽略的问题。<a href="https://github.com/verilator/verilator/commit/0ac0b0576e16">https://github.com/verilator/verilator/commit/0ac0b0576e16</a></li>
+</ul>
+<p><strong>Surelog</strong></p>
+<ul>
+<li>#4315 Fix let-without-ports crash；bump UHDM 做常量求值修复：修复无端口列表 <code>let</code> 声明导致的段错误等三处 sv-tests 崩溃/误折叠。<a href="https://github.com/chipsalliance/Surelog/pull/4315">https://github.com/chipsalliance/Surelog/pull/4315</a></li>
+<li>#4314 Fix sv-tests false errors，报告非 ANSI 端口重声明：修复多例对合法代码的误报（如 definition 的 generate 块内 <code>T x;</code> 报 UH0737，涉及 CVA6 的 hpdcache_memctrl）。<a href="https://github.com/chipsalliance/Surelog/pull/4314">https://github.com/chipsalliance/Surelog/pull/4314</a></li>
+<li>#4312 Fix false positives：typedef <code>$unit</code> 变量、顶层参数、无修饰 property：修复 v1.91 的 sv-tests 新失败对应的三类误报。<a href="https://github.com/chipsalliance/Surelog/pull/4312">https://github.com/chipsalliance/Surelog/pull/4312</a></li>
+</ul>
+<p><strong>UHDM</strong></p>
+<ul>
+<li>#1217 ExprEval：负下界局部数组、INT64_MIN / -1：修复常量函数局部无包数组（如 <code>reg [31:0] a[1:-1]</code>）因原始 uint64 索引导致的常量求值错误。<a href="https://github.com/chipsalliance/UHDM/pull/1217">https://github.com/chipsalliance/UHDM/pull/1217</a></li>
+<li>#1216 ExprEval::size：real 与 time 为 64 位：修复 <code>$bits(real)</code> 折叠为 32、<code>$bits(time)</code> 折叠为 1 的错误，按 LRM 均应为 64 位。<a href="https://github.com/chipsalliance/UHDM/pull/1216">https://github.com/chipsalliance/UHDM/pull/1216</a></li>
+<li>#1214 hier_path：无括号的内置方法、task/function 作用域：消除两类合法层次引用的 UHDM_UNRESOLVED_HIER_PATH 误报，使 uhdm2rtlil 的约 30 个 sv-tests 恢复通过。<a href="https://github.com/chipsalliance/UHDM/pull/1214">https://github.com/chipsalliance/UHDM/pull/1214</a></li>
+<li>#1212 UhdmLint：无修饰信号作 property 不是未解析 property：修复对合法断言（如 <code>@(posedge clk) disable iff (rst) out</code>）误报 UH0729 的问题。<a href="https://github.com/chipsalliance/UHDM/pull/1212">https://github.com/chipsalliance/UHDM/pull/1212</a></li>
+</ul>
+<p><strong>Icarus Verilog</strong></p>
+<ul>
+<li>#1903 在类赋值上下文中求值默认参数：修复非类类型形参默认值按自决定表达式求值导致的语义错误（如 <code>integer</code> 形参默认值 <code>1'b1 + 1'b1</code>）。<a href="https://github.com/steveicarus/iverilog/pull/1903">https://github.com/steveicarus/iverilog/pull/1903</a></li>
+<li>#1902 vvp：向量变化检测使用 <code>eeq()</code>：后续输入也用整字 <code>eeq()</code> 比较，加速多低位匹配的向量变化检测。<a href="https://github.com/steveicarus/iverilog/pull/1902">https://github.com/steveicarus/iverilog/pull/1902</a></li>
+</ul>
+<h3 id="其他合并">其他合并</h3>
+<ul>
+<li>OpenROAD #12498（dpl：移除 Opendp 的 NegotiationLegalizer 友元，内部重构，明确无 QoR 变化）、#12497（dpl：处理 design-smell 审计发现，内部清理，明确无 QoR 变化）。</li>
+<li>Verilator #9389（新增可移植 VPI 驱动测试 <code>t_vpi_drivers</code>，#7945 的前置 PR）、#9346（Internals：新增 VL_BUILTIN_* 包装，内部重构，无 CUDA 时无功能变化）。</li>
+<li>UHDM #1215（UhdmLint：definition 端口的 net 不是伪造 net，仅 lint 诊断分类修正）。</li>
+<li>nextpnr #1955（全部 <code>boost::thread</code> 改为 <code>std::thread</code>，内部重构，修复 #1941）。</li>
+<li>Surelog #4313（发版切割，UHDM bump 至 v1.92）、UHDM #1213（发版切割，版本号升至 1.92）。</li>
+<li>Verilator 直接提交 <code>41e1a8eacb51</code>（Update fstcpp from upstream，上游同步）、<code>b9b4a11d1ad5</code>（Apply &lsquo;make format&rsquo;，格式化）。</li>
+<li>librelane <a href="http://3.1.0.dev">3.1.0.dev</a>8 预发布（11 月 28 日，dev 分支自动构建；该仓库近期无新提交，最新提交为 2026 年 11 月 3 日）。</li>
+</ul>
+<h3 id="持续关注">持续关注</h3>
+<p>本期无合并与提交的仓库：ORFS、OpenSTA、OpenDB、OpenRCX、Yosys、Slang、CIRCT、Verible、cocotb、KLayout、Magic、Netgen、Chisel、Amaranth、LiteX、Chipyard、SKY130/GF180 PDK、SymbiYosys、iEDA、AiEDA、OpenFASOC、OpenRAM（不可达，见下）、lowRISC Ibex、f4pga；Slang 本期 0 合并 PR、0 直接提交（前一日 31 个直接提交后归零）。</p>
+<p>martoast/OpenRAM 仍 404（网页与接口均不可达）；librelane/openlane 同样 404（网页与接口均不可达）。注：上游 The-OpenROAD-Project/OpenLane 仍存在，但最新提交为 2025-07-11，近期无动态；OpenLane 2 的后继在 chipfoundry/openlane2，不在本节追踪范围内。</p>
+<p>Verilator #9210/#9219 合并后 master 测试失败仍未修复：#9202 跟踪 issue 仍 open（最新评论 11 月 17 日），#9227 已关闭且未合并。</p>
+<hr>
+<h2 id="产品与开发者">产品与开发者</h2>
+<p>本期产品渠道无重点条目。</p>
+<h3 id="其他动态-1">其他动态</h3>
+<ul>
+<li>IC Studio：本期 1 条提交，未发版（提交 <code>251026f</code>，11 月 28 日，作者 Euiyun Edwin Kim，标题 &ldquo;fix: security, scalability and convergence fixes from the weakness review&rdquo;，+5910/−4948，共 10,858 行改动，涉及 <code>crates/ics-core</code>（connectivity/LVS/schematic 等）、<code>crates/ics-mcp</code>（扩展安装与沙箱限制）、CI 等；内容为安全/可扩展性/收敛性修复，源于 weakness review，内容据提交标题与改动量推断；最新 release 仍为 v0.2.16，仓库现为 3 stars）。<a href="https://github.com/geniuskey/ic-studio/commit/251026fa1f940497a00ea8ec98088474a9d28e70">https://github.com/geniuskey/ic-studio/commit/251026fa1f940497a00ea8ec98088474a9d28e70</a></li>
+<li>Grus EDA 本期零动态（0 提交、0 发布；最新 release 仍为 v0.16.0，11 月 27 日；前一日一日四版的势头完全停下）。</li>
+<li>vibe-ic 自动发布流水线本期继续完全静默（0 发布、0 提交；最新 release 仍为 v1.48.1，11 月 26 日；此前每日约 15 个、5 个，现已连续两日归零，停摆原因未确认）。</li>
+<li>RealPCB 本期零新提交、零 release（最新提交仍为 11 月 24 日），仓库页面 11 月 28 日有更新记录，但最后代码推送仍为 11 月 24 日，无代码推送（可能是 star/fork 等非代码活动；现 2 stars），不构成产品更新。</li>
+<li>pylogic-eda 本期零提交、零 release（仍 1 star、0 fork，最新提交 11 月 26 日）。</li>
+<li>ESIRuntime 0.9.0 的 GitHub 按 tag 查询仍返回 404，发布事实以其发布页与订阅源为证（Atom 条目更新于 11 月 17 日）。</li>
+<li>Ergodex AI 无实质进展（GitHub 上无相关仓库；其身份为 SemiAnalysis GDPx 基准的芯片设计任务合作方之一，GDPx v1.0 发布于 11 月 2 日）。</li>
+<li>QDA（MIT HAN Lab + NVIDIA）无本期新进展。</li>
+<li>Moores Lab 基准计数无变化（统计：5 samples、38 submissions、7 entrants、245 rated dimensions、482,439,108 tokens，与昨日数据完全一致）。</li>
+<li>HN 上本期无与芯片设计/硬件编程/EDA agent 工作流直接技术相关的帖子（唯一边缘相关为 TSMC A14 工艺新闻，见社区部分）。</li>
+<li>Product Hunt 11 月 28 日当日 50 个上新中无 EDA/芯片设计产品（最接近的均为通用 AI/开发工具）。另有一条未验证线索：Moores Lab 排行榜页 13 行与 38 entries 的口径矛盾仍未解释。</li>
+<li>ChipNexus 博客未能打开，未能确认是否更新。</li>
+</ul>
+<hr>
+<h2 id="社区热议">社区热议</h2>
+<p>本期社区无重大更新。追踪的 5 帖分数/评论数全部零变化，无新增重要 HN 帖；仅 2 条次要社区线索。</p>
+<h3 id="其他动态-2">其他动态</h3>
+<ul>
+<li>TSMC A14 1.4nm 节点已可用于芯片设计（HN 转帖，id 50683380，11 月 28 日，2 分/0 评论）：原文为 Tom&rsquo;s Hardware《TSMC&rsquo;s A14 1.4nm-class node is ready for chip design》；A14 工艺节点新闻，与 AI×EDA 主线仅间接相关（A14 是 TSMC AI Design Kit 的首个目标节点）；原文发布日期未确认，仅 HN 发帖时间可查。<a href="https://news.ycombinator.com/item?id=50683380">https://news.ycombinator.com/item?id=50683380</a></li>
+<li>Show HN：CircuitMill——基于网页的 PCB 铣削工具（id 50683474，11 月 28 日，1 分/0 评论）：PCB 生态小工具，无讨论、无技术细节可核验。<a href="https://news.ycombinator.com/item?id=50683474">https://news.ycombinator.com/item?id=50683474</a></li>
+<li>Frostbite 原帖（id 50572503）686 分 / 372 评论（0 新增）。</li>
+<li>Vitalik 开源芯片设计长文原帖（id 50652102，11 月 26 日）及重复帖（id 50672344，11 月 27 日）均为 4 分 / 0 评论（0 新增）。</li>
+<li>RealPCB HN 帖（id 50634177）2 分 / 1 评论（0 新增）。</li>
+<li>OpenAI 芯片设计报告 HN 帖（id 50549493）225 分 / 171 评论（0 新增，沉寂）。</li>
+<li>PCBJam 跨模型 PCB 布局实验 HN 帖（id 50642848）2 分 / 0 评论（0 新增）。</li>
+<li>HN 上 &ldquo;Frostbite&rdquo; 仅有原帖（11 月 20 日）及更早的重复帖（11 月 19 日）；<strong>团队承诺的形式化证明专题跟进帖、RTL/ISA 与 SPEC/PARSEC 对比均未发布</strong>；ASL 形式化规约语言&quot;将在后续文章中详述&rdquo;，同样未发布。</li>
+<li>Reddit（r/chipdesign、r/ECE、r/eda、r/LocalLLaMA、r/MachineLearning）定向搜索返回 0 结果。</li>
+<li>X 有登录墙，无法直接检索；网页搜索仅见 Frostbite/OpenAI 旧闻的二次传播，均为对 11 月 18–20 日旧闻的复述。Reddit 与 X 的结论仅基于网页搜索结果，未见相关动态。Threads 上 @semiengineering 11 月 28 日讨论&quot;AI vs 高层次综合&quot;的帖子为对 11 月 18 日 OpenAI 报告的复述，无新事实，不列入条目。</li>
+</ul>
+<hr>
+<h2 id="本期小结">本期小结</h2>
+<ul>
+<li><strong>逻辑综合与布局的边界正在模糊</strong>：ABC #622 把全局布局优化做进 AIG 重构（DATE 2027 已接收论文），逻辑重构同时降低线长；#623 的 SCMap 把共享面积计价做进标准单元映射。两者共同指向&quot;综合器不再只优化逻辑深度/面积，开始直接对布局代价负责&rdquo;——对自研综合/布局流程的启示是：逻辑优化的评估口径应尽早引入布局代价，否则综合阶段的最优解会在布局阶段被推翻。DATE 2027 的同行评审状态以 PR 正文为准，论文全文尚未公开核验。</li>
+<li><strong>ABC 的形式验证补位仍处实验阶段</strong>：10,091 行乘法器等价性检查代码以 &ldquo;Experiment with formal&rdquo; 的提交信息直接推送 master，未经 PR 审查；功能存在可认，正确性结论不可认。ABC 主线从综合向形式验证延伸是值得跟踪的方向，但引用时须等它走完 PR 审查或独立复现。</li>
+<li><strong>Surelog/UHDM 的误报收敛周期</strong>：v1.91 集中新增诊断后一日即发 v1.92 纠偏（#4312/#4314/#4315 等 7 项 A 均为误报/崩溃修复），说明&quot;诊断扩张—误报回潮—纠偏&quot;是 SystemVerilog 前端的常态节奏；对下游（Yosys+UHDM、Verilator 前端对照）的直接影响是误报率下降而非新能力，升级收益在&quot;少误报&quot;而非&quot;多功能&quot;。</li>
+<li><strong>假期空窗是结构性的</strong>：学术与产业同日无新进展是感恩节排期的直接结果。11 月 30 日 09:00 的公告将带来积压论文，12 月 1 日那期集中收录。年底圣诞档延期亦已明示（12 月 24 日 14:00 ET 至 12 月 28 日 14:00 ET 的稿件于 12 月 28 日 20:00 ET 公告），假期期间的学术覆盖会相应顺延。</li>
+<li><strong>产品侧信号</strong>：IC Studio 单提交 10,858 行大修复（安全/可扩展性/收敛性）与 vibe-ic 流水线连续两期静默、Grus EDA 一日四版后归零形成对比——小工具的节奏波动大，单期零动态不等于停摆；IC Studio 的修复规模提示其 weakness review 发现了系统性问题，值得下期看它是否随版本发布。</li>
+</ul>
+<hr>
+<h2 id="历史回顾ai-驱动的信号完整性电源完整性与电磁仿真自动化sipiem方法线约-19742026">历史回顾：AI 驱动的信号完整性、电源完整性与电磁仿真自动化（SI/PI/EM）方法线（约 1974–2026）</h2>
+<p>日报覆盖当日进展；本节每日深挖一个历史主题，补齐 2026 年 10 月 21 日日报开始之前的 AI × EDA 技术脉络。</p>
+<h3 id="核心结论">核心结论</h3>
+<ol>
+<li><strong>SI/PI/EM 的主线是&quot;精度换速度&quot;的谈判史。</strong> 从全波 FEM 的精度标杆，到 PEEC 电路化、多极子/FFT 加速、平面混合求解器，再到 IBIS/AMI 行为模型——每一次提速都以&quot;放弃一部分物理保真度&quot;为代价，并用标准（IBIS、Touchstone）把&quot;放弃的部分&quot;固定下来。理解一条 SI/PI 方法，先问它放弃了什么、用什么标准把放弃的部分钉死。</li>
+<li><strong>ML 在本线的兑现顺序是&quot;预测标量指标 → 学习场算子&quot;，但至今没有一篇工作敢以 ML 输出本身作为签核依据。</strong> 串扰预测已做到布局阶段识别 &gt;70% 关键网络（误报 &lt;2%）、布线中匹配率 &gt;99%，但仍是估计器/排序器；签核仍是 STA + 全波/提取。2023–2025 年论文的共同趋势是加物理约束（因果性、无源性、Maxwell 残差），正是对早期纯数据拟合&quot;物理不一致&quot;的修正。</li>
+<li><strong>2025–2026 年的结构性变化不在算法而在版图。</strong> Synopsys 于 2025 年 7 月 17 日完成对 Ansys 的收购，把芯片级 PI 签核（RedHawk）与封装/板级全波（HFSS/SIwave）收进同一家；Siemens 于 2026 年 11 月 10 日发布 HyperLynx Agentic Toolkit，把&quot;参谋&quot;升级为自主 agent。竞争焦点已从&quot;求解器更快&quot;转向&quot;谁能把求解器变成可编排、可验证的 agent 工作流&quot;。</li>
+<li><strong>数据主权是最硬的约束，不是技术。</strong> IBIS 模式的成功恰恰源于数据主权约束——厂商不愿交出晶体管级 SPICE（IP 泄露），才需要行为模型这一&quot;不泄露实现、只交换特性&quot;的中间层。ML 代理模型需要大量&quot;几何 → 全波结果&quot;样本，而几何本身就是版图 IP；公开 SI/PI 基准数据集缺失的根本原因是数据主权，而非算法。任何要求厂商上传版图做云端 ML 训练的方案都会撞上这堵墙。</li>
+<li><strong>开源缺口明确且结构性。</strong> 开源侧有求解器（openEMS）+ 网络处理（scikit-rf）+ 寄生提取参照（FastCap/FastHenry）的散件，但缺三样东西：针对芯片–封装–板全链路的、带 IBIS-AMI/IBIS 7.0 互连建模的开源通道仿真器；与商用签核流程对标的开源 SI/PI 签核检查集；公开的、可复现的 SI/PI 基准数据集（几何 + 实测 S 参数 + 签核结论）。</li>
+</ol>
+<h3 id="背景与传统路线">背景与传统路线</h3>
+<p>信号完整性（SI）问的是&quot;信号到没到、到得干不干净&quot;：反射、串扰、损耗、抖动使眼图闭合；电源完整性（PI）问的是&quot;电源供得稳不稳&quot;：同步开关噪声、PDN 阻抗峰值、地弹使供电轨塌陷；电磁仿真（EM）是两者的共同底座——从 Maxwell 方程出发算场、算 S 参数、算寄生。芯片级 SI/PI 难在三个结构性难题。<strong>尺度跨度</strong>：从纳米级晶体管到毫米级封装再到厘米级板子，同一根信号线要跨越六个数量级，单一求解器无法同时覆盖精度与规模。<strong>频率跨度</strong>：112G/224G SerDes 的奈奎斯特频率已进入数十 GHz，趋肤效应、介质损耗、粗糙度全部进入一阶效应，准静态近似失效。<strong>签核口径</strong>：眼图张开多少算&quot;过&quot;、BER 外推到 1e-15 靠统计而非实测——&ldquo;裁判&quot;本身也是模型，无法用实测穷举验证。</p>
+<table>
+	<thead>
+			<tr>
+					<th>传统路线</th>
+					<th>做法</th>
+					<th>瓶颈</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>全波 FEM（HFSS）</td>
+					<td>任意三维结构网格化求解 Maxwell 方程，自适应网格收敛</td>
+					<td>计算贵；2000 年一对差分对全波仿真曾被视为突破，2019 年仍有客户 48 端口 PCB 模型跑 28.5 小时（Ansys 自述案例）</td>
+			</tr>
+			<tr>
+					<td>PEEC 电路化建模</td>
+					<td>电场相互作用建模为电容、磁场相互作用建模为电感，几何分段后形成 SPICE 类求解器可解的大电路</td>
+					<td>全波需处理延迟互感/互容，普通 SPICE 不支持，需专用求解器</td>
+			</tr>
+			<tr>
+					<td>多极子/FFT 加速边界元（FastCap/FastHenry）</td>
+					<td>多极子展开或预校正 FFT 加速三维寄生提取，复杂度接近 O(n)</td>
+					<td>仍限静电/准静电；高介电常数比结构需特殊处理</td>
+			</tr>
+			<tr>
+					<td>平面/混合提取（Sigrity）</td>
+					<td>PCB/封装版图的平面型 3D（混合）求解器，速度快、精度接近全波</td>
+					<td>启发式多；非平面结构需 Clarity 全波</td>
+			</tr>
+			<tr>
+					<td>IBIS 行为模型 + AMI 通道仿真</td>
+					<td>I/V、V/t 表格描述缓冲器行为；AMI 可执行模型 + 统计仿真外推 BER</td>
+					<td>模型本身不含物理，精度依赖建模质量；统计外推无法实测穷举验证</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>当时的声称 vs 后来的实际结果</strong>：1990 年代 IBIS 标准化时，业界声称行为模型将使 SI 仿真&quot;像电路仿真一样&quot;可交换、可复用。实际结果是：IBIS 确实成为 S 参数与 I/O 模型的交换 lingua franca，但&quot;模型与晶体管级实现是否等价&quot;本身成为新的验证问题——IBIS 7.0（2019）不得不把 Touchstone 与 IBIS-ISS（SPICE 子集）收进标准，区分 I/O 缓冲器端子与裸片焊盘，承认行为模型与物理实现之间需要显式的互连建模层。统一的目标没有一次真正实现，每一次都留下了可用的遗产。</p>
+<h3 id="时间线">时间线</h3>
+<ol>
+<li><strong>1974-03——PEEC 方法诞生：互连可用等效电路建模。</strong> Albert E. Ruehli 在 IEEE Trans. Microwave Theory Tech.（vol. 22, no. 3, pp. 216–221）发表 &ldquo;Equivalent Circuit Models for Three-Dimensional Multiconductor Systems&rdquo;，提出部分元等效电路（PEEC）方法：电场相互作用建模为电容、磁场相互作用建模为电感，几何分段后形成可用 SPICE 类求解器求解的大电路模型。首次把三维互连的电磁问题转化为电路问题，使场求解与真实电路元件自然耦合，成为后来 SI/PI 封装互连建模的经典路线之一；2024 年 EMC 学会仍以 50 周年纪念该文。来源：<a href="https://cecas.clemson.edu/cvel/modeling/tutorials/techniques/peec/peec.html">https://cecas.clemson.edu/cvel/modeling/tutorials/techniques/peec/peec.html</a> ；<a href="https://emc2024.org/wp-content/uploads/sites/2/2024/02/EMCSIPI2024_SIPIGlobalUniv_Honoring50Years.pdf">https://emc2024.org/wp-content/uploads/sites/2/2024/02/EMCSIPI2024_SIPIGlobalUniv_Honoring50Years.pdf</a></li>
+<li><strong>1984 / 1990–1991——HFSS 与 Touchstone：三维全波求解器与 S 参数交换格式定型。</strong> Touchstone 文件格式源自 EEsof 1984 年推出的同名频域线性电路仿真器，后经 HP/EEsof、Agilent，今属 Keysight；格式本身存活下来，成为 S 参数（.snp）事实标准。HFSS 由卡内基梅隆大学 Zoltan Cendes 教授及其学生开发，是首个求解任意三维电磁场问题的通用软件产品；Cendes 1984 年创立 Ansoft 公司；Ansys 官方资料显示 HFSS 在 1990 年已具备自动自适应网格、1991 年具备矩阵多处理。S 参数 + Touchstone 成为 SI/PI 领域至今的模型交换 lingua franca；HFSS 的 FEM 全波路线成为后续所有 3D 求解器的精度标杆。来源：<a href="https://en.wikipedia.org/wiki/Touchstone_file">https://en.wikipedia.org/wiki/Touchstone_file</a> （初版 1984；2.0 版 2009-04-24 由 IBIS Open Forum 批准；2.1 版 2024-01-26）；<a href="https://en.wikipedia.org/wiki/Ansys_HFSS">https://en.wikipedia.org/wiki/Ansys_HFSS</a> 。<strong>未确认</strong>：HFSS 首个商业发布的具体年份（1990 年前已存在，但未查到确切首发年份的权威来源）。</li>
+<li><strong>1991-11 / 1994–1998——FastCap / FastHenry：MIT 的快速多极子寄生提取。</strong> Keith Nabors 与 Jacob White 1991 年 11 月在 IEEE Trans. CAD（vol. 10, no. 11, pp. 1447–1459）发表 &ldquo;FastCap: A Multipole Accelerated 3-D Capacitance Extraction Program&rdquo;，用多极子加速边界元法使三维电容提取复杂度接近 O(n·m)，在 12 根导体的总线交叉问题上比高斯消元快近 500 倍。Mattan Kamon 1994 年 2 月 MIT 硕士论文、1998 年 2 月博士论文完成 FastHenry（基于 PEEC 的三维电感/电阻提取）；Phillips 与 White 1997 年 10 月提出 precorrected-FFT 方法，进一步加速静电分析。把&quot;快&quot;做进了寄生提取：多极子/FFT 加速成为此后几乎所有提取器的算法母版；FastCap/FastHenry 至今仍是学术界的&quot;金标准&quot;参照实现。来源：<a href="https://web.ece.ucsb.edu/courses/ECE125/125_W08Banerjee/Lectures/Lect4_Ref3.pdf">https://web.ece.ucsb.edu/courses/ECE125/125_W08Banerjee/Lectures/Lect4_Ref3.pdf</a> ；<a href="https://www.fastfieldsolvers.com/publications.htm">https://www.fastfieldsolvers.com/publications.htm</a></li>
+<li><strong>1993-06——IBIS v1.0：I/O 缓冲器行为模型标准化。</strong> Intel 为统一 PCI 总线驱动器建模需求发起 IBIS（初名 Intel Buffer Information Sheet），IBIS v1.0 于 1993 年发布，v1.1 于同年 8 月澄清更新；v2.0 于 1994 年 6 月批准；v2.1 于 1995 年 12 月 13 日正式批准为美国国家标准 ANSI/EIA-656。IBIS 用 I/V、V/t 表格描述缓冲器行为，不泄露晶体管级 IP，可用台架测量或仿真数据生成。SI 仿真第一次有了厂商中立、可交换的 I/O 模型格式；没有 IBIS，就没有后来板级/系统级 SI 仿真的大规模普及。来源：<a href="https://ibis.org/home/about/">https://ibis.org/home/about/</a> ；<a href="https://ibis.org/home/articles/ed_ibis2.htm">https://ibis.org/home/articles/ed_ibis2.htm</a> 。<strong>注</strong>：v1.0 的月份在不同 IBIS 官方页面上有 4 月与 6 月两种说法，已如实并列，不取舍。</li>
+<li><strong>2008-08-29——IBIS-AMI 与工具整合潮：串行链路进入&quot;通道仿真&quot;时代。</strong> IBIS v5.0 于 2008 年 8 月 29 日批准，新增 AMI（Algorithmic Modeling Interface）流程：用可执行模型（Windows DLL / Linux .so）+ .ibs/.ami 文本描述 SerDes 收发器，配合假设线性时不变（LTI）的通道仿真，可统计仿真数百万比特、外推 1e-15 量级误码率，而传统 SPICE 瞬态仿真只能跑数百比特。同期整合：Ansys 2008 年收购 Ansoft（HFSS 归入 Ansys）；Ansys 2011 年 6 月 30 日宣布以约 3.1 亿美元收购 Apache Design Solutions（RedHawk，2002 年首发），交易 2011 年 8 月 1 日完成；Cadence 2012 年 7 月 2 日完成以约 8000 万美元收购 Sigrity。AMI 把均衡器（FFE/CTLE/DFE）建模从&quot;慢而准&quot;的电路仿真中解放出来，是串行链路 SI 从时域波形仿真转向统计眼图/BER 签核的分水岭；三起收购则拼出今天&quot;芯片（RedHawk）—封装/板（HFSS/SIwave/Sigrity）&ldquo;的 SI/PI 工具版图。来源：<a href="https://en.wikipedia.org/wiki/Input/output_Buffer_Information_Specification">https://en.wikipedia.org/wiki/Input/output_Buffer_Information_Specification</a> ；<a href="https://www.sec.gov/Archives/edgar/data/1013462/000119312511178013/dex994.htm">https://www.sec.gov/Archives/edgar/data/1013462/000119312511178013/dex994.htm</a> ；<a href="https://www.electronicspecifier.com/news/analysis/cadence-acquires-sigrity-high-speed-pcb-ic-packaging-analysis/">https://www.electronicspecifier.com/news/analysis/cadence-acquires-sigrity-high-speed-pcb-ic-packaging-analysis/</a></li>
+<li><strong>2013-12 / 2019-03-15——SIwave 分层产品化与 IBIS 7.0 的互连建模。</strong> Ansys 15.0（2013 年 12 月）首发 SIwave-DC（直流压降/电流密度分析）；2014 年 1 月 DesignCon 上推出 SIwave-DC / SIwave-PI / SIwave 三档套件，PI 档用遗传算法自动做去耦电容选型与布局优化。IBIS v6.0（2013-09-20）与 v6.1（2015-09-11，支持 PAM4）完善 AMI；IBIS v7.0 于 2019 年 3 月 15 日批准，核心新增是 BIRD 189.7 &ldquo;Interconnect Modeling Using IBIS-ISS and Touchstone&rdquo;，首次区分 I/O 缓冲器端子与裸片焊盘，支持用 Touchstone 与 IBIS-ISS（SPICE 子集）分别建模片上与封装互连，并支持 SerDes/DDR5 的反向通道链路训练（back-channel）。SI/PI 工具从&quot;一个求解器&quot;变为&quot;按 DC/AC/全 SI 分层的签核流程&rdquo;；IBIS 7.0 则把 S 参数互连模型正式收进标准，使芯片–封装–板的全链路模型交换有了标准容器。来源：<a href="https://www.edn.com/electronics-enhancements-in-ansys-15-0-bring-increased-fidelity-to-users/">https://www.edn.com/electronics-enhancements-in-ansys-15-0-bring-increased-fidelity-to-users/</a> ；<a href="https://ibis.org/~ibisorg/ver7.0/ver7_0.pdf">https://ibis.org/~ibisorg/ver7.0/ver7_0.pdf</a></li>
+<li><strong>2019——Clarity 3D Solver 与 Cadence 的全波补位。</strong> Cadence 内部开发的 Clarity 3D Solver 于 2019 年发布，是其最通用的全波 3D 求解器，可处理任意三维结构并跨多机分布式求解；与之互补的是 2012 年收购来的 Sigrity 平面型 3D（混合）求解器（速度快、精度接近全波）。2020 年 Cadence 又通过收购 Integrand Software 引入 EMX 3D 平面仿真器、通过收购 AWR 引入 AXIEM。Cadence 补齐了从&quot;快速平面提取&quot;到&quot;任意结构全波&quot;的求解器谱系，与 Sigrity X（系统级 SI/PI，分布式计算）一起构成与 Ansys HFSS/SIwave 对位的产品线。来源：<a href="https://www.cadence.com/en_US/home/resources/technical-briefs/em-analysis-tb.html">https://www.cadence.com/en_US/home/resources/technical-briefs/em-analysis-tb.html</a></li>
+<li><strong>2020–2026——ML 代理模型进入 EM 仿真；2025 年 Synopsys 收购 Ansys；2026 年 agentic SI/PI。</strong> （学术）Liang 等 ICCAD 2020 &ldquo;Routing-Free Crosstalk Prediction&rdquo;：仅用布局阶段特征做 ML 串扰预测，可即时识别 &gt;70% 的串扰关键网络，误报率 &lt;2%（DOI 10.1145/3400302.3415712）。Kuhn 等 APL Photonics 2023 年 3 月 &ldquo;Exploiting graph neural networks to perform finite-difference time-domain based optical simulations&rdquo;：GNN 学习 FDTD 单步传播，尺寸不变、可推广到任意域尺寸与材料形状（DOI 10.1063/5.0139004）。Bakirtzis 等 arXiv:2405.00814（2024 年 5 月 1 日）：证明 Maxwell 离散更新方程可天然表示为两层、边权预设的非可训练 GNN 消息传递，在保持传统瞬态 CEM 精度的同时显著加速。2025 年 9 月 30 日 MDPI 论文提出物理约束 Neuro-TF 代理模型，直接预测 1–50 GHz TSV 互连 S 参数，因果性/无源性用正则化强制，测试集平均误差 2.11%。另有 2025 年 Sci Rep 论文用双向 LSTM/GRU 的 RNN 代理模型处理 S 参数频率序列，小训练集下优于核回归等基线（DOI 10.1038/s41598-025-91643-3）。（产业）Synopsys 于 2025 年 7 月 17 日完成对 Ansys 的收购（2024 年 1 月 16 日宣布），Ansys 成为 Synopsys 全资子公司，首批融合能力计划 2026 年上半年推出。Siemens 于 2026 年 11 月 10 日发布 HyperLynx Agentic Toolkit（领域专用 agentic AI：仿真分析、规范检索、趋势识别、失效原因调查），计划 2026 年 Q4 向部分客户早期开放。来源：<a href="https://zhiyaoxie.com/files/ICCAD20_Crosstalk.pdf">https://zhiyaoxie.com/files/ICCAD20_Crosstalk.pdf</a> ；<a href="https://arxiv.org/abs/2405.00814">https://arxiv.org/abs/2405.00814</a> ；<a href="https://www.mdpi.com/2072-666X/16/10/1134">https://www.mdpi.com/2072-666X/16/10/1134</a> ；<a href="https://news.synopsys.com/2025-07-17-Synopsys-Completes-Acquisition-of-Ansys">https://news.synopsys.com/2025-07-17-Synopsys-Completes-Acquisition-of-Ansys</a> ；<a href="https://news.siemens.com/en-us/siemens-hyperlynx-agentic-toolkit/">https://news.siemens.com/en-us/siemens-hyperlynx-agentic-toolkit/</a></li>
+</ol>
+<h3 id="方法对比">方法对比</h3>
+<table>
+	<thead>
+			<tr>
+					<th>方法路线</th>
+					<th>代表工作 / 年份</th>
+					<th>输入 → 输出</th>
+					<th>基线与验证方式</th>
+					<th>优势</th>
+					<th>局限（已证实）</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>经典全波 FEM（HFSS）</td>
+					<td>Cendes/Ansoft，1990 年代起</td>
+					<td>3D 几何 + 材料 → 场 / S 参数</td>
+					<td>实测、解析解；自适应网格收敛</td>
+					<td>精度标杆、任意结构</td>
+					<td>计算贵；2019 年客户 48 端口 PCB 模型跑 28.5 小时（Ansys 自述）</td>
+			</tr>
+			<tr>
+					<td>PEEC 电路化建模</td>
+					<td>Ruehli 1974；FastHenry 1994–1998</td>
+					<td>3D 导体几何 → RLCG 等效电路</td>
+					<td>SPICE 对比、实测</td>
+					<td>与电路仿真天然耦合、直觉强；DC 到高频全谱</td>
+					<td>全波需处理延迟互感/互容，普通 SPICE 不支持，需专用求解器</td>
+			</tr>
+			<tr>
+					<td>多极子/FFT 加速边界元</td>
+					<td>FastCap 1991；precorrected-FFT 1997</td>
+					<td>3D 导体 → 电容矩阵</td>
+					<td>高斯消元、迭代法对比</td>
+					<td>近 O(n) 复杂度；12 导体问题快约 500 倍</td>
+					<td>仍限静电/准静电；高介电常数比结构需特殊处理</td>
+			</tr>
+			<tr>
+					<td>平面/混合提取（Sigrity）</td>
+					<td>Sigrity 1997 起步；Cadence 2012 收购</td>
+					<td>PCB/封装版图 → 宽带模型</td>
+					<td>全波 3D 对比</td>
+					<td>比全波快得多、接近全波精度</td>
+					<td>启发式多；非平面结构需 Clarity 全波</td>
+			</tr>
+			<tr>
+					<td>ML 串扰预测（布局阶段）</td>
+					<td>Liang 等 ICCAD 2020</td>
+					<td>布局 + 电气 + 逻辑特征 → 串扰关键网络分类</td>
+					<td>商业工具对照（OpenCores 基准）</td>
+					<td>布局阶段即时识别 &gt;70%，误报 &lt;2%</td>
+					<td>是分类/排序而非签核级定量；依赖布线后寄生提取作训练标签</td>
+			</tr>
+			<tr>
+					<td>ML 串扰时序预测（布线中）</td>
+					<td>Jin 等 DAC 2024 海报</td>
+					<td>物理拓扑 + 时序特征 → 串扰延迟</td>
+					<td>ICC2 完整布线 + 提取 + STA 对照</td>
+					<td>串扰网络识别匹配率 &gt;99%（OpenCores）</td>
+					<td>仍需商用流程生成标签；是估计器，不是签核 timer</td>
+			</tr>
+			<tr>
+					<td>RNN 代理模型（S 参数）</td>
+					<td>Sci Rep 2025</td>
+					<td>几何参数 + 频率序列 → 全频 S 参数</td>
+					<td>核回归与多种神经网络基线</td>
+					<td>小训练集下预测力强；频率作序列处理</td>
+					<td>微带结构验证；泛化到任意 3D 结构未证实</td>
+			</tr>
+			<tr>
+					<td>物理约束 Neuro-TF 代理</td>
+					<td>MDPI 2025-09-30（TSV 互连）</td>
+					<td>TSV 几何 → 1–50 GHz S 参数</td>
+					<td>全波仿真对照</td>
+					<td>因果性/无源性正则化；测试集平均误差 2.11%，优化后偏差 &lt;1 dB</td>
+					<td>单一 TSV 结构；样本来自 LHS + 全波仿真，成本仍在数据生成</td>
+			</tr>
+			<tr>
+					<td>GNN 学 FDTD 单步</td>
+					<td>Kuhn 等 APL Photonics 2023-03</td>
+					<td>材料分布网格 → 下一时刻场</td>
+					<td>FDTD 对照</td>
+					<td>尺寸不变、任意网格；小域训练、大域推广</td>
+					<td>概念验证；光学场景，未证实在芯片 SI/PI 尺度与有耗材料下成立</td>
+			</tr>
+			<tr>
+					<td>非可训练 GNN 解 Maxwell</td>
+					<td>Bakirtzis 等 arXiv 2024-05-01</td>
+					<td>离散 Maxwell 更新 → 消息传递</td>
+					<td>传统瞬态 CEM 对照</td>
+					<td>边权预设、精度与传统方法相同且更快</td>
+					<td>预印本（未同行评审）；&ldquo;显著加速&quot;的量级未在摘要中给出可复核数字</td>
+			</tr>
+			<tr>
+					<td>CNN 体素 S 参数提取</td>
+					<td>Newberry &amp; Zadehgol, TechRxiv 2023-05-16</td>
+					<td>3D 体素化过孔结构 → 2 端口 S 参数</td>
+					<td>全波场求解器对照</td>
+					<td>Huber 损失 &lt;1%，比场求解器快 6500 倍（自称）</td>
+					<td>单一过孔结构的概念验证；预印本；6500 倍未说明是否含训练成本</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>共识性判断</strong>：ML 代理模型的加速数字（如 6500 倍）几乎一律<strong>不含训练数据生成成本</strong>（全波仿真跑样本），且多为单一结构/窄分布验证；&ldquo;快&quot;是推理快，不是端到端快。物理约束（因果性、无源性、Maxwell 残差）是 2023–2025 年论文的共同趋势，是对早期纯数据拟合&quot;物理不一致&quot;的修正。串扰预测已从 1997–2001 年的模块化 ANN（Ilumoka 等，IEEE Trans. Adv. Packaging 2001）演进到 2020 年代的布局阶段 GNN/两步 ML，但<strong>始终停留在&quot;估计/排序&quot;层</strong>，未进入签核。</p>
+<h3 id="商业落地现状">商业落地现状</h3>
+<table>
+	<thead>
+			<tr>
+					<th>工具</th>
+					<th>厂商（当前归属）</th>
+					<th>关键版本/年份</th>
+					<th>当前状态（可证实）</th>
+					<th>限制</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>HFSS（3D 全波 FEM）</td>
+					<td>Ansys → Synopsys（2025-07-17 收购完成）</td>
+					<td>1990 自适应网格、1991 矩阵多处理；Ansoft 1984 创立，2008 被 Ansys 收购</td>
+					<td>在售旗舰；2021 年 Mesh Fusion 等持续迭代；Synopsys 称首批融合能力 2026 上半年推出</td>
+					<td>计算成本高；需专家建模</td>
+			</tr>
+			<tr>
+					<td>SIwave / SIwave-DC / SIwave-PI</td>
+					<td>Ansys → Synopsys</td>
+					<td>SIwave 4.0（2009-06，&gt;10 Gb/s）；SIwave-DC 首发于 Ansys 15.0（2013-12）；三档套件 2014-01</td>
+					<td>在售；2022 R2 仍在更新（DDR Wizard 支持 IBIS-AMI 等）</td>
+					<td>板/封装级为主；芯片内 PDN 需 RedHawk-SC 协同</td>
+			</tr>
+			<tr>
+					<td>RedHawk / RedHawk-SC</td>
+					<td>Apache（2002 首发）→ Ansys（2011 收购，约 3.1 亿美元）→ Synopsys</td>
+					<td>RedHawk 2002；RedHawk-3DX（2012-05，支持 sub-20nm 与 3D IC）</td>
+					<td>芯片级 PI 签核事实标准（Ansys 称多数全球前 20 半导体公司用作签核）</td>
+					<td>芯片内 PDN 优化不在本节范围；此处只作 SI/PI 协同背景</td>
+			</tr>
+			<tr>
+					<td>Sigrity（含 PowerSI/SystemSI/OptimizePI）</td>
+					<td>Sigrity（1997 NSF 起步）→ Cadence（2012-07-02 收购，约 8000 万美元）</td>
+					<td>Sigrity X（系统级 SI/PI，分布式计算）</td>
+					<td>在售主力；2021 下半年起 Sigrity X / Clarity / Celsius 打包，2024 年 8 月推出 token 授权</td>
+					<td>平面/混合求解器，非平面结构需 Clarity</td>
+			</tr>
+			<tr>
+					<td>Clarity 3D Solver</td>
+					<td>Cadence（内部开发）</td>
+					<td>2019 年发布</td>
+					<td>在售；Cadence 定位为&quot;最通用&quot;全波求解器</td>
+					<td>相对 HFSS 资历浅；生态与验证积累待追赶（判断，非厂商自称）</td>
+			</tr>
+			<tr>
+					<td>HyperLynx（SI/PI/3D EM）</td>
+					<td>HyperLynx 公司（1988 创立）→ PADS 1997 收购 → Mentor → Siemens（2017 收购 Mentor，45 亿美元；2021 更名 Siemens EDA）</td>
+					<td>HyperLynx 9.0（2013-03，25 周年）；HyperLynx PI（2009-02-03 推出）</td>
+					<td>在售；2026-11-10 发布 HyperLynx Agentic Toolkit，2026 Q4 部分客户早期开放</td>
+					<td>板级/系统级为主；芯片级全波非其主战场</td>
+			</tr>
+			<tr>
+					<td>ADS（含 Momentum、FEM、EMPro）</td>
+					<td>HP/EEsof → Agilent → Keysight（2014-11 分拆）</td>
+					<td>ADS 前身 MDS 1985 年发布；Momentum 源自比利时 Alphabit（根特大学/IMEC spin-off），后被 HP 收购</td>
+					<td>在售；ADS 2027 据第三方整理于 2026-08-04 发布，含 MCP 服务器等 AI 集成（未查到 Keysight 官方发布稿原文，引用时应标注为第三方整理）</td>
+					<td>RF/微波基因强；数字 SI/PI 流程相对 Ansys/Cadence 的芯片–封装–板一体化弱（判断）</td>
+			</tr>
+			<tr>
+					<td>EMX / AXIEM</td>
+					<td>Integrand / AWR → Cadence（2020 收购）</td>
+					<td>2020 年进入 Cadence</td>
+					<td>在售，补位平面 3D EM</td>
+					<td>与 Clarity/Sigrity 的分工需按结构选型（厂商技术简报原话）</td>
+			</tr>
+	</tbody>
+</table>
+<p><strong>当时的声称 vs 后来的实际结果</strong>：Ansys 2019 年自述的客户案例——工程师沿用 2000 年代初的建模习惯导致 48 端口 PCB 模型跑 28.5 小时——说明求解器进步不等于工程进步，建模习惯与流程债务同样决定&quot;快不快&rdquo;。Synopsys 收购 Ansys 时称首批融合能力 2026 年上半年推出，截至 2026 年 11 月（2026-11-29）具体产品形态未确认，不得按&quot;已融合&quot;引用。</p>
+<h3 id="开源与实践路线">开源与实践路线</h3>
+<ul>
+<li><strong>openEMS</strong>：自由开源的 3D FDTD 全波求解器，C++ 引擎 + Matlab/Octave/Python 建模，自 2010 年 2 月起在杜伊斯堡–埃森大学开发，GPL v3+（几何库 CSXCAD 为 LGPL v3+）；单次宽带脉冲激励 + 傅里叶变换即可得全频段 S 参数、阻抗与远场；官方文档有 scikit-rf 后处理教程。局限：阶梯网格处理曲面需手动绕过；仅时域 FDTD，无频域 FEM/MoM；无原生 GPU 加速（依赖社区 OpenCL 扩展）；无 GDSII 原生导入（需 gdspy 搭桥），对 IC 设计师不友好。来源：<a href="https://docs.openems.de/en/latest/postproc/skrf.html">https://docs.openems.de/en/latest/postproc/skrf.html</a></li>
+<li><strong>scikit-rf</strong>：BSD 许可的 Python RF/微波网络分析包，2009 年由 Alex Arsenovic 在弗吉尼亚大学读研期间创建（原名 mwavepy），2019 年起由 CEA/IRFM 的 Julien Hillairet 主维护，1.0.0 于 2024 年 4 月发布（约 80 名贡献者）；核心对象是 <code>skrf.Network</code>（n 端口 S 参数），支持 Touchstone 读写、史密斯圆图、TDR、校准与电路搭建；IEEE Microwave Magazine 2022 年 1 月刊有专文介绍。已成为学术界与工业界（Ansys、Keysight、R&amp;S、NI、Nvidia 等被列为用户）的 S 参数处理事实标准库。</li>
+<li><strong>FastCap / FastHenry（FastFieldSolvers 维护）</strong>：MIT 原始代码仍可获取，FastCap2/FastHenry2 为 Windows 移植版，被维护者称为&quot;事实上的金标准&rdquo;；另有商业增强版 FasterCap（并行、自动网格细化、误差控制）。现状是&quot;被引用、被对照&rdquo;，而非&quot;被开发&quot;：上游 MIT 原始版本久无功能更新，演进靠 FastFieldSolvers 的分支与 VoxHenry（2018，FFT 加速体素电感提取）等后续工作。来源：<a href="https://www.fastfieldsolvers.com/software.htm">https://www.fastfieldsolvers.com/software.htm</a></li>
+<li><strong>Si2 OpenAccess</strong>：源于 1990 年代中期 SEMATECH Design FTAB 的通用数据模型设想，2000 年左右转入 Si2；Cadence 贡献首个 C++ 参考实现，OpenAccess 2.0 于 2002 年 12 月向联盟成员、2003 年 2 月向公众发布；现由 Si2 拥有、OpenAccess 联盟 Change Team 控制变更。意义在于芯片–封装–板协同仿真的数据底座：没有统一数据库，跨厂商的 SI/PI 模型交换只能靠文件翻译。但需注意：OpenAccess 本身是版图数据库与 API，不含电磁求解器；SI/PI 的协同仿真开源缺口不在数据库，而在求解器与签核流程。</li>
+</ul>
+<p><strong>开源现状</strong></p>
+<p>开源侧有&quot;求解器（openEMS）+ 网络处理（scikit-rf）+ 寄生提取参照（FastCap/FastHenry）&ldquo;的散件，但缺三样东西：(1) 针对芯片–封装–板全链路的、带 IBIS-AMI/IBIS 7.0 互连建模的开源通道仿真器；(2) 与商用签核流程对标的开源 SI/PI 签核检查集；(3) 公开的、可复现的 SI/PI 基准数据集（几何 + 实测 S 参数 + 签核结论）。以上三点为本期归纳判断，非引自单一来源。</p>
+<p><strong>最小验证实验建议</strong></p>
+<p>用 openEMS 对一条简单微带线做 3D FDTD 仿真，导出 S 参数后以 scikit-rf 做后处理（Touchstone 读写、史密斯圆图、TDR），并与解析传输线模型对照；或用 FastHenry 提取简单互连结构的电感矩阵并与 FastCap 的电容矩阵对照。判断成败的指标：S11/S21 与解析/实测的偏差量级、因果性与无源性检查是否通过、网格细化后结果是否收敛。</p>
+<h3 id="工程判断与待追踪问题">工程判断与待追踪问题</h3>
+<p><strong>&ldquo;模型做参谋、求解器做裁判&quot;是否成立</strong>：在 SI/PI/EM 领域<strong>基本成立，但有边界</strong>。成立的证据：(1) IBIS/AMI 的设计哲学本身就是&quot;行为模型做参谋&rdquo;——用 I/V、V/t 表格与可执行均衡器模型换取速度，把精度仲裁交给通道仿真 + 统计外推；(2) 所有 ML 代理模型论文的验证终点都是&quot;与全波求解器/实测对照&rdquo;，没有一篇敢以 ML 输出本身作为签核依据；(3) Ansys/Cadence 的产品分工（快速平面提取做参谋、全波 3D 做裁判）就是这一分工的产品化。不成立/需警惕的边界：(a) 当&quot;参谋&quot;与&quot;裁判&quot;用同一批仿真数据训练/校准时，对照失去独立性；(b) 统计外推（BER 1e-15）本身无法用实测穷举验证，裁判也是模型；(c) 2026 年的 agentic 工具（HyperLynx Agentic Toolkit）把&quot;参谋&quot;升级为自主 agent，若其调用求解器的动作不受物理验证约束，&ldquo;参谋&quot;可能越位——Siemens 新闻稿强调&quot;physics-validated&rdquo;，但具体验证机制未公开，需跟踪。</p>
+<p><strong>与传统 EDA、经典 ML、GNN/RL、LLM Agent 的方法差异</strong>：本线与 10-23 布局布线线、10-27 时序/RC 线的最大差异是&quot;裁判&quot;的成本结构——布局的裁判是 HPWL/DRC（便宜、可反复调用），SI/PI 的裁判是全波求解器（贵、一次几小时），所以本线的 ML 代理模型&quot;省一次全波仿真&quot;的价值比布局线&quot;省一次评估&quot;的价值大得多，但同时&quot;训练数据生成成本&quot;也大得多（样本本身就要跑全波）。GNN/RL 在本线最有价值的位置是&quot;学习 Maxwell 算子本身&quot;（Bakirtzis 2024）而非&quot;拟合几个标量指标&quot;；LLM Agent 的价值在&quot;编排求解器调用与结果调查&quot;（HyperLynx Agentic Toolkit），而非&quot;替求解器算场&quot;。</p>
+<p><strong>待追踪问题</strong>：</p>
+<ul>
+<li>ML 串扰签核：串扰预测已做到布局阶段 &gt;70% 识别、布线中 &gt;99% 匹配，但没有公开的、被签核流程采纳的 ML 串扰签核标准；预测仍是&quot;估计器&quot;，签核仍是 STA + 全波/提取。</li>
+<li>IBIS-AMI 的 ML 化：AMI 模型是编译好的 DLL/.so（黑盒可执行模型），ML 均衡器/接收器模型如何装进 AMI 的标准 API、如何保证跨工具可复现；IBIS Open Forum 的 BIRD 列表中截至 2026 年 10 月未见以 ML-AMI 为题的已受理 BIRD（BIRD 234 为 2026-03-20 提交的&quot;Power Integrity Modeling&quot;，与 ML 无关）——此为&quot;未确认有、无&quot;的空白，需持续跟踪 BIRD 列表。来源：<a href="https://ibis.org/birds/">https://ibis.org/birds/</a></li>
+<li>ML 代理模型的签核级误差界：现有论文报告的是平均误差（如 2.11%），签核需要的是最坏情况误差界 + 物理一致性（因果性/无源性）保证；除个别工作外，多数论文未报告最坏情况。</li>
+<li>Synopsys×Ansys 首批融合能力（官方称 2026 年上半年）的具体产品形态；HyperLynx Agentic Toolkit 的早期开放客户名单与 agent 调用求解器的验证机制；IBIS 7.1/7.2 的批准日期；HFSS 首个商业发布的确切年份；ADS 2027 的发布日期与 MCP 服务器细节（目前仅见第三方整理）。</li>
+<li>推荐的后续原始资料：IBIS 官方规范与 BIRD 列表（<a href="https://ibis.org/%EF%BC%89%E3%80%81Ansys">https://ibis.org/）、Ansys</a> HFSS 三十年资料、FastFieldSolvers 出版物页（<a href="https://www.fastfieldsolvers.com/publications.htm%EF%BC%89%E3%80%81openEMS">https://www.fastfieldsolvers.com/publications.htm）、openEMS</a> 文档（<a href="https://docs.openems.de/%EF%BC%89%E3%80%81scikit-rf">https://docs.openems.de/）、scikit-rf</a> 官网。</li>
+</ul>
+<h3 id="说明">说明</h3>
+<ul>
+<li><strong>覆盖范围</strong>：1974–2026 年。</li>
+<li><strong>状态日期</strong>：2026 年 11 月 29 日。文献以 arXiv/会议论文、厂商官方发布与产品文档、项目官方仓库与 release 记录等一手来源为准；每条历史条目附原始链接和日期，区分&quot;当时的声称&quot;与&quot;后来的实际结果/共识&quot;。</li>
+<li><strong>局限与未确认项</strong>：HFSS 首个商业发布的确切年份未确认（只证实 1990 年已有自适应网格、1991 年已有矩阵多处理、1984 年 Ansoft 成立）；IBIS v1.0 的月份在不同 IBIS 官方页面上有 4 月与 6 月两种说法，未取舍；IBIS 7.1/7.2 的批准日期未确认（BIRD 列表显示有标注 &ldquo;7.1&rdquo;/&ldquo;7.2&rdquo; 支持版本的 BIRD，但未查到两版本的批准日期权威来源）；ADS 2027 的发布日期与 MCP 服务器细节仅见第三方整理，未查到 Keysight 官方发布稿原文；Ansys 2025 年之后 HFSS/SIwave 的版本规划未确认（Synopsys 只公开称&quot;首批融合能力 2026 年上半年&quot;）；HyperLynx Agentic Toolkit 的验证机制未公开，截至 2026 年 11 月 29 日仍为&quot;计划早期开放&quot;状态，非已全面上市；FastHenry 各版本的具体发布年份未逐一确认，正文中只写论文年份；部分 2023–2026 年论文仅查阅摘要与关键数字，未通读全文；ML 串扰签核、IBIS-AMI ML 化属于空白而非已证实的否定。</li>
+</ul>
+
+  
+</article>
+</main>
+</div></body>
+</html>
