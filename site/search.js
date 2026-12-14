@@ -46,11 +46,19 @@ function appendHighlighted(container, text, pattern) {
   }
 }
 
-function extractMatchedSnippet(bodyDisplay, pattern, maxLength = 200) {
+function extractMatchedSnippet(article, words, pattern, leadBase, maxLength = 200) {
+  const bodyDisplay = article.bodyDisplay;
   if (!bodyDisplay || !pattern) return null;
-  pattern.lastIndex = 0;
-  const match = pattern.exec(bodyDisplay);
+
+  const leadNorm = normalizeSearch(leadBase.slice(0, 180));
+  const unseenInLead = words.filter(word => !leadNorm.includes(word) && article.bodyNorm.includes(word));
+  if (!unseenInLead.length && !article.summary) return null;
+
+  const targetPattern = unseenInLead.length ? buildHighlightPattern(unseenInLead) : pattern;
+  targetPattern.lastIndex = 0;
+  const match = targetPattern.exec(bodyDisplay);
   if (!match) return null;
+  if (!article.summary && match.index + match[0].length <= 180) return null;
 
   const halfBefore = 55;
   let start = Math.max(0, match.index - halfBefore);
@@ -75,19 +83,18 @@ function extractMatchedSnippet(bodyDisplay, pattern, maxLength = 200) {
   const prefix = start > 0 ? "…" : "";
   const suffix = end < bodyDisplay.length ? "…" : "";
   return {
-    inLead: match.index + match[0].length <= 180,
     text: `${prefix}${bodyDisplay.slice(start, end).trim()}${suffix}`,
   };
 }
 
-function buildMetaElement(article) {
+function buildMetaElement(article, pattern) {
   const meta = document.createElement("div");
   meta.className = "meta";
   for (const ch of article.channels ?? []) {
     const badge = document.createElement("a");
     badge.className = "channel";
     badge.href = ch.url;
-    badge.textContent = ch.title;
+    appendHighlighted(badge, ch.title, pattern);
     meta.append(badge);
   }
   if (article.date) {
@@ -186,7 +193,7 @@ async function searchArchive() {
 
     for (const { article } of matches) {
       const item = document.createElement("li");
-      const meta = buildMetaElement(article);
+      const meta = buildMetaElement(article, pattern);
 
       const heading = document.createElement("h2");
       const link = document.createElement("a");
@@ -195,20 +202,20 @@ async function searchArchive() {
       heading.append(link);
 
       const leadBase = String(article.summary || article.bodyDisplay || "").normalize("NFKC");
-      const snippetInfo = extractMatchedSnippet(article.bodyDisplay, pattern);
+      const snippetInfo = extractMatchedSnippet(article, words, pattern, leadBase);
 
       item.append(meta, heading);
 
       if (leadBase) {
         const summaryEl = document.createElement("p");
         summaryEl.className = "search-summary";
-        const limit = snippetInfo && !snippetInfo.inLead ? 140 : 200;
+        const limit = snippetInfo ? 140 : 200;
         const leadText = leadBase.length > limit ? `${leadBase.slice(0, limit)}…` : leadBase;
         appendHighlighted(summaryEl, leadText, pattern);
         item.append(summaryEl);
       }
 
-      if (snippetInfo && !snippetInfo.inLead) {
+      if (snippetInfo) {
         const snippetEl = document.createElement("p");
         snippetEl.className = "search-snippet";
         appendHighlighted(snippetEl, snippetInfo.text, pattern);
