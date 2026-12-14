@@ -2,8 +2,10 @@ const archiveSearch = document.getElementById("archive-search");
 const archiveQuery = document.getElementById("archive-query");
 const archiveStatus = document.getElementById("archive-search-status");
 const archiveResults = document.getElementById("archive-search-results");
+const archiveSearchPagination = document.getElementById("archive-search-pagination");
 const archiveEntries = document.getElementById("archive-entries");
 
+const SEARCH_PAGE_SIZE = 15;
 let searchIndex;
 let searchRevision = 0;
 let debounceTimer;
@@ -168,12 +170,141 @@ function scoreArticle(article, words, fullQuery) {
   return score;
 }
 
+function renderSearchPagination(totalItems, currentPage, onPageChange) {
+  if (!archiveSearchPagination) return;
+  archiveSearchPagination.replaceChildren();
+  const totalPages = Math.ceil(totalItems / SEARCH_PAGE_SIZE);
+  if (totalPages <= 1) {
+    archiveSearchPagination.hidden = true;
+    return;
+  }
+
+  const makeButton = (label, targetPage, { disabled = false, current = false } = {}) => {
+    if (current) {
+      const span = document.createElement("span");
+      span.className = "page-current";
+      span.setAttribute("aria-current", "page");
+      span.textContent = label;
+      return span;
+    }
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = label;
+    btn.disabled = disabled;
+    if (!disabled) {
+      btn.addEventListener("click", () => onPageChange(targetPage));
+    }
+    return btn;
+  };
+
+  const makeEllipsis = () => {
+    const span = document.createElement("span");
+    span.className = "page-ellipsis";
+    span.setAttribute("aria-hidden", "true");
+    span.textContent = "…";
+    return span;
+  };
+
+  let start = Math.max(2, currentPage - 1);
+  let end = Math.min(totalPages - 1, currentPage + 1);
+  if (start === 3) start = 2;
+  if (end === totalPages - 2) end = totalPages - 1;
+
+  archiveSearchPagination.append(makeButton("上一页", currentPage - 1, { disabled: currentPage <= 1 }));
+  archiveSearchPagination.append(makeButton("1", 1, { current: currentPage === 1 }));
+  if (start > 2) archiveSearchPagination.append(makeEllipsis());
+  for (let p = start; p <= end; p++) {
+    archiveSearchPagination.append(makeButton(String(p), p, { current: p === currentPage }));
+  }
+  if (end < totalPages - 1) archiveSearchPagination.append(makeEllipsis());
+  archiveSearchPagination.append(makeButton(String(totalPages), totalPages, { current: currentPage === totalPages }));
+  archiveSearchPagination.append(makeButton("下一页", currentPage + 1, { disabled: currentPage >= totalPages }));
+
+  const summary = document.createElement("span");
+  summary.className = "page-summary";
+  summary.textContent = `第 ${currentPage} / ${totalPages} 页 · 共 ${totalItems} 篇`;
+  archiveSearchPagination.append(summary);
+  archiveSearchPagination.hidden = false;
+}
+
+function renderSearchPage(matches, words, pattern, page) {
+  const totalPages = Math.max(1, Math.ceil(matches.length / SEARCH_PAGE_SIZE));
+  const safePage = Math.min(Math.max(1, page), totalPages);
+  archiveResults.replaceChildren();
+
+  if (!matches.length) {
+    archiveStatus.textContent = "没有找到匹配的文章。";
+    archiveResults.hidden = true;
+    if (archiveSearchPagination) {
+      archiveSearchPagination.replaceChildren();
+      archiveSearchPagination.hidden = true;
+    }
+    return;
+  }
+
+  archiveStatus.textContent = totalPages > 1
+    ? `找到 ${matches.length} 篇文章（第 ${safePage} / ${totalPages} 页）`
+    : `找到 ${matches.length} 篇文章`;
+
+  const start = (safePage - 1) * SEARCH_PAGE_SIZE;
+  const pageMatches = matches.slice(start, start + SEARCH_PAGE_SIZE);
+  const fragment = document.createDocumentFragment();
+
+  for (const { article } of pageMatches) {
+    const item = document.createElement("li");
+    const meta = buildMetaElement(article, pattern);
+
+    const heading = document.createElement("h2");
+    const link = document.createElement("a");
+    link.href = article.url;
+    appendHighlighted(link, article.title, pattern);
+    heading.append(link);
+
+    const leadBase = String(article.summary || article.bodyDisplay || "").normalize("NFKC");
+    const snippetInfo = extractMatchedSnippet(article, words, pattern, leadBase);
+
+    item.append(meta, heading);
+
+    if (leadBase) {
+      const summaryEl = document.createElement("p");
+      summaryEl.className = "search-summary";
+      const limit = snippetInfo ? 140 : 200;
+      const leadText = leadBase.length > limit ? `${leadBase.slice(0, limit)}…` : leadBase;
+      appendHighlighted(summaryEl, leadText, pattern);
+      item.append(summaryEl);
+    }
+
+    if (snippetInfo) {
+      const snippetEl = document.createElement("p");
+      snippetEl.className = "search-snippet";
+      appendHighlighted(snippetEl, snippetInfo.text, pattern);
+      item.append(snippetEl);
+    }
+
+    const tagList = buildTagList(article.tags, pattern);
+    if (tagList) item.append(tagList);
+
+    fragment.append(item);
+  }
+
+  archiveResults.append(fragment);
+  archiveResults.hidden = false;
+  renderSearchPagination(matches.length, safePage, nextPage => {
+    renderSearchPage(matches, words, pattern, nextPage);
+    archiveStatus.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+}
+
 async function searchArchive() {
   const revision = ++searchRevision;
   const query = normalizeSearch(archiveQuery.value).trim();
   archiveEntries.hidden = Boolean(query);
   archiveResults.hidden = true;
   archiveResults.replaceChildren();
+  if (archiveSearchPagination) {
+    archiveSearchPagination.replaceChildren();
+    archiveSearchPagination.hidden = true;
+  }
   archiveStatus.textContent = "";
   if (!query) return;
 
@@ -189,48 +320,7 @@ async function searchArchive() {
       .map(article => ({ article, score: scoreArticle(article, words, query) }))
       .sort((a, b) => (b.score - a.score) || (a.article.order - b.article.order));
 
-    archiveStatus.textContent = matches.length ? `找到 ${matches.length} 篇文章` : "没有找到匹配的文章。";
-    const fragment = document.createDocumentFragment();
-
-    for (const { article } of matches) {
-      const item = document.createElement("li");
-      const meta = buildMetaElement(article, pattern);
-
-      const heading = document.createElement("h2");
-      const link = document.createElement("a");
-      link.href = article.url;
-      appendHighlighted(link, article.title, pattern);
-      heading.append(link);
-
-      const leadBase = String(article.summary || article.bodyDisplay || "").normalize("NFKC");
-      const snippetInfo = extractMatchedSnippet(article, words, pattern, leadBase);
-
-      item.append(meta, heading);
-
-      if (leadBase) {
-        const summaryEl = document.createElement("p");
-        summaryEl.className = "search-summary";
-        const limit = snippetInfo ? 140 : 200;
-        const leadText = leadBase.length > limit ? `${leadBase.slice(0, limit)}…` : leadBase;
-        appendHighlighted(summaryEl, leadText, pattern);
-        item.append(summaryEl);
-      }
-
-      if (snippetInfo) {
-        const snippetEl = document.createElement("p");
-        snippetEl.className = "search-snippet";
-        appendHighlighted(snippetEl, snippetInfo.text, pattern);
-        item.append(snippetEl);
-      }
-
-      const tagList = buildTagList(article.tags, pattern);
-      if (tagList) item.append(tagList);
-
-      fragment.append(item);
-    }
-
-    archiveResults.append(fragment);
-    archiveResults.hidden = matches.length === 0;
+    renderSearchPage(matches, words, pattern, 1);
   } catch {
     if (revision === searchRevision) archiveStatus.textContent = "暂时无法载入搜索索引，请稍后重试。";
   }
