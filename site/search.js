@@ -7,6 +7,7 @@ const archiveEntries = document.getElementById("archive-entries");
 let searchIndex;
 let searchRevision = 0;
 let debounceTimer;
+let isComposing = false;
 
 function normalizeSearch(text) {
   return String(text ?? "").normalize("NFKC").toLowerCase();
@@ -236,6 +237,7 @@ async function searchArchive() {
 }
 
 function scheduleSearch() {
+  if (isComposing) return;
   clearTimeout(debounceTimer);
   if (!archiveQuery.value.trim()) {
     searchArchive();
@@ -246,9 +248,25 @@ function scheduleSearch() {
 
 archiveQuery.addEventListener("focus", () => { loadIndex().catch(() => {}); }, { once: true });
 archiveQuery.addEventListener("pointerenter", () => { loadIndex().catch(() => {}); }, { once: true });
+archiveQuery.addEventListener("compositionstart", () => {
+  isComposing = true;
+  clearTimeout(debounceTimer);
+});
+archiveQuery.addEventListener("compositionend", () => {
+  isComposing = false;
+  scheduleSearch();
+});
 archiveQuery.addEventListener("input", scheduleSearch);
 archiveQuery.addEventListener("search", () => {
   clearTimeout(debounceTimer);
   searchArchive();
 });
 archiveSearch.hidden = false;
+if (archiveQuery.value.trim()) {
+  searchArchive();
+}
+window.addEventListener("pageshow", event => {
+  if (event.persisted && archiveQuery.value.trim() && archiveResults.hidden) {
+    searchArchive();
+  }
+});
