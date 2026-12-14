@@ -9,6 +9,8 @@ try {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const searchBox = document.getElementById("archive-search");
+  if (searchBox) searchBox.hidden = false;
   const button = document.getElementById("theme-toggle");
 
   function isDark() {

@@ -3,11 +3,161 @@ const archiveQuery = document.getElementById("archive-query");
 const archiveStatus = document.getElementById("archive-search-status");
 const archiveResults = document.getElementById("archive-search-results");
 const archiveEntries = document.getElementById("archive-entries");
+
 let searchIndex;
 let searchRevision = 0;
+let debounceTimer;
 
 function normalizeSearch(text) {
-  return text.normalize("NFKC").toLowerCase();
+  return String(text ?? "").normalize("NFKC").toLowerCase();
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function buildHighlightPattern(words) {
+  const unique = [...new Set(words.filter(Boolean))].sort((a, b) => b.length - a.length);
+  if (!unique.length) return null;
+  return new RegExp(unique.map(escapeRegExp).join("|"), "gi");
+}
+
+function appendHighlighted(container, text, pattern) {
+  const display = String(text ?? "").normalize("NFKC");
+  if (!pattern || !display) {
+    container.append(display);
+    return;
+  }
+  pattern.lastIndex = 0;
+  let cursor = 0;
+  let match;
+  while ((match = pattern.exec(display)) !== null) {
+    if (!match[0].length) break;
+    if (match.index > cursor) {
+      container.append(display.slice(cursor, match.index));
+    }
+    const mark = document.createElement("mark");
+    mark.textContent = match[0];
+    container.append(mark);
+    cursor = match.index + match[0].length;
+  }
+  if (cursor < display.length) {
+    container.append(display.slice(cursor));
+  }
+}
+
+function extractMatchedSnippet(bodyDisplay, pattern, maxLength = 200) {
+  if (!bodyDisplay || !pattern) return null;
+  pattern.lastIndex = 0;
+  const match = pattern.exec(bodyDisplay);
+  if (!match) return null;
+
+  const halfBefore = 55;
+  let start = Math.max(0, match.index - halfBefore);
+  let end = Math.min(bodyDisplay.length, start + maxLength);
+  if (end - start < maxLength && start > 0) {
+    start = Math.max(0, end - maxLength);
+  }
+
+  if (start > 0) {
+    const spaceAhead = bodyDisplay.indexOf(" ", start);
+    if (spaceAhead !== -1 && spaceAhead - start <= 12 && spaceAhead < match.index) {
+      start = spaceAhead + 1;
+    }
+  }
+  if (end < bodyDisplay.length) {
+    const spaceBack = bodyDisplay.lastIndexOf(" ", end);
+    if (spaceBack !== -1 && end - spaceBack <= 12 && spaceBack > match.index + match[0].length) {
+      end = spaceBack;
+    }
+  }
+
+  const prefix = start > 0 ? "…" : "";
+  const suffix = end < bodyDisplay.length ? "…" : "";
+  return {
+    inLead: match.index + match[0].length <= 180,
+    text: `${prefix}${bodyDisplay.slice(start, end).trim()}${suffix}`,
+  };
+}
+
+function buildMetaElement(article) {
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  for (const ch of article.channels ?? []) {
+    const badge = document.createElement("a");
+    badge.className = "channel";
+    badge.href = ch.url;
+    badge.textContent = ch.title;
+    meta.append(badge);
+  }
+  if (article.date) {
+    const time = document.createElement("time");
+    time.dateTime = article.date;
+    time.textContent = article.date;
+    meta.append(time);
+  }
+  return meta;
+}
+
+function buildTagList(tags, pattern) {
+  if (!tags?.length) return null;
+  const list = document.createElement("ul");
+  list.className = "tag-list";
+  list.setAttribute("aria-label", "文章标签");
+  for (const tag of tags) {
+    const title = typeof tag === "string" ? tag : tag.title;
+    const url = typeof tag === "string" ? null : tag.url;
+    const li = document.createElement("li");
+    const node = document.createElement(url ? "a" : "span");
+    if (url) node.href = url;
+    appendHighlighted(node, title, pattern);
+    li.append(node);
+    list.append(li);
+  }
+  return list;
+}
+
+function loadIndex() {
+  searchIndex ??= fetch(archiveSearch.dataset.index)
+    .then(response => {
+      if (!response.ok) throw new Error("Search index unavailable");
+      return response.json();
+    })
+    .then(articles => articles.map((article, index) => {
+      const titleNorm = normalizeSearch(article.title);
+      const tagsNorm = normalizeSearch((article.tags ?? []).map(t => (typeof t === "string" ? t : t.title)).join(" "));
+      const channelsNorm = normalizeSearch((article.channels ?? []).map(c => c.title).join(" "));
+      const summaryNorm = normalizeSearch(article.summary);
+      const bodyDisplay = String(article.body ?? "").normalize("NFKC");
+      const bodyNorm = bodyDisplay.toLowerCase();
+      return {
+        ...article,
+        order: index,
+        titleNorm,
+        tagsNorm,
+        channelsNorm,
+        summaryNorm,
+        bodyDisplay,
+        bodyNorm,
+        keywords: `${titleNorm} ${channelsNorm} ${tagsNorm} ${summaryNorm} ${bodyNorm}`,
+      };
+    }))
+    .catch(error => {
+      searchIndex = undefined;
+      throw error;
+    });
+  return searchIndex;
+}
+
+function scoreArticle(article, words, fullQuery) {
+  let score = article.titleNorm.includes(fullQuery) ? 5 : 0;
+  for (const word of words) {
+    if (article.titleNorm.includes(word)) score += 10;
+    if (article.tagsNorm.includes(word) || article.channelsNorm.includes(word)) score += 5;
+    if (article.summaryNorm.includes(word)) score += 3;
+    if (article.bodyNorm.includes(word)) score += 1;
+  }
+  return score;
 }
 
 async function searchArchive() {
@@ -20,43 +170,78 @@ async function searchArchive() {
   if (!query) return;
 
   archiveStatus.textContent = "正在搜索…";
-  searchIndex ??= fetch(archiveSearch.dataset.index)
-    .then(response => {
-      if (!response.ok) throw new Error("Search index unavailable");
-      return response.json();
-    })
-    .then(articles => articles.map(article => ({
-      ...article,
-      keywords: normalizeSearch([article.title, ...article.tags, article.summary, article.body].join(" ")),
-    })))
-    .catch(error => {
-      searchIndex = undefined;
-      throw error;
-    });
-
   try {
-    const articles = await searchIndex;
+    const articles = await loadIndex();
     if (revision !== searchRevision) return;
-    const words = query.split(/\s+/);
-    const matches = articles.filter(article => words.every(word => article.keywords.includes(word)));
+
+    const words = [...new Set(query.split(/\s+/).filter(Boolean))];
+    const pattern = buildHighlightPattern(words);
+    const matches = articles
+      .filter(article => words.every(word => article.keywords.includes(word)))
+      .map(article => ({ article, score: scoreArticle(article, words, query) }))
+      .sort((a, b) => (b.score - a.score) || (a.article.order - b.article.order));
+
     archiveStatus.textContent = matches.length ? `找到 ${matches.length} 篇文章` : "没有找到匹配的文章。";
-    for (const article of matches) {
+    const fragment = document.createDocumentFragment();
+
+    for (const { article } of matches) {
       const item = document.createElement("li");
+      const meta = buildMetaElement(article);
+
       const heading = document.createElement("h2");
       const link = document.createElement("a");
       link.href = article.url;
-      link.textContent = article.title;
+      appendHighlighted(link, article.title, pattern);
       heading.append(link);
-      const detail = document.createElement("p");
-      detail.textContent = [article.date, ...article.tags].join(" · ");
-      item.append(heading, detail);
-      archiveResults.append(item);
+
+      const leadBase = String(article.summary || article.bodyDisplay || "").normalize("NFKC");
+      const snippetInfo = extractMatchedSnippet(article.bodyDisplay, pattern);
+
+      item.append(meta, heading);
+
+      if (leadBase) {
+        const summaryEl = document.createElement("p");
+        summaryEl.className = "search-summary";
+        const limit = snippetInfo && !snippetInfo.inLead ? 140 : 200;
+        const leadText = leadBase.length > limit ? `${leadBase.slice(0, limit)}…` : leadBase;
+        appendHighlighted(summaryEl, leadText, pattern);
+        item.append(summaryEl);
+      }
+
+      if (snippetInfo && !snippetInfo.inLead) {
+        const snippetEl = document.createElement("p");
+        snippetEl.className = "search-snippet";
+        appendHighlighted(snippetEl, snippetInfo.text, pattern);
+        item.append(snippetEl);
+      }
+
+      const tagList = buildTagList(article.tags, pattern);
+      if (tagList) item.append(tagList);
+
+      fragment.append(item);
     }
+
+    archiveResults.append(fragment);
     archiveResults.hidden = matches.length === 0;
   } catch {
     if (revision === searchRevision) archiveStatus.textContent = "暂时无法载入搜索索引，请稍后重试。";
   }
 }
 
-archiveQuery.addEventListener("input", searchArchive);
+function scheduleSearch() {
+  clearTimeout(debounceTimer);
+  if (!archiveQuery.value.trim()) {
+    searchArchive();
+    return;
+  }
+  debounceTimer = setTimeout(searchArchive, 120);
+}
+
+archiveQuery.addEventListener("focus", () => { loadIndex().catch(() => {}); }, { once: true });
+archiveQuery.addEventListener("pointerenter", () => { loadIndex().catch(() => {}); }, { once: true });
+archiveQuery.addEventListener("input", scheduleSearch);
+archiveQuery.addEventListener("search", () => {
+  clearTimeout(debounceTimer);
+  searchArchive();
+});
 archiveSearch.hidden = false;
