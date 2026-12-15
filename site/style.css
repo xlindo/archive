@@ -33,8 +33,8 @@ header > a.site-back:hover, header > a.site-back:focus-visible { color: var(--fg
 main { flex: 1; padding: 2rem 0 4rem; }
 a { color: var(--link); text-underline-offset: .2em; }
 a:hover { color: var(--hover); }
-h1, h2 { font-family: var(--font-sans); font-weight: 700; line-height: 1.3; }
-h1 { margin: 0; font-size: clamp(2rem, 1.65rem + 1.8vw, 3rem); text-wrap: balance; }
+h1, h2 { font-family: var(--font-sans); font-weight: 700; line-height: 1.3; text-wrap: wrap; }
+h1 { margin: 0; font-size: clamp(2rem, 1.65rem + 1.8vw, 3rem); }
 .intro { margin: .75rem 0 1.6rem; color: var(--muted); font-size: clamp(.9375rem, .9rem + .25vw, 1.0625rem); }
 nav { display: flex; flex-wrap: wrap; gap: .55rem; }
 nav a { padding: .35rem .85rem; border: 1px solid var(--border); border-radius: 999px; font-size: .9375rem; font-weight: 400; text-decoration: none; }
@@ -100,7 +100,7 @@ nav a[aria-current] { color: var(--selected-text); background: var(--link); bord
 }
 .entries { margin: 1.5rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .entries li { padding: 1.15rem 0; border-bottom: 1px solid var(--line); content-visibility: auto; contain-intrinsic-size: auto 9rem; }
-.entries h2 { margin: .48rem 0; font-size: clamp(1.125rem, 1.05rem + .45vw, 1.375rem); text-wrap: wrap; overflow-wrap: anywhere; }
+.entries h2 { margin: .48rem 0; font-size: clamp(1.125rem, 1.05rem + .45vw, 1.375rem); text-wrap: wrap; overflow-wrap: break-word; }
 .entries p { margin: 0; color: var(--muted); font-size: .9375rem; }
 .entries .search-snippet { margin-top: .4rem; font-size: .875rem; color: var(--fg); }
 mark { background: var(--mark-bg); color: var(--mark-text); padding: 0 .15em; border-radius: .2em; }
@@ -108,7 +108,7 @@ mark { background: var(--mark-bg); color: var(--mark-text); padding: 0 .15em; bo
 .channel { padding: .08rem .5rem; border-radius: .25rem; background: var(--badge); color: var(--badge-text); text-decoration: none; }
 article > .meta { margin: 1.15rem 0 .65rem; }
 article { min-width: 0; overflow-wrap: anywhere; font-size: clamp(1rem, .96rem + .25vw, 1.125rem); line-height: 1.75; }
-article h1 { font-size: clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem); }
+article h1 { font-size: clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem); text-wrap: wrap; overflow-wrap: break-word; }
 article img { max-width: 100%; height: auto; }
 .article-toc { display: none; }
 @media (min-width: 1000px) {
