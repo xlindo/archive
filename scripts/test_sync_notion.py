@@ -71,7 +71,7 @@ class Fixture:
             if ident == REPORT:
                 return {**document(""), "markdown": (
                     "# AI × EDA 日报｜2026-12-16\n\n"
-                    "覆盖时段：2026-12-15 至 2026-12-16\n\n## 要点\n\n公开日报内容 [DSO.ai](http://DSO.ai)"
+                    "覆盖时段：2026-12-15 至 2026-12-16\n\n## 要点\n\n公开日报内容 [DSO.ai](http://DSO.ai) 与 <code>projecting < 0.0</code>"
                 )}
             return document("修订后的读者正文" if ident == EXISTING else "新增读者正文")
         if payload is None:
@@ -179,6 +179,7 @@ class SyncTests(unittest.TestCase):
             self.assertIn("channels:\n- AI", result)
             self.assertIn("tags:\n- AI × EDA\n- 日报", result)
             self.assertIn("公开日报内容", result)
+            self.assertIn("`projecting < 0.0`", result)
             self.assertNotIn("# AI × EDA 日报", result)
             mark_archived(fixture, {REPORT: pending[REPORT]})
             self.assertEqual(fixture.written_pages, [REPORT])

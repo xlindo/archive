@@ -206,6 +206,15 @@ def report_body(raw, title):
     return body
 
 
+def inline_code(match):
+    code = match[1]
+    ticks = re.findall(r"`+", code)
+    fence = "`" * (max(map(len, ticks), default=0) + 1)
+    if code.strip() and (code.startswith(("`", " ")) or code.endswith(("`", " "))):
+        code = f" {code} "
+    return f"{fence}{code}{fence}"
+
+
 def reader_body(result, channel, title=None):
     if result["truncated"] or result["unknown_block_ids"] or result.get("warnings"):
         raise SyncError("incomplete Notion Markdown")
@@ -233,7 +242,8 @@ def reader_body(result, channel, title=None):
     body = REMOVABLE.sub("", body).strip()
     body = re.sub(r"(?m)^导语[｜|]\s*", "", body)
     body = re.sub(r"(?m)^•\s+", "- ", body)
-    for tag, marker in (("b", "**"), ("i", "*"), ("code", "`")):
+    body = re.sub(r"<code>([^\n]+?)</code>", inline_code, body)
+    for tag, marker in (("b", "**"), ("i", "*")):
         body = re.sub(fr"<{tag}>([^<>\n]+)</{tag}>", lambda match: marker + match[1] + marker, body)
     if not body or PRIVATE.search(body) or EDITORIAL.search(body):
         raise SyncError("empty body or possible private/editorial material")
