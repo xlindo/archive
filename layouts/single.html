@@ -3,24 +3,34 @@
 <div id="archive-entries" class="article-layout">
 {{ $toc := .TableOfContents }}
 {{ if strings.Contains $toc "<a href=" }}
-<aside class="article-toc" aria-labelledby="article-toc-title">
+<aside class="article-toc" aria-labelledby="article-toc-title" data-pagefind-ignore="all">
   <details open>
     <summary id="article-toc-title">目录</summary>
     {{ $toc }}
   </details>
 </aside>
 {{ end }}
-<article>
-  <nav class="article-nav" aria-label="文章导航">
+{{- $channels := slice -}}
+{{- range .GetTerms "channels" -}}
+  {{- $channels = $channels | append (dict "title" .Title "url" .RelPermalink) -}}
+{{- end -}}
+{{- $tags := slice -}}
+{{- range .GetTerms "tags" -}}
+  {{- $tags = $tags | append (dict "title" .LinkTitle "url" .RelPermalink) -}}
+{{- end -}}
+<article data-pagefind-body>
+  <span hidden data-pagefind-meta="channels:{{ $channels | jsonify }}"></span>
+  <span hidden data-pagefind-meta="tags:{{ $tags | jsonify }}"></span>
+  <nav class="article-nav" aria-label="文章导航" data-pagefind-ignore="all">
     {{ range .GetTerms "channels" }}<a class="back-link" href="{{ .RelPermalink }}">← 返回 {{ .Title }}</a>{{ end }}
     <a class="back-all" href="{{ site.Home.RelPermalink }}">全部归档</a>
   </nav>
   {{ partial "meta.html" . }}
-  <h1>{{ .Title }}</h1>
+  <h1 data-pagefind-meta="title">{{ .Title }}</h1>
   {{ partial "tags.html" . }}
   {{ .Content }}
-  {{ with .Params.source }}<p><a href="{{ . }}">阅读原文</a></p>{{ end }}
-  {{ partial "article-pager.html" . }}
+  {{ with .Params.source }}<p data-pagefind-ignore="all"><a href="{{ . }}">阅读原文</a></p>{{ end }}
+  <div data-pagefind-ignore="all">{{ partial "article-pager.html" . }}</div>
 </article>
 </div>
 {{ end }}

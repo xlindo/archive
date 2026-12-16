@@ -6,14 +6,10 @@ const archiveSearchPagination = document.getElementById("archive-search-paginati
 const archiveEntries = document.getElementById("archive-entries");
 
 const SEARCH_PAGE_SIZE = 15;
-let searchIndex;
+let pagefindPromise;
 let searchRevision = 0;
 let debounceTimer;
 let isComposing = false;
-
-function normalizeSearch(text) {
-  return String(text ?? "").normalize("NFKC").toLowerCase();
-}
 
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -49,125 +45,83 @@ function appendHighlighted(container, text, pattern) {
   }
 }
 
-function extractMatchedSnippet(article, words, pattern, leadBase, maxLength = 200) {
-  const bodyDisplay = article.bodyDisplay;
-  if (!bodyDisplay || !pattern) return null;
-
-  const leadNorm = normalizeSearch(leadBase.slice(0, 180));
-  const unseenInLead = words.filter(word => !leadNorm.includes(word) && article.bodyNorm.includes(word));
-  if (!unseenInLead.length && !article.summary) return null;
-
-  const targetPattern = unseenInLead.length ? buildHighlightPattern(unseenInLead) : pattern;
-  targetPattern.lastIndex = 0;
-  const match = targetPattern.exec(bodyDisplay);
-  if (!match) return null;
-  if (!article.summary && match.index + match[0].length <= 180) return null;
-
-  const halfBefore = 55;
-  let start = Math.max(0, match.index - halfBefore);
-  let end = Math.min(bodyDisplay.length, start + maxLength);
-  if (end - start < maxLength && start > 0) {
-    start = Math.max(0, end - maxLength);
+function parseMetaList(raw) {
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
   }
-
-  if (start > 0) {
-    const spaceAhead = bodyDisplay.indexOf(" ", start);
-    if (spaceAhead !== -1 && spaceAhead - start <= 12 && spaceAhead < match.index) {
-      start = spaceAhead + 1;
-    }
-  }
-  if (end < bodyDisplay.length) {
-    const spaceBack = bodyDisplay.lastIndexOf(" ", end);
-    if (spaceBack !== -1 && end - spaceBack <= 12 && spaceBack > match.index + match[0].length) {
-      end = spaceBack;
-    }
-  }
-
-  const prefix = start > 0 ? "…" : "";
-  const suffix = end < bodyDisplay.length ? "…" : "";
-  return {
-    text: `${prefix}${bodyDisplay.slice(start, end).trim()}${suffix}`,
-  };
 }
 
-function buildMetaElement(article, pattern) {
+function appendExcerptMarkup(container, excerptHtml) {
+  if (!excerptHtml) return;
+  const doc = new DOMParser().parseFromString(excerptHtml, "text/html");
+  for (const node of doc.body.childNodes) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      container.append(node.textContent);
+    } else if (node.nodeName === "MARK") {
+      const mark = document.createElement("mark");
+      mark.textContent = node.textContent;
+      container.append(mark);
+    } else if (node.textContent) {
+      container.append(node.textContent);
+    }
+  }
+}
+
+function buildMetaElement(channels, date, pattern) {
   const meta = document.createElement("div");
   meta.className = "meta";
-  for (const ch of article.channels ?? []) {
+  for (const ch of channels) {
     const badge = document.createElement("a");
     badge.className = "channel";
     badge.href = ch.url;
     appendHighlighted(badge, ch.title, pattern);
     meta.append(badge);
   }
-  if (article.date) {
+  if (date) {
     const time = document.createElement("time");
-    time.dateTime = article.date;
-    time.textContent = article.date;
+    time.dateTime = date;
+    time.textContent = date;
     meta.append(time);
   }
   return meta;
 }
 
 function buildTagList(tags, pattern) {
-  if (!tags?.length) return null;
+  if (!tags.length) return null;
   const list = document.createElement("ul");
   list.className = "tag-list";
   list.setAttribute("aria-label", "文章标签");
   for (const tag of tags) {
-    const title = typeof tag === "string" ? tag : tag.title;
-    const url = typeof tag === "string" ? null : tag.url;
     const li = document.createElement("li");
-    const node = document.createElement(url ? "a" : "span");
-    if (url) node.href = url;
-    appendHighlighted(node, title, pattern);
+    const node = document.createElement(tag.url ? "a" : "span");
+    if (tag.url) node.href = tag.url;
+    appendHighlighted(node, tag.title, pattern);
     li.append(node);
     list.append(li);
   }
   return list;
 }
 
-function loadIndex() {
-  searchIndex ??= fetch(archiveSearch.dataset.index)
-    .then(response => {
-      if (!response.ok) throw new Error("Search index unavailable");
-      return response.json();
+function loadPagefind() {
+  const pagefindUrl = archiveSearch?.dataset.pagefind;
+  if (!pagefindUrl) return Promise.reject(new Error("Pagefind unavailable"));
+  pagefindPromise ??= import(pagefindUrl)
+    .then(async pf => {
+      const basePath = pagefindUrl.replace(/[^/]+$/, "");
+      const baseUrl = archiveSearch.dataset.baseurl || "/";
+      await pf.options({ basePath, baseUrl });
+      await pf.init();
+      return pf;
     })
-    .then(articles => articles.map((article, index) => {
-      const titleNorm = normalizeSearch(article.title);
-      const tagsNorm = normalizeSearch((article.tags ?? []).map(t => (typeof t === "string" ? t : t.title)).join(" "));
-      const channelsNorm = normalizeSearch((article.channels ?? []).map(c => c.title).join(" "));
-      const summaryNorm = normalizeSearch(article.summary);
-      const bodyDisplay = String(article.body ?? "").normalize("NFKC");
-      const bodyNorm = bodyDisplay.toLowerCase();
-      return {
-        ...article,
-        order: index,
-        titleNorm,
-        tagsNorm,
-        channelsNorm,
-        summaryNorm,
-        bodyDisplay,
-        bodyNorm,
-        keywords: `${titleNorm} ${channelsNorm} ${tagsNorm} ${summaryNorm} ${bodyNorm}`,
-      };
-    }))
     .catch(error => {
-      searchIndex = undefined;
+      pagefindPromise = undefined;
       throw error;
     });
-  return searchIndex;
-}
-
-function scoreArticle(article, words, fullQuery) {
-  let score = article.titleNorm.includes(fullQuery) ? 5 : 0;
-  for (const word of words) {
-    if (article.titleNorm.includes(word)) score += 10;
-    if (article.tagsNorm.includes(word) || article.channelsNorm.includes(word)) score += 5;
-    if (article.summaryNorm.includes(word)) score += 3;
-    if (article.bodyNorm.includes(word)) score += 1;
-  }
-  return score;
+  return pagefindPromise;
 }
 
 function renderSearchPagination(totalItems, currentPage, onPageChange) {
@@ -227,12 +181,10 @@ function renderSearchPagination(totalItems, currentPage, onPageChange) {
   archiveSearchPagination.hidden = false;
 }
 
-function renderSearchPage(matches, words, pattern, page) {
-  const totalPages = Math.max(1, Math.ceil(matches.length / SEARCH_PAGE_SIZE));
-  const safePage = Math.min(Math.max(1, page), totalPages);
-  archiveResults.replaceChildren();
-
-  if (!matches.length) {
+async function renderSearchPage(results, words, pattern, page, revision) {
+  const total = results.length;
+  if (!total) {
+    archiveResults.replaceChildren();
     archiveStatus.textContent = "没有找到匹配的文章。";
     archiveResults.hidden = true;
     if (archiveSearchPagination) {
@@ -242,46 +194,41 @@ function renderSearchPage(matches, words, pattern, page) {
     return;
   }
 
-  archiveStatus.textContent = totalPages > 1
-    ? `找到 ${matches.length} 篇文章（第 ${safePage} / ${totalPages} 页）`
-    : `找到 ${matches.length} 篇文章`;
-
+  const totalPages = Math.max(1, Math.ceil(total / SEARCH_PAGE_SIZE));
+  const safePage = Math.min(Math.max(1, page), totalPages);
   const start = (safePage - 1) * SEARCH_PAGE_SIZE;
-  const pageMatches = matches.slice(start, start + SEARCH_PAGE_SIZE);
-  const fragment = document.createDocumentFragment();
+  const pageItems = await Promise.all(results.slice(start, start + SEARCH_PAGE_SIZE).map(item => item.data()));
+  if (revision !== searchRevision) return;
 
-  for (const { article } of pageMatches) {
+  archiveResults.replaceChildren();
+  archiveStatus.textContent = totalPages > 1
+    ? `找到 ${total} 篇文章（第 ${safePage} / ${totalPages} 页）`
+    : `找到 ${total} 篇文章`;
+
+  const fragment = document.createDocumentFragment();
+  for (const data of pageItems) {
     const item = document.createElement("li");
-    const meta = buildMetaElement(article, pattern);
+    const channels = parseMetaList(data.meta?.channels);
+    const tags = parseMetaList(data.meta?.tags);
+    const title = data.meta?.title || data.url;
+    const meta = buildMetaElement(channels, data.meta?.date, pattern);
 
     const heading = document.createElement("h2");
     const link = document.createElement("a");
-    link.href = article.url;
-    appendHighlighted(link, article.title, pattern);
+    link.href = data.url;
+    appendHighlighted(link, title, pattern);
     heading.append(link);
-
-    const leadBase = String(article.summary || article.bodyDisplay || "").normalize("NFKC");
-    const snippetInfo = extractMatchedSnippet(article, words, pattern, leadBase);
 
     item.append(meta, heading);
 
-    if (leadBase) {
-      const summaryEl = document.createElement("p");
-      summaryEl.className = "search-summary";
-      const limit = snippetInfo ? 140 : 200;
-      const leadText = leadBase.length > limit ? `${leadBase.slice(0, limit)}…` : leadBase;
-      appendHighlighted(summaryEl, leadText, pattern);
-      item.append(summaryEl);
+    if (data.excerpt) {
+      const snippet = document.createElement("p");
+      snippet.className = "search-snippet";
+      appendExcerptMarkup(snippet, data.excerpt);
+      item.append(snippet);
     }
 
-    if (snippetInfo) {
-      const snippetEl = document.createElement("p");
-      snippetEl.className = "search-snippet";
-      appendHighlighted(snippetEl, snippetInfo.text, pattern);
-      item.append(snippetEl);
-    }
-
-    const tagList = buildTagList(article.tags, pattern);
+    const tagList = buildTagList(tags, pattern);
     if (tagList) item.append(tagList);
 
     fragment.append(item);
@@ -289,15 +236,21 @@ function renderSearchPage(matches, words, pattern, page) {
 
   archiveResults.append(fragment);
   archiveResults.hidden = false;
-  renderSearchPagination(matches.length, safePage, nextPage => {
-    renderSearchPage(matches, words, pattern, nextPage);
-    archiveStatus.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  renderSearchPagination(total, safePage, async nextPage => {
+    try {
+      await renderSearchPage(results, words, pattern, nextPage, revision);
+      if (revision === searchRevision) {
+        archiveStatus.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    } catch {
+      if (revision === searchRevision) archiveStatus.textContent = "暂时无法载入搜索结果，请稍后重试。";
+    }
   });
 }
 
 async function searchArchive() {
   const revision = ++searchRevision;
-  const query = normalizeSearch(archiveQuery.value).trim();
+  const query = String(archiveQuery.value ?? "").normalize("NFKC").trim();
   if (archiveEntries) archiveEntries.hidden = Boolean(query);
   archiveResults.hidden = true;
   archiveResults.replaceChildren();
@@ -310,17 +263,13 @@ async function searchArchive() {
 
   archiveStatus.textContent = "正在搜索…";
   try {
-    const articles = await loadIndex();
+    const pf = await loadPagefind();
+    const search = await pf.search(query);
     if (revision !== searchRevision) return;
 
     const words = [...new Set(query.split(/\s+/).filter(Boolean))];
     const pattern = buildHighlightPattern(words);
-    const matches = articles
-      .filter(article => words.every(word => article.keywords.includes(word)))
-      .map(article => ({ article, score: scoreArticle(article, words, query) }))
-      .sort((a, b) => (b.score - a.score) || (a.article.order - b.article.order));
-
-    renderSearchPage(matches, words, pattern, 1);
+    await renderSearchPage(search.results ?? [], words, pattern, 1, revision);
   } catch {
     if (revision === searchRevision) archiveStatus.textContent = "暂时无法载入搜索索引，请稍后重试。";
   }
@@ -333,14 +282,12 @@ function scheduleSearch() {
     searchArchive();
     return;
   }
-  debounceTimer = setTimeout(searchArchive, 120);
+  debounceTimer = setTimeout(searchArchive, 150);
 }
 
 function initArchiveSearch() {
   if (!archiveSearch || !archiveQuery || !archiveStatus || !archiveResults) return;
 
-  archiveQuery.addEventListener("focus", () => { loadIndex().catch(() => {}); }, { once: true });
-  archiveQuery.addEventListener("pointerenter", () => { loadIndex().catch(() => {}); }, { once: true });
   archiveQuery.addEventListener("compositionstart", () => {
     isComposing = true;
     clearTimeout(debounceTimer);

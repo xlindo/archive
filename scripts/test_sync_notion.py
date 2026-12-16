@@ -132,7 +132,10 @@ class SyncTests(unittest.TestCase):
                 subprocess.run(["hugo", "--noBuildLock", "--panicOnWarning", "--contentDir",
                                 str(candidate), "--destination", str(site)], cwd=ROOT, check=True,
                                stdout=subprocess.DEVNULL)
-                validate(candidate, site)
+                pagefind_bin = shutil.which("pagefind_extended") or shutil.which("pagefind")
+                if pagefind_bin:
+                    subprocess.run([pagefind_bin, "--site", str(site)], check=True, stdout=subprocess.DEVNULL)
+                validate(candidate, site, require_pagefind=bool(pagefind_bin))
                 self.assertTrue((site / "articles" / WITHDRAWN).exists())
 
     def test_latest_ten_are_selected_before_checkbox_filter(self):

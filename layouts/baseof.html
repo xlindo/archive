@@ -30,7 +30,7 @@
 <body><div class="shell">
 <header>
   <a class="site-back" href="https://xlindo.com/">返回 xlindo.com</a>
-  <div id="archive-search" role="search" data-index="{{ (site.Home.OutputFormats.Get "json").RelPermalink }}" hidden>
+  <div id="archive-search" role="search" data-pagefind="{{ "pagefind/pagefind.js" | relURL }}" data-baseurl="{{ site.Home.RelPermalink }}" hidden>
     <input id="archive-query" type="search" aria-label="搜索归档文章" placeholder="搜索文章">
   </div>
   <button id="theme-toggle" type="button" aria-label="切换到深色主题" title="切换到深色主题" hidden>

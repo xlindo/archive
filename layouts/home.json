@@ -1,18 +1,5 @@
 {{- $articles := slice -}}
 {{- range site.RegularPages.ByDate.Reverse -}}
-  {{- $tags := slice -}}
-  {{- range .GetTerms "tags" -}}
-    {{- $tags = $tags | append (dict "title" .LinkTitle "url" .RelPermalink) -}}
-  {{- end -}}
-  {{- $channels := slice -}}
-  {{- range .GetTerms "channels" -}}
-    {{- $channels = $channels | append (dict "title" .Title "url" .RelPermalink) -}}
-  {{- end -}}
-  {{- $body := .Plain | htmlUnescape | replaceRE "[[:space:]]+" " " | strings.TrimSpace -}}
-  {{- $entry := dict "title" .Title "url" .RelPermalink "date" (.Date.Format "2006-01-02") "channels" $channels "tags" $tags "body" $body -}}
-  {{- if .Description -}}
-    {{- $entry = merge $entry (dict "summary" .Description) -}}
-  {{- end -}}
-  {{- $articles = $articles | append $entry -}}
+  {{- $articles = $articles | append (dict "title" .Title "url" .RelPermalink "date" (.Date.Format "2006-01-02")) -}}
 {{- end -}}
 {{- $articles | jsonify -}}
