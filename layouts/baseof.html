@@ -39,5 +39,11 @@
   </button>
 </header>
 <main>{{ block "main" . }}{{ end }}</main>
-</div></body>
+</div>
+{{- if hugo.IsProduction -}}
+  {{- with site.Params.cfAnalyticsToken -}}
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{ dict "token" . | jsonify }}'></script>
+  {{- end -}}
+{{- end -}}
+</body>
 </html>
