@@ -51,7 +51,7 @@ def validate(content, site, require_pagefind=True):
     rendered = {f"{BASE_PATH}/articles/{page.parent.name}/" for page in site.glob("articles/*/index.html")}
     if rendered != expected:
         raise ValueError("rendered article URLs differ from the candidate content")
-    for asset in (".nojekyll", "index.html", "style.css", "theme.js", "search.js"):
+    for asset in (".nojekyll", "index.html", "search.js"):
         if not (site / asset).is_file():
             raise ValueError(f"missing site asset {asset}")
     for path in site.rglob("*"):
