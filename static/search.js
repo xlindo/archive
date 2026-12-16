@@ -6,6 +6,7 @@ const archiveSearchPagination = document.getElementById("archive-search-paginati
 const archiveEntries = document.getElementById("archive-entries");
 
 const SEARCH_PAGE_SIZE = 15;
+const CJK_PHRASE_RE = /[\u4e00-\u9fff\u3400-\u4dbf]{2,}/;
 let pagefindPromise;
 let searchRevision = 0;
 let debounceTimer;
@@ -113,7 +114,8 @@ function loadPagefind() {
     .then(async pf => {
       const basePath = pagefindUrl.replace(/[^/]+$/, "");
       const baseUrl = archiveSearch.dataset.baseurl || "/";
-      await pf.options({ basePath, baseUrl });
+      const metaCacheTag = String(Math.floor(Date.now() / 300000));
+      await pf.options({ basePath, baseUrl, metaCacheTag });
       await pf.init();
       return pf;
     })
@@ -122,6 +124,44 @@ function loadPagefind() {
       throw error;
     });
   return pagefindPromise;
+}
+
+async function runPagefindSearch(pf, query) {
+  const trimmed = query.trim();
+  if (/^"[^"]+"$/.test(trimmed)) {
+    const search = await pf.search(trimmed);
+    return search.results ?? [];
+  }
+
+  const words = [...new Set(trimmed.split(/\s+/).filter(Boolean))];
+  if (!words.length) return [];
+
+  if (words.length === 1) {
+    const term = CJK_PHRASE_RE.test(words[0]) ? `"${words[0]}"` : words[0];
+    const search = await pf.search(term);
+    return search.results ?? [];
+  }
+
+  if (!words.some(word => CJK_PHRASE_RE.test(word))) {
+    const search = await pf.search(trimmed);
+    return search.results ?? [];
+  }
+
+  const perWord = await Promise.all(
+    words.map(word => {
+      const term = CJK_PHRASE_RE.test(word) ? `"${word}"` : word;
+      return pf.search(term).then(search => search.results ?? []);
+    })
+  );
+  const maps = perWord.map(list => new Map(list.map(result => [result.id, result])));
+  const intersected = [];
+  for (const [id, result] of maps[0]) {
+    if (maps.every(map => map.has(id))) {
+      const score = maps.reduce((sum, map) => sum + (map.get(id).score || 0), 0);
+      intersected.push({ ...result, score });
+    }
+  }
+  return intersected.sort((a, b) => b.score - a.score);
 }
 
 function renderSearchPagination(totalItems, currentPage, onPageChange) {
@@ -264,12 +304,12 @@ async function searchArchive() {
   archiveStatus.textContent = "正在搜索…";
   try {
     const pf = await loadPagefind();
-    const search = await pf.search(query);
+    const results = await runPagefindSearch(pf, query);
     if (revision !== searchRevision) return;
 
-    const words = [...new Set(query.split(/\s+/).filter(Boolean))];
+    const words = [...new Set(query.split(/\s+/).filter(Boolean).map(w => w.replace(/^"+|"+$/g, "")).filter(Boolean))];
     const pattern = buildHighlightPattern(words);
-    await renderSearchPage(search.results ?? [], words, pattern, 1, revision);
+    await renderSearchPage(results, words, pattern, 1, revision);
   } catch {
     if (revision === searchRevision) archiveStatus.textContent = "暂时无法载入搜索索引，请稍后重试。";
   }
@@ -282,12 +322,13 @@ function scheduleSearch() {
     searchArchive();
     return;
   }
-  debounceTimer = setTimeout(searchArchive, 150);
+  debounceTimer = setTimeout(searchArchive, 80);
 }
 
 function initArchiveSearch() {
   if (!archiveSearch || !archiveQuery || !archiveStatus || !archiveResults) return;
 
+  archiveQuery.addEventListener("focus", () => { loadPagefind().catch(() => {}); }, { once: true });
   archiveQuery.addEventListener("compositionstart", () => {
     isComposing = true;
     clearTimeout(debounceTimer);

@@ -26,7 +26,7 @@
     <a class="back-all" href="{{ site.Home.RelPermalink }}">全部归档</a>
   </nav>
   {{ partial "meta.html" . }}
-  <h1 data-pagefind-meta="title">{{ .Title }}</h1>
+  <h1 data-pagefind-meta="title" data-pagefind-weight="10">{{ .Title }}</h1>
   {{ partial "tags.html" . }}
   {{ .Content }}
   {{ with .Params.source }}<p data-pagefind-ignore="all"><a href="{{ . }}">阅读原文</a></p>{{ end }}
