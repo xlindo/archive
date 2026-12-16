@@ -9,6 +9,7 @@
   {{- $pageTitle = "标签" -}}
 {{- end -}}
 <title>{{ $pageTitle }}{{ if not .IsHome }} · {{ site.Title }}{{ end }}</title>
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 <style>{{ (resources.Get "style.css" | minify).Content | safeCSS }}</style>
 <script>{{ (resources.Get "theme.js" | minify).Content | safeJS }}</script>
 <script src="{{ "search.js" | relURL }}" defer></script>
