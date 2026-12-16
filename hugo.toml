@@ -1,0 +1,20 @@
+baseURL = "https://archive.xlindo.com/"
+title = "归档"
+locale = "zh-CN"
+disableKinds = ["RSS", "sitemap"]
+
+[outputs]
+home = ["HTML", "JSON"]
+
+[pagination]
+pagerSize = 15
+
+[taxonomies]
+channel = "channels"
+tag = "tags"
+
+[markup.goldmark.renderer]
+unsafe = false
+
+[minify]
+minifyOutput = true

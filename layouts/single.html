@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ $toc := .TableOfContents }}
+{{ if strings.Contains $toc "<a href=" }}
+<aside class="article-toc" aria-labelledby="article-toc-title">
+  <details open>
+    <summary id="article-toc-title">目录</summary>
+    {{ $toc }}
+  </details>
+</aside>
+{{ end }}
+<article>
+  <nav class="article-nav" aria-label="文章导航">
+    {{ range .GetTerms "channels" }}<a class="back-link" href="{{ .RelPermalink }}">← 返回 {{ .Title }}</a>{{ end }}
+    <a class="back-all" href="{{ site.Home.RelPermalink }}">全部归档</a>
+  </nav>
+  {{ partial "meta.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{ partial "tags.html" . }}
+  {{ .Content }}
+  {{ with .Params.source }}<p><a href="{{ . }}">阅读原文</a></p>{{ end }}
+  {{ partial "article-pager.html" . }}
+</article>
+{{ end }}

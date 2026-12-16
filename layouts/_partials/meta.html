@@ -1,0 +1,6 @@
+<div class="meta">
+  {{ range .GetTerms "channels" }}
+    <a class="channel" href="{{ .RelPermalink }}">{{ .Title }}</a>
+  {{ end }}
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+</div>

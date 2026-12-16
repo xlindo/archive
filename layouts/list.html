@@ -1,0 +1,62 @@
+{{ define "main" }}
+{{- $pageTitle := .Title -}}
+{{- if and (eq .Kind "taxonomy") (eq .Data.Plural "tags") (eq $pageTitle "Tags") -}}
+  {{- $pageTitle = "标签" -}}
+{{- end -}}
+<h1>{{ $pageTitle }}</h1>
+{{ if .IsHome }}<p class="intro">AI、“科文路”公众号、“看川足”公众号文章归档。</p>{{ end }}
+{{ partial "nav.html" . }}
+{{ if .IsHome }}
+  <p id="archive-search-status" role="status"></p>
+  <ol id="archive-search-results" class="entries" hidden></ol>
+  <nav id="archive-search-pagination" class="pagination" aria-label="搜索结果分页" hidden></nav>
+  <script src="{{ "search.js" | relURL }}" defer></script>
+{{ end }}
+{{ if eq .Kind "taxonomy" }}
+  <ul class="tag-list taxonomy-list">
+    {{ range .Pages.ByTitle }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }} <span>{{ len .Pages }}</span></a></li>{{ end }}
+  </ul>
+{{ else }}
+  {{ $articles := .RegularPages }}
+  {{ if .IsHome }}{{ $articles = site.RegularPages }}{{ end }}
+  {{ if $articles }}
+    {{ if and (eq .Kind "term") (eq .Data.Plural "channels") }}
+      {{ $tags := slice }}
+      {{ $seenTags := dict }}
+      {{ range $articles }}
+        {{ range .GetTerms "tags" }}
+          {{ if not (index $seenTags .RelPermalink) }}
+            {{ $seenTags = merge $seenTags (dict .RelPermalink true) }}
+            {{ $tags = $tags | append . }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      {{ with $tags }}
+        <ul class="tag-list taxonomy-list" aria-label="本栏目标签">
+          {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+        </ul>
+      {{ end }}
+    {{ end }}
+    {{ $paginator := .Paginate ($articles.ByDate.Reverse) }}
+    {{ if .IsHome }}<div id="archive-entries">{{ end }}
+    <ol class="entries">
+      {{ range $paginator.Pages }}
+        <li>
+          {{ partial "meta.html" . }}
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          {{ $plain := .Plain | htmlUnescape | replaceRE "[[:space:]]+" " " | strings.TrimSpace }}
+          {{ with findRE "^.{1,200}" $plain 1 }}
+            {{ $excerpt := index . 0 }}
+            <p>{{ $excerpt }}{{ if ne $excerpt $plain }}…{{ end }}</p>
+          {{ end }}
+          {{ partial "tags.html" . }}
+        </li>
+      {{ end }}
+    </ol>
+    {{ partial "pagination.html" $paginator }}
+    {{ if .IsHome }}</div>{{ end }}
+  {{ else }}
+    <p{{ if .IsHome }} id="archive-entries"{{ end }}>暂无文章。</p>
+  {{ end }}
+{{ end }}
+{{ end }}

@@ -1,0 +1,41 @@
+{
+  "kewenlu": {
+    "database_env": "NOTION_KEWENLU_DATABASE_ID",
+    "dates": [
+      "发布日期"
+    ],
+    "tags": [
+      "领域"
+    ]
+  },
+  "football": {
+    "database_env": "NOTION_FOOTBALL_DATABASE_ID",
+    "dates": [
+      "实际发布时间",
+      "发布日期"
+    ],
+    "tags": [
+      "领域",
+      "赛事"
+    ],
+    "date_overrides": {
+      "4343b5ad31a9816c84cfd67738845746": "2026-09-26"
+    }
+  },
+  "AI": {
+    "database_env": "NOTION_AI_DATABASE_ID",
+    "dates": [
+      "报告日期"
+    ],
+    "tags": [
+      "报告主题"
+    ],
+    "topic": {
+      "property": "报告主题",
+      "equals": "AI × EDA"
+    },
+    "fixed_tags": [
+      "日报"
+    ]
+  }
+}

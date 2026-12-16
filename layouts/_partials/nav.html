@@ -1,0 +1,9 @@
+<nav aria-label="归档导航">
+  <a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>全部</a>
+  {{ range slice (dict "slug" "kewenlu" "label" "科文路") (dict "slug" "AI" "label" "AI") (dict "slug" "football" "label" "看川足") }}
+    {{ $route := printf "channels/%s/" (lower .slug) }}
+    {{ $current := or (strings.HasSuffix $.RelPermalink (printf "/%s" $route)) (strings.Contains $.RelPermalink (printf "/%spage/" $route)) }}
+    <a href="{{ $route | relURL }}"{{ if $current }} aria-current="page"{{ end }}>{{ .label }}</a>
+  {{ end }}
+  <a href="{{ "tags/" | relURL }}"{{ if and (eq .Kind "taxonomy") (eq .Data.Plural "tags") }} aria-current="page"{{ end }}>标签</a>
+</nav>

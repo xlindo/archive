@@ -1,0 +1,35 @@
+{{- $current := . -}}
+{{- range .GetTerms "channels" -}}
+  {{- $channel := . -}}
+  {{- $pages := $channel.Pages.ByDate.Reverse -}}
+  {{- $idx := -1 -}}
+  {{- range $i, $p := $pages -}}
+    {{- if eq $p.RelPermalink $current.RelPermalink -}}
+      {{- $idx = $i -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $prev := false -}}
+  {{- $next := false -}}
+  {{- if gt $idx 0 -}}
+    {{- $prev = index $pages (sub $idx 1) -}}
+  {{- end -}}
+  {{- if and (ge $idx 0) (lt (add $idx 1) (len $pages)) -}}
+    {{- $next = index $pages (add $idx 1) -}}
+  {{- end -}}
+  {{- if or $prev $next -}}
+    <nav class="article-pager" aria-label="{{ $channel.Title }}同分类上下篇">
+      {{- with $prev }}
+        <a class="article-pager-prev" href="{{ .RelPermalink }}" rel="prev">
+          <span class="article-pager-label">← 上一篇 · {{ $channel.Title }}{{ with .Date }} · {{ .Format "2006-01-02" }}{{ end }}</span>
+          <span class="article-pager-title">{{ .Title }}</span>
+        </a>
+      {{- end }}
+      {{- with $next }}
+        <a class="article-pager-next" href="{{ .RelPermalink }}" rel="next">
+          <span class="article-pager-label">下一篇 · {{ $channel.Title }}{{ with .Date }} · {{ .Format "2006-01-02" }}{{ end }} →</span>
+          <span class="article-pager-title">{{ .Title }}</span>
+        </a>
+      {{- end }}
+    </nav>
+  {{- end -}}
+{{- end -}}

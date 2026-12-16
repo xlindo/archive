@@ -2,26 +2,121 @@ name: Publish archive
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '15 15 * * *'
   workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+    inputs:
+      mode:
+        description: Notion preflight, build validation, or deployment
+        type: choice
+        options: [preflight, validate, deploy]
+        default: preflight
+
+permissions: {}
 concurrency:
   group: pages
   cancel-in-progress: false
+
 jobs:
-  deploy:
+  archive:
+    if: github.repository == 'xlindo/archive' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      PUBLISH: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'deploy' }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          ref: main
+          persist-credentials: ${{ github.event_name != 'workflow_dispatch' || inputs.mode == 'deploy' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scripts/requirements.txt
+      - name: Read Notion archive
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_KEWENLU_DATABASE_ID: ${{ secrets.NOTION_KEWENLU_DATABASE_ID }}
+          NOTION_AI_DATABASE_ID: ${{ secrets.NOTION_AI_DATABASE_ID }}
+          NOTION_FOOTBALL_DATABASE_ID: ${{ secrets.NOTION_FOOTBALL_DATABASE_ID }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          if [[ "$MODE" == preflight ]]; then
+            python scripts/sync_notion.py --check
+          else
+            python scripts/sync_notion.py --output "$RUNNER_TEMP/archive-content" \
+              --pending "$RUNNER_TEMP/archive-pending.json"
+          fi
+      - name: Build and validate with Hugo
+        if: inputs.mode != 'preflight'
+        env:
+          HUGO_VERSION: '0.170.1'
+        run: |
+          curl --fail --silent --show-error --location \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz" \
+            --output "$RUNNER_TEMP/hugo.tar.gz"
+          tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP" hugo
+          "$RUNNER_TEMP/hugo" --contentDir "$RUNNER_TEMP/archive-content" \
+            --destination "$RUNNER_TEMP/archive-site" --noBuildLock --panicOnWarning --printPathWarnings
+          python scripts/validate_site.py "$RUNNER_TEMP/archive-content" "$RUNNER_TEMP/archive-site"
+      - name: Record the release digest
+        if: env.PUBLISH == 'true'
+        run: |
+          cd "$RUNNER_TEMP/archive-site"
+          digest=$(sha256sum index.json | cut -d ' ' -f 1)
+          printf '{"run":"%s-%s","index_sha":"%s"}\n' \
+            "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$digest" > archive-release.json
+      - name: Save public Markdown to main
+        if: env.PUBLISH == 'true'
+        run: |
+          cp "$RUNNER_TEMP/archive-content/"*.md content/
+          git add -- ':(glob)content/*.md'
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Update Notion article archive'
+          fi
+          # Refuse to publish an older snapshot if main moved during the build.
+          git push origin HEAD:refs/heads/main
+      - uses: actions/upload-pages-artifact@v3
+        if: env.PUBLISH == 'true'
+        with:
+          path: ${{ runner.temp }}/archive-site
       - name: Wait for artifact registration
+        if: env.PUBLISH == 'true'
         run: sleep 12
       - id: deployment
+        if: env.PUBLISH == 'true'
         uses: actions/deploy-pages@v4
+      - name: Verify the deployed release
+        if: env.PUBLISH == 'true'
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for attempt in {1..6}; do
+            query="run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$attempt"
+            if curl --fail --silent --show-error --location --max-time 20 \
+                "${PAGE_URL%/}/archive-release.json?$query" --output "$RUNNER_TEMP/live-release.json" &&
+                cmp -s "$RUNNER_TEMP/archive-site/archive-release.json" "$RUNNER_TEMP/live-release.json" &&
+                curl --fail --silent --show-error --location --max-time 20 \
+                  "${PAGE_URL%/}/index.json?$query" --output "$RUNNER_TEMP/live-index.json" &&
+                cmp -s "$RUNNER_TEMP/archive-site/index.json" "$RUNNER_TEMP/live-index.json"; then
+              echo "G6: live release and archive index match the Pages artifact"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::G6: live release or archive index did not match the Pages artifact"
+          exit 1
+      - name: Mark published pages in Notion
+        if: env.PUBLISH == 'true'
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python scripts/sync_notion.py --mark-published "$RUNNER_TEMP/archive-pending.json"
