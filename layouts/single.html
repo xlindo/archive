@@ -1,4 +1,6 @@
 {{ define "main" }}
+{{ partial "search-results.html" . }}
+<div id="archive-entries" class="article-layout">
 {{ $toc := .TableOfContents }}
 {{ if strings.Contains $toc "<a href=" }}
 <aside class="article-toc" aria-labelledby="article-toc-title">
@@ -20,4 +22,5 @@
   {{ with .Params.source }}<p><a href="{{ . }}">阅读原文</a></p>{{ end }}
   {{ partial "article-pager.html" . }}
 </article>
+</div>
 {{ end }}

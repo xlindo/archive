@@ -6,12 +6,8 @@
 <h1>{{ $pageTitle }}</h1>
 {{ if .IsHome }}<p class="intro">AI、“科文路”公众号、“看川足”公众号文章归档。</p>{{ end }}
 {{ partial "nav.html" . }}
-{{ if .IsHome }}
-  <p id="archive-search-status" role="status"></p>
-  <ol id="archive-search-results" class="entries" hidden></ol>
-  <nav id="archive-search-pagination" class="pagination" aria-label="搜索结果分页" hidden></nav>
-  <script src="{{ "search.js" | relURL }}" defer></script>
-{{ end }}
+{{ partial "search-results.html" . }}
+<div id="archive-entries">
 {{ if eq .Kind "taxonomy" }}
   <ul class="tag-list taxonomy-list">
     {{ range .Pages.ByTitle }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }} <span>{{ len .Pages }}</span></a></li>{{ end }}
@@ -38,7 +34,6 @@
       {{ end }}
     {{ end }}
     {{ $paginator := .Paginate ($articles.ByDate.Reverse) }}
-    {{ if .IsHome }}<div id="archive-entries">{{ end }}
     <ol class="entries">
       {{ range $paginator.Pages }}
         <li>
@@ -54,9 +49,9 @@
       {{ end }}
     </ol>
     {{ partial "pagination.html" $paginator }}
-    {{ if .IsHome }}</div>{{ end }}
   {{ else }}
-    <p{{ if .IsHome }} id="archive-entries"{{ end }}>暂无文章。</p>
+    <p>暂无文章。</p>
   {{ end }}
 {{ end }}
+</div>
 {{ end }}

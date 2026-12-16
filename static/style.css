@@ -112,13 +112,13 @@ article h1 { font-size: clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem); text-wrap: wrap
 article img { max-width: 100%; height: auto; }
 .article-toc { display: none; }
 @media (min-width: 1000px) {
-  .shell:has(.article-toc) { width: min(100% - 3rem, 1040px); }
-  main:has(> .article-toc) {
+  .shell:has(#archive-entries:not([hidden]) .article-toc) { width: min(100% - 3rem, 1040px); }
+  .article-layout:not([hidden]):has(> .article-toc) {
     display: grid;
     grid-template-columns: 16rem minmax(0, 720px);
     gap: 2rem;
   }
-  main:has(> .article-toc) > article { grid-area: 1 / 2; }
+  .article-layout:not([hidden]):has(> .article-toc) > article { grid-area: 1 / 2; }
   .article-toc {
     display: flex;
     flex-direction: column;
@@ -268,6 +268,7 @@ article table { display: block; max-width: 100%; overflow-x: auto; overflow-wrap
 }
 #archive-query:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 #archive-search-status { color: var(--muted); font-size: .9rem; margin: .6rem 0 0; }
+#archive-search-status:first-child { margin-top: 0; }
 #archive-search-status:empty { display: none; }
 #theme-toggle[hidden] { display: none; }
 #theme-toggle:hover { background: var(--badge); }

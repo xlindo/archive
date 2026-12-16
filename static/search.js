@@ -298,7 +298,7 @@ function renderSearchPage(matches, words, pattern, page) {
 async function searchArchive() {
   const revision = ++searchRevision;
   const query = normalizeSearch(archiveQuery.value).trim();
-  archiveEntries.hidden = Boolean(query);
+  if (archiveEntries) archiveEntries.hidden = Boolean(query);
   archiveResults.hidden = true;
   archiveResults.replaceChildren();
   if (archiveSearchPagination) {
@@ -336,27 +336,41 @@ function scheduleSearch() {
   debounceTimer = setTimeout(searchArchive, 120);
 }
 
-archiveQuery.addEventListener("focus", () => { loadIndex().catch(() => {}); }, { once: true });
-archiveQuery.addEventListener("pointerenter", () => { loadIndex().catch(() => {}); }, { once: true });
-archiveQuery.addEventListener("compositionstart", () => {
-  isComposing = true;
-  clearTimeout(debounceTimer);
-});
-archiveQuery.addEventListener("compositionend", () => {
-  isComposing = false;
-  scheduleSearch();
-});
-archiveQuery.addEventListener("input", scheduleSearch);
-archiveQuery.addEventListener("search", () => {
-  clearTimeout(debounceTimer);
-  searchArchive();
-});
-archiveSearch.hidden = false;
-if (archiveQuery.value.trim()) {
-  searchArchive();
-}
-window.addEventListener("pageshow", event => {
-  if (event.persisted && archiveQuery.value.trim() && archiveResults.hidden) {
+function initArchiveSearch() {
+  if (!archiveSearch || !archiveQuery || !archiveStatus || !archiveResults) return;
+
+  archiveQuery.addEventListener("focus", () => { loadIndex().catch(() => {}); }, { once: true });
+  archiveQuery.addEventListener("pointerenter", () => { loadIndex().catch(() => {}); }, { once: true });
+  archiveQuery.addEventListener("compositionstart", () => {
+    isComposing = true;
+    clearTimeout(debounceTimer);
+  });
+  archiveQuery.addEventListener("compositionend", () => {
+    isComposing = false;
+    scheduleSearch();
+  });
+  archiveQuery.addEventListener("input", scheduleSearch);
+  archiveQuery.addEventListener("keydown", event => {
+    if (event.key === "Escape" && archiveQuery.value) {
+      event.preventDefault();
+      clearTimeout(debounceTimer);
+      archiveQuery.value = "";
+      searchArchive();
+    }
+  });
+  archiveQuery.addEventListener("search", () => {
+    clearTimeout(debounceTimer);
+    searchArchive();
+  });
+  archiveSearch.hidden = false;
+  if (archiveQuery.value.trim()) {
     searchArchive();
   }
-});
+  window.addEventListener("pageshow", event => {
+    if (event.persisted && archiveQuery.value.trim() && archiveResults.hidden) {
+      searchArchive();
+    }
+  });
+}
+
+initArchiveSearch();
