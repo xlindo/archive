@@ -9,7 +9,8 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 from sync_notion import PRIVATE
 
-ARTICLE = re.compile(r"/articles/[0-9a-f]{32}/")
+BASE_PATH = "/archive"
+ARTICLE = re.compile(rf"{BASE_PATH}/articles/[0-9a-f]{{32}}/")
 
 
 class Links(HTMLParser):
@@ -22,14 +23,14 @@ class Links(HTMLParser):
 
 
 def validate(content, site):
-    expected = {f"/articles/{path.stem}/" for path in content.glob("*.md")}
+    expected = {f"{BASE_PATH}/articles/{path.stem}/" for path in content.glob("*.md")}
     index = json.loads((site / "index.json").read_text())
     urls = [item["url"] for item in index]
     if (set(urls) != expected or len(urls) != len(expected)
             or any(not ARTICLE.fullmatch(url) for url in urls)
             or any(not item["title"] or not item["body"] for item in index)):
         raise ValueError("search index differs from candidate articles or has incomplete entries")
-    rendered = {f"/articles/{page.parent.name}/" for page in site.glob("articles/*/index.html")}
+    rendered = {f"{BASE_PATH}/articles/{page.parent.name}/" for page in site.glob("articles/*/index.html")}
     if rendered != expected:
         raise ValueError("rendered article URLs differ from the candidate content")
     for asset in (".nojekyll", "index.html", "style.css", "theme.js", "search.js"):
@@ -48,12 +49,16 @@ def validate(content, site):
             continue
         links = Links()
         links.feed(text)
-        origin = "/" + path.relative_to(site).as_posix()
+        origin = f"{BASE_PATH}/" + path.relative_to(site).as_posix()
         for url in links.urls:
-            target = urlsplit(urljoin(f"https://archive.xlindo.com{origin}", url))
-            if target.hostname != "archive.xlindo.com":
+            target = urlsplit(urljoin(f"https://xlindo.com{origin}", url))
+            if target.hostname != "xlindo.com":
                 continue
-            local = site / unquote(target.path).lstrip("/")
+            target_path = unquote(target.path)
+            if not (target_path == BASE_PATH or target_path.startswith(f"{BASE_PATH}/")):
+                continue
+            rel = target_path[len(BASE_PATH):].lstrip("/")
+            local = site / rel
             if not local.is_file() and not (local / "index.html").is_file():
                 raise ValueError(f"broken local link in {path.relative_to(site)}")
     print(f"G5: {len(expected)} articles, search index and local links verified")

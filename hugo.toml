@@ -1,4 +1,4 @@
-baseURL = "https://archive.xlindo.com/"
+baseURL = "https://xlindo.com/archive/"
 title = "归档"
 locale = "zh-CN"
 disableKinds = ["RSS", "sitemap"]
