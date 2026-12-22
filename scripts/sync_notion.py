@@ -220,7 +220,7 @@ def reader_body(result, channel, title=None):
         raise SyncError("incomplete Notion Markdown")
     raw = result["markdown"]
     if channel == "AI":
-        body = report_body(raw, title)
+        body = report_body(re.sub(r"<br ?/?>", "  \n", raw), title)
     else:
         lines = raw.splitlines(keepends=True)
         tokens = MARKDOWN.parse(raw)

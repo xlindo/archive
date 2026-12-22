@@ -187,6 +187,14 @@ class SyncTests(unittest.TestCase):
             mark_archived(fixture, {REPORT: pending[REPORT]})
             self.assertEqual(fixture.written_pages, [REPORT])
 
+    def test_ai_report_line_breaks(self):
+        prefix = "覆盖时段：2026-12-20\n\n## 要点\n\n第一行"
+        result = {**document(""), "markdown": prefix + "<br />第二行"}
+        self.assertEqual(reader_body(result, "AI"), prefix + "  \n第二行")
+        for suffix in ("<br />编辑备注：内部", "<br onclick='x'>", "![图](https://example.org/x)"):
+            with self.assertRaises(SyncError):
+                reader_body({**result, "markdown": prefix + suffix}, "AI")
+
     def test_ai_report_rejects_additional_editorial_section(self):
         result = {**document(""), "markdown": (
             "覆盖时段：2026-12-16\n\n## 要点\n\n公开内容\n\n## 私有复盘\n\n内部信息"
