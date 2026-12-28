@@ -1,0 +1,55 @@
+{{- if gt .TotalPages 1 -}}
+{{- $current := .PageNumber -}}
+{{- $total := .TotalPages -}}
+{{- $pagers := .Pagers -}}
+{{- $start := sub $current 1 -}}
+{{- if lt $start 2 -}}{{- $start = 2 -}}{{- end -}}
+{{- $end := add $current 1 -}}
+{{- if gt $end (sub $total 1) -}}{{- $end = sub $total 1 -}}{{- end -}}
+{{- if eq $start 3 -}}{{- $start = 2 -}}{{- end -}}
+{{- if eq $end (sub $total 2) -}}{{- $end = sub $total 1 -}}{{- end -}}
+<nav class="pagination" aria-label="文章分页">
+  {{- if .HasPrev -}}
+    <a href="{{ .Prev.URL }}" rel="prev">上一页</a>
+  {{- else -}}
+    <span class="page-disabled" aria-disabled="true">上一页</span>
+  {{- end -}}
+
+  {{- range $pagers -}}
+    {{- $n := .PageNumber -}}
+    {{- if eq $n 1 -}}
+      {{- if eq $n $current -}}
+        <span class="page-current" aria-current="page">{{ $n }}</span>
+      {{- else -}}
+        <a href="{{ .URL }}">{{ $n }}</a>
+      {{- end -}}
+    {{- else if eq $n $total -}}
+      {{- if lt $end (sub $total 1) -}}
+        <span class="page-ellipsis" aria-hidden="true">…</span>
+      {{- end -}}
+      {{- if eq $n $current -}}
+        <span class="page-current" aria-current="page">{{ $n }}</span>
+      {{- else -}}
+        <a href="{{ .URL }}">{{ $n }}</a>
+      {{- end -}}
+    {{- else if and (ge $n $start) (le $n $end) -}}
+      {{- if and (eq $n $start) (gt $start 2) -}}
+        <span class="page-ellipsis" aria-hidden="true">…</span>
+      {{- end -}}
+      {{- if eq $n $current -}}
+        <span class="page-current" aria-current="page">{{ $n }}</span>
+      {{- else -}}
+        <a href="{{ .URL }}">{{ $n }}</a>
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if .HasNext -}}
+    <a href="{{ .Next.URL }}" rel="next">下一页</a>
+  {{- else -}}
+    <span class="page-disabled" aria-disabled="true">下一页</span>
+  {{- end -}}
+
+  <span class="page-summary">第 {{ $current }} / {{ $total }} 页 · 共 {{ .TotalNumberOfElements }} 篇</span>
+</nav>
+{{- end -}}

@@ -1,0 +1,5 @@
+{{ $pages := .RegularPages }}
+{{ if and (eq .Kind "term") (eq .Data.Plural "channels") (in (slice "AI" "机器人" "EDA" "AI × EDA" "RC 提取") (.Params.topic | default .Title)) }}
+  {{ $pages = where (where site.RegularPages "Params.channels" "intersect" (slice "AI")) "Params.tags" "intersect" (slice (.Params.topic | default .Title)) }}
+{{ end }}
+{{ return $pages.ByDate.Reverse }}

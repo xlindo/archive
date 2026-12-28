@@ -1,0 +1,26 @@
+{{ $channel := and (eq .Kind "term") (eq .Data.Plural "channels") }}
+{{ if or .IsHome $channel }}
+<div id="study" class="study" {{ if $channel }}data-scope="{{ .Params.topic | default .Title }}"{{ end }} hidden>
+  <form>
+    <div class="study-fields">
+      {{ if .IsHome }}
+      <select name="domain" aria-label="研究方向"><option value="">全部研究方向</option>
+        {{ range slice "AI" "机器人" "EDA" "AI × EDA" "RC 提取" }}<option value="{{ . }}">{{ if eq . "RC 提取" }}PEX{{ else }}{{ . }}{{ end }}</option>{{ end }}
+      </select>
+      {{ end }}
+      {{ if or .IsHome (in (slice "AI" "机器人" "EDA" "AI × EDA" "PEX") .Title) }}
+      <select name="kind" aria-label="文章类型"><option value="">全部类型</option>
+        {{ range slice "日报" "周报" "月报" "经典回顾" "技术精读" }}<option>{{ . }}</option>{{ end }}
+      </select>
+      <select name="section" aria-label="内容板块"><option value="">全部板块</option>
+        {{ range slice "历史回顾" "基础巩固" "产业动态" "学术研究" "开源生态" "产品与开发者" "社区热议" "业界观点" }}<option>{{ . }}</option>{{ end }}
+      </select>
+      {{ end }}
+      <select name="month" aria-label="归档月份"><option value="">全部月份</option>
+        {{ range site.RegularPages.ByDate.Reverse.GroupByDate "2006-01" }}<option>{{ .Key }}</option>{{ end }}
+      </select>
+      <button type="reset">清除筛选</button>
+    </div>
+  </form>
+</div>
+{{ end }}

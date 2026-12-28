@@ -1,0 +1,41 @@
+{{ define "main" }}
+{{- $pageTitle := .Title -}}
+{{- if and (eq .Kind "taxonomy") (eq .Data.Plural "tags") (eq $pageTitle "Tags") -}}
+  {{- $pageTitle = "标签" -}}
+{{- end -}}
+<h1>{{ $pageTitle }}</h1>
+{{ if .IsHome }}<p class="intro">科文路、看川足与五个技术方向的文章归档。</p>{{ end }}
+{{ partial "nav.html" . }}
+{{ partial "study.html" . }}
+{{ partial "search-results.html" . }}
+<div id="archive-entries">
+{{ if eq .Kind "taxonomy" }}
+  <ul class="tag-list taxonomy-list">
+    {{ range .Pages.ByTitle }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }} <span>{{ len .Pages }}</span></a></li>{{ end }}
+  </ul>
+{{ else }}
+  {{ $articles := partialCached "channel-pages.html" . .RelPermalink }}
+  {{ if .IsHome }}{{ $articles = site.RegularPages.ByDate.Reverse }}{{ end }}
+  {{ if $articles }}
+    {{ $paginator := .Paginate $articles }}
+    <ol class="entries">
+      {{ range $paginator.Pages }}
+        <li>
+          {{ partial "meta.html" . }}
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          {{ $plain := .Plain | htmlUnescape | replaceRE "[[:space:]]+" " " | strings.TrimSpace }}
+          {{ with findRE "^.{1,200}" $plain 1 }}
+            {{ $excerpt := index . 0 }}
+            <p>{{ $excerpt }}{{ if ne $excerpt $plain }}…{{ end }}</p>
+          {{ end }}
+          {{ partial "tags.html" . }}
+        </li>
+      {{ end }}
+    </ol>
+    {{ partial "pagination.html" $paginator }}
+  {{ else }}
+    <p>暂无文章。</p>
+  {{ end }}
+{{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,9 @@
+{{ $channels := .GetTerms "channels" }}
+{{ if in .Params.channels "AI" }}
+  {{ range $name, $slug := dict "EDA" "eda" "机器人" "robotics" "RC 提取" "pex" "AI × EDA" "ai-eda" }}
+    {{ if in $.Params.tags $name }}
+      {{ $channels = slice (site.GetPage (printf "/channels/%s" $slug)) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $channels }}

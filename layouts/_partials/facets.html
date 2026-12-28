@@ -1,0 +1,23 @@
+<span hidden data-pagefind-sort="published:{{ .Date.Format "20060102" }}" data-pagefind-filter="month:{{ .Date.Format "2006-01" }}"></span>
+{{ if in .Params.channels "AI" }}
+
+  {{ $tags := .Params.tags | default slice }}
+  {{ range intersect $tags (slice "AI" "机器人" "EDA" "AI × EDA" "RC 提取") }}
+    <span hidden data-pagefind-filter="scope:{{ . }}"></span>
+    <span hidden data-pagefind-filter="domain:{{ . }}"></span>
+  {{ end }}
+  {{ range intersect $tags (slice "日报" "周报" "月报" "经典回顾" "技术精读") }}
+    <span hidden data-pagefind-filter="kind:{{ . }}"></span>
+  {{ end }}
+  {{ $sections := dict }}
+  {{ range .Fragments.HeadingsMap }}
+    {{ $name := index (split (replace .Title ":" "：") "：") 0 }}
+    {{ if in (slice "历史回顾" "基础巩固" "产业动态" "学术研究" "开源生态" "产品与开发者" "社区热议" "业界观点") $name }}
+      {{ $sections = merge $sections (dict $name (dict "id" .ID "title" (.Title | plainify | htmlUnescape))) }}
+      <span hidden data-pagefind-filter="section:{{ $name }}"></span>
+    {{ end }}
+  {{ end }}
+  {{ with $sections }}<span hidden data-pagefind-meta="sections:{{ . | jsonify }}"></span>{{ end }}
+{{ else }}
+  {{ range .GetTerms "channels" }}<span hidden data-pagefind-filter="scope:{{ .Title }}"></span>{{ end }}
+{{ end }}

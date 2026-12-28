@@ -1,0 +1,29 @@
+baseURL = "https://xlindo.com/archive/"
+title = "归档"
+locale = "zh-CN"
+disableKinds = ["RSS", "sitemap"]
+
+[outputs]
+home = ["HTML", "JSON"]
+
+[pagination]
+pagerSize = 15
+
+[taxonomies]
+channel = "channels"
+tag = "tags"
+
+[markup.goldmark.renderer]
+unsafe = false
+
+[minify]
+minifyOutput = true
+
+[params]
+cfAnalyticsToken = "99e9bf781d27430db0a6399d6e1837f1"
+
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['$$', '$$']]
+inline = [['\(', '\)']]
