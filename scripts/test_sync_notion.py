@@ -431,7 +431,7 @@ class SyncTests(unittest.TestCase):
     def test_batch_limit_protects_against_mass_rewrite(self):
         fixture = Fixture()
         pages = []
-        for n in range(11):
+        for n in range(51):
             p = row(f"{n:032x}", checked=True, archived=True)
             p["last_edited_time"] = f"2026-12-28T01:{n:02d}:00Z"
             pages.append(p)
@@ -439,7 +439,7 @@ class SyncTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory) / "baseline"
             base.mkdir()
-            for n in range(11):
+            for n in range(51):
                 pid = f"{n:032x}"
                 (base / f"{pid}.md").write_text(
                     "---\n"
