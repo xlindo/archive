@@ -36,7 +36,7 @@ EDITORIAL = re.compile(
     r"(?m)^\s*(?:[>#*\-]+\s*)*(?:其他部分|非正文|编辑资料|编辑备注|内部备注|插图建议|📷\s*插图建议|核验记录|往期阅读)(?:\s*[:：]|\s*$)"
 )
 REMOVABLE = re.compile(
-    r"(?m)^ *(?:>\s*科文路[｜|].*|文\s*[｜|/]\s*看川足\s*|"
+    r"(?m)^ *(?:>\s*科文路[｜|].*|科文路[｜|]\d{4}年\d{1,2}月\d{1,2}日|\d{4}-\d{2}-\d{2}\s+科文路|文\s*[｜|/]\s*看川足\s*|"
     r"(?:>\s*)?📷\s*插图建议.*|(?:资料来源|编辑|图)\s*[:：｜].*|"
     r"看川足｜和四川一起上场[！!]?|和四川一起上场[！!]?|关注四川足球，记录四川体育。) *$"
 )
@@ -477,6 +477,10 @@ def reader_body(result, channel, title=None, report_kind=None):
         body = re.sub(fr"<{tag}>((?:`[^`\n]*`|[^<\n])+?)</{tag}>", lambda match: marker + match[1] + marker, body)
     if not body or PRIVATE.search(body) or EDITORIAL.search(body):
         raise SyncError("empty body or possible private/editorial material")
+    plain_body = re.sub(r"(?ms)^(?:```|~~~).*?^(?:```|~~~)\s*$", "", body)
+    plain_body = re.sub(r"`+[^`\n]+`+", "", plain_body)
+    if r"\*\*" in plain_body:
+        raise SyncError("escaped bold marker in reader body")
     # Existing reports include HTTP citations and Notion-linked product names.
     schemes = {"https", "http"} if channel == "AI" else {"https"}
     for token in MARKDOWN.parse(body):
@@ -495,7 +499,8 @@ def reader_body(result, channel, title=None, report_kind=None):
 
 def article(get, channel, settings, title_name, page, ident):
     props = page["properties"]
-    title = "".join(span["plain_text"] for span in props[title_name]["title"]).strip()
+    raw_title = "".join(span["plain_text"] for span in props[title_name]["title"]).strip()
+    title = re.sub(r"\s+\|\s+", "｜", raw_title)
     dates = [props[name]["date"] for name in settings["dates"]]
     date = next((entry["start"] for entry in dates if entry), None)
     date = settings.get("date_overrides", {}).get(ident, date)
@@ -525,7 +530,7 @@ def article(get, channel, settings, title_name, page, ident):
         "title": title, "date": date.date().isoformat(), "channels": [channel],
         "tags": list(dict.fromkeys(tags)), "url": f"/articles/{ident}/",
     }
-    body = reader_body(get(f"pages/{ident}/markdown"), channel, title, report_kind=kind)
+    body = reader_body(get(f"pages/{ident}/markdown"), channel, raw_title, report_kind=kind)
     header = yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False)
     return f"---\n{header}---\n\n{body}\n"
 

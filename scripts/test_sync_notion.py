@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from sync_notion import (
-    ARCHIVE, ARCHIVED, ROOT, SyncError, content_hash, init_state, load_state, mark_archived, reader_body, save_state, synchronize
+    ARCHIVE, ARCHIVED, ROOT, SyncError, article, content_hash, init_state, load_state, mark_archived, reader_body, save_state, synchronize
 )
 from validate_site import validate
 
@@ -616,6 +616,67 @@ class SyncTests(unittest.TestCase):
         }
         with self.assertRaisesRegex(SyncError, "unexpected research report structure"):
             reader_body(bad_md, "AI", "AI｜测试日报", report_kind="日报")
+
+    def test_lightweight_formatting_guards(self):
+        # Dated kewenlu signature is stripped automatically.
+        kw_md = {
+            "truncated": False,
+            "unknown_block_ids": [],
+            "markdown": "# 正文\n\n第一段。\n\n科文路｜2026年11月3日\n\n# 其他部分\n\n参考资料\n",
+        }
+        cleaned_kw = reader_body(kw_md, "kewenlu")
+        self.assertEqual(cleaned_kw, "第一段。")
+        kw_md_iso = {
+            "truncated": False,
+            "unknown_block_ids": [],
+            "markdown": "# 正文\n\n第一段。\n\n2026-11-03 科文路\n\n# 其他部分\n\n参考资料\n",
+        }
+        self.assertEqual(reader_body(kw_md_iso, "kewenlu"), "第一段。")
+
+        # Escaped bold outside code is rejected; inside inline/fenced code is allowed.
+        ok_code_md = {
+            "truncated": False,
+            "unknown_block_ids": [],
+            "markdown": (
+                "覆盖时段：2026-12-30\n\n## 要点\n\n"
+                "示例 `\\*\\*` 正常。\n\n```\n\\*\\*\n```\n"
+            ),
+        }
+        self.assertIn("`\\*\\*`", reader_body(ok_code_md, "AI", "AI｜测试", report_kind="日报"))
+        bad_bold_md = {
+            "truncated": False,
+            "unknown_block_ids": [],
+            "markdown": "覆盖时段：2026-12-30\n\n## 要点\n\n\\*\\*损坏粗体\\*\\*\n",
+        }
+        with self.assertRaisesRegex(SyncError, "escaped bold marker"):
+            reader_body(bad_bold_md, "AI", "AI｜测试", report_kind="日报")
+
+        # ASCII pipe separator in title is normalized to fullwidth ｜ while matching raw H1.
+        fixture = Fixture()
+        ai_id = "e" * 32
+        fixture.body_overrides[ai_id] = {
+            "truncated": False,
+            "unknown_block_ids": [],
+            "markdown": "# EDA | 测试标题\n\n覆盖时段：2026-12-30\n\n## 要点\n\n正文。\n",
+        }
+        out_ai = article(
+            fixture,
+            "AI",
+            {"dates": ["报告日期"], "tags": ["报告主题"], "topics": ["EDA"]},
+            "标题",
+            {
+                "id": ai_id,
+                "properties": {
+                    "标题": {"title": [{"plain_text": "EDA | 测试标题"}]},
+                    "报告日期": {"date": {"start": "2026-12-30"}},
+                    "报告主题": {"type": "select", "select": {"name": "EDA"}},
+                    "报告类型": {"select": {"name": "日报"}},
+                },
+            },
+            ai_id,
+        )
+        self.assertIn("title: EDA｜测试标题", out_ai)
+        self.assertNotIn("# EDA | 测试标题", out_ai)
 
 
 if __name__ == "__main__":
