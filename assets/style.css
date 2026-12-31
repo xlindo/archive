@@ -322,7 +322,7 @@ article table { display: block; max-width: 100%; overflow-x: auto; overflow-wrap
 #archive-search-status:empty { display: none; }
 #theme-toggle[hidden] { display: none; }
 #theme-toggle:hover { background: var(--badge); }
-.theme-icon { grid-area: 1 / 1; transition: opacity .2s ease, transform .2s ease; }
+.theme-icon { display: block; grid-area: 1 / 1; width: 1.25rem; height: 1.25rem; transition: opacity .2s ease, transform .2s ease; }
 .sun, #theme-toggle[data-dark="true"] .moon { opacity: 0; transform: rotate(-45deg) scale(.65); }
 #theme-toggle[data-dark="true"] .sun { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
