@@ -1,4 +1,4 @@
-const CACHE_NAME = "xlindo-archive-v2";
+const CACHE_NAME = "xlindo-archive-v3";
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 
 const PRECACHE_URLS = [
