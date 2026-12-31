@@ -27,9 +27,27 @@ code { font-size: .9em; padding: .1em .35em; border-radius: .25rem; background: 
 pre { overflow-x: auto; padding: 1rem; border-radius: .35rem; background: var(--code); }
 pre code { padding: 0; background: none; font-size: .875rem; }
 .shell { width: min(100% - 2.5rem, 720px); min-height: 100vh; margin: auto; display: flex; flex-direction: column; }
-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-header > a.site-back { white-space: nowrap; font-size: .875rem; font-weight: 400; color: var(--muted); text-decoration: none; }
-header > a.site-back:hover, header > a.site-back:focus-visible { color: var(--fg); text-decoration: underline; }
+header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+header > a.site-back {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: .75rem;
+  overflow: hidden;
+  background: #195545;
+  text-decoration: none;
+  transition: transform .15s ease, opacity .15s ease;
+}
+header > a.site-back img { display: block; width: 100%; height: 100%; object-fit: cover; }
+header > a.site-back:hover { opacity: .9; transform: scale(1.03); }
+header > a.site-back:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  header > a.site-back { transition: none; }
+}
 main { flex: 1; padding: 2rem 0 4rem; }
 a { color: var(--link); text-underline-offset: .2em; }
 a:hover { color: var(--hover); }
@@ -280,7 +298,7 @@ article table { display: block; max-width: 100%; overflow-x: auto; overflow-wrap
 }
 #theme-toggle { display: grid; place-items: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; padding: 0; font: 1.35rem/1 var(--font-sans); color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 50%; cursor: pointer; }
 #theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-#archive-search { width: 14rem; min-width: 0; margin-inline-start: auto; }
+#archive-search { flex: 1 1 auto; max-width: 16rem; min-width: 0; margin-inline-start: auto; }
 #archive-query {
   width: 100%;
   height: 2.75rem;
@@ -293,8 +311,9 @@ article table { display: block; max-width: 100%; overflow-x: auto; overflow-wrap
   border: 1px solid var(--border);
   border-radius: 999px;
 }
-@media (max-width: 420px) {
-  header { gap: .5rem; }
+@media (max-width: 600px) {
+  header { gap: .6rem; }
+  #archive-search { max-width: none; margin-inline-start: 0; }
   #archive-query { font-size: 1rem; }
 }
 #archive-query:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
