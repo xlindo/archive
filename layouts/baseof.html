@@ -2,16 +2,25 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f3ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17201e" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="xlindo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 {{- $pageTitle := .Title -}}
 {{- if and (eq .Kind "taxonomy") (eq .Data.Plural "tags") (eq $pageTitle "Tags") -}}
   {{- $pageTitle = "标签" -}}
 {{- end -}}
 <title>{{ $pageTitle }}{{ if not .IsHome }} · {{ site.Title }}{{ end }}</title>
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="manifest" href="{{ "manifest.webmanifest" | relURL }}">
 <style>{{ (resources.Get "style.css" | minify).Content | safeCSS }}</style>
 <script>{{ (resources.Get "theme.js" | minify).Content | safeJS }}</script>
+<script>{{ (resources.Get "reader.js" | minify).Content | safeJS }}</script>
 <script>{{ (resources.Get "diagrams.js" | minify).Content | safeJS }}</script>
 <script src="{{ "search.js" | relURL }}" defer></script>
 </head>
@@ -28,6 +37,13 @@
 </header>
 <main>{{ block "main" . }}{{ end }}</main>
 </div>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("{{ "sw.js" | relURL }}", { scope: "{{ site.Home.RelPermalink }}" }).catch(() => {});
+  });
+}
+</script>
 {{- if hugo.IsProduction -}}
   {{- with site.Params.cfAnalyticsToken -}}
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{ dict "token" . | jsonify }}'></script>

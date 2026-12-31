@@ -1,0 +1,32 @@
+{
+  "name": "xlindo 归档",
+  "short_name": "xlindo",
+  "description": "xlindo 文章归档",
+  "id": "/archive/",
+  "start_url": "/archive/",
+  "scope": "/archive/",
+  "display": "standalone",
+  "background_color": "#f5f3ed",
+  "theme_color": "#195545",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

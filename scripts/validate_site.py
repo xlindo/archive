@@ -60,10 +60,14 @@ def validate(content, site, require_pagefind=True):
         if not path.is_file():
             continue
         rel = path.relative_to(site)
-        allowed_suffixes = PAGEFIND_SUFFIXES if rel.parts[0] == "pagefind" else {".html", ".json", ".js", ".css", ".svg"}
+        allowed_suffixes = (
+            PAGEFIND_SUFFIXES
+            if rel.parts[0] == "pagefind"
+            else {".html", ".json", ".js", ".css", ".svg", ".png", ".webmanifest"}
+        )
         if path.suffix not in allowed_suffixes and path.name != ".nojekyll":
             raise ValueError(f"site contains a non-public file type: {rel}")
-        if path.suffix not in {".html", ".json", ".js", ".css", ".svg"}:
+        if path.suffix not in {".html", ".json", ".js", ".css", ".svg", ".webmanifest"}:
             continue
         text = path.read_text()
         if rel.parts[0] != "pagefind" and PRIVATE.search(text):
