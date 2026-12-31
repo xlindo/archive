@@ -1,11 +1,12 @@
-const CACHE_NAME = "xlindo-archive-v7";
+const CACHE_NAME = "xlindo-archive-v8";
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 
 const PRECACHE_URLS = [
   SCOPE_PATH,
   `${SCOPE_PATH}manifest.webmanifest`,
   `${SCOPE_PATH}favicon.svg`,
-  `${SCOPE_PATH}icon-96.png`,
+  `${SCOPE_PATH}avatar-light.png`,
+  `${SCOPE_PATH}avatar-dark.png`,
   `${SCOPE_PATH}apple-touch-icon.png`,
   `${SCOPE_PATH}icon-192.png`,
   `${SCOPE_PATH}icon-512.png`,
