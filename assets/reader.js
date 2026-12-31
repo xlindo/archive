@@ -113,7 +113,7 @@
       tocDialog.innerHTML =
         '<div class="toc-modal-bar"><strong>目录</strong>' +
         '<button type="button" data-close aria-label="关闭">关闭</button></div>' +
-        '<nav class="toc-modal-body" aria-label="目录跳转"></nav>';
+        '<div class="toc-modal-body"></div>';
       const tocClone = tocSource.cloneNode(true);
       tocClone.removeAttribute("id");
       tocDialog.querySelector(".toc-modal-body").appendChild(tocClone);
@@ -159,12 +159,48 @@
     }
 
     let saveTimer;
+    let idleTimer;
+    let lastScrollY = window.scrollY || 0;
+
+    const scheduleIdle = () => {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        const y = window.scrollY || 0;
+        const scrollable = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (y > 40 && y < scrollable - 40 && !fab.matches(":hover") && !fab.contains(document.activeElement)) {
+          fab.classList.add("is-idle");
+        }
+      }, 1800);
+    };
+
+    const revealFab = () => {
+      fab.classList.remove("is-hidden", "is-idle");
+      scheduleIdle();
+    };
+
+    fab.addEventListener("pointerenter", revealFab);
+    fab.addEventListener("focusin", revealFab);
+    fab.addEventListener("touchstart", revealFab, { passive: true });
+
     const updateProgress = () => {
       const scrollable = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       const y = window.scrollY || 0;
       const ratio = scrollable > 0 ? Math.min(1, Math.max(0, y / scrollable)) : 0;
       bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
       topBtn.hidden = y < 240;
+
+      const delta = y - lastScrollY;
+      if (y <= 40 || y >= scrollable - 40) {
+        fab.classList.remove("is-hidden", "is-idle");
+        clearTimeout(idleTimer);
+      } else if (delta > 8) {
+        fab.classList.add("is-hidden");
+        fab.classList.remove("is-idle");
+        clearTimeout(idleTimer);
+      } else if (delta < -8) {
+        revealFab();
+      }
+      lastScrollY = y;
 
       if (scrollable > 180) {
         clearTimeout(saveTimer);
@@ -190,5 +226,6 @@
     window.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("resize", updateProgress, { passive: true });
     updateProgress();
+    scheduleIdle();
   });
 })();
