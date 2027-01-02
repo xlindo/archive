@@ -25,6 +25,17 @@
   <nav class="article-nav" aria-label="文章导航" data-pagefind-ignore="all">
     {{ range partial "channels.html" . }}<a class="back-link" href="{{ .RelPermalink }}">← 返回 {{ .Title }}</a>{{ end }}
     <a class="back-all" href="{{ site.Home.RelPermalink }}">全部归档</a>
+    <button
+      type="button"
+      class="fav-btn"
+      hidden
+      data-article-id="{{ .File.ContentBaseName }}"
+      data-article-title="{{ .Title }}"
+      data-article-channel="{{ with partial "channels.html" . }}{{ with index . 0 }}{{ .Title }}{{ end }}{{ end }}"
+      data-article-url="{{ .RelPermalink }}"
+      aria-pressed="false"
+    >☆ 收藏</button>
+    <span class="fav-status" role="status" aria-live="polite" hidden></span>
   </nav>
   {{ partial "meta.html" . }}
   <h1 data-pagefind-meta="title" data-pagefind-weight="10">{{ .Title }}</h1>

@@ -576,3 +576,92 @@ button, a {
   .shell { width: min(100% - 1.5rem, 720px); }
   article pre { padding: .8rem; font-size: .84rem; }
 }
+
+/* Favorites button and /favorites/ page */
+.fav-btn,
+.fav-remove-btn,
+.fav-login-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: .38rem .85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--link);
+  font: inherit;
+  font-size: .875rem;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+}
+.fav-btn:hover:not(:disabled),
+.fav-btn:focus-visible:not(:disabled),
+.fav-remove-btn:hover:not(:disabled),
+.fav-remove-btn:focus-visible:not(:disabled),
+.fav-login-btn:hover,
+.fav-login-btn:focus-visible {
+  background: var(--badge);
+  color: var(--hover);
+}
+.fav-btn[aria-pressed="true"] {
+  background: var(--badge);
+  border-color: var(--link);
+  color: var(--badge-text);
+  font-weight: 700;
+}
+.fav-btn:disabled,
+.fav-remove-btn:disabled {
+  opacity: .6;
+  cursor: default;
+}
+.fav-btn[hidden],
+.fav-status[hidden],
+.favorites-account[hidden],
+.favorites-status[hidden] {
+  display: none;
+}
+.fav-status {
+  color: var(--muted);
+  font-size: .85rem;
+}
+.favorites-account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  margin: 1rem 0 1.25rem;
+  padding: .65rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+.favorites-user {
+  color: var(--muted);
+  font-size: .9rem;
+}
+.favorites-status {
+  margin: 1.25rem 0;
+  color: var(--muted);
+}
+.favorites-status p {
+  margin: 0 0 .85rem;
+}
+.favorites-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.favorites-row h2 {
+  margin: 0;
+  min-width: 0;
+}
+.fav-remove-btn {
+  flex: none;
+}
+@media (max-width: 600px) {
+  .favorites-row {
+    flex-direction: column;
+    gap: .5rem;
+  }
+}

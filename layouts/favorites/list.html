@@ -1,0 +1,13 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<p class="intro">收藏到你当前登录账号的归档文章。</p>
+{{ partial "nav.html" . }}
+{{ partial "search-results.html" . }}
+<div id="archive-entries">
+  <section id="favorites-page" aria-live="polite">
+    <div id="favorites-account" class="favorites-account" hidden></div>
+    <div id="favorites-status" class="favorites-status"><p>正在准备收藏列表…</p></div>
+    <ol id="favorites-list" class="entries favorites-list"></ol>
+  </section>
+</div>
+{{ end }}

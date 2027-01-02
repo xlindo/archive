@@ -7,6 +7,7 @@
       {{ end }}
     {{ end }}
     <a href="{{ "tags/" | relURL }}"{{ if and (eq .Kind "taxonomy") (eq .Data.Plural "tags") }} aria-current="page"{{ end }}>标签</a>
+    <a href="{{ "favorites/" | relURL }}"{{ if eq .Section "favorites" }} aria-current="page"{{ end }}>收藏</a>
   </div>
   {{ if or .IsHome (and (eq .Kind "term") (eq .Data.Plural "channels")) }}
     <button hidden id="filter-toggle" type="button" aria-controls="study" aria-expanded="false">筛选</button>

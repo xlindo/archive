@@ -21,6 +21,7 @@
 <style>{{ (resources.Get "style.css" | minify).Content | safeCSS }}</style>
 <script>{{ (resources.Get "theme.js" | minify).Content | safeJS }}</script>
 <script>{{ (resources.Get "reader.js" | minify).Content | safeJS }}</script>
+<script>{{ (resources.Get "favorites.js" | minify).Content | safeJS }}</script>
 <script>{{ (resources.Get "diagrams.js" | minify).Content | safeJS }}</script>
 <script src="{{ "search.js" | relURL }}" defer></script>
 </head>
