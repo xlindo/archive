@@ -57,7 +57,13 @@
 
   const setFavButtonState = (btn, saved, busy) => {
     btn.setAttribute("aria-pressed", saved ? "true" : "false");
-    btn.textContent = busy ? "处理中…" : saved ? "★ 已收藏" : "☆ 收藏";
+    const label = btn.querySelector(".fav-label");
+    const text = busy ? "处理中…" : saved ? "已收藏" : "收藏";
+    if (label) {
+      label.textContent = text;
+    } else {
+      btn.textContent = text;
+    }
     btn.disabled = Boolean(busy);
   };
 
@@ -67,8 +73,20 @@
     if (!isSupportedHost()) return;
 
     const statusEl = document.querySelector(".fav-status");
-    const showStatus = (msg) => {
+    const showStatus = (msg, withFavoritesLink) => {
       if (!statusEl) return;
+      statusEl.textContent = "";
+      if (withFavoritesLink) {
+        statusEl.appendChild(document.createTextNode("已加入"));
+        const link = document.createElement("a");
+        link.className = "fav-status-link";
+        link.href = "/archive/favorites/";
+        link.textContent = "我的收藏";
+        statusEl.appendChild(link);
+        statusEl.appendChild(document.createTextNode("。"));
+        statusEl.hidden = false;
+        return;
+      }
       statusEl.textContent = msg;
       statusEl.hidden = !msg;
     };
@@ -140,7 +158,11 @@
         }
         saved = nextSaved;
         setFavButtonState(btn, saved, false);
-        showStatus(saved ? "已加入我的收藏。" : "已取消收藏。");
+        if (saved) {
+          showStatus("", true);
+        } else {
+          showStatus("已取消收藏。", false);
+        }
       } catch {
         setFavButtonState(btn, saved, false);
         showStatus("网络异常，请稍后重试。");
